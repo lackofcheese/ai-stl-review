@@ -10,6 +10,7 @@
  },
  "_unlisted": [
   "count-chocula",
+  "fox-knight",
   "research-igor",
   "treeman-windmill"
  ],
@@ -422,6 +423,11 @@
   "published": "2026-08-14T05:16:26.797851+00:00",
   "title": "Tiger \u2014 Round 4 runbook",
   "updated": "2026-08-14T10:35:39.611173+00:00"
+ },
+ "research-igor/r7-panel": {
+  "published": "2026-12-25T02:45:33.006883+00:00",
+  "title": "Which new Igor is best?",
+  "updated": "2026-12-25T02:45:33.006883+00:00"
  },
  "treeman-windmill/treeman/r15-panel": {
   "published": "2026-08-03T09:02:20.667574+00:00",
