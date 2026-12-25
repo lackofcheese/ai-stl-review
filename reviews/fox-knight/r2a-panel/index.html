@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Fox-masked knight: pick your favourites</title><meta property="og:type" content="website"><meta property="og:title" content="Fox-masked knight: pick your favourites"><meta property="og:description" content="Which two or three do you like best, and where should her club be?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/ded99da58ed8a401.jpg" data-full="../../../assets/ded99da58ed8a401.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f4f3f1;--card:#fff;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#eceae6;--good:#1d6b3f;--bad:#a52a2f;--warn:#80550a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}
+/* One backdrop for pictures and 3D. The page theme never changes it. */
+:root{--stage:linear-gradient(152deg,#152e38,#165060)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:auto;padding:16px 14px 72px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .3rem}h2{font-size:1.2rem;margin:0}p{margin:0}
+.lead{color:var(--dim)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f8fff;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;margin:12px -14px 14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{min-height:42px;padding:0 16px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.spotrow button{min-height:44px;padding:4px 14px;border-radius:12px;background:var(--soft);text-align:left}
+.chips button[aria-pressed=true],.spotrow button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips.small button{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.chips.small button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* A lane is one row that scrolls sideways when it does not fit. */
+.lane{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;margin:0 -14px;padding:3px 14px;scrollbar-width:none;min-width:0}
+.lane .chips{flex-wrap:nowrap;flex:none}.lane button{flex:none}
+.more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
+.others .spotrow{padding-bottom:12px}
+.num{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#15232a;font:700 14px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #15232a}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
+.card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
+.stage{position:relative;width:100%;aspect-ratio:7/9;max-height:62vh;max-height:62svh;background:var(--stage);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.stage:focus-visible{outline-offset:-4px}
+.frame{pointer-events:none;position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:7/9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
+.solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
+.spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
+.spot .num{position:absolute;right:4%;top:4%}
+@media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
+.pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
+.pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
+.kind{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:3px;border-radius:25px;background:rgba(10,18,22,.78)}
+.kind .pill{min-height:40px;background:none}.kind .pill[aria-pressed=true]{background:#fff}
+.turn{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.turn>*{pointer-events:auto}.turn button{width:46px;height:46px;padding:0;font-size:1.5rem;line-height:1}
+.turn span{pointer-events:none;padding:4px 12px;border-radius:14px;background:rgba(10,18,22,.78);color:#fff;font-size:.92rem}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:20px;background:rgba(10,18,22,.85);color:#fff;text-align:center;max-width:86%}
+.body{padding:12px 14px 14px;display:grid;gap:12px}
+.spotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spotrow button{display:flex;align-items:center;gap:10px;line-height:1.2;min-height:50px;padding:6px 10px}
+.fly{display:grid;gap:8px;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.verdict{display:grid;gap:6px}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+details dl{margin:0;display:grid;gap:8px}dt{color:var(--dim);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts>*{min-height:44px;padding:9px 14px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+
+#compare{display:grid;gap:6px;min-width:0}
+.terse main{padding-top:0}.terse .bar{margin-top:0;padding:6px 14px}
+.wide main{max-width:none;padding-bottom:8px}.terse h1,.terse main>.lead,.stepper:not([hidden])~.card h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wide .bar{margin-bottom:4px}
+#cmp-check{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.grid{display:grid;justify-content:center;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.tile .pic{display:block;height:var(--pic);background:var(--stage)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tile .open{display:block;width:100%;text-align:left;flex:1}
+.how{min-height:44px;font-weight:600;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;text-align:left}.card header{padding-bottom:4px}
+.foot{display:flex;align-items:center;height:44px;overflow:hidden}
+.foot .cap{flex:1;min-width:0;padding-left:8px;font-size:.88rem;line-height:1.2}
+.foot .cap strong,.foot .cap .source,.foot .cap .note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deep,.tile .pick{position:absolute;top:calc(var(--pic) - 46px);width:46px;height:44px;display:grid;place-items:center}.deep{left:0}.tile .pick{right:0}.deep span{padding:4px 7px;border-radius:9px;background:rgba(10,18,22,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif}
+.info{flex:none;width:44px;height:44px;display:grid;place-items:center;font:italic 700 1rem/1 Georgia,serif;position:relative}
+.info::before{content:"";position:absolute;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%}
+/* Small tiles keep the mark; the words are on the enlarged picture. */
+.foot .source{color:var(--dim)}.slim .foot .cap{font-size:.76rem;line-height:1.1;padding-left:5px}.slim .foot .cap .source{display:none}.slim .info{display:none}.slim .foot .cap strong{white-space:normal}.slim .foot .cap .note{display:inline}
+.slim .foot .note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{display:block}.note b{font-weight:700}.note.good b{color:var(--good)}.note.bad b{color:var(--bad)}.note.warn b{color:var(--warn)}
+
+#look{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0}
+dialog{padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}.top div{flex:1;min-width:0}.top small{display:block;color:var(--dim);font-size:.9rem}
+.round{flex:none;width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:1.5rem;line-height:1}
+.view{position:relative;flex:1;min-height:0;background:var(--stage);touch-action:pan-y;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view>.pill{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1}
+#prev{left:8px}#next{right:8px}
+.under{display:grid;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/1.2fr 1fr}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start}}
+
+/* The popup: a sheet from the bottom on a phone, a centred box elsewhere. */
+.sheet{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:hidden}
+@media(min-width:620px){.sheet{margin:auto;border-radius:18px}}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+.sheet-body{overflow:auto;min-height:0;padding:4px 16px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#how-body h3{font-size:1rem;margin:16px 0 8px}#how-body dl{margin:0;display:grid;gap:8px}
+#how-body blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.given{display:grid;grid-template-columns:1fr 1fr;gap:10px}.given figure{margin:0}.given img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}.given figcaption{padding:4px 2px;color:var(--dim);font-size:.92rem}
+@media(max-width:480px){.seg button{padding:0 10px;font-size:.95rem}.lane .chips button{padding:4px 11px}}
+.cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
+.tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+.turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}.tile .pic .num{position:absolute;left:6px;top:6px}
+/* Problem areas: a square close-up with its number and what is wrong. */
+.grid.areas .tile{border-color:var(--dim)}
+.spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
+.spotrow.areas .num{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas button[aria-pressed=true] .note b{color:inherit}
+@media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
+.cmp-line{min-height:50px}
+/* On a wide screen all the controls share one line, leaving the height to pictures. */
+@media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.wide #compare{display:contents}.wide #cmp-check,.wide #tiles{grid-column:1/-1}
+.wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
+.tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
+.brief .via{display:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 6px}.tools .kind{position:static}
+.grid.areas.fill img,.view.fill img{object-fit:cover}
+/* In a tiny cell the mark sits on the picture, leaving the caption to the name. */
+.slim .foot .cap .note{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:.85rem;white-space:pre}
+.slim .foot .cap{font-size:.74rem;letter-spacing:-.01em}
+.callout{max-width:620px;margin:0 auto 16px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.callout .boxhead{font-weight:700;margin-bottom:8px}.callout ol,.callout ul{margin:0;padding-left:1.3em}.callout li{margin:0 0 8px}.callout .q,.callout .t{font-weight:600}.callout .who,.callout .when{margin-left:8px;color:var(--dim);font-size:.9rem}.callout .d{color:var(--dim)}
+footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
+@media(min-width:900px){.callout,footer{max-width:none;width:100%;margin:0}
+.card{display:grid;grid-template:auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none;margin:0}.card .stage{grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:auto;height:calc(100vh - 150px);min-height:360px;max-height:none}.card header,.card .body{grid-column:2}.card .body{align-content:start}
+.card .spotrow.areas{grid-template-columns:1fr 1fr}.card .spotrow.areas img{aspect-ratio:3/2;object-fit:cover}#notes{display:grid;gap:16px;max-width:720px}}
+.proxy{display:none;position:absolute;left:8px;top:8px;max-width:58%;padding:5px 10px;border-radius:10px;background:rgba(10,18,22,.78);color:#fff;font-size:.82rem;line-height:1.3;pointer-events:none}.solid.ready~.proxy{display:block}
+.card .proxy{position:static;max-width:none;padding:0;background:none;color:var(--dim);font-size:.92rem}.card:has(.solid.ready) .proxy{display:block}
+.stepper{display:flex;align-items:center;gap:8px;max-width:620px;margin:0 auto 12px}.stepper select{flex:1;min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 1rem system-ui,sans-serif}
+@media(min-width:900px){.stepper{margin-left:0}}
+#blind{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 4px;font-size:.95rem}
+#blind::before{content:"";width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 50%,#fff 7.5px,transparent 8.5px) var(--dim)}
+#blind[aria-pressed=true]::before{background:radial-gradient(circle at 27px 50%,#fff 7.5px,transparent 8.5px) var(--good)}
+.blind .card header p,.blind .how,.blind .verdict,.blind .card .body>details:not(.others),.blind .info,.blind .note,.blind #look-how{display:none}
+@media(max-width:480px){.bar{gap:6px;flex-wrap:nowrap}.seg button{padding:0 7px;font-size:.86rem}#blind{flex-direction:column;gap:2px;padding:0;font-size:.7rem;line-height:1;white-space:nowrap}#blind::before{width:34px;height:20px}#blind[aria-pressed=true]::before{background:radial-gradient(circle at 23px 50%,#fff 7.5px,transparent 8.5px) var(--good)}}
+@media(min-width:1760px){.wide #blind{margin-left:12px}}
+/* The question comes first, and stays with names hidden. */
+.ask{display:none;align-items:center;gap:12px;padding:8px 0 2px}.terse .ask{display:flex}.ask p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+#picks-open{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.95rem}
+@media(min-width:1760px){.wide .ask{grid-column:1/-1}}
+.pick{min-height:44px;font-weight:600;white-space:nowrap}.tools .pick{font-size:.94rem}.tile .pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,22,.78);color:#fff;font-size:1.15rem;line-height:1}
+.tile .pick[aria-pressed=true] span{background:#fff;color:#c2263a}.tools .pick[aria-pressed=true],.acts .pick[aria-pressed=true]{color:var(--bad)}
+#picks textarea{display:block;width:100%;min-height:9.5em;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;font-size:.95rem;resize:vertical}#picks textarea[hidden]{display:none}
+.short{display:none}.brief .short{display:inline}.brief .full{display:none}
+.slim .foot .cap strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media(max-width:480px){.under .acts{flex-wrap:nowrap;gap:6px}.under .acts>*{padding:9px;font-size:.86rem;white-space:nowrap}}
+.by{color:var(--dim);font-size:.9rem}.blind .by{display:none}
+@media(max-width:480px){.chips.lane button{padding:4px 10px}.chips.lane{gap:6px}.cmp-line{gap:8px}}
+#look-note .note{display:inline}
+/* The menu is too narrow for a long name on a phone, so the card says it whole.
+   relabel() in page.js puts the letter here instead while names are hidden. */
+@media(max-width:480px){.stepper:not([hidden])~.card h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:1.05rem}}
+.zoomed .spot{visibility:hidden}
+/* If a picture fails, its description shows instead of an empty panel. */
+.pic img,.view img,.frame img{color:#fff;font-size:.85rem;-webkit-user-drag:none}
+/* On a phone the pictures are big and the page scrolls; the spot picker stays in reach. */
+.roomy .tile .open{flex:none}.roomy .foot{flex:1;height:auto;min-height:44px;align-items:flex-start;overflow:visible}
+.roomy .foot .cap{padding:8px 0 9px 9px;font-size:.92rem;line-height:1.25}.roomy .foot .cap strong{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* Two lines for the rest, always, so cards stay put between views; the enlarged picture has it whole. */
+.roomy .foot .cap .source,.roomy .foot .cap .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.5em;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:559px){.tile button{scroll-margin-top:68px}.wide .bar{position:static}.wide #compare{display:flex;flex-direction:column}.wide #compare[hidden]{display:none}
+.wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
+/* Added to review_cards/page.css, whose colours, buttons and dialogs this page shares. */
+.bar{justify-content:space-between;flex-wrap:nowrap}.bar p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+section{margin:0 0 26px}section h2{margin:0 0 2px}section .lead{margin:0 0 10px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));justify-content:stretch;gap:10px}
+@media(max-width:559px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+.tile{scroll-margin-top:80px}
+.tile .open{position:relative;flex:none}.tile .open img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff}
+.n{position:absolute;left:8px;top:8px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#15232a;font-weight:700;box-shadow:0 0 0 2px #15232a}
+.tile .foot{height:auto;min-height:52px;overflow:visible}.tile .foot .cap{padding:6px 0 6px 10px;font-size:.94rem;overflow-wrap:anywhere}
+.tile .foot .pick{position:static;flex:none;width:50px;height:52px}
+.view{display:block;background:#fff;touch-action:auto}.view.big{overflow:auto}.view.big .pill{display:none}.view.big img{position:static;width:240%;max-width:none;height:auto}
+#picks fieldset{border:0;margin:12px 0 0;padding:0}#picks legend{padding:0;font-weight:600}
+#picks label{display:flex;align-items:center;gap:12px;min-height:44px}#picks input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
+</style></head><body><main>
+<h1>Fox-masked knight: pick your favourites</h1><p class="lead">Ideas for a printed miniature: 39 pictures of one character, from thirteen AI image models. Small faults, such as a thin icicle or a missing finger, can be fixed later, so pick on the design. The models are in alphabetical order. Reply with the picture numbers.</p>
+<div class="bar"><p>Which two or three do you like best, and where should her club be?</p><button type="button" id="picks-open">My picks</button></div>
+<section><h2>From the original drawing</h2><p class="lead">Every model was given the same original drawing, which is not shown here.</p><div class="grid"><div class="tile" id="p3"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/34d98a8808463d0a.jpg" aria-label="Picture 3, FLUX 3.1: see it large"><img src="../../../assets/f39969bd78ece3c4.jpg" alt="" loading="lazy"><span class="n">3</span></button><div class="foot"><div class="cap">FLUX 3.1</div><button type="button" class="pick" data-pick="3" aria-label="Pick picture 3"><span></span></button></div></div><div class="tile" id="p12"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/abb18731a571f7f2.jpg" aria-label="Picture 12, Gemini 3.1 Flash: see it large"><img src="../../../assets/b05f2159df667f20.jpg" alt="" loading="lazy"><span class="n">12</span></button><div class="foot"><div class="cap">Gemini 3.1 Flash</div><button type="button" class="pick" data-pick="12" aria-label="Pick picture 12"><span></span></button></div></div><div class="tile" id="p10"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a596dc04a38b906f.jpg" aria-label="Picture 10, GPT Image 2.6 Flare: see it large"><img src="../../../assets/5ef77853a41b6922.jpg" alt="" loading="lazy"><span class="n">10</span></button><div class="foot"><div class="cap">GPT Image 2.6 Flare</div><button type="button" class="pick" data-pick="10" aria-label="Pick picture 10"><span></span></button></div></div><div class="tile" id="p9"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5d94befdeecf4567.jpg" aria-label="Picture 9, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/28cc154aa2798cd4.jpg" alt="" loading="lazy"><span class="n">9</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="9" aria-label="Pick picture 9"><span></span></button></div></div><div class="tile" id="p5"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0d4ad96a2ad5c248.jpg" aria-label="Picture 5, Grok Imagine 2.0: see it large"><img src="../../../assets/4ea0237f3b929895.jpg" alt="" loading="lazy"><span class="n">5</span></button><div class="foot"><div class="cap">Grok Imagine 2.0</div><button type="button" class="pick" data-pick="5" aria-label="Pick picture 5"><span></span></button></div></div><div class="tile" id="p11"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5faceb40f3337a2c.jpg" aria-label="Picture 11, Hunyuan Image 3.5: see it large"><img src="../../../assets/08f06e8d48da6bf7.jpg" alt="" loading="lazy"><span class="n">11</span></button><div class="foot"><div class="cap">Hunyuan Image 3.5</div><button type="button" class="pick" data-pick="11" aria-label="Pick picture 11"><span></span></button></div></div><div class="tile" id="p8"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b1768021fb8f30d6.jpg" aria-label="Picture 8, MAI-Image-2.7: see it large"><img src="../../../assets/151c0d4dfff9e97b.jpg" alt="" loading="lazy"><span class="n">8</span></button><div class="foot"><div class="cap">MAI-Image-2.7</div><button type="button" class="pick" data-pick="8" aria-label="Pick picture 8"><span></span></button></div></div><div class="tile" id="p2"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2ccfac1d8e3ca2f9.jpg" aria-label="Picture 2, MiniMax H3: see it large"><img src="../../../assets/4a35198f64a0670a.jpg" alt="" loading="lazy"><span class="n">2</span></button><div class="foot"><div class="cap">MiniMax H3</div><button type="button" class="pick" data-pick="2" aria-label="Pick picture 2"><span></span></button></div></div><div class="tile" id="p13"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4377b194b32e088f.jpg" aria-label="Picture 13, Muse Image 2: see it large"><img src="../../../assets/1eff6cd229cbd2fa.jpg" alt="" loading="lazy"><span class="n">13</span></button><div class="foot"><div class="cap">Muse Image 2</div><button type="button" class="pick" data-pick="13" aria-label="Pick picture 13"><span></span></button></div></div><div class="tile" id="p4"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f9599dec118c537e.jpg" aria-label="Picture 4, Nano Banana 3: see it large"><img src="../../../assets/8744bce212b45aec.jpg" alt="" loading="lazy"><span class="n">4</span></button><div class="foot"><div class="cap">Nano Banana 3</div><button type="button" class="pick" data-pick="4" aria-label="Pick picture 4"><span></span></button></div></div><div class="tile" id="p7"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1ab27fabc4e35f1d.jpg" aria-label="Picture 7, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/203cba01dca72510.jpg" alt="" loading="lazy"><span class="n">7</span></button><div class="foot"><div class="cap">Qwen Image 2.1 Pro</div><button type="button" class="pick" data-pick="7" aria-label="Pick picture 7"><span></span></button></div></div><div class="tile" id="p1"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6655cbdc181ad394.jpg" aria-label="Picture 1, Riverflow 2.7 Pro: see it large"><img src="../../../assets/ed1b3ed1b2cf2ff2.jpg" alt="" loading="lazy"><span class="n">1</span></button><div class="foot"><div class="cap">Riverflow 2.7 Pro</div><button type="button" class="pick" data-pick="1" aria-label="Pick picture 1"><span></span></button></div></div><div class="tile" id="p6"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/68b725d3832ff376.jpg" aria-label="Picture 6, Seedream 5.5: see it large"><img src="../../../assets/ce65249eaf9446b3.jpg" alt="" loading="lazy"><span class="n">6</span></button><div class="foot"><div class="cap">Seedream 5.5</div><button type="button" class="pick" data-pick="6" aria-label="Pick picture 6"><span></span></button></div></div></div></section><section><h2>Club on her shoulder</h2><p class="lead">Made from a written description. This is the easier pose to print.</p><div class="grid"><div class="tile" id="p23"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c3ca6d216a5bb7bc.jpg" aria-label="Picture 23, FLUX 3.1: see it large"><img src="../../../assets/c4615660d06622e5.jpg" alt="" loading="lazy"><span class="n">23</span></button><div class="foot"><div class="cap">FLUX 3.1</div><button type="button" class="pick" data-pick="23" aria-label="Pick picture 23"><span></span></button></div></div><div class="tile" id="p22"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8ddf321cc819ceb5.jpg" aria-label="Picture 22, Gemini 3.1 Flash: see it large"><img src="../../../assets/52ead239f447222a.jpg" alt="" loading="lazy"><span class="n">22</span></button><div class="foot"><div class="cap">Gemini 3.1 Flash</div><button type="button" class="pick" data-pick="22" aria-label="Pick picture 22"><span></span></button></div></div><div class="tile" id="p18"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2beb892e36648e9d.jpg" aria-label="Picture 18, GPT Image 2.6 Flare: see it large"><img src="../../../assets/46caea7a551fa1bb.jpg" alt="" loading="lazy"><span class="n">18</span></button><div class="foot"><div class="cap">GPT Image 2.6 Flare</div><button type="button" class="pick" data-pick="18" aria-label="Pick picture 18"><span></span></button></div></div><div class="tile" id="p16"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/36ae91b55ef673da.jpg" aria-label="Picture 16, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/1de06df229db8942.jpg" alt="" loading="lazy"><span class="n">16</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="16" aria-label="Pick picture 16"><span></span></button></div></div><div class="tile" id="p17"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6baf6e5ce2cf9d50.jpg" aria-label="Picture 17, Grok Imagine 2.0: see it large"><img src="../../../assets/770605d643753ce4.jpg" alt="" loading="lazy"><span class="n">17</span></button><div class="foot"><div class="cap">Grok Imagine 2.0</div><button type="button" class="pick" data-pick="17" aria-label="Pick picture 17"><span></span></button></div></div><div class="tile" id="p25"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7fa2510881bdf31f.jpg" aria-label="Picture 25, Hunyuan Image 3.5: see it large"><img src="../../../assets/4721bfe4f6da6294.jpg" alt="" loading="lazy"><span class="n">25</span></button><div class="foot"><div class="cap">Hunyuan Image 3.5</div><button type="button" class="pick" data-pick="25" aria-label="Pick picture 25"><span></span></button></div></div><div class="tile" id="p21"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7f769f824f7b8cec.jpg" aria-label="Picture 21, MAI-Image-2.7: see it large"><img src="../../../assets/7732e368a4e28220.jpg" alt="" loading="lazy"><span class="n">21</span></button><div class="foot"><div class="cap">MAI-Image-2.7</div><button type="button" class="pick" data-pick="21" aria-label="Pick picture 21"><span></span></button></div></div><div class="tile" id="p19"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/736a44027ee890dc.jpg" aria-label="Picture 19, MiniMax H3: see it large"><img src="../../../assets/dce2c9d322a9b76f.jpg" alt="" loading="lazy"><span class="n">19</span></button><div class="foot"><div class="cap">MiniMax H3</div><button type="button" class="pick" data-pick="19" aria-label="Pick picture 19"><span></span></button></div></div><div class="tile" id="p26"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8b1cf94179604fd1.jpg" aria-label="Picture 26, Muse Image 2: see it large"><img src="../../../assets/fb7d214688f8ede9.jpg" alt="" loading="lazy"><span class="n">26</span></button><div class="foot"><div class="cap">Muse Image 2</div><button type="button" class="pick" data-pick="26" aria-label="Pick picture 26"><span></span></button></div></div><div class="tile" id="p15"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/21b44f8b957e4c01.jpg" aria-label="Picture 15, Nano Banana 3: see it large"><img src="../../../assets/696937e96c2002dd.jpg" alt="" loading="lazy"><span class="n">15</span></button><div class="foot"><div class="cap">Nano Banana 3</div><button type="button" class="pick" data-pick="15" aria-label="Pick picture 15"><span></span></button></div></div><div class="tile" id="p24"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f490fb248112069b.jpg" aria-label="Picture 24, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/79c186a63c89f3d8.jpg" alt="" loading="lazy"><span class="n">24</span></button><div class="foot"><div class="cap">Qwen Image 2.1 Pro</div><button type="button" class="pick" data-pick="24" aria-label="Pick picture 24"><span></span></button></div></div><div class="tile" id="p14"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3494cc48e1da4e18.jpg" aria-label="Picture 14, Riverflow 2.7 Pro: see it large"><img src="../../../assets/fcf815e45aac525b.jpg" alt="" loading="lazy"><span class="n">14</span></button><div class="foot"><div class="cap">Riverflow 2.7 Pro</div><button type="button" class="pick" data-pick="14" aria-label="Pick picture 14"><span></span></button></div></div><div class="tile" id="p20"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ed9c41bee5c7e99e.jpg" aria-label="Picture 20, Seedream 5.5: see it large"><img src="../../../assets/a63a5788d5713161.jpg" alt="" loading="lazy"><span class="n">20</span></button><div class="foot"><div class="cap">Seedream 5.5</div><button type="button" class="pick" data-pick="20" aria-label="Pick picture 20"><span></span></button></div></div></div></section><section><h2>Club out to the side</h2><p class="lead">Made from a written description. Only five of the thirteen put the club where we asked.</p><div class="grid"><div class="tile" id="p37"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f104e9623ecf345b.jpg" aria-label="Picture 37, FLUX 3.1: see it large"><img src="../../../assets/e6b223b9073c7dbf.jpg" alt="" loading="lazy"><span class="n">37</span></button><div class="foot"><div class="cap">FLUX 3.1</div><button type="button" class="pick" data-pick="37" aria-label="Pick picture 37"><span></span></button></div></div><div class="tile" id="p34"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fb220cb3bdce8f76.jpg" aria-label="Picture 34, Gemini 3.1 Flash: see it large"><img src="../../../assets/f70fe075baedf850.jpg" alt="" loading="lazy"><span class="n">34</span></button><div class="foot"><div class="cap">Gemini 3.1 Flash</div><button type="button" class="pick" data-pick="34" aria-label="Pick picture 34"><span></span></button></div></div><div class="tile" id="p32"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/dd6ffc436f731191.jpg" aria-label="Picture 32, GPT Image 2.6 Flare: see it large"><img src="../../../assets/76b59b7c1b402cd0.jpg" alt="" loading="lazy"><span class="n">32</span></button><div class="foot"><div class="cap">GPT Image 2.6 Flare</div><button type="button" class="pick" data-pick="32" aria-label="Pick picture 32"><span></span></button></div></div><div class="tile" id="p28"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a0cc1040d6026d21.jpg" aria-label="Picture 28, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/fd8ce69bef60e87f.jpg" alt="" loading="lazy"><span class="n">28</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="28" aria-label="Pick picture 28"><span></span></button></div></div><div class="tile" id="p31"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6308cab6a716a775.jpg" aria-label="Picture 31, Grok Imagine 2.0: see it large"><img src="../../../assets/ab0ef58c4b51e920.jpg" alt="" loading="lazy"><span class="n">31</span></button><div class="foot"><div class="cap">Grok Imagine 2.0</div><button type="button" class="pick" data-pick="31" aria-label="Pick picture 31"><span></span></button></div></div><div class="tile" id="p38"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/76b1347dae94656b.jpg" aria-label="Picture 38, Hunyuan Image 3.5: see it large"><img src="../../../assets/0bb992d0414e0969.jpg" alt="" loading="lazy"><span class="n">38</span></button><div class="foot"><div class="cap">Hunyuan Image 3.5</div><button type="button" class="pick" data-pick="38" aria-label="Pick picture 38"><span></span></button></div></div><div class="tile" id="p33"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bb97d4ae7745173e.jpg" aria-label="Picture 33, MAI-Image-2.7: see it large"><img src="../../../assets/6ed453d0f80bb688.jpg" alt="" loading="lazy"><span class="n">33</span></button><div class="foot"><div class="cap">MAI-Image-2.7</div><button type="button" class="pick" data-pick="33" aria-label="Pick picture 33"><span></span></button></div></div><div class="tile" id="p29"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b1fe45fa0ea3fb64.jpg" aria-label="Picture 29, MiniMax H3: see it large"><img src="../../../assets/4e982d288e2ed249.jpg" alt="" loading="lazy"><span class="n">29</span></button><div class="foot"><div class="cap">MiniMax H3</div><button type="button" class="pick" data-pick="29" aria-label="Pick picture 29"><span></span></button></div></div><div class="tile" id="p36"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3f4c730bda6beaf7.jpg" aria-label="Picture 36, Muse Image 2: see it large"><img src="../../../assets/43a344292ccc8a0b.jpg" alt="" loading="lazy"><span class="n">36</span></button><div class="foot"><div class="cap">Muse Image 2</div><button type="button" class="pick" data-pick="36" aria-label="Pick picture 36"><span></span></button></div></div><div class="tile" id="p30"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/168cde13d5e5d69e.jpg" aria-label="Picture 30, Nano Banana 3: see it large"><img src="../../../assets/7644a84aa1039afe.jpg" alt="" loading="lazy"><span class="n">30</span></button><div class="foot"><div class="cap">Nano Banana 3</div><button type="button" class="pick" data-pick="30" aria-label="Pick picture 30"><span></span></button></div></div><div class="tile" id="p35"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1c205d72ee05e247.jpg" aria-label="Picture 35, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/47d1cb0aad6c4753.jpg" alt="" loading="lazy"><span class="n">35</span></button><div class="foot"><div class="cap">Qwen Image 2.1 Pro</div><button type="button" class="pick" data-pick="35" aria-label="Pick picture 35"><span></span></button></div></div><div class="tile" id="p39"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7ae0627f7eccdcf7.jpg" aria-label="Picture 39, Riverflow 2.7 Pro: see it large"><img src="../../../assets/920595cf5227b2fe.jpg" alt="" loading="lazy"><span class="n">39</span></button><div class="foot"><div class="cap">Riverflow 2.7 Pro</div><button type="button" class="pick" data-pick="39" aria-label="Pick picture 39"><span></span></button></div></div><div class="tile" id="p27"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/900018bf2f4f967f.jpg" aria-label="Picture 27, Seedream 5.5: see it large"><img src="../../../assets/9232b3c4de03f9c0.jpg" alt="" loading="lazy"><span class="n">27</span></button><div class="foot"><div class="cap">Seedream 5.5</div><button type="button" class="pick" data-pick="27" aria-label="Pick picture 27"><span></span></button></div></div></div></section>
+<div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which two or three do you like best?</span><p class="d">Tap the hearts, then “My picks” to copy your list. “None of them” is a perfectly good answer.</p></li><li><span class="q">Where should her club be?</span><p class="d">On her shoulder, or held out to the side. On the shoulder it is less likely to snap.</p></li><li><span class="q">Anything you would mix?</span><p class="d">We can take the mask from one and the clothes or colours from another.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Tidy the favourites</span><span class="when">after the picks</span><p class="d">Thicken thin parts, close any holes, and enlarge the head and hands if needed.</p></li><li><span class="t">Turn them into 3D models</span><span class="when">after that</span><p class="d">Each favourite gets two tries.</p></li></ol></div><footer>Concept pictures made with AI image models.</footer>
+</main>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-row"></small></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div>
+<div class="view" id="look-view"><img id="look-img" alt=""><button type="button" class="pill" id="prev" aria-label="Previous picture">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next picture">&#8250;</button></div>
+<div class="under"><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick" data-pick="0"><span></span><b id="look-word"></b></button></div><p class="lead">Tap the picture to zoom.</p></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">My picks</strong></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div><div class="sheet-body"><p id="picks-hint"></p><fieldset><legend>Where should her club be?</legend><label><input type="radio" name="choice" value="On her shoulder">On her shoulder</label><label><input type="radio" name="choice" value="Held out to the side">Held out to the side</label><label><input type="radio" name="choice" value="Either">Either</label></fieldset><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy</button><button type="button" id="picks-clear">Clear all</button></div></div></dialog>
+<script type="application/json" id="model">{"title": "Fox-masked knight: pick your favourites", "choice": {"question": "Where should her club be?", "label": "Club", "options": ["On her shoulder", "Held out to the side", "Either"]}, "pictures": [{"number": 3, "name": "FLUX 3.1", "row": "From the original drawing"}, {"number": 12, "name": "Gemini 3.1 Flash", "row": "From the original drawing"}, {"number": 10, "name": "GPT Image 2.6 Flare", "row": "From the original drawing"}, {"number": 9, "name": "GPT Image 2.6 Sunburst", "row": "From the original drawing"}, {"number": 5, "name": "Grok Imagine 2.0", "row": "From the original drawing"}, {"number": 11, "name": "Hunyuan Image 3.5", "row": "From the original drawing"}, {"number": 8, "name": "MAI-Image-2.7", "row": "From the original drawing"}, {"number": 2, "name": "MiniMax H3", "row": "From the original drawing"}, {"number": 13, "name": "Muse Image 2", "row": "From the original drawing"}, {"number": 4, "name": "Nano Banana 3", "row": "From the original drawing"}, {"number": 7, "name": "Qwen Image 2.1 Pro", "row": "From the original drawing"}, {"number": 1, "name": "Riverflow 2.7 Pro", "row": "From the original drawing"}, {"number": 6, "name": "Seedream 5.5", "row": "From the original drawing"}, {"number": 23, "name": "FLUX 3.1", "row": "Club on her shoulder"}, {"number": 22, "name": "Gemini 3.1 Flash", "row": "Club on her shoulder"}, {"number": 18, "name": "GPT Image 2.6 Flare", "row": "Club on her shoulder"}, {"number": 16, "name": "GPT Image 2.6 Sunburst", "row": "Club on her shoulder"}, {"number": 17, "name": "Grok Imagine 2.0", "row": "Club on her shoulder"}, {"number": 25, "name": "Hunyuan Image 3.5", "row": "Club on her shoulder"}, {"number": 21, "name": "MAI-Image-2.7", "row": "Club on her shoulder"}, {"number": 19, "name": "MiniMax H3", "row": "Club on her shoulder"}, {"number": 26, "name": "Muse Image 2", "row": "Club on her shoulder"}, {"number": 15, "name": "Nano Banana 3", "row": "Club on her shoulder"}, {"number": 24, "name": "Qwen Image 2.1 Pro", "row": "Club on her shoulder"}, {"number": 14, "name": "Riverflow 2.7 Pro", "row": "Club on her shoulder"}, {"number": 20, "name": "Seedream 5.5", "row": "Club on her shoulder"}, {"number": 37, "name": "FLUX 3.1", "row": "Club out to the side"}, {"number": 34, "name": "Gemini 3.1 Flash", "row": "Club out to the side"}, {"number": 32, "name": "GPT Image 2.6 Flare", "row": "Club out to the side"}, {"number": 28, "name": "GPT Image 2.6 Sunburst", "row": "Club out to the side"}, {"number": 31, "name": "Grok Imagine 2.0", "row": "Club out to the side"}, {"number": 38, "name": "Hunyuan Image 3.5", "row": "Club out to the side"}, {"number": 33, "name": "MAI-Image-2.7", "row": "Club out to the side"}, {"number": 29, "name": "MiniMax H3", "row": "Club out to the side"}, {"number": 36, "name": "Muse Image 2", "row": "Club out to the side"}, {"number": 30, "name": "Nano Banana 3", "row": "Club out to the side"}, {"number": 35, "name": "Qwen Image 2.1 Pro", "row": "Club out to the side"}, {"number": 39, "name": "Riverflow 2.7 Pro", "row": "Club out to the side"}, {"number": 27, "name": "Seedream 5.5", "row": "Club out to the side"}]}</script>
+<script>'use strict';
+const $ = (id) => document.getElementById(id);
+const M = JSON.parse($('model').textContent);
+const tiles = [...document.querySelectorAll('.tile')];
+const store = `picks:${location.pathname}`;
+let picks = [], answer = '', at = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem(store) || '{}');
+  picks = (saved.picks || []).filter((n) => M.pictures.some((p) => p.number === n));
+  if (M.choice && M.choice.options.includes(saved.answer)) answer = saved.answer;
+} catch { /* storage may be blocked; picks then last until the page closes */ }
+
+function draw() {
+  try { localStorage.setItem(store, JSON.stringify({ picks, answer })); } catch { /* as above */ }
+  document.querySelectorAll('.pick').forEach((b) => {
+    const on = picks.includes(Number(b.dataset.pick));
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('span').textContent = on ? '\u2665\uFE0E' : '\u2661\uFE0E';
+  });
+  $('look-word').textContent = picks.includes(M.pictures[at].number) ? ' Picked' : ' Pick';
+  $('picks-open').textContent = `My picks (${picks.length})`;
+  document.querySelectorAll('#picks input').forEach((i) => { i.checked = i.value === answer; });
+  const lines = !picks.length ? ['None of them'] : picks.map((n) => `Picture ${n}: ${M.pictures.find((p) => p.number === n).name}`);
+  if (answer) lines.push(`${M.choice.label}: ${answer}`);
+  $('picks-text').value = [`My picks for ${M.title}`, ...lines, location.href.split('#')[0]].join('\n');
+  $('picks-clear').hidden = !picks.length && !answer;
+  $('picks-copy').textContent = 'Copy';
+  $('picks-hint').textContent = picks.length
+    ? 'Copy this, add why, and send it to whoever asked. They are listed in the order you picked them.'
+    : 'Tap the heart on the ones you like. They collect here, ready to copy. If you like none of them, copy this and say why.';
+}
+function look(i) {
+  at = (i + tiles.length) % tiles.length;
+  const p = M.pictures[at];
+  $('look-name').textContent = `${p.number}. ${p.name}`;
+  $('look-row').textContent = p.row;
+  $('look-view').classList.remove('big');
+  $('look-img').alt = `Picture ${p.number}`;
+  $('look-img').src = tiles[at].querySelector('img').src;  // shows at once, then sharpens
+  const full = new Image();
+  full.onload = () => { if (M.pictures[at] === p) $('look-img').src = full.src; };
+  full.src = tiles[at].querySelector('.open').dataset.full;
+  $('look-pick').dataset.pick = p.number;
+  draw();
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pick');
+  if (!b) return;
+  const n = Number(b.dataset.pick);
+  picks = picks.includes(n) ? picks.filter((x) => x !== n) : [...picks, n];
+  draw();
+});
+tiles.forEach((t, i) => { t.querySelector('.open').onclick = () => { look(i); $('look').showModal(); }; });
+$('prev').onclick = () => look(at - 1);
+$('next').onclick = () => look(at + 1);
+$('look').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') look(at - 1);
+  if (e.key === 'ArrowRight') look(at + 1);
+});
+$('look-img').onclick = (e) => {
+  const view = $('look-view'), x = e.offsetX / e.target.clientWidth, y = e.offsetY / e.target.clientHeight;
+  if (!view.classList.toggle('big')) return;  // zoom to where the finger was
+  view.scrollTo(x * view.scrollWidth - view.clientWidth / 2, y * view.scrollHeight - view.clientHeight / 2);
+};
+$('look').addEventListener('close', () => tiles[at].scrollIntoView({ block: 'nearest' }));
+$('picks-open').onclick = () => { draw(); $('picks').showModal(); };
+document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });
+$('picks').addEventListener('change', (e) => { if (e.target.name === 'choice') { answer = e.target.value; draw(); } });
+$('picks-clear').onclick = () => { picks = []; answer = ''; draw(); };
+$('picks-copy').onclick = async () => {
+  const text = $('picks-text');
+  try { await navigator.clipboard.writeText(text.value); $('picks-copy').textContent = 'Copied'; } catch { text.focus(); text.select(); $('picks-copy').textContent = 'Now copy the selected text'; }
+};
+draw();
+</script></body></html>
