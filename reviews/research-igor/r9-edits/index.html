@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Igor edits</title>
+<style>:root{color-scheme:light;--bg:#f4f3f1;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#e6e3de;--main:#165060;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121314;--line:#34373a;--ink:#eceae6;--dim:#b3b0a9;--soft:#282b2e;--main:#8fd3e3;--on:#10242b}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%;display:grid;height:100dvh;grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:44px;padding:4px 12px;border-radius:12px;background:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+:focus-visible{outline:3px solid #2f8fff;outline-offset:2px}
+/* Along the top: each edit switches on or off; one with options has them beside its name. */
+#edits{display:flex;flex-wrap:wrap;gap:6px;padding:max(6px,env(safe-area-inset-top)) 8px 6px}
+#edits div{display:flex;gap:2px;border-radius:12px;background:var(--soft)}
+#edits button{padding:4px 11px}#edits button+button{min-width:36px;padding:4px 8px}
+#edits button[aria-pressed=true]{background:var(--main);color:var(--on)}
+#edits div button:first-child[aria-pressed=true]::before{content:"\2713\00a0"}
+#stage{position:relative;background:linear-gradient(152deg,#152e38,#165060);overflow:hidden;cursor:grab}
+#solid,#solid canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#load{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:16px;background:rgba(10,18,22,.85);color:#fff;font-size:.92rem;text-align:center;max-width:90%}#load[hidden]{display:none}#load progress{display:block;width:min(240px,60vw);height:8px;margin:6px auto 2px;accent-color:#7fc4d4}
+#flip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:3px;padding:3px;border-radius:26px;background:rgba(10,18,22,.82);color:#fff}
+#flip button{min-width:84px;border-radius:23px;background:none}#flip button[aria-pressed=true]{background:#fff;color:#15232a}
+/* Camera positions wait behind the right edge. */
+#cams{position:absolute;right:0;top:0;bottom:0;width:min(250px,78vw);transform:translateX(100%);transition:transform .18s;background:rgba(10,18,22,.88);color:#fff}
+#cams.open{transform:none}#cams-tab{position:absolute;right:100%;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;padding:14px 10px;min-width:44px;border-radius:12px 0 0 12px;background:rgba(10,18,22,.82);color:#fff}
+#views{height:100%;overflow:hidden auto;padding:10px 12px;visibility:hidden;transition:visibility .18s}#cams.open #views{visibility:visible}
+#views h2{font-size:.95rem;margin:8px 0 6px}#views button{background:rgba(255,255,255,.14)}#views button[aria-pressed=true]{background:#fff;color:#15232a}
+@media(prefers-reduced-motion:reduce){#cams,#views{transition:none}}
+#notes-open{position:absolute;left:10px;bottom:13px;background:rgba(10,18,22,.82);color:#fff;border-radius:23px}
+#notes{width:min(620px,100vw);max-width:100vw;max-height:88dvh;padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}#notes::backdrop{background:rgba(0,0,0,.5)}
+#notes>div{padding:12px 16px 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--bg);padding:6px 0}
+@media(max-width:480px){#notes{margin:auto 0 0;border-radius:16px 16px 0 0}#flip button{min-width:72px}#edits button{padding:4px 9px}#edits div button:first-child[aria-pressed=true]::before{content:none}#edits{gap:5px}}
+.wrap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.wrap button{padding:4px 12px}
+h1{font-size:1.25rem;line-height:1.25;margin:4px 0}h2{font-size:1.1rem;margin:0 0 8px}p{margin:0 0 8px}
+#about section{border-top:1px solid var(--line);padding:12px 0 4px}#about .off h2::after{content:" (off)";font-weight:400;color:var(--dim)}
+.option{padding:4px 10px;border-left:3px solid var(--line)}.option.on{border-color:var(--main);background:var(--soft)}
+.main{background:var(--main);color:var(--on);font-weight:600;width:100%}
+label{display:block;margin:8px 0;color:var(--dim)}textarea{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px}
+#end{border-top:1px solid var(--line);padding-top:12px}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+ul,ol{padding-left:20px}li{margin:6px 0}
+</style></head><body>
+<nav id="edits" aria-label="Edits shown"></nav>
+<main id="stage"><div id="solid"></div><p id="load" role="status" hidden></p><div id="flip" role="group" aria-label="Before or after"></div>
+<button type="button" id="notes-open" aria-haspopup="dialog">Notes</button>
+<aside id="cams" aria-label="Views"><button type="button" id="cams-tab" aria-expanded="false" aria-controls="views">Views</button><div id="views"></div></aside></main>
+<dialog id="notes" aria-labelledby="notes-name"><div><div class="top"><h1 id="notes-name">Igor edits</h1><button type="button" id="notes-close">Close</button></div>
+<p>Small changes to the current Igor, tried on copies. Switch them on or off along the top, and use Before and After to compare. The ones we like so far are already on. Drag to turn him and pinch to zoom. None of these edits has been test printed.</p><button type="button" class="main" id="copy"></button><div id="about"></div>
+<div id="end"><label>My picks<textarea id="reply" readonly rows="8"></textarea></label><details><summary>How these were made</summary><ul><li>An AI assistant made each change in Blender, on copies of the finished model.</li><li>The 3D models here are in full detail, and load when you open the page.</li></ul></details><details><summary>What happens next</summary><div class="callout asks"><p class="boxhead">Tell us what you think</p><ol><li><span class="q">Which edits would you keep?</span><span class="who">Everyone</span><p class="d">Switch on the ones you like, press "Copy my picks" and paste the result on Discord.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Tidy up the edits that stay, then test print one Igor with all of them.</span></li></ol></div></details></div></div></dialog>
+<template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7d1b30ec3b5541e7.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d3749d6290bc958b.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d07f6c82a13a3a5f.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f14ad419f4eaba6f.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/532f718eb9f0bb9e.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/92f68c674573d3c2.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/58073f7a95ff7824.mesh"></i><i data-key="7" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2f6379b293680c64.mesh"></i><i data-key="8" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/553efed85ecf087a.mesh"></i><i data-key="9" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/deaf38a7b52bcb9c.mesh"></i><i data-key="10" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3ce4e83a823b1e85.mesh"></i><i data-key="11" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c5a140f9c0149165.mesh"></i><i data-key="12" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/261ddb43829647df.mesh"></i><i data-key="13" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/77ec297d38a73837.mesh"></i><i data-key="14" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/61ef0ebdc702f9a1.mesh"></i><i data-key="15" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/63cceea897b88c75.mesh"></i><i data-key="16" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/dd1f9a18e68ed080.mesh"></i><i data-key="17" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e4d0e989452d36f8.mesh"></i></template><script type="application/json" id="model">{"title":"Igor edits","intro":"Small changes to the current Igor, tried on copies. Switch them on or off along the top, and use Before and After to compare. The ones we like so far are already on. Drag to turn him and pinch to zoom. None of these edits has been test printed.","view":{"centre":[0,0,25],"height":62},"views":[{"name":"Front","az":0,"el":8,"at":[0,0,21.5]},{"name":"Bare-arm side","az":-90,"el":8,"at":[0,0,21.5]},{"name":"Back","az":180,"el":12,"at":[0,0,21.5]},{"name":"His left","az":90,"el":8,"at":[0,0,21.5]}],"edits":[{"key":"coat","name":"Coat","what":"Three ways to make the bare arm burst out of the coat. B is the favourite so far.","views":[{"name":"Bare-arm side","at":[-6,1,28],"width":18,"az":-90,"el":5},{"name":"Nearer the front","at":[-6,1,28],"width":18,"az":-50,"el":5},{"name":"Nearer the back","at":[-6,1,28],"width":18,"az":-130,"el":5},{"name":"From below","at":[-6,1,28],"width":18,"az":-70,"el":-30},{"name":"Whole, from the front","az":0,"el":8,"at":[0,0,21.5]}],"options":[{"id":"coat-a","name":"A","what":"A clear hole with stiff flaps.","flaw":"The flaps look like cut card and the shoulder goes boxy."},{"id":"coat-b","name":"B","what":"Carved into the existing coat. It looks like ripped cloth and matches the rest of him.","flaw":"It makes the coat look too thick. It hardly shows from the front, and the top of the arm still runs straight into the sleeve."},{"id":"coat-c","name":"C","what":"Bigger flaps that stand out most at print size.","flaw":"They look like stiff shards, and the thin tips could snap."}],"title":"Torn coat","suggest":"coat-b"},{"key":"brain","name":"Brain","what":"Deeper folds, so the brain stands out more. Neither is on: the original still looks better so far.","views":[{"name":"Front","at":[-5.6,-6.5,47.0],"width":11.5,"az":0.0,"el":30.0},{"name":"His left","at":[-5.6,-6.5,47.0],"width":11.5,"az":90.0,"el":30.0},{"name":"From above","at":[-5.6,-6.5,47.0],"width":11.5,"az":0.0,"el":88.0},{"name":"Back","at":[-5.6,-6.5,47.0],"width":11.5,"az":180.0,"el":30.0}],"options":[{"id":"brain-a","name":"A","what":"His own folds, cut deeper. Closest to the current design.","flaw":"Some folds are angular, with flat patches."},{"id":"brain-b","name":"B","what":"Plump folds copied from Concept art → Meshy 2, with a clear split down the middle.","flaw":"The folds are very regular, a bit like a caterpillar from above."}],"title":"Deeper brain"},{"key":"rod","name":"Rod","what":"The plunger rod is thin and can snap. This makes it 1.9 mm thick instead of 1.1 mm, on a 50 mm Igor.","views":[{"name":"Front","at":[-8.9,-5.1,21.0],"width":14.95,"az":0.0,"el":0.0},{"name":"Front left","at":[-8.9,-5.1,21.0],"width":14.95,"az":45.0,"el":0.0},{"name":"Close-up","at":[-8.9,-5.1,21.0],"width":9.2,"az":75.0,"el":-15.0},{"name":"From above","at":[-8.9,-5.1,21.0],"width":14.95,"az":-30.0,"el":35.0}],"options":[{"id":"rod","name":"Plunger rod","flaw":"The hand did not open up to match, so the fingers sink into the rod a little."}],"title":"Thicker plunger rod","suggest":"rod"},{"key":"eyes","name":"Eyes","what":"Pupils cut into his blank eyes as small pits. Off for now, because eyes are easy to paint the way you like.","views":[{"name":"Close-up","at":[0.3,-7.5,32.0],"width":8.049999999999999,"az":0.0,"el":0.0},{"name":"Front left","at":[0.3,-7.5,32.0],"width":8.049999999999999,"az":30.0,"el":0.0},{"name":"Front right","at":[0.3,-7.5,32.0],"width":8.049999999999999,"az":-30.0,"el":15.0},{"name":"Whole face","at":[0.3,-6.0,32.0],"width":18.4,"az":0.0,"el":8.0}],"options":[{"id":"eyes","name":"Eyes","flaw":"At 37 mm they may print as little more than dimples. His left eye looks a bit wider than his right."}],"title":"Open eyes"},{"key":"clipboard","name":"Clipboard","what":"A thicker board with a clip and a lined sheet. Off for now, because it is not clearly better.","views":[{"name":"Front left","at":[4.5,-6.5,23.5],"width":13.799999999999999,"az":45.0,"el":20.0},{"name":"The clip","at":[4.7,-6.8,24.7],"width":10.35,"az":20.0,"el":15.0},{"name":"Bare-arm side","at":[4.8,-6.3,23.5],"width":13.799999999999999,"az":-55.0,"el":20.0},{"name":"From further back","at":[0.0,-2.0,26.0],"width":46.0,"az":0.0,"el":10.0}],"options":[{"id":"clipboard","name":"Clipboard","flaw":"The clip is too big, and the lines look a bit like vents."}],"title":"Clipboard with a clip"},{"key":"flange","name":"Flange","what":"A melted-looking tongue is gone, so the disc on the syringe is round all the way.","views":[{"name":"Behind","at":[-8.9,-4.6,17.5],"width":11.5,"az":180.0,"el":20.0},{"name":"Behind right","at":[-8.9,-4.6,17.5],"width":11.5,"az":-120.0,"el":20.0},{"name":"Bare-arm side","at":[-8.9,-4.6,17.5],"width":11.5,"az":-60.0,"el":10.0},{"name":"His left","at":[-8.9,-4.6,17.5],"width":11.5,"az":60.0,"el":20.0}],"options":[{"id":"flange","name":"Syringe flange","flaw":"A faint seam underneath, too small to see on a print."}],"title":"Round syringe flange","suggest":"flange"},{"key":"finger","name":"Finger","what":"The jar hand had three fingers and a thumb. This gives it a fourth finger.","views":[{"name":"Bare-arm side","at":[-6.5,-6.5,43.5],"width":14.95,"az":-90.0,"el":0.0},{"name":"Front right","at":[-6.5,-6.5,43.5],"width":14.95,"az":-45.0,"el":0.0},{"name":"Front","at":[-6.5,-6.5,43.5],"width":14.95,"az":0.0,"el":0.0},{"name":"From below","at":[-6.5,-6.5,43.5],"width":14.95,"az":-90.0,"el":-50.0}],"options":[{"id":"finger","name":"Extra finger","flaw":"The new finger is slightly smoother than its neighbours."}],"title":"Extra finger","suggest":"finger"}],"version":1,"real":37,"tall":50,"body":"0","patches":[{"key":"syringe","states":[{"when":[],"file":"1"},{"when":["rod"],"file":"2"},{"when":["flange"],"file":"3"},{"when":["flange","rod"],"file":"4"}]},{"key":"coat","states":[{"when":[],"file":"5"},{"when":["coat-a"],"file":"6"},{"when":["coat-b"],"file":"7"},{"when":["coat-c"],"file":"8"}]},{"key":"brain","states":[{"when":[],"file":"9"},{"when":["brain-a"],"file":"10"},{"when":["brain-b"],"file":"11"}]},{"key":"finger","states":[{"when":[],"file":"12"},{"when":["finger"],"file":"13"}]},{"key":"clipboard","states":[{"when":[],"file":"14"},{"when":["clipboard"],"file":"15"}]},{"key":"eyes","states":[{"when":[],"file":"16"},{"when":["eyes"],"file":"17"}]}],"bytes":{"0":1659982,"1":28004,"2":38164,"3":34683,"4":45230,"5":45445,"6":503651,"7":365803,"8":533893,"9":114343,"10":234412,"11":242566,"12":24674,"13":58389,"14":59499,"15":431852,"16":15496,"17":449555}}</script>
+<script>'use strict';
+// The 3D view inside a review card: one clay-coloured model, turned by touch or
+// mouse. Written directly on WebGL because that is all it does; the full-screen
+// viewer of the default layout keeps its bundled library (tools/vendor/).
+//
+// The camera is the picture renderer's: orthographic, millimetres, Z up, front
+// facing -Y, azimuth 0 = front and 90 = the model's left. So a 3D view lines up
+// with the picture taken from the same angle. A pose is {at, az, el, zoom}.
+window.StlStage = (() => {
+const RAD = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const minus = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+// Camera right, up and towards-camera; the same vectors as _axes in
+// tools/review_cards.py.
+function axes(az, el) {
+  const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
+  return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
+}
+// Where a point lands in a box showing `height` mm from top to bottom, 0..1.
+function project(point, pose, height, aspect) {
+  const { right, up } = axes(pose.az, pose.el);
+  const rel = minus(point, pose.at);
+  return {
+    x: 0.5 + (dot(rel, right) * pose.zoom) / (height * aspect),
+    y: 0.5 - (dot(rel, up) * pose.zoom) / height,
+  };
+}
+
+// Undo tools/mesh_pack.py, which describes the layout: every triangle of the
+// full model, with corners shared so that light rolls over the surface.
+function readMesh(buffer) {
+  const head = new DataView(buffer);
+  if (buffer.byteLength < 28 || head.getUint32(0, true) !== 0x3148534d) throw new Error('not a packed model');
+  const corners = head.getUint32(4, true); const sides = head.getUint32(8, true);
+  if (buffer.byteLength !== 28 + 9 * (corners + sides)) throw new Error('packed model is incomplete');
+  const low = [12, 16, 20].map((at) => head.getFloat32(at, true));
+  const step = head.getFloat32(24, true);
+  const column = (from, count, k) => {
+    const at = from + 3 * count * k;
+    return [0, 1, 2].map((p) => new Uint8Array(buffer, at + p * count, count));
+  };
+  const index = new Uint32Array(sides * 3);
+  const turns = [0, 1, 2].map((k) => column(28, sides, k));
+  let seen = 0;
+  for (let i = 0; i < sides; i += 1) {
+    for (let k = 0; k < 3; k += 1) {
+      const [a, b, c] = turns[k];
+      const at = seen - (a[i] | (b[i] << 8) | (c[i] << 16));
+      if (at === seen) seen += 1;
+      index[i * 3 + k] = at;
+    }
+  }
+  const points = new Float32Array(corners * 3);
+  for (let k = 0; k < 3; k += 1) {
+    const [a, b, c] = column(28 + 9 * sides, corners, k);
+    for (let i = 0, v = 0; i < corners; i += 1) {
+      const z = a[i] | (b[i] << 8) | (c[i] << 16);
+      v += z & 1 ? -(z + 1) / 2 : z / 2;
+      points[i * 3 + k] = low[k] + v * step;
+    }
+  }
+  return { index, points, runs: boxes(index, points) };
+}
+function normalsOf({ index, points }) {
+  const sum = new Float32Array(points.length);
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const ux = points[b] - points[a]; const uy = points[b + 1] - points[a + 1]; const uz = points[b + 2] - points[a + 2];
+    const vx = points[c] - points[a]; const vy = points[c + 1] - points[a + 1]; const vz = points[c + 2] - points[a + 2];
+    const x = uy * vz - uz * vy; const y = uz * vx - ux * vz; const z = ux * vy - uy * vx; // longer for bigger faces
+    sum[a] += x; sum[a + 1] += y; sum[a + 2] += z;
+    sum[b] += x; sum[b + 1] += y; sum[b + 2] += z;
+    sum[c] += x; sum[c + 1] += y; sum[c + 2] += z;
+  }
+  const normals = new Int16Array((sum.length / 3) * 4); // four to a corner: graphics chips like whole words
+  for (let i = 0, o = 0; i < sum.length; i += 3, o += 4) {
+    const long = 32767 / (Math.hypot(sum[i], sum[i + 1], sum[i + 2]) || 1);
+    normals[o] = sum[i] * long; normals[o + 1] = sum[i + 1] * long; normals[o + 2] = sum[i + 2] * long;
+  }
+  return normals;
+}
+// The box around each run of neighbouring triangles, so a ray can skip most of
+// a model with millions of them.
+const RUN = 192 * 3;
+function boxes(index, points) {
+  const runs = new Float32Array(Math.ceil(index.length / RUN) * 6);
+  for (let r = 0; r * RUN < index.length; r += 1) {
+    const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    for (let i = r * RUN; i < Math.min((r + 1) * RUN, index.length); i += 1) {
+      for (let k = 0; k < 3; k += 1) {
+        const v = points[index[i] * 3 + k];
+        if (v < box[k]) box[k] = v;
+        if (v > box[k + 3]) box[k + 3] = v;
+      }
+    }
+    runs.set(box, r * 6);
+  }
+  return runs;
+}
+function misses(runs, r, origin, ray) {
+  let near = 0; let far = Infinity;
+  for (let k = 0; k < 3; k += 1) {
+    const low = runs[r * 6 + k] - 1e-3 - origin[k]; const high = runs[r * 6 + k + 3] + 1e-3 - origin[k];
+    if (Math.abs(ray[k]) < 1e-9) { if (low > 0 || high < 0) return true; continue; }
+    near = Math.max(near, Math.min(low / ray[k], high / ray[k]));
+    far = Math.min(far, Math.max(low / ray[k], high / ray[k]));
+  }
+  return near > far;
+}
+// The model as an ordinary STL file, for people who want to print it.
+function writeStl({ index, points }) {
+  const sides = index.length / 3;
+  const file = new DataView(new ArrayBuffer(84 + sides * 50));
+  file.setUint32(80, sides, true);
+  for (let i = 0; i < index.length; i += 1) {
+    const at = 84 + Math.floor(i / 3) * 50 + 12 + (i % 3) * 12;
+    for (let k = 0; k < 3; k += 1) file.setFloat32(at + k * 4, points[index[i] * 3 + k], true);
+  }
+  return file.buffer;
+}
+// Fetch and unpack one model. onProgress gets 0..1, and 1 while it unpacks.
+// expected: the file's size, so the bar is right however the server answers.
+async function fetchMesh(url, onProgress, expected, signal) {
+  const reply = await fetch(url, { signal });
+  if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+  const parts = []; let got = 0;
+  for (const reader = reply.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    onProgress(Math.min(got / expected, 0.99));
+  }
+  onProgress(1);
+  await new Promise((go) => { setTimeout(go, 40); }); // let the page show that
+  const flat = new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+  return readMesh(await new Response(flat).arrayBuffer());
+}
+
+// Distance from origin along ray to the nearest triangle, or infinity.
+function firstHit({ index, points, runs }, origin, ray) {
+  let best = Infinity;
+  for (let i = 0; i < index.length; i += 3) {
+    if (i % RUN === 0 && misses(runs, i / RUN, origin, ray)) { i += RUN - 3; continue; }
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const e1x = points[b] - points[a]; const e1y = points[b + 1] - points[a + 1]; const e1z = points[b + 2] - points[a + 2];
+    const e2x = points[c] - points[a]; const e2y = points[c + 1] - points[a + 1]; const e2z = points[c + 2] - points[a + 2];
+    const px = ray[1] * e2z - ray[2] * e2y; const py = ray[2] * e2x - ray[0] * e2z; const pz = ray[0] * e2y - ray[1] * e2x;
+    const det = e1x * px + e1y * py + e1z * pz;
+    if (Math.abs(det) < 1e-12) continue;
+    const tx = origin[0] - points[a]; const ty = origin[1] - points[a + 1]; const tz = origin[2] - points[a + 2];
+    const u = (tx * px + ty * py + tz * pz) / det;
+    if (u < 0 || u > 1) continue;
+    const qx = ty * e1z - tz * e1y; const qy = tz * e1x - tx * e1z; const qz = tx * e1y - ty * e1x;
+    const v = (ray[0] * qx + ray[1] * qy + ray[2] * qz) / det;
+    if (v < 0 || u + v > 1) continue;
+    const d = (e2x * qx + e2y * qy + e2z * qz) / det;
+    if (d > 0 && d < best) best = d;
+  }
+  return best;
+}
+
+const VERTEX = `
+attribute vec3 point, normal;
+uniform vec3 at, right, up, towards; uniform vec2 scale;
+varying vec3 facing;
+void main() {
+  vec3 p = point - at;
+  gl_Position = vec4(dot(p, right) * scale.x, dot(p, up) * scale.y, -dot(p, towards) / 400.0, 1.0);
+  facing = vec3(dot(normal, right), dot(normal, up), dot(normal, towards));
+}`;
+// The lamps ride with the camera, like the studio light in the pictures.
+const FRAGMENT = `
+precision mediump float;
+varying vec3 facing;
+void main() {
+  vec3 n = normalize(facing);
+  if (n.z < 0.0) n = -n;
+  float key = max(dot(n, normalize(vec3(-3.0, 5.0, 5.0))), 0.0);
+  float fill = max(dot(n, normalize(vec3(5.0, -1.0, 3.0))), 0.0);
+  float light = 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
+  gl_FragColor = vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
+}`;
+
+function create(box, { centre, height, onView }) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
+  if (!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('no WebGL');
+  const program = gl.createProgram();
+  for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'shader failed');
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  canvas.style.touchAction = 'none';
+  box.append(canvas);
+
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const download = new AbortController();
+  let pose = { at: centre, az: 0, el: 5, zoom: 1 };
+  let model = null;
+  let flight = null;
+  let spin = [0, 0]; // degrees a frame, dying away after a flick
+  let frame = 0;
+  let disposed = false;
+
+  function draw() {
+    const { right, up, towards } = axes(pose.az, pose.el);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!model) return;
+    for (const [name, value] of Object.entries({ at: pose.at, right, up, towards })) {
+      gl.uniform3fv(gl.getUniformLocation(program, name), value);
+    }
+    const tall = (2 * pose.zoom) / height;
+    gl.uniform2f(gl.getUniformLocation(program, 'scale'), (tall * canvas.height) / canvas.width, tall);
+    gl.drawElements(gl.TRIANGLES, model.index.length, gl.UNSIGNED_INT, 0);
+  }
+  function hold(read) {
+    const fill = (target, data) => {
+      const slot = gl.createBuffer();
+      gl.bindBuffer(target, slot);
+      gl.bufferData(target, data, gl.STATIC_DRAW);
+      return slot;
+    };
+    return { ...read, on: {
+      point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
+  }
+  function show(held) { // null clears the view
+    model = held;
+    if (!held) { wake(); return; }
+    for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
+      const slot = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.on[name]);
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot, size, type, type === gl.SHORT, stride, 0);
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, held.on.index);
+    wake();
+  }
+  function drop(held) {
+    if (held === model) model = null;
+    Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
+  }
+  // Frames are drawn only while something moves, so an idle card costs nothing.
+  function tick(now) {
+    frame = 0;
+    if (disposed) return;
+    if (flight) {
+      const t = clamp((now - flight.start) / 650, 0, 1);
+      const k = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      const mix = (a, b) => a + (b - a) * k;
+      const { from, to } = flight;
+      pose = {
+        at: from.at.map((v, i) => mix(v, to.at[i])),
+        az: mix(from.az, to.az),
+        el: mix(from.el, to.el),
+        zoom: from.zoom * (to.zoom / from.zoom) ** k,
+      };
+      if (t === 1) flight = null;
+    } else if (!fingers.size && (spin[0] || spin[1])) {
+      rotate(...spin);
+      spin = spin.map((v) => (Math.abs(v) < 0.05 ? 0 : v * 0.9));
+    }
+    const moving = !!flight || fingers.size > 0 || spin.some(Boolean);
+    draw();
+    onView(moving);
+    if (flight || (!fingers.size && spin.some(Boolean))) wake();
+  }
+  function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+  function rotate(az, el) { pose = { ...pose, az: pose.az + az, el: clamp(pose.el + el, -89, 89) }; }
+  function zoom(by) { pose = { ...pose, zoom: clamp(pose.zoom * by, 0.6, 12) }; }
+  function pan(dx, dy) { // pixels
+    const { right, up } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / box.clientHeight;
+    pose = { ...pose, at: pose.at.map((v, i) => v - right[i] * dx * mm + up[i] * dy * mm) };
+  }
+
+  // One finger or the mouse turns it; two fingers zoom and move it; the wheel
+  // zooms; the right button, or Shift, moves it.
+  const fingers = new Map();
+  const spread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
+  const middle = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    flight = null; spin = [0, 0];
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was || fingers.size > 2) return;
+    const before = [...fingers.values()];
+    const now = { x: e.clientX, y: e.clientY };
+    fingers.set(e.pointerId, now);
+    const after = [...fingers.values()];
+    if (after.length === 2) {
+      if (spread(before) > 0) zoom(spread(after) / spread(before));
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
+      spin = [0, 0];
+    } else if (e.shiftKey || e.buttons === 2) {
+      pan(now.x - was.x, now.y - was.y);
+    } else {
+      const turn = 360 / box.clientHeight;
+      spin = [-(now.x - was.x) * turn, (now.y - was.y) * turn];
+      rotate(...spin);
+    }
+    wake();
+  });
+  const lift = (e) => {
+    fingers.delete(e.pointerId);
+    if (fingers.size || still() || e.type === 'pointercancel') spin = [0, 0];
+    wake();
+  };
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault(); flight = null;
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); wake();
+  }, { passive: false });
+
+  function resize() {
+    const dense = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(box.clientWidth * dense));
+    canvas.height = Math.max(1, Math.round(box.clientHeight * dense));
+    wake();
+  }
+  const watcher = new ResizeObserver(resize);
+  watcher.observe(box);
+  resize();
+
+  return {
+    async load(url, onProgress, expected) {
+      const read = await fetchMesh(url, onProgress, expected, download.signal);
+      if (!disposed) show(hold(read));
+    },
+    // For switching between models at the same angle: hold(mesh)
+    // once, then show it as often as needed; drop frees its memory.
+    hold,
+    show,
+    drop,
+    pose: () => pose,
+    // width: millimetres across the shorter side of the box. jump goes straight
+    // there, for the first view of a new model.
+    fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
+      const shown = height * Math.min(1, box.clientWidth / box.clientHeight);
+      const turn = ((((az - pose.az) % 360) + 540) % 360) - 180;
+      const to = { at, az: pose.az + turn, el, zoom: width ? shown / width : 1 };
+      spin = [0, 0];
+      flight = jump || still() ? null : { from: pose, to, start: performance.now() };
+      if (!flight) pose = to;
+      wake();
+    },
+    // Where a point lands in the box, and whether the model hides it.
+    locate(at, reach) {
+      const { towards } = axes(pose.az, pose.el);
+      const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
+      return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
+    },
+    dispose() {
+      disposed = true;
+      download.abort();
+      cancelAnimationFrame(frame);
+      watcher.disconnect();
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      canvas.remove();
+    },
+  };
+}
+return { create, project, fetchMesh, readMesh, writeStl, firstHit };
+})();
+</script><script>'use strict';
+const $ = (id) => document.getElementById(id);
+const M = JSON.parse($('model').textContent);
+const address = Object.fromEntries([...document.querySelector('template').content.querySelectorAll('i')].map((i) => [i.dataset.key, i.dataset.src]));
+const store = `edits:${location.pathname}:${M.title}${M.version > 1 ? `:${M.version}` : ''}`;
+// on: {edit key: option id, or ''}, the edits switched on, which are also the
+// visitor's picks; it starts as the suggested ones. notes: {edit key: text}
+let saved = { on: {}, notes: {} };
+try { saved = { ...saved, ...JSON.parse(localStorage.getItem(store) || '{}') }; } catch { /* private browsing */ }
+// The page's first version kept yes/no answers instead.
+for (const [key, id] of Object.entries(saved.answers || {})) saved.on[key] ??= id === 'none' ? '' : id;
+const keep = () => { try { localStorage.setItem(store, JSON.stringify(saved)); } catch { /* as above */ } };
+const el = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const single = (e) => e.options.length === 1;
+const onNow = (e) => {
+  const id = saved.on[e.key] ?? e.suggest ?? '';
+  return e.options.some((o) => o.id === id) ? id : '';
+};
+const chosen = () => M.edits.map(onNow).filter(Boolean);
+
+// One 3D model per mix of options: the body plus the right state of each patch,
+// joined into one surface so the light runs across the cuts. Recent ones are held.
+const parts = new Map();
+const held = new Map();
+let stage = null;
+let want = 0;
+const done = {}; // how much of each file has arrived, 0..1
+let waiting = []; // the files the model being opened needs
+function part(key) {
+  if (!parts.has(key)) {
+    parts.set(key, StlStage.fetchMesh(address[key], (f) => { done[key] = f; bar(); }, M.bytes[key])
+      .catch((err) => { parts.delete(key); delete done[key]; throw err; }));
+  }
+  return parts.get(key);
+}
+function bar() {
+  if ($('load').hidden || !$('load').querySelector('progress')) return;
+  const all = waiting.reduce((n, k) => n + M.bytes[k], 0);
+  const got = waiting.reduce((n, k) => n + M.bytes[k] * (done[k] || 0), 0);
+  $('load').querySelector('progress').value = all ? got / all : 1;
+  $('load').querySelector('span').textContent = got < all ? `Loading 3D: ${(got / 1e6).toFixed(1)} of ${(all / 1e6).toFixed(1)} MB` : 'Getting it ready…';
+}
+function say(...what) { $('load').replaceChildren(...what); $('load').hidden = !what.length; }
+function filesFor(ids) {
+  return [M.body, ...M.patches.map((p) => {
+    const mine = p.states.flatMap((s) => s.when).filter((i) => ids.includes(i));
+    return p.states.find((s) => s.when.length === new Set(mine).size && s.when.every((i) => mine.includes(i))).file;
+  })];
+}
+// Every file sits on one grid, so corners on a cut are equal to the last bit.
+function join(meshes) {
+  const corners = meshes.reduce((n, m) => n + m.points.length / 3, 0);
+  const points = new Float32Array(corners * 3);
+  const bits = new Int32Array(points.buffer);
+  const index = new Uint32Array(meshes.reduce((n, m) => n + m.index.length, 0));
+  const slots = new Int32Array(2 ** Math.ceil(Math.log2(corners * 2))).fill(-1);
+  let used = 0; let at = 0;
+  for (const m of meshes) {
+    const from = new Int32Array(m.points.buffer, m.points.byteOffset, m.points.length);
+    const number = new Uint32Array(from.length / 3);
+    for (let i = 0; i < number.length; i += 1) {
+      const x = from[i * 3]; const y = from[i * 3 + 1]; const z = from[i * 3 + 2];
+      let h = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791);
+      h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 13;
+      for (h &= slots.length - 1; ; h = (h + 1) & (slots.length - 1)) {
+        const n = slots[h];
+        if (n < 0) { slots[h] = used; bits[used * 3] = x; bits[used * 3 + 1] = y; bits[used * 3 + 2] = z; number[i] = used; used += 1; break; }
+        if (bits[n * 3] === x && bits[n * 3 + 1] === y && bits[n * 3 + 2] === z) { number[i] = n; break; }
+      }
+    }
+    for (let i = 0; i < m.index.length; i += 1) index[at + i] = number[m.index[i]];
+    at += m.index.length;
+  }
+  return { index, points: points.slice(0, used * 3) };
+}
+async function modelOf(ids) {
+  const files = filesFor(ids);
+  const key = files.join();
+  if (!held.has(key)) {
+    waiting = files.filter((k) => done[k] !== 1);
+    const solid = join(await Promise.all(files.map(part)));
+    if (!held.has(key)) held.set(key, stage.hold(solid));
+  }
+  const model = held.get(key);
+  held.delete(key); held.set(key, model); // most recent last
+  return model;
+}
+async function show(ids) {
+  const mine = ++want;
+  const slow = setTimeout(() => { if (mine !== want) return; say(el('span', 'Loading 3D…'), el('progress', '', { max: 1, value: 0, ariaLabel: 'Loading 3D' })); bar(); }, 150);
+  try {
+    const model = await modelOf(ids);
+    if (mine !== want) return;
+    stage.show(model);
+    for (const [key, old] of held) {
+      if (held.size <= 4) break;
+      if (old !== model) { stage.drop(old); held.delete(key); }
+    }
+    say();
+  } catch {
+    if (mine !== want) return;
+    stage.show(null); // never leave another version on screen under this one's name
+    say('The 3D did not load. Tap Before or After to try again.');
+  } finally { clearTimeout(slow); }
+}
+
+let after = true; // the Before/After switch
+let first = true;
+let looking = null; // the view button last used
+const refresh = () => { if (stage) show(after ? chosen() : []); };
+function flip(to) {
+  after = to;
+  [...$('flip').children].forEach((b, i) => b.setAttribute('aria-pressed', after === !!i));
+  refresh();
+}
+function look(v, button) {
+  const box = $('solid');
+  // Print size: about 160 screen dots an inch on a phone and 100 on a desktop.
+  const dots = (matchMedia('(pointer:coarse)').matches ? 160 : 100) / 25.4;
+  const width = v.print ? Math.min(box.clientWidth, box.clientHeight) / (dots * (M.real / M.tall)) : v.width || 0;
+  if (stage) stage.fly({ at: v.at || M.view.centre, az: v.az, el: v.el, width, jump: first });
+  first = false;
+  mark(button, v);
+}
+let view = M.views[0];
+function mark(button, v = view) {
+  if (looking) looking.setAttribute('aria-pressed', false);
+  looking = button; view = v;
+  if (button) button.setAttribute('aria-pressed', true);
+}
+function viewButtons(box, views) {
+  box.replaceChildren(...views.map((v) => {
+    const b = el('button', v.name, { type: 'button', onclick: () => look(v, b) });
+    b.setAttribute('aria-pressed', false);
+    return b;
+  }));
+}
+function reply() {
+  const line = (e) => {
+    const id = onNow(e);
+    const word = !id ? 'leave out' : single(e) ? 'keep' : `keep ${e.options.find((o) => o.id === id).name}`;
+    const note = (saved.notes[e.key] || '').trim();
+    return `${e.title || e.name}: ${word}${note ? `. ${note}` : ''}`;
+  };
+  return [M.title, ...M.edits.map(line)].join('\n');
+}
+// Pressed state everywhere follows what is switched on.
+function draw() {
+  M.edits.forEach((e, i) => {
+    const id = onNow(e);
+    const [name, ...options] = $('edits').children[i].children;
+    name.setAttribute('aria-pressed', !!id);
+    options.forEach((b, n) => b.setAttribute('aria-pressed', e.options[n].id === id));
+    $(`about-${e.key}`).classList.toggle('off', !id);
+    if (!single(e)) [...$(`about-${e.key}`).querySelectorAll('.option')].forEach((p, n) => p.classList.toggle('on', e.options[n].id === id));
+  });
+  $('reply').value = reply();
+  $('copy').textContent = 'Copy my picks';
+}
+function set(e, id) {
+  if (onNow(e)) last[e.key] = onNow(e);
+  saved.on[e.key] = id;
+  keep(); draw(); flip(true);
+}
+const last = {}; // the option an edit had before it was switched off
+$('edits').replaceChildren(...M.edits.map((e) => {
+  const chip = el('div', '');
+  chip.append(el('button', e.name, { type: 'button', onclick: () => set(e, onNow(e) ? '' : last[e.key] || e.suggest || e.options[0].id) }));
+  if (!single(e)) {
+    chip.setAttribute('role', 'group'); chip.setAttribute('aria-label', e.name);
+    chip.append(...e.options.map((o) => el('button', o.name, { type: 'button', ariaLabel: `${e.name} ${o.name}`, onclick: () => set(e, onNow(e) === o.id ? '' : o.id) })));
+  }
+  return chip;
+}));
+// Camera positions, in a drawer at the edge: it opens on hover, or with its tab.
+const whole = [...M.views, ...(M.real ? [{ ...M.views[0], name: `About ${M.real} mm`, width: 0, print: true }] : [])];
+$('views').replaceChildren(...[['Whole', whole], ...M.edits.map((e) => [e.name, e.views])].flatMap(([name, views]) => {
+  const box = el('div', '', { className: 'wrap' });
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', `${name} views`);
+  viewButtons(box, views);
+  return [el('h2', name), box];
+}));
+function drawer(open) {
+  $('cams').classList.toggle('open', open);
+  $('cams-tab').setAttribute('aria-expanded', open);
+}
+$('cams').addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') drawer(true); });
+$('cams').addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') drawer(false); });
+$('cams-tab').onclick = (ev) => {
+  // A mouse has already opened it by arriving; a finger or the keyboard opens and closes it here.
+  if (ev.pointerType !== 'mouse') drawer(!$('cams').classList.contains('open'));
+};
+$('views').addEventListener('click', (ev) => { if (ev.pointerType === 'touch' && ev.target.closest('button')) drawer(false); });
+$('cams').addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { drawer(false); $('cams-tab').focus(); } });
+$('notes-open').onclick = () => $('notes').showModal();
+$('notes-close').onclick = () => $('notes').close();
+$('notes').addEventListener('click', (ev) => { if (ev.target === $('notes')) $('notes').close(); });
+$('about').replaceChildren(...M.edits.map((e) => {
+  const part = el('section', '', { id: `about-${e.key}` });
+  const wrong = (o) => (o.flaw ? [el('b', ' Still wrong: '), o.flaw] : []);
+  const words = el('p', e.what);
+  if (single(e)) words.append(...wrong(e.options[0]));
+  const options = single(e) ? [] : e.options.map((o) => {
+    const p = el('p', '', { className: 'option' });
+    p.append(el('b', `${o.name}: `), o.what || '', ...wrong(o));
+    return p;
+  });
+  const label = el('label', 'Anything to add?');
+  label.append(el('textarea', '', { rows: 1, value: saved.notes[e.key] || '', oninput: (ev) => { saved.notes[e.key] = ev.target.value; keep(); draw(); } }));
+  part.append(el('h2', e.title || e.name), words, ...options, label);
+  return part;
+}));
+$('flip').replaceChildren(...['Before', 'After'].map((n, i) => el('button', n, { type: 'button', onclick: () => flip(!!i) })));
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(reply()); $('copy').textContent = 'Copied'; } catch { $('reply').focus(); $('reply').select(); $('copy').textContent = 'Press Copy on the text'; }
+};
+// A phone may take the 3D memory back while another app is open; start again when it does.
+function start() {
+  try {
+    stage = StlStage.create($('solid'), { centre: M.view.centre, height: M.view.height, onView: () => {} });
+  } catch { stage = null; say('This browser cannot show 3D.'); return; }
+  const mine = stage;
+  $('solid').querySelector('canvas').addEventListener('webglcontextlost', () => {
+    if (stage !== mine) return;
+    stage = null; held.clear(); mine.dispose();
+    const again = () => { if (stage || document.hidden) return; document.removeEventListener('visibilitychange', again); start(); if (stage) { first = true; look(view, looking); flip(after); } };
+    document.addEventListener('visibilitychange', again);
+    setTimeout(again, 300);
+  });
+}
+start();
+$('solid').addEventListener('pointerdown', () => { mark(null); drawer(false); });
+draw();
+look(M.views[0], $('views').querySelector('button'));
+flip(true);
+</script></body></html>
