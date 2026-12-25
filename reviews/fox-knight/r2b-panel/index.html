@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Fox-masked knight: eight 3D versions</title><meta property="og:type" content="website"><meta property="og:title" content="Fox-masked knight: eight 3D versions"><meta property="og:description" content="Which would you print, and why? None has been test printed."><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/e42b5c7305e024fa.jpg" data-full="../../../assets/e42b5c7305e024fa.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f4f3f1;--card:#fff;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#eceae6;--good:#1d6b3f;--bad:#a52a2f;--warn:#80550a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}
+/* One backdrop for pictures and 3D. The page theme never changes it. */
+:root{--stage:linear-gradient(152deg,#152e38,#165060)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:auto;padding:16px 14px 72px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .3rem}h2{font-size:1.2rem;margin:0}p{margin:0}
+.lead{color:var(--dim)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f8fff;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;margin:12px -14px 14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{min-height:42px;padding:0 16px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.spotrow button{min-height:44px;padding:4px 14px;border-radius:12px;background:var(--soft);text-align:left}
+.chips button[aria-pressed=true],.spotrow button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips.small button{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.chips.small button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* A lane is one row that scrolls sideways when it does not fit. */
+.lane{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;margin:0 -14px;padding:3px 14px;scrollbar-width:none;min-width:0}
+.lane .chips{flex-wrap:nowrap;flex:none}.lane button{flex:none}
+.more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
+.others .spotrow{padding-bottom:12px}
+.num{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#15232a;font:700 14px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #15232a}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
+.card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
+.stage{position:relative;width:100%;aspect-ratio:7/9;max-height:62vh;max-height:62svh;background:var(--stage);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.stage:focus-visible{outline-offset:-4px}
+.frame{pointer-events:none;position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:7/9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
+.solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
+.spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
+.spot .num{position:absolute;right:4%;top:4%}
+@media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
+.pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
+.pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
+.kind{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:3px;border-radius:25px;background:rgba(10,18,22,.78)}
+.kind .pill{min-height:40px;background:none}.kind .pill[aria-pressed=true]{background:#fff}
+.turn{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.turn>*{pointer-events:auto}.turn button{width:46px;height:46px;padding:0;font-size:1.5rem;line-height:1}
+.turn span{pointer-events:none;padding:4px 12px;border-radius:14px;background:rgba(10,18,22,.78);color:#fff;font-size:.92rem}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:20px;background:rgba(10,18,22,.85);color:#fff;text-align:center;max-width:86%}
+.body{padding:12px 14px 14px;display:grid;gap:12px}
+.spotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spotrow button{display:flex;align-items:center;gap:10px;line-height:1.2;min-height:50px;padding:6px 10px}
+.fly{display:grid;gap:8px;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.verdict{display:grid;gap:6px}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+details dl{margin:0;display:grid;gap:8px}dt{color:var(--dim);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts>*{min-height:44px;padding:9px 14px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+
+#compare{display:grid;gap:6px;min-width:0}
+.terse main{padding-top:0}.terse .bar{margin-top:0;padding:6px 14px}
+.wide main{max-width:none;padding-bottom:8px}.terse h1,.terse main>.lead,.stepper:not([hidden])~.card h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wide .bar{margin-bottom:4px}
+#cmp-check{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.grid{display:grid;justify-content:center;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.tile .pic{display:block;height:var(--pic);background:var(--stage)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tile .open{display:block;width:100%;text-align:left;flex:1}
+.how{min-height:44px;font-weight:600;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;text-align:left}.card header{padding-bottom:4px}
+.foot{display:flex;align-items:center;height:44px;overflow:hidden}
+.foot .cap{flex:1;min-width:0;padding-left:8px;font-size:.88rem;line-height:1.2}
+.foot .cap strong,.foot .cap .source,.foot .cap .note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deep,.tile .pick{position:absolute;top:calc(var(--pic) - 46px);width:46px;height:44px;display:grid;place-items:center}.deep{left:0}.tile .pick{right:0}.deep span{padding:4px 7px;border-radius:9px;background:rgba(10,18,22,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif}
+.info{flex:none;width:44px;height:44px;display:grid;place-items:center;font:italic 700 1rem/1 Georgia,serif;position:relative}
+.info::before{content:"";position:absolute;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%}
+/* Small tiles keep the mark; the words are on the enlarged picture. */
+.foot .source{color:var(--dim)}.slim .foot .cap{font-size:.76rem;line-height:1.1;padding-left:5px}.slim .foot .cap .source{display:none}.slim .info{display:none}.slim .foot .cap strong{white-space:normal}.slim .foot .cap .note{display:inline}
+.slim .foot .note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{display:block}.note b{font-weight:700}.note.good b{color:var(--good)}.note.bad b{color:var(--bad)}.note.warn b{color:var(--warn)}
+
+#look{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0}
+dialog{padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}.top div{flex:1;min-width:0}.top small{display:block;color:var(--dim);font-size:.9rem}
+.round{flex:none;width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:1.5rem;line-height:1}
+.view{position:relative;flex:1;min-height:0;background:var(--stage);touch-action:pan-y;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view>.pill{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1}
+#prev{left:8px}#next{right:8px}
+.under{display:grid;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/1.2fr 1fr}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start}}
+
+/* The popup: a sheet from the bottom on a phone, a centred box elsewhere. */
+.sheet{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:hidden}
+@media(min-width:620px){.sheet{margin:auto;border-radius:18px}}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+.sheet-body{overflow:auto;min-height:0;padding:4px 16px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#how-body h3{font-size:1rem;margin:16px 0 8px}#how-body dl{margin:0;display:grid;gap:8px}
+#how-body blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.given{display:grid;grid-template-columns:1fr 1fr;gap:10px}.given figure{margin:0}.given img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}.given figcaption{padding:4px 2px;color:var(--dim);font-size:.92rem}
+@media(max-width:480px){.seg button{padding:0 10px;font-size:.95rem}.lane .chips button{padding:4px 11px}}
+.cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
+.tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+.turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}.tile .pic .num{position:absolute;left:6px;top:6px}
+/* Problem areas: a square close-up with its number and what is wrong. */
+.grid.areas .tile{border-color:var(--dim)}
+.spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
+.spotrow.areas .num{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas button[aria-pressed=true] .note b{color:inherit}
+@media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
+.cmp-line{min-height:50px}
+/* On a wide screen all the controls share one line, leaving the height to pictures. */
+@media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.wide #compare{display:contents}.wide #cmp-check,.wide #tiles{grid-column:1/-1}
+.wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
+.tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
+.brief .via{display:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 6px}.tools .kind{position:static}
+.grid.areas.fill img,.view.fill img{object-fit:cover}
+/* In a tiny cell the mark sits on the picture, leaving the caption to the name. */
+.slim .foot .cap .note{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:.85rem;white-space:pre}
+.slim .foot .cap{font-size:.74rem;letter-spacing:-.01em}
+.callout{max-width:620px;margin:0 auto 16px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.callout .boxhead{font-weight:700;margin-bottom:8px}.callout ol,.callout ul{margin:0;padding-left:1.3em}.callout li{margin:0 0 8px}.callout .q,.callout .t{font-weight:600}.callout .who,.callout .when{margin-left:8px;color:var(--dim);font-size:.9rem}.callout .d{color:var(--dim)}
+footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
+@media(min-width:900px){.callout,footer{max-width:none;width:100%;margin:0}
+.card{display:grid;grid-template:auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none;margin:0}.card .stage{grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:auto;height:calc(100vh - 150px);min-height:360px;max-height:none}.card header,.card .body{grid-column:2}.card .body{align-content:start}
+.card .spotrow.areas{grid-template-columns:1fr 1fr}.card .spotrow.areas img{aspect-ratio:3/2;object-fit:cover}#notes{display:grid;gap:16px;max-width:720px}}
+.proxy{display:none;position:absolute;left:8px;top:8px;max-width:58%;padding:5px 10px;border-radius:10px;background:rgba(10,18,22,.78);color:#fff;font-size:.82rem;line-height:1.3;pointer-events:none}.solid.ready~.proxy{display:block}
+.card .proxy{position:static;max-width:none;padding:0;background:none;color:var(--dim);font-size:.92rem}.card:has(.solid.ready) .proxy{display:block}
+.stepper{display:flex;align-items:center;gap:8px;max-width:620px;margin:0 auto 12px}.stepper select{flex:1;min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 1rem system-ui,sans-serif}
+@media(min-width:900px){.stepper{margin-left:0}}
+#blind{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 4px;font-size:.95rem}
+#blind::before{content:"";width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 50%,#fff 7.5px,transparent 8.5px) var(--dim)}
+#blind[aria-pressed=true]::before{background:radial-gradient(circle at 27px 50%,#fff 7.5px,transparent 8.5px) var(--good)}
+.blind .card header p,.blind .how,.blind .verdict,.blind .card .body>details:not(.others),.blind .info,.blind .note,.blind #look-how{display:none}
+@media(max-width:480px){.bar{gap:6px;flex-wrap:nowrap}.seg button{padding:0 7px;font-size:.86rem}#blind{flex-direction:column;gap:2px;padding:0;font-size:.7rem;line-height:1;white-space:nowrap}#blind::before{width:34px;height:20px}#blind[aria-pressed=true]::before{background:radial-gradient(circle at 23px 50%,#fff 7.5px,transparent 8.5px) var(--good)}}
+@media(min-width:1760px){.wide #blind{margin-left:12px}}
+/* The question comes first, and stays with names hidden. */
+.ask{display:none;align-items:center;gap:12px;padding:8px 0 2px}.terse .ask{display:flex}.ask p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+#picks-open{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.95rem}
+@media(min-width:1760px){.wide .ask{grid-column:1/-1}}
+.pick{min-height:44px;font-weight:600;white-space:nowrap}.tools .pick{font-size:.94rem}.tile .pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,22,.78);color:#fff;font-size:1.15rem;line-height:1}
+.tile .pick[aria-pressed=true] span{background:#fff;color:#c2263a}.tools .pick[aria-pressed=true],.acts .pick[aria-pressed=true]{color:var(--bad)}
+#picks textarea{display:block;width:100%;min-height:9.5em;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;font-size:.95rem;resize:vertical}#picks textarea[hidden]{display:none}
+.short{display:none}.brief .short{display:inline}.brief .full{display:none}
+.slim .foot .cap strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media(max-width:480px){.under .acts{flex-wrap:nowrap;gap:6px}.under .acts>*{padding:9px;font-size:.86rem;white-space:nowrap}}
+.by{color:var(--dim);font-size:.9rem}.blind .by{display:none}
+@media(max-width:480px){.chips.lane button{padding:4px 10px}.chips.lane{gap:6px}.cmp-line{gap:8px}}
+#look-note .note{display:inline}
+/* The menu is too narrow for a long name on a phone, so the card says it whole.
+   relabel() in page.js puts the letter here instead while names are hidden. */
+@media(max-width:480px){.stepper:not([hidden])~.card h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:1.05rem}}
+.zoomed .spot{visibility:hidden}
+/* If a picture fails, its description shows instead of an empty panel. */
+.pic img,.view img,.frame img{color:#fff;font-size:.85rem;-webkit-user-drag:none}
+/* On a phone the pictures are big and the page scrolls; the spot picker stays in reach. */
+.roomy .tile .open{flex:none}.roomy .foot{flex:1;height:auto;min-height:44px;align-items:flex-start;overflow:visible}
+.roomy .foot .cap{padding:8px 0 9px 9px;font-size:.92rem;line-height:1.25}.roomy .foot .cap strong{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* Two lines for the rest, always, so cards stay put between views; the enlarged picture has it whole. */
+.roomy .foot .cap .source,.roomy .foot .cap .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.5em;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:559px){.tile button{scroll-margin-top:68px}.wide .bar{position:static}.wide #compare{display:flex;flex-direction:column}.wide #compare[hidden]{display:none}
+.wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
+</style></head><body><main>
+<h1>Fox-masked knight: eight 3D versions</h1><p class="lead">Eight knights made by Meshy, an AI service that makes 3D models, from written descriptions alone. Beside them is one built in Blender by an AI assistant. Drag to turn one, or use Compare all to see them side by side. None has been test printed.</p>
+<div class="ask"><p><b aria-hidden="true">Fox-masked knight: eight 3D versions</b> Which would you print, and why? None has been test printed.</p><button type="button" id="picks-open"></button></div>
+<div class="bar"><div class="seg" id="tabs" role="group" aria-label="Layout"><button type="button" data-view="compare">Compare all</button><button type="button" data-view="cards">One by one</button><button type="button" data-view="notes">Questions</button></div><button type="button" id="blind" aria-pressed="false"><span>Hide names</span></button></div>
+<div id="cards" hidden><div class="stepper" id="which" role="group" aria-label="Choose one"><button type="button" class="round" aria-label="Previous one">&#8249;</button><select aria-label="Which one"><option>Short brief 1</option><option>Short brief 2</option><option>Full brief 1</option><option>Full brief 2</option><option>No mask wording 1</option><option>No mask wording 2</option><option>No scale wording 1</option><option>No scale wording 2</option><option>Blender knight</option></select><button type="button" class="round" aria-label="Next one">&#8250;</button></div><article class="card" data-output="fox-knight-r2b-short-m1">
+<header><h2>Short brief 1</h2><p>Rewritten at half the length</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-short-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Short brief 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 10 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.42% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.01% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-short-m1-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r2b-short-m2">
+<header><h2>Short brief 2</h2><p>Rewritten at half the length</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-short-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Short brief 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 9.8 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.64% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.01% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-short-m2-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r2b-text-m1">
+<header><h2>Full brief 1</h2><p>The full description</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-text-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Full brief 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 8.7 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.67% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.02% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-text-m1-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r2b-text-m2">
+<header><h2>Full brief 2</h2><p>The full description</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-text-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Full brief 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 8.2 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.84% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.03% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-text-m2-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r2b-nomask-m1">
+<header><h2>No mask wording 1</h2><p>The full brief without asking for a solid mask</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-nomask-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="No mask wording 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 8.1 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.71% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.04% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-nomask-m1-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r2b-nomask-m2">
+<header><h2>No mask wording 2</h2><p>The full brief without asking for a solid mask</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-nomask-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="No mask wording 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 8.8 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>1.2% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.07% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-nomask-m2-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r2b-noscale-m1">
+<header><h2>No scale wording 1</h2><p>The full brief without asking for a big head and hands, or for thick, simple shapes</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-noscale-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="No scale wording 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 8.4 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>1.27% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.06% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-noscale-m1-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r2b-noscale-m2">
+<header><h2>No scale wording 2</h2><p>The full brief without asking for a big head and hands, or for thick, simple shapes</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r2b-noscale-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="No scale wording 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Head height</dt><dd>about 7.6 mm, chin to crown</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>1.97% of her volume</dd></div><div><dt>Thinner than 1 mm</dt><dd>0.2% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r2b-noscale-m2-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article><article class="card" data-output="fox-knight-r1-club-solid">
+<header><h2>Blender knight</h2><p>Built by code, for comparison</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r1-club-solid"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Blender knight. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Mask</button><button type="button"><span class="num">2</span>Club hand</button><button type="button"><span class="num">3</span>Other hand</button><button type="button"><span class="num">4</span>Hair ends</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet and hem</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.28% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><a data-download download="fox-knight-r1-club-solid-display-proxy.stl">Download simplified 3D model</a></div></details>
+</div></article></div>
+<section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button></div><p class="lead" id="cmp-check"></p><div class="grid" id="tiles"></div></section>
+<section id="notes" hidden><div class="callout"><b>These are drafts.</b> All eight Meshy knights have the club on her left shoulder, though we asked for the right; flipping the model fixes that. <b>Full brief 2 has an extra hand on the club.</b></div><div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which do you like best?</span><span class="who">Everyone</span><p class="d">"None of them" is a perfectly good answer. Say what puts you off, too.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Knights made from the concept pictures</span><span class="when">after the picture picks</span><p class="d">These use a favourite picture instead of words alone.</p></li><li><span class="t">Fix up the favourite</span><span class="when">after that</span><p class="d">Thicken thin parts, repair the hands, and flip her if needed.</p></li></ol></div><footer>None of these has been test printed.</footer></section>
+</main>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small></div><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
+<div class="view" id="look-view"><img id="look-img" alt=""><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button></div>
+<div class="under"><div id="look-note"></div><p class="lead" id="look-check"></p><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button></div></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">My picks</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><p id="picks-hint"></p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy</button><button type="button" id="picks-clear">Clear all</button></div></div></dialog>
+<dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
+<dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
+<template><i data-key="fox-knight-r2b-short-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a5971fb5540b06ed.webp"></i><i data-key="fox-knight-r2b-short-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/313d02b4e9e67dca.webp"></i><i data-key="fox-knight-r2b-short-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b2935bf0242ce0f9.webp"></i><i data-key="fox-knight-r2b-short-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/55daa3ef2bdd8f61.webp"></i><i data-key="fox-knight-r2b-short-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/24fd75b55c71903b.webp"></i><i data-key="fox-knight-r2b-short-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/36d8f06a2285bb13.webp"></i><i data-key="fox-knight-r2b-short-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/597918c7c9f61f4a.webp"></i><i data-key="fox-knight-r2b-short-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e6f98a3b64b645e0.webp"></i><i data-key="fox-knight-r2b-short-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9f0c30fb6810550c.webp"></i><i data-key="fox-knight-r2b-short-m1/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5510a6f788236efc.webp"></i><i data-key="fox-knight-r2b-short-m1/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0728d3364b4103e6.webp"></i><i data-key="fox-knight-r2b-short-m1/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1c50e55b3c04af86.webp"></i><i data-key="fox-knight-r2b-short-m1/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9e67caeeca323e10.webp"></i><i data-key="fox-knight-r2b-short-m1/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8bf5f908f8dc8930.webp"></i><i data-key="fox-knight-r2b-short-m1/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/66902efd2268a7c8.webp"></i><i data-key="fox-knight-r2b-short-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6d5d33802d59f377.webp"></i><i data-key="fox-knight-r2b-short-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8f82c6feea1610af.webp"></i><i data-key="fox-knight-r2b-short-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/88955415d7a383cd.stl"></i><i data-key="fox-knight-r2b-short-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8d05cd5662b9709e.webp"></i><i data-key="fox-knight-r2b-short-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4190883d82f03281.webp"></i><i data-key="fox-knight-r2b-short-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e22ca423ffdc2480.webp"></i><i data-key="fox-knight-r2b-short-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5c80766e740ce30b.webp"></i><i data-key="fox-knight-r2b-short-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/152ebc8c92b73d57.webp"></i><i data-key="fox-knight-r2b-short-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7c9305f6240c9ff7.webp"></i><i data-key="fox-knight-r2b-short-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2d628e6b5209a195.webp"></i><i data-key="fox-knight-r2b-short-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a8463724ac8bec60.webp"></i><i data-key="fox-knight-r2b-short-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/174c7aa60ca389b4.webp"></i><i data-key="fox-knight-r2b-short-m2/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cffb8dcdbc142f58.webp"></i><i data-key="fox-knight-r2b-short-m2/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/548e5e154929b281.webp"></i><i data-key="fox-knight-r2b-short-m2/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/00e554d1ac30c8ce.webp"></i><i data-key="fox-knight-r2b-short-m2/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/75cf50e52eab919c.webp"></i><i data-key="fox-knight-r2b-short-m2/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5dd5e61dd0121a25.webp"></i><i data-key="fox-knight-r2b-short-m2/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3c3400f216ab1aea.webp"></i><i data-key="fox-knight-r2b-short-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b0ce3394a30ba7b3.webp"></i><i data-key="fox-knight-r2b-short-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3b8245b2e4b49122.webp"></i><i data-key="fox-knight-r2b-short-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9a35a86fdc40f277.stl"></i><i data-key="fox-knight-r2b-text-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/255cd0c3fa0d6759.webp"></i><i data-key="fox-knight-r2b-text-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a90f1ef98b0da086.webp"></i><i data-key="fox-knight-r2b-text-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f23e84d785a505eb.webp"></i><i data-key="fox-knight-r2b-text-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a4c3b414a198be7a.webp"></i><i data-key="fox-knight-r2b-text-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6317c79c97032435.webp"></i><i data-key="fox-knight-r2b-text-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c040a097de31edbf.webp"></i><i data-key="fox-knight-r2b-text-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d2770f42d6cdc66a.webp"></i><i data-key="fox-knight-r2b-text-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/56aa84e74c0cfcfd.webp"></i><i data-key="fox-knight-r2b-text-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0263139665b138be.webp"></i><i data-key="fox-knight-r2b-text-m1/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c06aef84165f9635.webp"></i><i data-key="fox-knight-r2b-text-m1/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/43520243cd6144a1.webp"></i><i data-key="fox-knight-r2b-text-m1/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1d63506807dcf99f.webp"></i><i data-key="fox-knight-r2b-text-m1/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cd9d20d62eff62a0.webp"></i><i data-key="fox-knight-r2b-text-m1/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ab85ff87b6eb1f63.webp"></i><i data-key="fox-knight-r2b-text-m1/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1082b45ed41fc8b7.webp"></i><i data-key="fox-knight-r2b-text-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9fd8ad55836f92f4.webp"></i><i data-key="fox-knight-r2b-text-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2a884e63c462ee14.webp"></i><i data-key="fox-knight-r2b-text-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9db357dff5e86930.stl"></i><i data-key="fox-knight-r2b-text-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d6bda7aca40694f3.webp"></i><i data-key="fox-knight-r2b-text-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5e2ee2e10fc16382.webp"></i><i data-key="fox-knight-r2b-text-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6af1a6ffdcba40ce.webp"></i><i data-key="fox-knight-r2b-text-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f48b5ee56efd0073.webp"></i><i data-key="fox-knight-r2b-text-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1e9826c82a1b6fb9.webp"></i><i data-key="fox-knight-r2b-text-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/17210790758c83ff.webp"></i><i data-key="fox-knight-r2b-text-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2b0826d1d777d3be.webp"></i><i data-key="fox-knight-r2b-text-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/35fcab65628068cd.webp"></i><i data-key="fox-knight-r2b-text-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/676977fd274bcaf8.webp"></i><i data-key="fox-knight-r2b-text-m2/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e7af69c48d024013.webp"></i><i data-key="fox-knight-r2b-text-m2/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0b7c7d1eb5f4bf72.webp"></i><i data-key="fox-knight-r2b-text-m2/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ed372deae94ce8bb.webp"></i><i data-key="fox-knight-r2b-text-m2/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ca1cd73ce2351923.webp"></i><i data-key="fox-knight-r2b-text-m2/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9269ae9759a170d7.webp"></i><i data-key="fox-knight-r2b-text-m2/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a9ccc57a1eafb426.webp"></i><i data-key="fox-knight-r2b-text-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/964136af0e5e44f5.webp"></i><i data-key="fox-knight-r2b-text-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/95be024539a74c26.webp"></i><i data-key="fox-knight-r2b-text-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3408b50fa8d9e990.stl"></i><i data-key="fox-knight-r2b-nomask-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c28dad570429fa5b.webp"></i><i data-key="fox-knight-r2b-nomask-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/94c296aecfcc339a.webp"></i><i data-key="fox-knight-r2b-nomask-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5c795c0779b169b0.webp"></i><i data-key="fox-knight-r2b-nomask-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cd9e7fb9de8d19a3.webp"></i><i data-key="fox-knight-r2b-nomask-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/848fa569d864b809.webp"></i><i data-key="fox-knight-r2b-nomask-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd95d2c1b132f284.webp"></i><i data-key="fox-knight-r2b-nomask-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1dddf850f1ce13c6.webp"></i><i data-key="fox-knight-r2b-nomask-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/889a4943a2c0b693.webp"></i><i data-key="fox-knight-r2b-nomask-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/85024193bd17bd32.webp"></i><i data-key="fox-knight-r2b-nomask-m1/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/36932fa914f628b3.webp"></i><i data-key="fox-knight-r2b-nomask-m1/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/848fe9e22725e870.webp"></i><i data-key="fox-knight-r2b-nomask-m1/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8981871aaa34cd0c.webp"></i><i data-key="fox-knight-r2b-nomask-m1/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4aad0baf2f97dc22.webp"></i><i data-key="fox-knight-r2b-nomask-m1/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e9c6df26d840d952.webp"></i><i data-key="fox-knight-r2b-nomask-m1/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a8a7e60720520e2b.webp"></i><i data-key="fox-knight-r2b-nomask-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9dd4ea6efdf51120.webp"></i><i data-key="fox-knight-r2b-nomask-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8c5ba7b6ae8a019e.webp"></i><i data-key="fox-knight-r2b-nomask-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/afd5c335d6bfefd5.stl"></i><i data-key="fox-knight-r2b-nomask-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3b2f41cb483d22e7.webp"></i><i data-key="fox-knight-r2b-nomask-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7fc8e84940aa0ad4.webp"></i><i data-key="fox-knight-r2b-nomask-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ff2380f266b8f522.webp"></i><i data-key="fox-knight-r2b-nomask-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d5107fcbff46c173.webp"></i><i data-key="fox-knight-r2b-nomask-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/37619898d2c55699.webp"></i><i data-key="fox-knight-r2b-nomask-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7e152d25ba47e085.webp"></i><i data-key="fox-knight-r2b-nomask-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/42809052b903dd5e.webp"></i><i data-key="fox-knight-r2b-nomask-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4b11eb3b7a00c969.webp"></i><i data-key="fox-knight-r2b-nomask-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/65cb3e99c2663584.webp"></i><i data-key="fox-knight-r2b-nomask-m2/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/03f2255d76c1f748.webp"></i><i data-key="fox-knight-r2b-nomask-m2/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/312ff52d3d2dd6e4.webp"></i><i data-key="fox-knight-r2b-nomask-m2/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a867966beae8781e.webp"></i><i data-key="fox-knight-r2b-nomask-m2/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b93b63faede42477.webp"></i><i data-key="fox-knight-r2b-nomask-m2/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e356a68c2b1c7b86.webp"></i><i data-key="fox-knight-r2b-nomask-m2/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8c2db9b69284a19d.webp"></i><i data-key="fox-knight-r2b-nomask-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0fa19a3f011d258f.webp"></i><i data-key="fox-knight-r2b-nomask-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/09d87ddf707f5cb7.webp"></i><i data-key="fox-knight-r2b-nomask-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2d018a50859ad588.stl"></i><i data-key="fox-knight-r2b-noscale-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5bb2122a63b7337e.webp"></i><i data-key="fox-knight-r2b-noscale-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/983e52cea85a2eaa.webp"></i><i data-key="fox-knight-r2b-noscale-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9ef2552e2df249d3.webp"></i><i data-key="fox-knight-r2b-noscale-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/097a9294aebac1e9.webp"></i><i data-key="fox-knight-r2b-noscale-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d51bbc3ac9cc9fcd.webp"></i><i data-key="fox-knight-r2b-noscale-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e628dd9236a0df03.webp"></i><i data-key="fox-knight-r2b-noscale-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/02be4a7004db5c14.webp"></i><i data-key="fox-knight-r2b-noscale-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/878e93160154e341.webp"></i><i data-key="fox-knight-r2b-noscale-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/90a88aebb3d78c0d.webp"></i><i data-key="fox-knight-r2b-noscale-m1/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/50da60a3e57e34d7.webp"></i><i data-key="fox-knight-r2b-noscale-m1/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f5e651808db70125.webp"></i><i data-key="fox-knight-r2b-noscale-m1/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/92288d149929b1ac.webp"></i><i data-key="fox-knight-r2b-noscale-m1/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0e73173dc9f5c56a.webp"></i><i data-key="fox-knight-r2b-noscale-m1/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/17fd6df9fe282d0d.webp"></i><i data-key="fox-knight-r2b-noscale-m1/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d4a9724750aa343d.webp"></i><i data-key="fox-knight-r2b-noscale-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bbe695cd4c9f41f5.webp"></i><i data-key="fox-knight-r2b-noscale-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/38b83f345f87a7b3.webp"></i><i data-key="fox-knight-r2b-noscale-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/55e56dcef924e1c3.stl"></i><i data-key="fox-knight-r2b-noscale-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e4cd49039e783a0b.webp"></i><i data-key="fox-knight-r2b-noscale-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/38a0b16a1a677655.webp"></i><i data-key="fox-knight-r2b-noscale-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9fd5ff949d1d5a49.webp"></i><i data-key="fox-knight-r2b-noscale-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a18a2582525e774f.webp"></i><i data-key="fox-knight-r2b-noscale-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/75d835ef6ec9b1ce.webp"></i><i data-key="fox-knight-r2b-noscale-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0467309f76b05386.webp"></i><i data-key="fox-knight-r2b-noscale-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/425c2285dab6be80.webp"></i><i data-key="fox-knight-r2b-noscale-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/271eee92e68e9d87.webp"></i><i data-key="fox-knight-r2b-noscale-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6911c2d74909b5a8.webp"></i><i data-key="fox-knight-r2b-noscale-m2/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9533045a96003f29.webp"></i><i data-key="fox-knight-r2b-noscale-m2/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/33d5c45effa6b37d.webp"></i><i data-key="fox-knight-r2b-noscale-m2/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/97104a438090e303.webp"></i><i data-key="fox-knight-r2b-noscale-m2/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4cd3945e571cf8c8.webp"></i><i data-key="fox-knight-r2b-noscale-m2/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/518bb16de0f83c44.webp"></i><i data-key="fox-knight-r2b-noscale-m2/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/da684d396ad51c0a.webp"></i><i data-key="fox-knight-r2b-noscale-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7651524c44d84168.webp"></i><i data-key="fox-knight-r2b-noscale-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/febb7ea7d8bcf229.webp"></i><i data-key="fox-knight-r2b-noscale-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/82c2f26041d606b0.stl"></i><i data-key="fox-knight-r1-club-solid/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/27ab55e8fca7ca8f.webp"></i><i data-key="fox-knight-r1-club-solid/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f3fd34f1eb91d60a.webp"></i><i data-key="fox-knight-r1-club-solid/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/649a637f44470293.webp"></i><i data-key="fox-knight-r1-club-solid/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b3dab2f7adb2d9c4.webp"></i><i data-key="fox-knight-r1-club-solid/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4d55eb29854ca42e.webp"></i><i data-key="fox-knight-r1-club-solid/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9c84259b3c14e8f8.webp"></i><i data-key="fox-knight-r1-club-solid/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e59e966308932f48.webp"></i><i data-key="fox-knight-r1-club-solid/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3542c4fe7c61b287.webp"></i><i data-key="fox-knight-r1-club-solid/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ad8a8e138fba0a60.webp"></i><i data-key="fox-knight-r1-club-solid/mask/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/43158c1d6358eafb.webp"></i><i data-key="fox-knight-r1-club-solid/hands/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a15d91df68397a1d.webp"></i><i data-key="fox-knight-r1-club-solid/hands/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c97c4f4391055fe7.webp"></i><i data-key="fox-knight-r1-club-solid/other/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/93d4a5173d1a61b8.webp"></i><i data-key="fox-knight-r1-club-solid/other/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/804043bdc1a81976.webp"></i><i data-key="fox-knight-r1-club-solid/hair/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/979dbaf76e8115c7.webp"></i><i data-key="fox-knight-r1-club-solid/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b17ab42639f2f520.webp"></i><i data-key="fox-knight-r1-club-solid/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/99837807e4d4d3ae.webp"></i><i data-key="fox-knight-r1-club-solid/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ee4f16ffb3230c3a.stl"></i></template><script type="application/json" id="model">{"title":"Fox-masked knight: eight 3D versions","by":"AI","centre":[0,2,35],"height":76,"via":"","blind":false,"aspect":0.7777777777777778,"angles":["Front","Front left","Left side","Back left","Back","Back right","Right side","Front right"],"spots":[{"key":"mask","name":"Mask","check":"solid, with shallow eyes and no gap behind it","reach":5.5,"more":false,"depth":6,"shots":[{"name":"Front"},{"name":"From her right"}]},{"key":"hands","name":"Club hand","check":"four fingers and a thumb","reach":4,"more":false,"depth":5,"shots":[{"name":"Front"},{"name":"Other side"}]},{"key":"other","name":"Other hand","check":"four fingers and a thumb","reach":4,"more":false,"depth":5,"shots":[{"name":"Front"},{"name":"From above"}]},{"key":"hair","name":"Hair ends","check":"thick enough not to snap","reach":6,"more":false,"depth":6,"shots":[{"name":"From behind"}]},{"key":"back","name":"Back and tail","check":"one tail, joined to the robe","reach":6,"more":true,"depth":8,"shots":[{"name":"From behind"}]},{"key":"feet","name":"Feet and hem","check":"flat on the ground","reach":6,"more":true,"depth":8,"shots":[{"name":"Front"}]}],"outputs":[{"id":"fox-knight-r2b-short-m1","name":"Short brief 1","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[-3.5,-11.4,57],"cams":[{"at":[-3.5,-11.4,57],"az":0,"el":0,"width":18},{"at":[-3.5,-11.4,57],"az":-65,"el":5,"width":18}],"on":[[0.4408,0.227,0.1447],[0.2978,0.2197,0.1447],[0.2733,0.2076,0.1447],null,null,[0.7022,0.2036,0.1447],[0.7267,0.2156,0.1447],[0.6184,0.2253,0.1447]]},"hands":{"at":[-17.5,-13.4,48.8],"cams":[{"at":[-17.5,-13.4,48.8],"az":0,"el":5,"width":17},{"at":[-17.5,-13.4,48.8],"az":180,"el":15,"width":17}],"on":[[0.2039,0.3368,0.1053],[0.1064,0.3174,0.1053],[0.2395,0.299,0.1053],null,null,[0.8936,0.3208,0.1053],[0.7605,0.3392,0.1053],[0.4749,0.3458,0.1053]]},"other":{"at":[-12,-16.0,43.5],"cams":[{"at":[-12,-16.0,43.5],"az":0,"el":5,"width":17},{"at":[-12,-16.0,43.5],"az":-30,"el":50,"width":17}],"on":[[0.297,0.4092,0.1053],[0.1411,0.3934,0.1053],null,null,null,null,null,[0.5718,0.4129,0.1053]]},"hair":{"at":[12,-0.1,33],"cams":[{"at":[12,-0.1,33],"az":180,"el":5,"width":34}],"on":[null,[0.6184,0.5376,0.1579],null,[0.3313,0.5342,0.1579],[0.297,0.5238,0.1579],[0.3816,0.5148,0.1579],null,null]},"back":{"at":[18,7.7,24],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-5,-15.2,4],"cams":[{"at":[-5,-15.2,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Rewritten at half the length. Words only.","pictures":[],"text":"Heroic-scale resin miniature of a menacing warrior woman in a smooth solid fox mask with shallow eyes and tall ears. Oversized head and hands. Both hands grip a huge studded iron war club resting on her right shoulder. Heavy armor plates over a wide-sleeved kimono, very long thick hair, one big bushy fox tail. Ice on the plate edges and tail tip. Feet planted flat, no base. Few, simple, thick shapes, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"E","rank":4},{"id":"fox-knight-r2b-short-m2","name":"Short brief 2","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[-4.5,-7.9,57.5],"cams":[{"at":[-4.5,-7.9,57.5],"az":0,"el":0,"width":18},{"at":[-4.5,-7.9,57.5],"az":-65,"el":5,"width":18}],"on":[[0.4239,0.2164,0.1447],[0.3277,0.2095,0.1447],[0.3325,0.1999,0.1447],null,null,[0.6723,0.2007,0.1447],[0.6675,0.2102,0.1447],[0.5646,0.2168,0.1447]]},"hands":{"at":[-17.5,-8.0,52],"cams":[{"at":[-17.5,-8.0,52],"az":0,"el":5,"width":17},{"at":[-17.5,-8.0,52],"az":180,"el":15,"width":17}],"on":[[0.2039,0.2886,0.1053],[0.171,0.2711,0.1053],[0.3308,0.2571,0.1053],null,null,[0.829,0.2832,0.1053],[0.6692,0.2972,0.1053],[0.4103,0.2995,0.1053]]},"other":{"at":[-8,-16.7,40],"cams":[{"at":[-8,-16.7,40],"az":0,"el":5,"width":17},{"at":[-8,-16.7,40],"az":-30,"el":50,"width":17}],"on":[[0.3647,0.4559,0.1053],[0.1806,0.4431,0.1053],[0.1836,0.4253,0.1053],null,null,null,[0.8164,0.4436,0.1053],[0.628,0.4561,0.1053]]},"hair":{"at":[10,-1.5,30],"cams":[{"at":[10,-1.5,30],"az":180,"el":5,"width":34}],"on":[[0.6692,0.5696,0.1579],[0.5778,0.5765,0.1579],[0.4408,0.577,0.1579],null,[0.3308,0.5615,0.1579],[0.4222,0.5546,0.1579],null,null]},"back":{"at":[18,16.3,24],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-6,-10.1,4],"cams":[{"at":[-6,-10.1,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Rewritten at half the length. Words only.","pictures":[],"text":"Heroic-scale resin miniature of a menacing warrior woman in a smooth solid fox mask with shallow eyes and tall ears. Oversized head and hands. Both hands grip a huge studded iron war club resting on her right shoulder. Heavy armor plates over a wide-sleeved kimono, very long thick hair, one big bushy fox tail. Ice on the plate edges and tail tip. Feet planted flat, no base. Few, simple, thick shapes, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"F","rank":5},{"id":"fox-knight-r2b-text-m1","name":"Full brief 1","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[-5,-6.0,59],"cams":[{"at":[-5,-6.0,59],"az":0,"el":0,"width":18},{"at":[-5,-6.0,59],"az":-65,"el":5,"width":18}],"on":[[0.4154,0.1946,0.1447],[0.3445,0.1878,0.1447],[0.3647,0.1797,0.1447],null,null,[0.6555,0.183,0.1447],[0.6353,0.1911,0.1447],[0.5359,0.196,0.1447]]},"hands":{"at":[-18.5,-7.1,50],"cams":[{"at":[-18.5,-7.1,50],"az":0,"el":5,"width":17},{"at":[-18.5,-7.1,50],"az":180,"el":15,"width":17}],"on":[[0.187,0.3138,0.1053],[0.1698,0.2958,0.1053],null,null,[0.813,0.2929,0.1053],[0.8302,0.311,0.1053],[0.6539,0.3246,0.1053],[0.3876,0.3258,0.1053]]},"other":{"at":[-14,-6.3,51.5],"cams":[{"at":[-14,-6.3,51.5],"az":0,"el":5,"width":17},{"at":[-14,-6.3,51.5],"az":-30,"el":50,"width":17}],"on":[[0.2632,0.2932,0.1053],[0.2332,0.2791,0.1053],null,null,[0.7368,0.2742,0.1053],[0.7668,0.2883,0.1053],[0.6404,0.2998,0.1053],[0.4318,0.3018,0.1053]]},"hair":{"at":[9,5.6,35],"cams":[{"at":[9,5.6,35],"az":180,"el":5,"width":34}],"on":[[0.6523,0.4959,0.1579],[0.6507,0.5044,0.1579],[0.5609,0.5103,0.1579],[0.4354,0.5102,0.1579],[0.3477,0.5041,0.1579],[0.3493,0.4956,0.1579],null,null]},"back":{"at":[16,7.9,22],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-7,-5.9,4],"cams":[{"at":[-7,-5.9,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"The full description. Words only.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, tall ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, armored boots. Both hands grip the thick handle of a huge studded iron war club resting on her right shoulder. One big bushy fox tail curls out behind and touches the robe. Plate edges and tail tip are frozen into thick jagged ice. Four fingers and a thumb on each hand. Thick solid parts, crisp folds. Heroic scale: oversized head and hands, exaggerated features, simple thick shapes, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"A","rank":0},{"id":"fox-knight-r2b-text-m2","name":"Full brief 2","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[-5.5,-6.9,59],"cams":[{"at":[-5.5,-6.9,59],"az":0,"el":0,"width":18},{"at":[-5.5,-6.9,59],"az":-65,"el":5,"width":18}],"on":[[0.407,0.1956,0.1447],[0.3277,0.1882,0.1447],[0.3494,0.1791,0.1447],null,null,[0.6723,0.1827,0.1447],[0.6506,0.1917,0.1447],[0.5407,0.1971,0.1447]]},"hands":{"at":[-13.5,-5.4,53.5],"cams":[{"at":[-13.5,-5.4,53.5],"az":0,"el":5,"width":17},{"at":[-13.5,-5.4,53.5],"az":180,"el":15,"width":17}],"on":[[0.2716,0.266,0.1053],[0.25,0.2526,0.1053],null,null,[0.7284,0.249,0.1053],[0.75,0.2625,0.1053],[0.6252,0.273,0.1053],[0.427,0.2745,0.1053]]},"other":{"at":[-19,-8.8,51.5],"cams":[{"at":[-19,-8.8,51.5],"az":0,"el":5,"width":17},{"at":[-19,-8.8,51.5],"az":-30,"el":50,"width":17}],"on":[[0.1786,0.2961,0.1053],[0.1435,0.2771,0.1053],null,null,null,[0.8565,0.2904,0.1053],null,[0.4019,0.3079,0.1053]]},"hair":{"at":[6.5,0.9,35],"cams":[{"at":[6.5,0.9,35],"az":180,"el":5,"width":34}],"on":[null,[0.5646,0.5062,0.1579],null,[0.4091,0.5044,0.1579],[0.39,0.4987,0.1579],null,null,null]},"back":{"at":[15,9.3,27],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-6,-0.4,4],"cams":[{"at":[-6,-0.4,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"The full description. Words only.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, tall ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, armored boots. Both hands grip the thick handle of a huge studded iron war club resting on her right shoulder. One big bushy fox tail curls out behind and touches the robe. Plate edges and tail tip are frozen into thick jagged ice. Four fingers and a thumb on each hand. Thick solid parts, crisp folds. Heroic scale: oversized head and hands, exaggerated features, simple thick shapes, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"H","rank":7},{"id":"fox-knight-r2b-nomask-m1","name":"No mask wording 1","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[-4,-5.3,57],"cams":[{"at":[-4,-5.3,57],"az":0,"el":0,"width":18},{"at":[-4,-5.3,57],"az":-65,"el":5,"width":18}],"on":[[0.4323,0.22,0.1447],[0.3648,0.2143,0.1447],[0.3765,0.207,0.1447],null,null,[0.6352,0.209,0.1447],[0.6235,0.2162,0.1447],[0.5395,0.2208,0.1447]]},"hands":{"at":[-18.5,-5.4,51],"cams":[{"at":[-18.5,-5.4,51],"az":0,"el":5,"width":17},{"at":[-18.5,-5.4,51],"az":180,"el":15,"width":17}],"on":[[0.187,0.2988,0.1053],[0.1902,0.2813,0.1053],null,null,[0.813,0.2818,0.1053],[0.8098,0.2993,0.1053],[0.6252,0.3115,0.1053],[0.3672,0.3113,0.1053]]},"other":{"at":[-14.5,-4.3,52.5],"cams":[{"at":[-14.5,-4.3,52.5],"az":0,"el":5,"width":17},{"at":[-14.5,-4.3,52.5],"az":-30,"el":50,"width":17}],"on":[[0.2547,0.2778,0.1053],[0.2512,0.264,0.1053],null,null,[0.7453,0.2634,0.1053],[0.7488,0.2773,0.1053],[0.6066,0.2872,0.1053],[0.4019,0.2875,0.1053]]},"hair":{"at":[9.5,1.2,30],"cams":[{"at":[9.5,1.2,30],"az":180,"el":5,"width":34}],"on":[[0.6607,0.5665,0.1579],[0.6041,0.5739,0.1579],null,null,[0.3393,0.5646,0.1579],[0.3959,0.5572,0.1579],null,null]},"back":{"at":[16,11.7,24],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-7,-8.9,4],"cams":[{"at":[-7,-8.9,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"The full brief without asking for a solid mask. Words only.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a fox mask with tall ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, armored boots. Both hands grip the thick handle of a huge studded iron war club resting on her right shoulder. One big bushy fox tail curls out behind and touches the robe. Plate edges and tail tip are frozen into thick jagged ice. Four fingers and a thumb on each hand. Thick solid parts, crisp folds. Heroic scale: oversized head and hands, exaggerated features, simple thick shapes, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"I","rank":8},{"id":"fox-knight-r2b-nomask-m2","name":"No mask wording 2","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[-3,-6.8,57.5],"cams":[{"at":[-3,-6.8,57.5],"az":0,"el":0,"width":18},{"at":[-3,-6.8,57.5],"az":-65,"el":5,"width":18}],"on":[[0.4492,0.2152,0.1447],[0.3588,0.2098,0.1447],[0.3511,0.2016,0.1447],null,null,[0.6412,0.2004,0.1447],[0.6489,0.2085,0.1447],[0.5694,0.2146,0.1447]]},"hands":{"at":[-17,-8.5,51],"cams":[{"at":[-17,-8.5,51],"az":0,"el":5,"width":17},{"at":[-17,-8.5,51],"az":180,"el":15,"width":17}],"on":[[0.2124,0.3023,0.1053],[0.171,0.285,0.1053],[0.3224,0.2708,0.1053],null,[0.7876,0.2782,0.1053],[0.829,0.2955,0.1053],[0.6776,0.3098,0.1053],[0.4222,0.3126,0.1053]]},"other":{"at":[-12,-7.1,53],"cams":[{"at":[-12,-7.1,53],"az":0,"el":5,"width":17},{"at":[-12,-7.1,53],"az":-30,"el":50,"width":17}],"on":[[0.297,0.2745,0.1053],[0.2476,0.2617,0.1053],null,null,[0.703,0.2536,0.1053],[0.7524,0.2664,0.1053],[0.6539,0.2778,0.1053],[0.4653,0.2812,0.1053]]},"hair":{"at":[11.5,5.7,31],"cams":[{"at":[11.5,5.7,31],"az":180,"el":5,"width":34}],"on":[null,[0.6818,0.5588,0.1579],null,[0.4067,0.5648,0.1579],[0.3055,0.5567,0.1579],[0.3182,0.5461,0.1579],null,null]},"back":{"at":[17,10.4,21],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-6,-8.0,4],"cams":[{"at":[-6,-8.0,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"The full brief without asking for a solid mask. Words only.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a fox mask with tall ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, armored boots. Both hands grip the thick handle of a huge studded iron war club resting on her right shoulder. One big bushy fox tail curls out behind and touches the robe. Plate edges and tail tip are frozen into thick jagged ice. Four fingers and a thumb on each hand. Thick solid parts, crisp folds. Heroic scale: oversized head and hands, exaggerated features, simple thick shapes, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"G","rank":6},{"id":"fox-knight-r2b-noscale-m1","name":"No scale wording 1","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[1.5,-10.7,59.5],"cams":[{"at":[1.5,-10.7,59.5],"az":0,"el":0,"width":18},{"at":[1.5,-10.7,59.5],"az":-65,"el":5,"width":18}],"on":[[0.5254,0.1934,0.1447],[0.366,0.1904,0.1447],[0.2852,0.1806,0.1447],null,null,[0.634,0.1673,0.1447],[0.7148,0.1771,0.1447],[0.6699,0.1879,0.1447]]},"hands":{"at":[-11,-13.0,53.5],"cams":[{"at":[-11,-13.0,53.5],"az":0,"el":5,"width":17},{"at":[-11,-13.0,53.5],"az":180,"el":15,"width":17}],"on":[[0.3139,0.2747,0.1053],[0.189,0.2607,0.1053],[0.2462,0.2449,0.1053],null,[0.6861,0.2403,0.1053],[0.811,0.2543,0.1053],[0.7538,0.2701,0.1053],[0.5478,0.2786,0.1053]]},"other":{"at":[-7,-12.2,54],"cams":[{"at":[-7,-12.2,54],"az":0,"el":5,"width":17},{"at":[-7,-12.2,54],"az":-30,"el":50,"width":17}],"on":[[0.3816,0.2672,0.1053],[0.2464,0.2568,0.1053],[0.2598,0.2429,0.1053],null,[0.6184,0.2347,0.1053],[0.7536,0.2451,0.1053],[0.7402,0.259,0.1053],[0.5861,0.2681,0.1053]]},"hair":{"at":[15,1.0,33],"cams":[{"at":[15,1.0,33],"az":180,"el":5,"width":34}],"on":[[0.7538,0.5274,0.1579],[0.6675,0.5392,0.1579],[0.4831,0.5434,0.1579],[0.3086,0.5376,0.1579],[0.2462,0.5251,0.1579],[0.3325,0.5132,0.1579],null,null]},"back":{"at":[-20,15.6,23],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[0,-13.8,4],"cams":[{"at":[0,-13.8,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"The full brief without asking for a big head and hands, or for thick, simple shapes. Words only.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, tall ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, armored boots. Both hands grip the thick handle of a huge studded iron war club resting on her right shoulder. One big bushy fox tail curls out behind and touches the robe. Plate edges and tail tip are frozen into thick jagged ice. Four fingers and a thumb on each hand. Crisp folds.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"C","rank":2},{"id":"fox-knight-r2b-noscale-m2","name":"No scale wording 2","short":"","source":"Meshy 7.5","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[-5,-6.9,59],"cams":[{"at":[-5,-6.9,59],"az":0,"el":0,"width":18},{"at":[-5,-6.9,59],"az":-65,"el":5,"width":18}],"on":[[0.4154,0.1956,0.1447],[0.3337,0.1886,0.1447],[0.3494,0.1797,0.1447],null,null,[0.6663,0.1822,0.1447],[0.6506,0.1911,0.1447],[0.5467,0.1967,0.1447]]},"hands":{"at":[-18.5,-6.3,51.8],"cams":[{"at":[-18.5,-6.3,51.8],"az":0,"el":5,"width":17},{"at":[-18.5,-6.3,51.8],"az":180,"el":15,"width":17}],"on":[[0.187,0.2893,0.1053],[0.1794,0.2715,0.1053],null,null,[0.813,0.2703,0.1053],[0.8206,0.2881,0.1053],[0.6404,0.301,0.1053],[0.378,0.3015,0.1053]]},"other":{"at":[-14.5,-5.6,54],"cams":[{"at":[-14.5,-5.6,54],"az":0,"el":5,"width":17},{"at":[-14.5,-5.6,54],"az":-30,"el":50,"width":17}],"on":[[0.2547,0.2597,0.1053],[0.2356,0.2454,0.1053],null,null,[0.7453,0.2422,0.1053],[0.7644,0.2565,0.1053],[0.6286,0.2676,0.1053],[0.4175,0.2689,0.1053]]},"hair":{"at":[11,-0.5,36],"cams":[{"at":[11,-0.5,36],"az":180,"el":5,"width":34}],"on":[[0.6861,0.4898,0.1579],[0.6017,0.4978,0.1579],[0.4577,0.4995,0.1579],[0.3385,0.4938,0.1579],[0.3139,0.484,0.1579],null,null,[0.6615,0.48,0.1579]]},"back":{"at":[18,11.9,27],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-7,-11.2,4],"cams":[{"at":[-7,-11.2,4],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"The full brief without asking for a big head and hands, or for thick, simple shapes. Words only.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, tall ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, armored boots. Both hands grip the thick handle of a huge studded iron war club resting on her right shoulder. One big bushy fox tail curls out behind and touches the robe. Plate edges and tail tip are frozen into thick jagged ice. Four fingers and a thumb on each hand. Crisp folds.","facts":[["Meshy version","7.5"],["Pictures used","None"]]},"letter":"D","rank":3},{"id":"fox-knight-r1-club-solid","name":"Blender knight","short":"","source":"Blender","simplified":true,"bytes":5000084,"spots":{"mask":{"at":[0.8,-5,54],"cams":[{"at":[0.8,-5,54],"az":0,"el":0,"width":18},{"at":[0.8,-5,54],"az":-65,"el":5,"width":18}],"on":[[0.5135,0.259,0.1447],[0.4258,0.2573,0.1447],[0.3816,0.2519,0.1447],null,null,null,[0.6184,0.25,0.1447],[0.5933,0.256,0.1447]]},"hands":{"at":[-1,-10.4,39.5],"cams":[{"at":[-1,-10.4,39.5],"az":0,"el":5,"width":17},{"at":[-1,-10.4,39.5],"az":-60,"el":20,"width":17}],"on":[[0.4831,0.4552,0.1053],[0.3397,0.4503,0.1053],[0.2902,0.4399,0.1053],null,null,null,[0.7098,0.4422,0.1053],[0.6364,0.4519,0.1053]]},"other":{"at":[2.9,-10.4,36],"cams":[{"at":[2.9,-10.4,36],"az":0,"el":5,"width":17},{"at":[2.9,-10.4,36],"az":-30,"el":50,"width":17}],"on":[[0.5491,0.5011,0.1053],[0.3864,0.4993,0.1053],null,null,null,null,null,[0.683,0.4946,0.1053]]},"hair":{"at":[-6,12.5,19],"cams":[{"at":[-6,12.5,19],"az":180,"el":5,"width":34}],"on":[null,null,null,[0.6974,0.7134,0.1579],[0.6015,0.7218,0.1579],[0.4462,0.7231,0.1579],[0.3224,0.7166,0.1579],[0.3026,0.7061,0.1579]]},"back":{"at":[0,8,20],"cams":[{"at":[0,2,35],"az":180,"el":5,"width":74}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[0,-2,6],"cams":[{"at":[0,-2,6],"az":0,"el":8,"width":44}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Written as code from a different description, then reworked over several rounds. She has no ice.","pictures":[],"text":"Built by an AI model writing Blender code. No pictures and no 3D generator were used.","facts":[["Pictures used","None"]]},"letter":"B","rank":1}]}</script>
+<script>'use strict';
+// The 3D view inside a review card: one clay-coloured STL, turned by touch or
+// mouse. Written directly on WebGL because that is all it does; the full-screen
+// viewer of the default layout keeps its bundled library (tools/vendor/).
+//
+// The camera is the picture renderer's: orthographic, millimetres, Z up, front
+// facing -Y, azimuth 0 = front and 90 = the model's left. So a 3D view lines up
+// with the picture taken from the same angle. A pose is {at, az, el, zoom}.
+window.StlStage = (() => {
+const RAD = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const minus = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+// Camera right, up and towards-camera; the same vectors as _axes in
+// tools/review_cards.py.
+function axes(az, el) {
+  const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
+  return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
+}
+// Where a point lands in a box showing `height` mm from top to bottom, 0..1.
+function project(point, pose, height, aspect) {
+  const { right, up } = axes(pose.az, pose.el);
+  const rel = minus(point, pose.at);
+  return {
+    x: 0.5 + (dot(rel, right) * pose.zoom) / (height * aspect),
+    y: 0.5 - (dot(rel, up) * pose.zoom) / height,
+  };
+}
+
+// A binary STL is loose triangles. Join corners that meet, so light rolls over
+// the surface instead of showing every facet.
+function readStl(buffer) {
+  const view = new DataView(buffer);
+  const count = buffer.byteLength >= 84 ? view.getUint32(80, true) : 0;
+  if (!count || buffer.byteLength < 84 + count * 50) throw new Error('not a binary STL');
+  const index = new Uint32Array(count * 3);
+  const points = new Float32Array(count * 9);
+  const seen = new Map();
+  const key = (v) => Math.round(v * 1000) + 65536; // microns, 17 bits an axis
+  for (let i = 0; i < count * 3; i += 1) {
+    const from = 84 + Math.floor(i / 3) * 50 + 12 + (i % 3) * 12;
+    const [x, y, z] = [view.getFloat32(from, true), view.getFloat32(from + 4, true), view.getFloat32(from + 8, true)];
+    const k = (key(x) * 131072 + key(y)) * 131072 + key(z);
+    let at = seen.get(k);
+    if (at === undefined) {
+      at = seen.size;
+      seen.set(k, at);
+      points.set([x, y, z], at * 3);
+    }
+    index[i] = at;
+  }
+  const normals = new Float32Array(seen.size * 3);
+  for (let i = 0; i < index.length; i += 3) {
+    const [a, b, c] = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3];
+    const [ux, uy, uz] = [points[b] - points[a], points[b + 1] - points[a + 1], points[b + 2] - points[a + 2]];
+    const [vx, vy, vz] = [points[c] - points[a], points[c + 1] - points[a + 1], points[c + 2] - points[a + 2]];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]; // longer for bigger faces
+    for (const p of [a, b, c]) for (let j = 0; j < 3; j += 1) normals[p + j] += n[j];
+  }
+  return { index, normals, points: points.slice(0, seen.size * 3) };
+}
+
+// Distance from origin along ray to the nearest triangle, or infinity.
+function firstHit({ index, points }, origin, ray) {
+  let best = Infinity;
+  for (let i = 0; i < index.length; i += 3) {
+    const [a, b, c] = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3];
+    const e1x = points[b] - points[a]; const e1y = points[b + 1] - points[a + 1]; const e1z = points[b + 2] - points[a + 2];
+    const e2x = points[c] - points[a]; const e2y = points[c + 1] - points[a + 1]; const e2z = points[c + 2] - points[a + 2];
+    const px = ray[1] * e2z - ray[2] * e2y; const py = ray[2] * e2x - ray[0] * e2z; const pz = ray[0] * e2y - ray[1] * e2x;
+    const det = e1x * px + e1y * py + e1z * pz;
+    if (Math.abs(det) < 1e-12) continue;
+    const tx = origin[0] - points[a]; const ty = origin[1] - points[a + 1]; const tz = origin[2] - points[a + 2];
+    const u = (tx * px + ty * py + tz * pz) / det;
+    if (u < 0 || u > 1) continue;
+    const qx = ty * e1z - tz * e1y; const qy = tz * e1x - tx * e1z; const qz = tx * e1y - ty * e1x;
+    const v = (ray[0] * qx + ray[1] * qy + ray[2] * qz) / det;
+    if (v < 0 || u + v > 1) continue;
+    const d = (e2x * qx + e2y * qy + e2z * qz) / det;
+    if (d > 0 && d < best) best = d;
+  }
+  return best;
+}
+
+const VERTEX = `
+attribute vec3 point, normal;
+uniform vec3 at, right, up, towards; uniform vec2 scale;
+varying vec3 facing;
+void main() {
+  vec3 p = point - at;
+  gl_Position = vec4(dot(p, right) * scale.x, dot(p, up) * scale.y, -dot(p, towards) / 400.0, 1.0);
+  facing = vec3(dot(normal, right), dot(normal, up), dot(normal, towards));
+}`;
+// The lamps ride with the camera, like the studio light in the pictures.
+const FRAGMENT = `
+precision mediump float;
+varying vec3 facing;
+void main() {
+  vec3 n = normalize(facing);
+  if (n.z < 0.0) n = -n;
+  float key = max(dot(n, normalize(vec3(-3.0, 5.0, 5.0))), 0.0);
+  float fill = max(dot(n, normalize(vec3(5.0, -1.0, 3.0))), 0.0);
+  float light = 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
+  gl_FragColor = vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
+}`;
+
+function create(box, { centre, height, onView }) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
+  if (!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('no WebGL');
+  const program = gl.createProgram();
+  for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'shader failed');
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  canvas.style.touchAction = 'none';
+  box.append(canvas);
+
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const download = new AbortController();
+  let pose = { at: centre, az: 0, el: 5, zoom: 1 };
+  let model = null;
+  let flight = null;
+  let spin = [0, 0]; // degrees a frame, dying away after a flick
+  let frame = 0;
+  let disposed = false;
+
+  function draw() {
+    const { right, up, towards } = axes(pose.az, pose.el);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!model) return;
+    for (const [name, value] of Object.entries({ at: pose.at, right, up, towards })) {
+      gl.uniform3fv(gl.getUniformLocation(program, name), value);
+    }
+    const tall = (2 * pose.zoom) / height;
+    gl.uniform2f(gl.getUniformLocation(program, 'scale'), (tall * canvas.height) / canvas.width, tall);
+    gl.drawElements(gl.TRIANGLES, model.index.length, gl.UNSIGNED_INT, 0);
+  }
+  // Frames are drawn only while something moves, so an idle card costs nothing.
+  function tick(now) {
+    frame = 0;
+    if (disposed) return;
+    if (flight) {
+      const t = clamp((now - flight.start) / 650, 0, 1);
+      const k = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      const mix = (a, b) => a + (b - a) * k;
+      const { from, to } = flight;
+      pose = {
+        at: from.at.map((v, i) => mix(v, to.at[i])),
+        az: mix(from.az, to.az),
+        el: mix(from.el, to.el),
+        zoom: from.zoom * (to.zoom / from.zoom) ** k,
+      };
+      if (t === 1) flight = null;
+    } else if (!fingers.size && (spin[0] || spin[1])) {
+      rotate(...spin);
+      spin = spin.map((v) => (Math.abs(v) < 0.05 ? 0 : v * 0.9));
+    }
+    const moving = !!flight || fingers.size > 0 || spin.some(Boolean);
+    draw();
+    onView(moving);
+    if (flight || (!fingers.size && spin.some(Boolean))) wake();
+  }
+  function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+  function rotate(az, el) { pose = { ...pose, az: pose.az + az, el: clamp(pose.el + el, -89, 89) }; }
+  function zoom(by) { pose = { ...pose, zoom: clamp(pose.zoom * by, 0.6, 12) }; }
+  function pan(dx, dy) { // pixels
+    const { right, up } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / box.clientHeight;
+    pose = { ...pose, at: pose.at.map((v, i) => v - right[i] * dx * mm + up[i] * dy * mm) };
+  }
+
+  // One finger or the mouse turns it; two fingers zoom and move it; the wheel
+  // zooms; the right button, or Shift, moves it.
+  const fingers = new Map();
+  const spread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
+  const middle = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    flight = null; spin = [0, 0];
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was || fingers.size > 2) return;
+    const before = [...fingers.values()];
+    const now = { x: e.clientX, y: e.clientY };
+    fingers.set(e.pointerId, now);
+    const after = [...fingers.values()];
+    if (after.length === 2) {
+      if (spread(before) > 0) zoom(spread(after) / spread(before));
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
+      spin = [0, 0];
+    } else if (e.shiftKey || e.buttons === 2) {
+      pan(now.x - was.x, now.y - was.y);
+    } else {
+      const turn = 360 / box.clientHeight;
+      spin = [-(now.x - was.x) * turn, (now.y - was.y) * turn];
+      rotate(...spin);
+    }
+    wake();
+  });
+  const lift = (e) => {
+    fingers.delete(e.pointerId);
+    if (fingers.size || still() || e.type === 'pointercancel') spin = [0, 0];
+    wake();
+  };
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault(); flight = null;
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); wake();
+  }, { passive: false });
+
+  function resize() {
+    const dense = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(box.clientWidth * dense));
+    canvas.height = Math.max(1, Math.round(box.clientHeight * dense));
+    wake();
+  }
+  const watcher = new ResizeObserver(resize);
+  watcher.observe(box);
+  resize();
+
+  return {
+    // expected: the file's size, because a compressed reply does not state it.
+    async load(url, onProgress, expected = 0) {
+      const reply = await fetch(url, { signal: download.signal });
+      if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+      const parts = []; let got = 0;
+      for (const reader = reply.body.getReader(); ;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        if (expected) onProgress(Math.min(got / expected, 1));
+      }
+      const read = readStl(await new Blob(parts).arrayBuffer());
+      if (disposed) return;
+      model = read;
+      for (const [name, data] of [['point', model.points], ['normal', model.normals]]) {
+        const slot = gl.getAttribLocation(program, name);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(slot);
+        gl.vertexAttribPointer(slot, 3, gl.FLOAT, false, 0, 0);
+      }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, model.index, gl.STATIC_DRAW);
+      wake();
+    },
+    pose: () => pose,
+    // width: millimetres across the shorter side of the box. jump goes straight
+    // there, for the first view of a new model.
+    fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
+      const shown = height * Math.min(1, box.clientWidth / box.clientHeight);
+      const turn = ((((az - pose.az) % 360) + 540) % 360) - 180;
+      const to = { at, az: pose.az + turn, el, zoom: width ? shown / width : 1 };
+      spin = [0, 0];
+      flight = jump || still() ? null : { from: pose, to, start: performance.now() };
+      if (!flight) pose = to;
+      wake();
+    },
+    // Where a point lands in the box, and whether the model hides it.
+    locate(at, reach) {
+      const { towards } = axes(pose.az, pose.el);
+      const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
+      return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
+    },
+    dispose() {
+      disposed = true;
+      download.abort();
+      cancelAnimationFrame(frame);
+      watcher.disconnect();
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      canvas.remove();
+    },
+  };
+}
+return { create, project, readStl, firstHit };
+})();
+</script><script>'use strict';
+(() => {
+const $ = (id) => document.getElementById(id);
+const M = JSON.parse($('model').textContent);
+const outs = M.outputs;
+// "Hide names" shuffles the outputs and shows letters instead of anything that
+// says how one was made. Each output's letter is fixed when the page is built,
+// so a letter someone quotes can be looked up. A page opens as its panel file
+// says (M.blind); the address records the other choice, so a link keeps it.
+let blind = false;
+const lettered = [...outs].sort((a, b) => a.rank - b.rank);
+const ordered = () => (blind ? lettered : outs);
+// The letter also stands before the name, so people can answer with letters either way.
+const lettering = (o) => (outs.length > 1 && !blind ? `${o.letter} \u00b7 ` : '');
+const title = (o) => (blind ? `Model ${o.letter}` : lettering(o) + o.name);
+const tag = (o) => (blind ? o.letter : o.id); // what the page address calls it
+const spots = M.spots;
+const pool = {};
+document.querySelectorAll('template').forEach((t) => t.content.querySelectorAll('[data-key]')
+  .forEach((n) => { pool[n.dataset.key] = n.dataset.full || n.dataset.src; }));
+const turnKey = (o, a) => `${o.id}/turn/${a}`;
+const shotKey = (o, s, i) => `${o.id}/${s.key}/${i}`;
+const node = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+const press = (list, on) => list.forEach((b, i) => b.setAttribute('aria-pressed', String(i === on)));
+const wrap = (i, n) => ((i % n) + n) % n;
+const MARK = { good: '✓ ', bad: '✕ ', warn: '! ' };
+function noteOf(o, s) {
+  const found = s && o.spots[s.key].note;
+  if (!found || blind) return null;
+  const n = node('span', `note ${found.c}`);
+  n.append(node('b', '', MARK[found.c]), node('span', '', found.t));
+  return n;
+}
+// "Text → Meshy 7.5 #1": the shared middle part is dropped where cells are tiny.
+function nameOf(o) {
+  const n = node('strong');
+  n.append(lettering(o));
+  if (!blind && o.short) { n.append(node('span', 'full', o.name), node('span', 'short', o.short)); return n; }
+  const cut = M.via && !blind ? o.name.indexOf(M.via) : -1;
+  if (cut < 0) n.append(blind ? title(o) : o.name);
+  else n.append(o.name.slice(0, cut), node('span', 'via', M.via), o.name.slice(cut + M.via.length));
+  return n;
+}
+// A chip row is rebuilt only when its labels change, so focus is not lost.
+function chips(box, labels, on, pick) {
+  const same = box.children.length === labels.length
+    && labels.every((t, i) => box.children[i].textContent === t);
+  if (!same) box.replaceChildren(...labels.map((t) => node('button', '', t)));
+  [...box.children].forEach((b, i) => { b.type = 'button'; b.onclick = () => pick(i); });
+  press([...box.children], on);
+  const b = box.children[on];
+  const lane = box.closest('.lane');
+  if (b && lane && lane.scrollWidth > lane.clientWidth) {
+    lane.scrollLeft += b.getBoundingClientRect().left - lane.getBoundingClientRect().left
+      - (lane.clientWidth - b.offsetWidth) / 2;
+  }
+}
+// Key views stay in sight; the rest wait behind "More views", which opens by
+// itself when one of them is the view on screen.
+function picker(box, labels, on, pick) {
+  if (!box.firstChild) {
+    const more = node('button', 'more', 'More views'); more.type = 'button';
+    box.append(node('div', 'chips'), more, node('div', 'chips'));
+    more.onclick = () => { expand(box, box.lastChild.hidden); fit(); };
+    expand(box, false);
+    more.hidden = !spots.some((s) => s.more);
+  }
+  const cut = 1 + spots.filter((s) => !s.more).length;
+  chips(box.firstChild, labels.slice(0, cut), on < cut ? on : -1, pick);
+  chips(box.lastChild, labels.slice(cut), on - cut, (i) => pick(i + cut));
+  if (on >= cut) expand(box, true);
+}
+function expand(box, yes) {
+  box.lastChild.hidden = !yes;
+  box.children[1].setAttribute('aria-expanded', String(yes));
+}
+// The whole figure is turned, by dragging or with two buttons; dragging right
+// brings his left side round, as it does in 3D.
+function turner(box, step) {
+  const [back, on] = box.querySelectorAll('button');
+  back.onclick = () => step(-1); on.onclick = () => step(1);
+}
+const turned = (from, dx) => wrap(from - Math.round(dx / 42), M.angles.length);
+const fetched = new Set();
+function fetchTurns(list) {
+  list.forEach((o) => {
+    if (fetched.has(o)) return;
+    fetched.add(o);
+    M.angles.forEach((_, a) => { new Image().src = pool[turnKey(o, a)]; });
+  });
+}
+function swipe(el, { start, move, end }) {
+  el.addEventListener('dragstart', (e) => e.preventDefault()); // a mouse would drag the picture file
+  let from = null;
+  let dragged = false;
+  el.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) { from = null; dragged = false; return; } // a second finger: a pinch, not a swipe
+    if (e.button || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    if (start() === false) return;
+    from = e.clientX; dragged = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (from === null || !e.isPrimary) return;
+    const dx = e.clientX - from;
+    if (!dragged && Math.abs(dx) > 8) { dragged = true; el.setPointerCapture(e.pointerId); }
+    if (dragged) move(dx);
+  });
+  const stop = (e) => {
+    if (from === null || !e.isPrimary) return;
+    const dx = e.clientX - from; from = null;
+    if (dragged && e.type === 'pointerup') end(dx);
+    setTimeout(() => { if (from === null) dragged = false; }, 60);
+  };
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointercancel', stop);
+  // A drag that happens to end on a button must not also press it.
+  el.addEventListener('click', (e) => {
+    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+  }, true);
+}
+
+/* ---- zooming a picture ---- */
+// Pinch, or double-tap, enlarges only the picture; one finger then moves it.
+// `on` says whether a picture is what is showing (3D has its own controls).
+function zoomable(el, picture, on) {
+  const fingers = new Map();
+  let k = 1; let x = 0; let y = 0; let from = null;
+  const local = (p) => {
+    const box = el.getBoundingClientRect();
+    return { x: p.x - box.left - picture.offsetLeft, y: p.y - box.top - picture.offsetTop };
+  };
+  const within = (v, room, start, size) => {
+    const lo = room - start - size * k; const hi = -start;
+    return lo > hi ? (lo + hi) / 2 : Math.min(Math.max(v, lo), hi);
+  };
+  function apply() {
+    if (k < 1.03) { k = 1; x = 0; y = 0; } else {
+      x = within(x, el.clientWidth, picture.offsetLeft, picture.offsetWidth);
+      y = within(y, el.clientHeight, picture.offsetTop, picture.offsetHeight);
+    }
+    picture.style.transformOrigin = '0 0';
+    picture.style.transform = k === 1 ? '' : `translate(${x}px, ${y}px) scale(${k})`;
+    el.style.touchAction = k === 1 ? '' : 'none';
+    picture.classList.toggle('zoomed', k > 1);
+  }
+  // Scale to `next` keeping the picture's point under `was` below `now`.
+  function scale(next, was, now) {
+    const at = { x: (was.x - x) / k, y: (was.y - y) / k };
+    k = Math.min(Math.max(next, 1), 6);
+    x = now.x - at.x * k; y = now.y - at.y * k;
+    apply();
+  }
+  const pair = () => {
+    const [a, b] = [...fingers.values()].map(local);
+    return { gap: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+  };
+  el.addEventListener('pointerdown', (e) => {
+    if (!on() || e.pointerType === 'mouse') return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    from = fingers.size === 2 ? pair() : null;
+  });
+  el.addEventListener('pointermove', (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (from) {
+      const now = pair();
+      scale((k * now.gap) / from.gap, from.mid, now.mid);
+      from = now;
+    } else if (k > 1) { x += e.clientX - was.x; y += e.clientY - was.y; apply(); }
+  });
+  const lift = (e) => { fingers.delete(e.pointerId); from = null; };
+  el.addEventListener('pointerup', lift);
+  el.addEventListener('pointercancel', lift);
+  el.addEventListener('dblclick', (e) => {
+    if (!on() || e.target.closest('button')) return;
+    const p = local({ x: e.clientX, y: e.clientY });
+    scale(k > 1 ? 1 : 2.5, p, p);
+  });
+  return { reset() { k = 1; apply(); }, active: () => k > 1 || fingers.size > 1 };
+}
+
+/* ---- layers ---- */
+// Each open layer owns one history entry, so the phone's Back closes the top
+// one. A browser may also close a layer by itself (Esc twice in a row); the
+// close event then drops that layer's entry, and either way runs its clean-up.
+const layers = [];
+let dropped = false; // a layer has closed since the page address was last written
+function openLayer(d) {
+  layers.push(d);
+  history.pushState({ depth: layers.length }, '');
+  d.showModal();
+}
+function layer(d, closed = () => {}) {
+  d.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  d.addEventListener('click', (e) => { if (e.target === d) history.back(); });
+  d.addEventListener('close', () => {
+    closed();
+    const k = layers.indexOf(d);
+    if (k >= 0) { layers.splice(k, 1); dropped = true; history.back(); }
+  });
+}
+
+/* ---- how one output was made ---- */
+const how = $('how');
+function explain(o) {
+  const h = o.how;
+  $('how-name').textContent = o.name;
+  $('how-source').textContent = `How it was made: ${o.source}`;
+  const pics = h.pictures.map(([label, key]) => {
+    const f = node('figure'); const i = node('img'); i.src = pool[key]; i.alt = `Picture given: ${label}`;
+    f.append(i, node('figcaption', '', label)); return f;
+  });
+  const strip = node('div', 'given'); strip.append(...pics);
+  const facts = node('dl');
+  h.facts.forEach(([k, v]) => { const d = node('div'); d.append(node('dt', '', k), node('dd', '', v)); facts.append(d); });
+  $('how-body').replaceChildren(node('p', '', h.summary), node('h3', '', 'What it was given'),
+    ...(pics.length ? [strip] : []), ...(h.text ? [node('blockquote', '', h.text)] : []),
+    node('h3', '', 'Method'), facts);
+  $('how-body').scrollTop = 0;
+  openLayer(how);
+}
+layer(how);
+$('how-close').onclick = () => history.back();
+
+/* ---- picks ---- */
+// Kept on this device only. The message uses the names this page opens with, so
+// it means the same to everyone who gets the link.
+const store = `picks:${location.pathname}`;
+let picks = [];
+try {
+  picks = JSON.parse(localStorage.getItem(store) || '[]').map((id) => outs.find((o) => o.id === id)).filter(Boolean);
+} catch { /* storage may be blocked; picks then last until the page closes */ }
+const sheet = $('picks');
+function drawPicks() {
+  document.querySelectorAll('.pick').forEach((b) => {
+    const o = outs.find((x) => x.id === b.dataset.pick);
+    if (!o) return;
+    const on = picks.includes(o);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', `Pick ${title(o)}`);
+    b.replaceChildren(node('span', '', `${on ? '\u2665' : '\u2661'}\uFE0E`), ...(b.closest('.tile') ? [] : [on ? ' Picked' : ' Pick']));
+  });
+  $('picks-open').textContent = `My picks (${picks.length})`;
+  const letters = M.blind || blind;
+  const name = (o) => (!letters ? o.name : `Model ${o.letter}${blind ? '' : ` (${o.name})`}`);
+  const link = `${location.href.split('#')[0]}#${blind && !M.blind ? 'blind/' : ''}compare/all/0/${picks.map((o) => (letters ? o.letter : o.id)).join('+')}`;
+  $('picks-text').value = [`My picks for ${M.title}:`, ...picks.map((o, i) => `${i + 1}. ${name(o)}`), link].join('\n');
+  const any = picks.length > 0;
+  $('picks-text').hidden = !any; $('picks-copy').hidden = !any; $('picks-clear').hidden = !any;
+  $('picks-copy').textContent = 'Copy';
+  $('picks-hint').textContent = any ? 'Copy this, add why, and send it to whoever asked. They are listed in the order you picked them.' : 'Tap the heart on the ones you like. They collect here, ready to copy.';
+}
+function setPicks(list) {
+  picks = list;
+  try { localStorage.setItem(store, JSON.stringify(picks.map((o) => o.id))); } catch { /* as above */ }
+  drawPicks();
+}
+// One listener serves every heart, wherever it is.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pick');
+  const o = b && outs.find((x) => x.id === b.dataset.pick);
+  if (o) setPicks(picks.includes(o) ? picks.filter((x) => x !== o) : [...picks, o]);
+});
+layer(sheet);
+$('picks-open').onclick = () => { drawPicks(); openLayer(sheet); };
+$('picks-close').onclick = () => history.back();
+$('picks-clear').onclick = () => setPicks([]);
+$('picks-copy').onclick = async () => {
+  const text = $('picks-text');
+  try { await navigator.clipboard.writeText(text.value); $('picks-copy').textContent = 'Copied'; } catch { text.focus(); text.select(); $('picks-copy').textContent = 'Now copy the selected text'; }
+};
+
+/* ---- one card per output ---- */
+let live = null; // only one 3D model is held in memory at a time
+function setUpCard(el) {
+  const o = outs.find((x) => x.id === el.dataset.output);
+  const stageBox = el.querySelector('.stage');
+  const frame = el.querySelector('.frame');
+  const solid = el.querySelector('.solid');
+  const load = el.querySelector('.load');
+  const label = el.querySelector('.turn span');
+  const kinds = [...el.querySelectorAll('.kind button')];
+  const row = [...el.querySelectorAll('.spotrow button')];
+  const fly = el.querySelector('.fly');
+  row.slice(0, spots.filter((s) => !s.more).length).forEach((b, i) => {
+    const pic = node('span', 'pic'); const img = node('img');
+    Object.assign(img, { alt: '', loading: 'lazy', width: 840, height: 840, src: pool[shotKey(o, spots[i], 0)] });
+    pic.append(img, b.firstChild);
+    const words = node('span', 'words'); words.append(node('strong', '', spots[i].name), ...[noteOf(o, spots[i])].filter(Boolean));
+    b.replaceChildren(pic, words);
+  });
+  const count = M.angles.length;
+  let angle = 0;
+  let stage = null; // the 3D view, once its model is on screen
+  let pending = null; // the same, while the model is still loading
+  let wanted = 0; // rises on every switch, so a late load can tell it is stale
+  let spotOn = -1;
+
+  const imgs = M.angles.map((name, a) => {
+    const i = node('img'); i.alt = ''; frame.append(i); return i;
+  });
+  const fetchPic = (a) => { if (!imgs[a].src) imgs[a].src = pool[turnKey(o, a)]; };
+  const fetchAll = () => imgs.forEach((_, a) => fetchPic(a));
+
+  const marks = spots.map((s, i) => {
+    const b = node('button', 'spot');
+    b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
+    b.append(node('span', 'num', String(i + 1)));
+    b.onclick = () => choose(i);
+    if (s.more) b.hidden = true; else frame.append(b);
+    return b;
+  });
+  function mark(b, x, y, d, show) {
+    b.hidden = !show;
+    if (show) Object.assign(b.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${d}px`, height: `${d}px` });
+  }
+  function draw() {
+    label.textContent = M.angles[angle];
+    fetchPic(angle);
+    const shown = imgs[angle];
+    imgs.forEach((i) => { i.alt = ''; });
+    const show = () => {
+      if (imgs[angle] === shown) imgs.forEach((i) => i.classList.toggle('on', i === shown));
+    };
+    if (shown.complete && shown.naturalWidth) show(); else { shown.onload = show; shown.onerror = show; }
+    shown.alt = `${title(o)}, ${M.angles[angle].toLowerCase()}`;
+    if (stage) return;
+    spots.forEach((s, i) => {
+      if (s.more) return;
+      const at = o.spots[s.key].on[angle];
+      mark(marks[i], at && at[0], at && at[1], at && at[2] * frame.clientHeight, !!at);
+    });
+    spread();
+  }
+  function turn(step) {
+    if (stage) {
+      const near = Math.round(stage.pose().az / 45) + step;
+      spotOn = -1; showFly(); stage.fly({ az: near * 45 });
+    } else { angle = wrap(angle + step, count); draw(); }
+  }
+  // Numbers that would cover each other are moved apart, one below the other.
+  function spread() {
+    const shown = marks.filter((b) => !b.hidden && b.isConnected).map((b) => ({
+      num: b.firstChild, x: b.offsetLeft + b.offsetWidth * 0.46, y: b.offsetTop - b.offsetHeight * 0.46, push: 0,
+    })).sort((a, b) => a.y - b.y);
+    shown.forEach((low, i) => {
+      shown.slice(0, i).forEach((high) => {
+        const gap = low.y + low.push - high.y - high.push;
+        if (Math.abs(low.x - high.x) < 28 && Math.abs(gap) < 28) low.push += 28 - gap;
+      });
+      low.num.style.transform = low.push ? `translateY(${low.push}px)` : '';
+    });
+  }
+  let seen = 0;
+  function onView(moving) {
+    if (!stage) return;
+    const now = performance.now();
+    if (moving && now - seen < 120) return; // looking behind the model is slow
+    seen = now;
+    angle = wrap(Math.round(stage.pose().az / 45), count);
+    label.textContent = M.angles[angle];
+    const wide = solid.clientWidth; const fw = frame.clientWidth;
+    spots.forEach((s, i) => {
+      if (s.more) return;
+      const at = stage.locate(o.spots[s.key].at, s.depth || s.reach);
+      const x = (at.x * wide - (wide - fw) / 2) / fw;
+      const d = (2 * s.reach / M.height) * frame.clientHeight * stage.pose().zoom;
+      const inside = at.x > 0.02 && at.x < 0.98 && at.y > 0.02 && at.y < 0.98;
+      mark(marks[i], x, at.y, d, inside && !at.hidden && spotOn < 0);
+    });
+    spread();
+  }
+  function showFly() {
+    press(row, spotOn);
+    fly.hidden = spotOn < 0;
+    if (spotOn < 0) return;
+    const s = spots[spotOn];
+    fly.firstElementChild.textContent = `Look for: ${s.check}`;
+    chips(fly.querySelector('.chips'), [...(s.shots.length > 1 ? s.shots.map((x) => x.name) : []), 'Back to the whole figure'], s.shots.length > 1 ? fly.shot : -1, (i) => {
+      if (s.shots.length < 2 || i === s.shots.length) { spotOn = -1; showFly(); stage.fly({ az: angle * 45 }); } else flyTo(spotOn, i);
+    });
+  }
+  function flyTo(i, shot) {
+    spotOn = i; fly.shot = shot; showFly();
+    stage.fly(o.spots[spots[i].key].cams[shot]);
+  }
+  function choose(i) { if (stage) flyTo(i, 0); else look(o, i, 0, ordered()); }
+
+  function toPictures(message) {
+    wanted += 1;
+    if (stage || pending) (stage || pending).dispose();
+    stage = null; pending = null;
+    solid.classList.remove('ready');
+    if (live === toPictures) live = null;
+    solid.hidden = true; imgs.forEach((i) => { i.style.visibility = ''; });
+    load.hidden = !message; if (message) load.textContent = message;
+    spotOn = -1; showFly(); press(row, -1); press(kinds, 0); draw();
+  }
+  async function toSolid() {
+    if (stage || pending) return;
+    if (live) live();
+    wanted += 1;
+    const mine = wanted;
+    zoom.reset();
+    press(kinds, 1); load.hidden = false; load.textContent = 'Loading 3D…';
+    solid.hidden = false; live = toPictures;
+    try {
+      pending = StlStage.create(solid, { centre: M.centre, height: M.height, onView });
+      await pending.load(pool[`${o.id}/mesh`], (f) => {
+        if (mine === wanted) load.textContent = `Loading 3D… ${Math.round(f * 100)}%`;
+      }, o.bytes);
+      if (mine !== wanted) return;
+      // The picture stays up until now, so 3D opens from the same angle.
+      stage = pending; pending = null;
+      stage.fly({ az: angle * 45, jump: true });
+      solid.classList.add('ready'); load.hidden = true;
+      imgs.forEach((i) => { i.style.visibility = 'hidden'; });
+    } catch (error) {
+      if (mine === wanted) toPictures('3D could not open here. The pictures still work.');
+    }
+  }
+  kinds[0].onclick = () => toPictures();
+  kinds[1].onclick = toSolid;
+  el.querySelector('.how').onclick = () => explain(o);
+  row.forEach((b, i) => { b.onclick = () => choose(i); });
+  const [back, on] = el.querySelectorAll('.turn button');
+  back.onclick = () => turn(-1); on.onclick = () => turn(1);
+  let base = 0;
+  const zoom = zoomable(stageBox, frame, () => !stage);
+  el.unzoom = zoom.reset;
+  swipe(frame.parentElement, {
+    start() { if (stage || zoom.active()) return false; base = angle; fetchAll(); return true; },
+    move(dx) {
+      const next = turned(base, dx);
+      if (next !== angle) { angle = next; draw(); }
+    },
+    end() {},
+  });
+  stageBox.addEventListener('keydown', (e) => {
+    if (e.target !== stageBox) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); turn(step); }
+  });
+  el.relabel = () => {
+    el.querySelector('h2').textContent = title(o);
+    stageBox.setAttribute('aria-label', `${title(o)}. Left and right arrow keys turn it.`);
+    if (frame.clientWidth) draw();
+  };
+  // A card is laid out, and its other angles fetched, once it is on screen.
+  new ResizeObserver(() => {
+    if (!frame.clientWidth) return;
+    if (stage) onView(false); else { draw(); fetchAll(); }
+  }).observe(frame);
+  el.querySelectorAll('[data-copy]').forEach((b) => {
+    b.onclick = async () => {
+      const text = b.dataset.copy === 'link' ? `${location.href.split('#')[0]}#${o.id}` : o.id;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = text; }
+    };
+  });
+  const get = el.querySelector('[data-download]');
+  if (get) get.href = pool[`${o.id}/mesh`];
+}
+
+/* ---- compare: one spot, every output ---- */
+const cmp = { spot: -1, shot: 0, on: new Set(outs) }; // spot -1 is the whole figure
+const chosen = () => ordered().filter((o) => cmp.on.has(o));
+const tiles = outs.map((o, k) => {
+  const tile = node('div', 'tile');
+  const b = node('button', 'open'); b.type = 'button';
+  const pic = node('span', 'pic'); const img = node('img'); img.loading = 'lazy'; img.decoding = 'async';
+  pic.append(img, node('span', 'num')); b.append(pic, node('span', 'cap'));
+  b.onclick = () => look(o, cmp.spot, cmp.shot, chosen());
+  let base = 0;
+  swipe(b, {
+    start() { base = cmp.shot; return cmp.spot < 0; },
+    move(dx) { const next = turned(base, dx); if (next !== cmp.shot) { cmp.shot = next; drawCompare(); } },
+    end() { remember(); },
+  });
+  const made = node('button', 'info', 'i'); made.type = 'button';
+  made.onclick = () => explain(o);
+  const deep = node('button', 'deep'); deep.type = 'button'; deep.append(node('span', '', '3D'));
+  deep.onclick = () => look(o, cmp.spot, cmp.shot, chosen(), true);
+  const foot = node('div', 'foot'); foot.append(b.lastChild, made);
+  const pick = node('button', 'pick'); pick.type = 'button'; pick.dataset.pick = o.id;
+  tile.append(b, foot, deep, pick); $('tiles').append(tile);
+  return b;
+});
+const shotNames = (s) => (s < 0 ? M.angles : spots[s].shots.map((x) => x.name));
+const picture = (o, s, i) => pool[s < 0 ? turnKey(o, i) : shotKey(o, spots[s], i)];
+const spotNames = ['Whole figure', ...spots.map((s, i) => (s.more ? s.name : `${i + 1}  ${s.name}`))];
+const toChip = (s) => s + 1;
+const toSpot = (c) => c - 1;
+const check = (s) => (s < 0 ? '' : `Look for: ${spots[s].check}`);
+function drawCompare() {
+  const whole = cmp.spot < 0;
+  $('cmp-shots').hidden = whole || shotNames(cmp.spot).length < 2;
+  $('cmp-turn').hidden = !whole;
+  $('cmp-turn').children[1].textContent = M.angles[whole ? cmp.shot : 0];
+  $('tiles').classList.toggle('areas', !whole);
+  if (whole) fetchTurns(chosen());
+  picker($('cmp-spots'), spotNames, toChip(cmp.spot), (c) => { cmp.spot = toSpot(c); cmp.shot = 0; drawCompare(); remember(); });
+  chips($('cmp-shots'), shotNames(cmp.spot), cmp.shot, (i) => { cmp.shot = i; drawCompare(); remember(); });
+  // This line is always there, so the grid below never shifts.
+  const marked = !blind && !whole && chosen().some((o) => o.spots[spots[cmp.spot].key].note);
+  $('cmp-check').textContent = `${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}`;
+  const all = cmp.on.size === outs.length;
+  $('choose-open').textContent = all ? `Showing all ${outs.length}` : `Showing ${cmp.on.size} of ${outs.length}`;
+  tiles.forEach((b, k) => {
+    const o = outs[k]; const img = b.querySelector('img');
+    b.parentNode.hidden = !cmp.on.has(o);
+    const key = whole || spots[cmp.spot].more ? '' : String(cmp.spot + 1);
+    b.querySelector('.num').hidden = !key; b.querySelector('.num').textContent = key;
+    if (!cmp.on.has(o)) return;
+    img.src = picture(o, cmp.spot, cmp.shot);
+    img.alt = `${title(o)}: ${cmp.spot < 0 ? 'Whole figure' : spots[cmp.spot].name}, ${shotNames(cmp.spot)[cmp.shot].toLowerCase()}`;
+    b.parentNode.querySelector('.cap').replaceChildren(nameOf(o), noteOf(o, spots[cmp.spot]) || (blind ? '' : node('span', 'source', o.source)));
+  });
+  fit();
+}
+
+// One grid serves every view, so an output keeps its place and size when the
+// view changes. Cells fill the screen; the column count is the one that draws
+// both square close-ups and tall whole figures largest. A screen too small to
+// hold them all scrolls instead, and so does a phone with more than two: two
+// columns of big pictures, with the spot picker pinned above them.
+const GAP = 8;
+const FOOT = 46; // caption and border
+const PHONE = 560; // matches the narrow rules in page.css
+function layout(count, width, height, aspect) {
+  if (width < PHONE && count > 2) {
+    const w = (width - GAP) / 2;
+    return { cols: 2, w, h: w * 1.22, scrolls: true, roomy: true };
+  }
+  let best = null;
+  for (let cols = 1; cols <= count; cols += 1) {
+    const rows = Math.ceil(count / cols);
+    const w = (width - GAP * (cols - 1)) / cols;
+    const h = (height - GAP * (rows - 1)) / rows - FOOT;
+    const square = Math.min(w, h);
+    // A cell much taller than it is wide is mostly empty backdrop.
+    const score = square * Math.min(w / aspect, h) * Math.min(1, (1.6 * w) / h);
+    if (square >= 70 && (!best || score > best.score)) best = { cols, w: Math.min(w, h * 1.6), h, score };
+  }
+  if (best) return best;
+  const cols = Math.max(2, Math.floor((width + GAP) / 190));
+  const w = (width - GAP * (cols - 1)) / cols;
+  return { cols, w, h: w, scrolls: true };
+}
+// A square close-up fills a nearly square box, so its cut edge never shows.
+const nearlySquare = (w, h) => w / h > 0.8 && w / h < 1.25;
+function fit() {
+  const grid = $('tiles');
+  if ($('compare').hidden) return;
+  const top = grid.getBoundingClientRect().top + scrollY;
+  const cell = layout(cmp.on.size, grid.clientWidth, innerHeight - top - 8, M.aspect);
+  grid.style.gridTemplateColumns = `repeat(${cell.cols}, ${Math.floor(cell.w)}px)`;
+  grid.style.setProperty('--pic', `${Math.floor(cell.h)}px`);
+  grid.classList.toggle('roomy', Boolean(cell.roomy)); // captions wrap and take the height they need
+  grid.classList.toggle('slim', cell.w < 170 && !cell.roomy);
+  grid.classList.toggle('brief', cell.w < 400); // no room for the shared part of the names
+  grid.classList.toggle('fill', nearlySquare(cell.w, cell.h));
+}
+addEventListener('resize', () => { fit(); if (dlg.open) fitLook(); });
+
+/* ---- which outputs to compare ---- */
+const choose = $('choose');
+const ticks = outs.map((o) => {
+  const row = node('label', 'tick'); const box = node('input'); box.type = 'checkbox';
+  box.onchange = () => { if (box.checked) cmp.on.add(o); else cmp.on.delete(o); tick(); };
+  row.append(box, node('span')); $('choose-list').append(row);
+  return box;
+});
+function tick() {
+  // The last one stays ticked, so Compare is never empty.
+  ticks.forEach((box, k) => {
+    box.checked = cmp.on.has(outs[k]);
+    box.disabled = box.checked && cmp.on.size === 1;
+  });
+  drawCompare();
+}
+$('choose-all').onclick = () => { cmp.on = new Set(outs); tick(); };
+$('choose-open').onclick = () => { tick(); openLayer(choose); };
+$('choose-close').onclick = () => history.back();
+layer(choose);
+
+/* ---- one close-up, full screen ---- */
+const at = { k: 0, spot: 0, shot: 0, list: outs, solid: false };
+// The enlarged view's own 3D model: which output it is, and whether it is ready.
+let model = null;
+const lookKinds = [...document.querySelectorAll('#look-kind button')];
+function camera(o) {
+  if (at.spot >= 0) return o.spots[spots[at.spot].key].cams[at.shot];
+  const box = $('look-solid');
+  const tall = box.clientWidth / box.clientHeight < M.aspect;
+  return { az: at.shot * 45, width: tall ? M.height * M.aspect : 0 };
+}
+function dropModel() {
+  if (model) model.stage.dispose();
+  model = null;
+  $('look-solid').classList.remove('ready'); $('look-img').hidden = false;
+}
+function settle(moving) {
+  if (moving || !model.ready || at.spot >= 0) return;
+  at.shot = wrap(Math.round(model.stage.pose().az / 45), M.angles.length);
+  $('look-turn').children[1].textContent = M.angles[at.shot];
+}
+async function showModel(o) {
+  if (model && model.o === o) { if (model.ready) model.stage.fly(camera(o)); return; }
+  dropModel();
+  if (live) live();
+  const load = $('look-load');
+  load.hidden = false; load.textContent = 'Loading 3D…';
+  let mine = null;
+  try {
+    mine = { o, ready: false, stage: StlStage.create($('look-solid'), { centre: M.centre, height: M.height, onView(moving) { if (model === mine) settle(moving); } }) };
+    model = mine;
+    await mine.stage.load(pool[`${o.id}/mesh`], (f) => {
+      if (model === mine) load.textContent = `Loading 3D… ${Math.round(f * 100)}%`;
+    }, o.bytes);
+    if (model !== mine) return;
+    mine.ready = true; load.hidden = true;
+    mine.stage.fly({ ...camera(o), jump: true });
+    $('look-solid').classList.add('ready'); $('look-img').hidden = true;
+  } catch (error) {
+    if (model !== mine) return;
+    at.solid = false; dropModel(); press(lookKinds, 0);
+    load.hidden = false; load.textContent = '3D could not open here. The pictures still work.';
+  }
+}
+function setSolid(yes) {
+  at.solid = yes; drawLook();
+}
+lookKinds[0].onclick = () => setSolid(false);
+lookKinds[1].onclick = () => setSolid(true);
+const dlg = $('look');
+function fitLook() {
+  const box = $('look-view');
+  box.classList.toggle('fill', at.spot >= 0 && nearlySquare(box.clientWidth, box.clientHeight));
+}
+function drawLook() {
+  const o = at.list[at.k];
+  $('look-name').textContent = title(o);
+  $('look-count').textContent = `${blind ? '' : `${o.source} · `}${at.k + 1} of ${at.list.length}`;
+  const img = $('look-img');
+  lookZoom.reset();
+  img.src = picture(o, at.spot, at.shot);
+  img.alt = `${title(o)}: ${at.spot < 0 ? 'whole figure' : spots[at.spot].name}, ${shotNames(at.spot)[at.shot].toLowerCase()}`;
+  $('look-check').textContent = check(at.spot);
+  $('look-check').hidden = at.spot < 0;
+  press(lookKinds, at.solid ? 1 : 0);
+  dlg.querySelector('.proxy').hidden = !o.simplified;
+  $('prev').hidden = at.list.length < 2; $('next').hidden = at.list.length < 2;
+  if (at.solid) showModel(o); else { dropModel(); $('look-load').hidden = true; }
+  $('look-pick').dataset.pick = o.id; drawPicks();
+  $('look-how').onclick = () => explain(o);
+  const note = noteOf(o, spots[at.spot]);
+  $('look-note').hidden = !note;
+  $('look-note').replaceChildren(...(note ? [`${M.by === 'AI' ? 'An AI' : M.by}'s view: `, note] : []));
+  chips($('look-shots'), shotNames(at.spot), at.shot, (i) => { at.shot = i; drawLook(); });
+  $('look-shots').hidden = at.spot < 0 || shotNames(at.spot).length < 2;
+  $('look-turn').hidden = at.spot >= 0;
+  $('look-turn').children[1].textContent = M.angles[at.spot < 0 ? at.shot : 0];
+  if (at.spot < 0) fetchTurns([o]);
+  picker($('look-spots'), spotNames, toChip(at.spot), (c) => { at.spot = toSpot(c); at.shot = 0; drawLook(); });
+  fitLook();
+  [1, -1].forEach((d) => { new Image().src = picture(at.list[wrap(at.k + d, at.list.length)], at.spot, at.shot); });
+}
+function look(o, spot, shot, list, solid = false) {
+  Object.assign(at, { k: list.indexOf(o), spot, shot, list, solid });
+  openLayer(dlg); drawLook();
+}
+const shut = () => history.back();
+layer(dlg, () => {
+  at.solid = false; dropModel();
+  if (view === 'compare') tiles[outs.indexOf(at.list[at.k])].focus({ preventScroll: true });
+});
+$('look-close').onclick = shut;
+const step = (d) => { at.k = wrap(at.k + d, at.list.length); drawLook(); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+// Dragging turns the whole figure; on a close-up it moves to the next output.
+let lookBase = 0;
+const lookZoom = zoomable($('look-view'), $('look-img'), () => !at.solid);
+swipe($('look-view'), {
+  start() { lookBase = at.shot; return !at.solid && !lookZoom.active(); },
+  move(dx) { const next = turned(lookBase, dx); if (at.spot < 0 && next !== at.shot) { at.shot = next; drawLook(); } },
+  end(dx) { if (at.spot >= 0 && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); },
+});
+turner($('look-turn'), (d) => { at.shot = wrap(at.shot + d, M.angles.length); drawLook(); });
+turner($('cmp-turn'), (d) => { cmp.shot = wrap(cmp.shot + d, M.angles.length); drawCompare(); remember(); });
+dlg.addEventListener('keydown', (e) => {
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (d) { e.preventDefault(); step(d); }
+});
+$('look-all').onclick = () => {
+  Object.assign(cmp, { spot: at.spot, shot: at.shot });
+  addEventListener('popstate', () => { show('compare', true); visit(); scrollTo(0, 0); }, { once: true });
+  shut();
+};
+
+/* ---- page ---- */
+const tabs = [...document.querySelectorAll('#tabs button')];
+let view = 'compare';
+let one = 0; // which output "One by one" shows, counted in the order on screen
+const cards = [...document.querySelectorAll('.card')];
+const [before, after] = $('which').querySelectorAll('button');
+const menu = $('which').querySelector('select');
+function showOne(k) {
+  one = wrap(k, outs.length);
+  if (live) live();
+  menu.selectedIndex = one;
+  cards.forEach((c) => { c.unzoom(); c.hidden = c.dataset.output !== ordered()[one].id; });
+}
+function relabel() {
+  document.body.classList.toggle('blind', blind);
+  $('blind').setAttribute('aria-pressed', String(blind));
+  $('tabs').querySelectorAll('[data-view=notes]').forEach((b) => { b.hidden = blind; }); // the prose names methods
+  menu.replaceChildren(...ordered().map((o) => node('option', '', title(o))));
+  cards.forEach((c) => c.relabel());
+  ordered().forEach((o) => {
+    const k = outs.indexOf(o);
+    const tile = tiles[k].parentNode;
+    tile.querySelector('.info').setAttribute('aria-label', `How ${o.name} was made`);
+    tile.querySelector('.deep').setAttribute('aria-label', `Open ${title(o)} in 3D at this view`);
+    $('tiles').append(tile);
+    const row = ticks[k].parentNode;
+    row.lastChild.replaceChildren(node('strong', '', title(o)), ...(blind ? [] : [node('small', '', o.source)]));
+    $('choose-list').append(row);
+  });
+  drawPicks();
+}
+function setBlind(on) {
+  if (on === blind) return;
+  if (live) live();
+  blind = on;
+  relabel();
+  showOne(0); // staying on the same one would give its letter away
+}
+$('blind').hidden = outs.length < 2;
+$('blind').onclick = () => { setBlind(!blind); show(blind && view === 'notes' ? 'compare' : view); };
+$('which').hidden = outs.length < 2;
+before.onclick = () => { showOne(one - 1); visit(); };
+after.onclick = () => { showOne(one + 1); visit(); };
+menu.onchange = () => { showOne(menu.selectedIndex); visit(); };
+const here = () => `#${blind === (M.blind && outs.length > 1) ? '' : `${blind ? 'blind' : 'named'}/`}${view === 'compare' ? `compare/${cmp.spot < 0 ? 'all' : spots[cmp.spot].key}/${cmp.shot}${cmp.on.size < outs.length ? `/${chosen().map(tag).join('+')}` : ''}` : view === 'cards' ? tag(ordered()[one]) : view}`;
+const remember = () => { if (!layers.length) history.replaceState(null, '', here()); };
+// A tab or another output is a step Back can undo; smaller changes only keep
+// the address up to date.
+function visit() {
+  if (layers.length || here() === location.hash) return;
+  history.pushState(null, '', here());
+}
+function show(name, keep) {
+  view = name;
+  document.body.classList.toggle('wide', name === 'compare');
+  document.body.classList.toggle('terse', name !== 'notes'); // title and intro belong with the prose
+  ['compare', 'cards', 'notes'].forEach((id) => { $(id).hidden = id !== name; });
+  press(tabs, tabs.findIndex((b) => b.dataset.view === name));
+  if (name !== 'cards' && live) live();
+  if (name === 'compare') drawCompare();
+  if (!keep) remember();
+}
+tabs[0].hidden = outs.length < 2;
+$('tabs').hidden = tabs.filter((b) => !b.hidden).length < 2;
+tabs.forEach((b) => { b.onclick = () => { show(b.dataset.view, true); visit(); scrollTo(0, 0); }; });
+addEventListener('popstate', (e) => {
+  const depth = (e.state && e.state.depth) || 0;
+  while (layers.length > depth) { layers.pop().close(); dropped = true; }
+  if (dropped && !layers.length) { dropped = false; remember(); }
+});
+function route() {
+  const parts = location.hash.slice(1).split('/');
+  const asked = ['named', 'blind'].indexOf(parts[0]);
+  if (asked >= 0) parts.shift();
+  setBlind(outs.length > 1 && (asked < 0 ? M.blind : asked === 1));
+  const [name, key, shot, ids] = parts;
+  // Compare is the front door; a link to one output, or a lone output, is not.
+  if (name === 'notes' && !blind && tabs.some((b) => b.dataset.view === name)) { show(name, true); return; }
+  const named = ordered().findIndex((o) => tag(o) === name);
+  if (named >= 0 || outs.length < 2) { showOne(Math.max(named, 0)); show('cards', true); scrollTo(0, 0); return; }
+  cmp.spot = spots.findIndex((s) => s.key === key); // -1, the whole figure, for anything else
+  cmp.shot = Math.min(Math.max(parseInt(shot, 10) || 0, 0), shotNames(cmp.spot).length - 1);
+  const some = outs.filter((o) => (ids || '').split('+').includes(tag(o)));
+  cmp.on = new Set(some.length ? some : outs);
+  show('compare', true);
+}
+cards.forEach(setUpCard);
+relabel();
+showOne(0);
+addEventListener('hashchange', route);
+history.replaceState(null, ''); // a reload starts with every layer closed
+route();
+})();
+</script></body></html>
