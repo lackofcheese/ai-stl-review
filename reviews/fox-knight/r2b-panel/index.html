@@ -870,7 +870,7 @@ function download(files, { faults = false, more = [] } = {}) {
   const told = make('p'); told.setAttribute('role', 'status');
   const rows = files.map((f) => {
     const row = make('div', '', { className: 'v3-file' }); const words = make('div');
-    words.append(make('strong', f.label), make('small', `${size(f.bytes)}, ${f.tall.toFixed(1).replace(/\.0$/, '')} mm tall${f.simplified ? '. Simplified, not the full model' : ''}${f.scaled ? `. Shown here at ${Math.round(f.scaled)} mm` : ''}`));
+    words.append(make('strong', f.label), make('small', `${size(f.bytes)}, ${f.tall.toFixed(1).replace(/\.0$/, '')} mm tall${f.simplified ? '. Simplified, not the full model' : ''}${f.pieces ? '. Joined from the pieces on this page, so not the print file' : ''}${f.scaled ? `. Shown here at ${Math.round(f.scaled)} mm` : ''}`));
     const get = button('Download', async () => {
       get.disabled = true;
       try {
@@ -884,8 +884,7 @@ function download(files, { faults = false, more = [] } = {}) {
   });
   const whole = files.filter((f) => !f.simplified && !f.pieces); const some = whole.length < files.length;
   const about = [
-    ...(files.some((f) => f.pieces) ? ['Joined from the pieces on this page, for looking and measuring. It is not the print file.'] : []),
-    ...(whole.length ? [`${some ? 'Where it does not say simplified, this is the' : 'The'} full model, with corners rounded by less than 0.01 mm. Triangles too small to survive that are left out.`] : []),
+    ...(whole.length ? [`${some ? `${whole.map((f) => f.label).join(', ')}: the` : 'The'} full model, with corners rounded by less than 0.01 mm. Triangles too small to survive that are left out.`] : []),
   ];
   sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
 }
@@ -1377,7 +1376,7 @@ try { answers = JSON.parse(localStorage.getItem(answerStore) || '{}') || {}; } c
 if (M.warn) outs.forEach((o) => o.faults.forEach((f, i) => { f.picture = `${o.id}/fault/${i}`; }));
 const upFront = (o) => (M.warn ? Faults.upFront(o.faults, Faults.level(M.warn)) : []);
 // Warnings first, then the rest, each in the panel file's order.
-const faultsOf = (o) => { const up = upFront(o); return [...up, ...o.faults.filter((f) => !up.includes(f))]; };
+const faultsOf = (o) => { if (!M.warn) return []; const up = upFront(o); return [...up, ...o.faults.filter((f) => !up.includes(f))]; };
 function paintKnown(b, o, brief) {
   const up = upFront(o).length; const rest = M.warn ? o.faults.length - up : 0;
   b.hidden = !M.warn || (brief && !up);
