@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Igor&#x27;s torn coat</title><meta property="og:type" content="website"><meta property="og:title" content="Igor&#x27;s torn coat"><meta property="og:description" content="Which torn coat would you print, and why? Check each one&#x27;s known faults first. Reply on Discord."><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/c50d409b2863f673.jpg" data-full="../../../assets/c50d409b2863f673.jpg"><meta name="twitter:card" content="summary_large_image">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Igor&#x27;s torn coat</title><meta property="og:type" content="website"><meta property="og:title" content="Igor&#x27;s torn coat"><meta property="og:description" content="Which torn coat would you print, and why? Reply on Discord."><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/c50d409b2863f673.jpg" data-full="../../../assets/c50d409b2863f673.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:light;--bg:#f4f3f1;--card:#fff;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#eceae6;--good:#1d6b3f;--bad:#a52a2f;--warn:#80550a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}
@@ -112,7 +112,7 @@ dialog[open]{display:flex;flex-direction:column}
 .cmp-line{min-height:50px}
 /* On a wide screen all the controls share one line, leaving the height to pictures. */
 @media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
-.wide #compare{display:contents}.wide #cmp-check,.wide #cmp-key,.wide #tiles{grid-column:1/-1}
+.wide #compare{display:contents}.wide #cmp-check,.wide #cmp-key,.wide #tiles,.wide #send{grid-column:1/-1}
 .wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
 .tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
 .brief .via{display:none}
@@ -184,11 +184,45 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
 .tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
 #cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
+/* Answers leave the page only when someone copies them, so that button stays in reach once there are any. */
+#send{padding:10px 0 max(6px,env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:.9rem}#send.any{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);margin:0 -14px;padding-left:14px;padding-right:14px}
+.copy-all{display:block;width:100%;max-width:520px;margin:0 auto 4px;min-height:48px;padding:8px 16px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650}#look-copy{margin:10px 0 12px}
+/* Compare in linked 3D (together.js). */
+#sides{display:grid;gap:6px;min-width:0}
+.side{min-width:0;background:var(--card);border:1px solid var(--dim);border-radius:14px;overflow:hidden}.side.reference{border-style:dashed}.side.grouped{border-color:var(--group)}
+.side .pic{position:relative;height:var(--tall);background:var(--stage);overflow:hidden;user-select:none;-webkit-user-select:none}
+.side .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.side.ready .pic img{display:none}
+.side .solid{pointer-events:auto;cursor:grab}
+.side .name{position:absolute;left:5px;top:5px;min-height:38px;max-width:calc(100% - 56px);padding:0 11px;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.away{position:absolute;right:0;top:0;width:48px;height:48px;color:#fff;font-size:1.5rem;line-height:1;text-shadow:0 0 4px #000}
+.side .light{position:absolute;right:8px;bottom:6px;color:#fff;font-size:.78rem}
+.side .load{width:88%;font-size:.8rem;padding:7px 10px}.side .load progress{width:100%}
+.under-side{display:flex;align-items:center;height:44px;padding-left:6px;gap:4px}
+.under-side .known{flex:1;min-width:0;font-size:.84rem;line-height:1.15}.under-side .known span{padding:5px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.brief .name{font-size:.82rem;padding:0 9px;min-height:36px;max-width:calc(100% - 46px)}.brief .away{width:44px}.brief .under-side .known{font-size:.76rem}.brief .under-side .known span{padding:4px 7px 0;border-bottom:4px solid transparent}
+.reference .under-side{padding-right:6px}
+.under-side .pick{flex:none;width:42px;font-size:1.3rem}.under-side .pick[aria-pressed=true]{color:var(--bad)}
+.side .badge{position:absolute;left:6px;bottom:6px;font-size:.74rem}
+#side-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}#side-tools>button{min-height:44px;padding:0 13px;border-radius:12px;background:var(--soft);font-weight:600}
+#side-linked[aria-pressed=true]::before{content:"\2713\00a0"}
+#side-linked[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#side-tools .seg button{min-height:38px;padding:0 12px}
+#rest{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}#rest summary{gap:4px 12px;flex-wrap:wrap}#rest summary small{font-weight:400;font-size:.9rem}
+#rest>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;padding:4px 0 14px}
+.waiting{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px}.waiting .shot{height:112px;border-radius:10px;background:var(--stage);overflow:hidden}.waiting img{width:100%;height:100%;object-fit:contain}
+.waiting .known{display:block;width:100%;font-size:.88rem}.waiting .acts{margin:6px 0 0;gap:6px;flex-wrap:nowrap}.waiting .acts>*{padding:8px 11px;font-size:.92rem;font-weight:600;white-space:nowrap}
+#swap-list{display:grid;gap:8px}#swap-list button{min-height:50px;padding:0 14px;border-radius:12px;background:var(--soft);text-align:left;font-weight:600}
+/* A phone shows the views first, with everything that moves them underneath. */
+@media(max-width:559px),(max-height:520px){.wide .beside{gap:8px}.beside #sides{order:1}.beside .cmp-line{order:2;flex-wrap:wrap}.wide .beside #cmp-spots{order:3;position:static;border:0}.beside #cmp-check{order:4}.beside #cmp-key{order:5}.beside #rest{order:6}
+.cmp-line .more{margin:0}#side-tools .seg{margin-left:auto}.beside #side-tools{order:-1;margin:0;width:100%}.cmp-line{flex-wrap:wrap}.cmp-line .lane{flex:1 0 100%}
+#side-tools{gap:6px}#side-tools>button{padding:0 9px;font-size:.86rem;white-space:nowrap}#side-tools .seg button{padding:0 9px}}
+@media(min-width:1760px){.wide #sides,.wide #rest{grid-column:1/-1}}
 .faults{--hot:#ffb84d;list-style:none;margin:0;padding:0}.faults button{min-height:44px;cursor:pointer}
 .faults li{border-top:1px solid var(--line);padding:4px 0 11px}.faults .go{display:block;width:100%;padding:5px 0;background:none;border-radius:0;text-align:left}.faults .go b{display:block}
 .faults li.on .go b::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:3px solid var(--hot);border-radius:50%}
 .tags,.marks{display:flex;flex-wrap:wrap;gap:6px}.tags span{border-radius:8px;padding:3px 8px;background:var(--fill);font-size:.87rem}
 .marks{margin-top:8px}.marks button{background:none;border:1px solid var(--line);border-radius:11px;font-size:.92rem;padding:4px 11px}.marks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.faults .earlier{margin:8px 0 0}.faults .earlier[hidden]{display:none}
 /* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
 .point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
 .point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
@@ -199,10 +233,13 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .point textarea{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .point-row{display:flex;gap:8px}.point-row button,.point-notice button{flex:1;min-height:46px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft));font-weight:600}.point-row .point-main{background:#7cc7ff;color:#06121b}
 .point-notice{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:auto;padding:14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.point-row+.point-row{margin-top:8px}
+/* The reader's own spots, listed where they copy their answers. */
+.point-kept{list-style:none;margin:10px 0 0;padding:0}.point-kept li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0}.point-kept span{flex:1;min-width:0;overflow-wrap:anywhere}.point-kept button{flex:none;min-height:44px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft))}
 </style></head><body><main>
 <h1>Igor&#x27;s torn coat</h1><p class="lead">Six new tries at a torn hole in the coat, beside an earlier try and the current Igor, which is already released. Every version got the same checks, and the faults they found are listed with it. None of the new coats has been test printed.</p>
-<div class="ask"><p><b aria-hidden="true">Igor&#x27;s torn coat</b> Which torn coat would you print, and why? Check each one&#x27;s known faults first. Reply on Discord.</p><button type="button" id="picks-open"></button></div>
-<div class="bar"><div class="seg" id="tabs" role="group" aria-label="Layout"><button type="button" data-view="compare">Compare all</button><button type="button" data-view="cards">One by one</button><button type="button" data-view="notes">Questions</button></div><button type="button" id="blind" aria-pressed="false"><span>Hide names</span></button></div>
+<div class="ask"><p><b aria-hidden="true">Igor&#x27;s torn coat</b> Which torn coat would you print, and why? Reply on Discord.</p><button type="button" id="picks-open"></button></div>
+<div class="bar"><div class="seg" id="tabs" role="group" aria-label="Layout"><button type="button" data-view="compare">Compare</button><button type="button" data-view="cards">One by one</button><button type="button" data-view="notes">Questions</button></div><button type="button" id="blind" aria-pressed="false"><span>Hide names</span></button></div>
 <div id="cards" hidden><div class="stepper" id="which" role="group" aria-label="Choose one"><button type="button" class="round" aria-label="Previous one">&#8249;</button><select aria-label="Which one"><option>Smaller tear</option><option>Surface tear</option><option>Mixed coat</option><option>Cloth simulation</option><option>Burst seam</option><option>Hanging rip</option><option>Earlier try</option><option>Current Igor</option></select><button type="button" class="round" aria-label="Next one">&#8250;</button></div><article class="card" data-output="igor-r10-coat-small">
 <header><h2>Smaller tear</h2><p>New: a smaller, shallower version of the mix</p><div class="tools"><button type="button" class="pick" data-pick="igor-r10-coat-small"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
 <div class="stage" tabindex="0" role="group" aria-label="Smaller tear. Left and right arrow keys turn it.">
@@ -292,16 +329,17 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 462,522 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>4 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>No torn edge</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="igor-released-50mm.stl">Download 3D model</button></div></details>
 </div></article></div>
-<section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button></div><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div></section>
+<section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button><div id="side-tools"><button type="button" id="side-linked" aria-pressed="true">Turn together</button><button type="button" id="side-reset">Reset</button><div class="seg" id="side-kind" role="group" aria-label="Show as"><button type="button">3D</button><button type="button">Pictures</button></div></div></div><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div><div id="sides" hidden></div><details id="rest" hidden><summary></summary><div></div></details></section>
 <section id="notes" hidden><div class="callout asks"><p class="boxhead">Tell us what you think</p><ol><li><span class="q">Which torn coat would you print?</span><span class="who">Everyone</span><p class="d">Say what works or puts you off. Reply on Discord with the name.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">One more pass on the favourite</span><span class="when">after the feedback</span><p class="d">On a copy. The released Igor stays as he is.</p></li></ol></div><footer>Experiments on copies. None of the new coats has been test printed.</footer></section>
+<div id="send"><button type="button" class="copy-all"></button><p></p></div>
 </main>
 <dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
 <div class="view" id="look-view"><img id="look-img" alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
-<div class="under"><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button></div></div></dialog>
-<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">My picks</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><p id="picks-hint"></p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy</button><button type="button" id="picks-clear">Clear all</button></div></div></dialog>
+<div class="under"><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><button type="button" class="copy-all" id="look-copy">Copy my answers for Discord</button><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button></div></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">My answers for Discord</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><p id="picks-hint"></p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><ul id="picks-points" class="point-kept" aria-label="Spots you pointed at"></ul><div class="acts"><button type="button" id="picks-copy">Copy</button><button type="button" id="picks-clear">Clear all</button></div></div></dialog>
 <dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
-<dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
-<template><i data-key="igor-r10-coat-small/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/94ad3d217ee80924.webp"></i><i data-key="igor-r10-coat-small/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-small/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-small/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f8d48fafad8d3f37.webp"></i><i data-key="igor-r10-coat-small/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7f44fc0dd11f6fb1.webp"></i><i data-key="igor-r10-coat-small/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2f56f918ceb39208.webp"></i><i data-key="igor-r10-coat-small/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ace3453d708a6eb7.webp"></i><i data-key="igor-r10-coat-small/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cf481734bf32c123.webp"></i><i data-key="igor-r10-coat-small/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9980c8c6ed840ad9.webp"></i><i data-key="igor-r10-coat-small/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4c31d00ff7878c39.webp"></i><i data-key="igor-r10-coat-small/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26d0160aa01cd9cf.webp"></i><i data-key="igor-r10-coat-small/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1230749cb467c688.webp"></i><i data-key="igor-r10-coat-small/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26d0160aa01cd9cf.webp"></i><i data-key="igor-r10-coat-small/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/726c08c1b2a47a28.webp"></i><i data-key="igor-r10-coat-small/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9f2b4e403d3d647f.webp"></i><i data-key="igor-r10-coat-small/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a9d381e6fa5ef003.mesh"></i><i data-key="igor-r10-coat-shallow/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f1ebcbf22d425c77.webp"></i><i data-key="igor-r10-coat-shallow/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-shallow/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-shallow/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c0e1684ffb461d2b.webp"></i><i data-key="igor-r10-coat-shallow/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/12bdf98dd48ab7ca.webp"></i><i data-key="igor-r10-coat-shallow/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b741d1d9eb7c8635.webp"></i><i data-key="igor-r10-coat-shallow/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/aed63748bdbc33b2.webp"></i><i data-key="igor-r10-coat-shallow/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c7833eadf7ec084f.webp"></i><i data-key="igor-r10-coat-shallow/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3952df2e8b5f8a58.webp"></i><i data-key="igor-r10-coat-shallow/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/868237a2e1ac879d.webp"></i><i data-key="igor-r10-coat-shallow/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd0925c7f30cbdce.webp"></i><i data-key="igor-r10-coat-shallow/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/76b1b193c20ef6ad.webp"></i><i data-key="igor-r10-coat-shallow/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3952df2e8b5f8a58.webp"></i><i data-key="igor-r10-coat-shallow/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd0925c7f30cbdce.webp"></i><i data-key="igor-r10-coat-shallow/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3aa4a0fbab02ba7f.webp"></i><i data-key="igor-r10-coat-shallow/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/50e5bc2c9bbeb179.mesh"></i><i data-key="igor-r10-coat-mix/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2e62b83d67d23cfa.webp"></i><i data-key="igor-r10-coat-mix/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-mix/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-mix/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fb0a5dcca07720be.webp"></i><i data-key="igor-r10-coat-mix/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3d5339f39f658736.webp"></i><i data-key="igor-r10-coat-mix/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/19226cfacb814287.webp"></i><i data-key="igor-r10-coat-mix/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c7014d6f5927afa0.webp"></i><i data-key="igor-r10-coat-mix/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b40e3c0eb870f07a.webp"></i><i data-key="igor-r10-coat-mix/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c387768a136bd806.webp"></i><i data-key="igor-r10-coat-mix/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ec3c10075fa79cab.webp"></i><i data-key="igor-r10-coat-mix/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b51c38001823e675.webp"></i><i data-key="igor-r10-coat-mix/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e5edd9f7335d9279.webp"></i><i data-key="igor-r10-coat-mix/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e5edd9f7335d9279.webp"></i><i data-key="igor-r10-coat-mix/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b51c38001823e675.webp"></i><i data-key="igor-r10-coat-mix/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/38488a900687c8fd.webp"></i><i data-key="igor-r10-coat-mix/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8701600e83fc3554.webp"></i><i data-key="igor-r10-coat-mix/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/76ce76442fb382fb.webp"></i><i data-key="igor-r10-coat-mix/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e72d081ae78bce20.mesh"></i><i data-key="igor-r10-coat-cloth/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b864f9e51c610845.webp"></i><i data-key="igor-r10-coat-cloth/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6f2f866798bf9667.webp"></i><i data-key="igor-r10-coat-cloth/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-cloth/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5dfa6b10ee6979ae.webp"></i><i data-key="igor-r10-coat-cloth/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4267a12b769e8cc4.webp"></i><i data-key="igor-r10-coat-cloth/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6ad2bd65d6a780e6.webp"></i><i data-key="igor-r10-coat-cloth/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9182d01d7b5945a1.webp"></i><i data-key="igor-r10-coat-cloth/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d201029aba8eba20.webp"></i><i data-key="igor-r10-coat-cloth/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6c9ba9054a2562f5.webp"></i><i data-key="igor-r10-coat-cloth/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1698a693c83d154a.webp"></i><i data-key="igor-r10-coat-cloth/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1d525675b5d2320e.webp"></i><i data-key="igor-r10-coat-cloth/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e1e37bf6ce2f489f.webp"></i><i data-key="igor-r10-coat-cloth/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e1e37bf6ce2f489f.webp"></i><i data-key="igor-r10-coat-cloth/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1d525675b5d2320e.webp"></i><i data-key="igor-r10-coat-cloth/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e1e37bf6ce2f489f.webp"></i><i data-key="igor-r10-coat-cloth/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6c9ba9054a2562f5.webp"></i><i data-key="igor-r10-coat-cloth/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/829e79fd47b2561e.webp"></i><i data-key="igor-r10-coat-cloth/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d11ef9efc3230f6e.webp"></i><i data-key="igor-r10-coat-cloth/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8126274b68437eac.mesh"></i><i data-key="igor-r10-coat-seam/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1771e55b00ba4c1d.webp"></i><i data-key="igor-r10-coat-seam/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-seam/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-seam/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8575198db3e68d5d.webp"></i><i data-key="igor-r10-coat-seam/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9737aa7d44e2bf68.webp"></i><i data-key="igor-r10-coat-seam/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3f472c74ca8a35c9.webp"></i><i data-key="igor-r10-coat-seam/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/765e76316744473a.webp"></i><i data-key="igor-r10-coat-seam/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9eec8552473e5cff.webp"></i><i data-key="igor-r10-coat-seam/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6eb198f58ac3df55.webp"></i><i data-key="igor-r10-coat-seam/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/53c8839dc5144fc1.webp"></i><i data-key="igor-r10-coat-seam/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f33131c01953fe7b.webp"></i><i data-key="igor-r10-coat-seam/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26b9b52f57325c6b.webp"></i><i data-key="igor-r10-coat-seam/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26b9b52f57325c6b.webp"></i><i data-key="igor-r10-coat-seam/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e96fbffe8e6751b9.webp"></i><i data-key="igor-r10-coat-seam/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f33131c01953fe7b.webp"></i><i data-key="igor-r10-coat-seam/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/786a291a5d2bc061.webp"></i><i data-key="igor-r10-coat-seam/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b59946e4162022c9.webp"></i><i data-key="igor-r10-coat-seam/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ec6ea40c0abff694.mesh"></i><i data-key="igor-r10-coat-rip/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/86bd3f6150c9fb2f.webp"></i><i data-key="igor-r10-coat-rip/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/303001b68c370f3c.webp"></i><i data-key="igor-r10-coat-rip/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-rip/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/047ee7e3161cecc1.webp"></i><i data-key="igor-r10-coat-rip/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2a2aa5818bb6adaf.webp"></i><i data-key="igor-r10-coat-rip/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b02494ce739a23ce.webp"></i><i data-key="igor-r10-coat-rip/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd5444321d967fff.webp"></i><i data-key="igor-r10-coat-rip/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8283aa63afd3be35.webp"></i><i data-key="igor-r10-coat-rip/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b071a0a9b7b04acb.webp"></i><i data-key="igor-r10-coat-rip/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8aa1804d3fed4f1e.webp"></i><i data-key="igor-r10-coat-rip/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/171200e37962325d.webp"></i><i data-key="igor-r10-coat-rip/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0af929093ba98994.webp"></i><i data-key="igor-r10-coat-rip/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0af929093ba98994.webp"></i><i data-key="igor-r10-coat-rip/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/171200e37962325d.webp"></i><i data-key="igor-r10-coat-rip/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b010009b840e8fad.webp"></i><i data-key="igor-r10-coat-rip/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b071a0a9b7b04acb.webp"></i><i data-key="igor-r10-coat-rip/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/78e9f4ceafc6f422.webp"></i><i data-key="igor-r10-coat-rip/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0d2a6c519bf8f2c9.webp"></i><i data-key="igor-r10-coat-rip/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9dad08a6bc147c3c.mesh"></i><i data-key="igor-r10-coat-b-softer/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6023afdcaf41afe6.webp"></i><i data-key="igor-r10-coat-b-softer/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3d59ab059a1f2e1a.webp"></i><i data-key="igor-r10-coat-b-softer/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bdf1d804dc586c70.webp"></i><i data-key="igor-r10-coat-b-softer/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ee8923126f1c2a8e.webp"></i><i data-key="igor-r10-coat-b-softer/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/aa6dee6f69759565.webp"></i><i data-key="igor-r10-coat-b-softer/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/112123c62a830b30.webp"></i><i data-key="igor-r10-coat-b-softer/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9d2461c033006865.webp"></i><i data-key="igor-r10-coat-b-softer/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/91e4d2facfce3152.webp"></i><i data-key="igor-r10-coat-b-softer/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/73b8de674d018673.webp"></i><i data-key="igor-r10-coat-b-softer/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/be422120da31ae87.webp"></i><i data-key="igor-r10-coat-b-softer/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0df0d9392534a2b6.webp"></i><i data-key="igor-r10-coat-b-softer/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5fe8310a955d1d48.webp"></i><i data-key="igor-r10-coat-b-softer/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/73b8de674d018673.webp"></i><i data-key="igor-r10-coat-b-softer/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4d58185d312d9566.webp"></i><i data-key="igor-r10-coat-b-softer/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5fe8310a955d1d48.webp"></i><i data-key="igor-r10-coat-b-softer/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3711a4a85769af36.webp"></i><i data-key="igor-r10-coat-b-softer/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c4e273bf906ffd7e.mesh"></i><i data-key="igor-released-50mm/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5c05022d8bb9cacb.webp"></i><i data-key="igor-released-50mm/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3d59ab059a1f2e1a.webp"></i><i data-key="igor-released-50mm/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bdf1d804dc586c70.webp"></i><i data-key="igor-released-50mm/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ee8923126f1c2a8e.webp"></i><i data-key="igor-released-50mm/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9961d091fb9e8348.webp"></i><i data-key="igor-released-50mm/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/228cf0d4926453cf.webp"></i><i data-key="igor-released-50mm/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b4aca91c7623128d.webp"></i><i data-key="igor-released-50mm/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/29aae170ac1d578f.webp"></i><i data-key="igor-released-50mm/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3e6b85d032d39db3.webp"></i><i data-key="igor-released-50mm/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6716dce75d0c6fff.webp"></i><i data-key="igor-released-50mm/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c1666c9ce27c1644.webp"></i><i data-key="igor-released-50mm/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e87817d3f90c6d14.webp"></i><i data-key="igor-released-50mm/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3e6b85d032d39db3.webp"></i><i data-key="in/960f58e18a" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c3d7f0ebf7a53840.webp"></i><i data-key="in/44144d7c4f" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8cb17463d44b1760.webp"></i><i data-key="in/28e387dc87" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4ae23fc5d4a00e60.webp"></i><i data-key="in/f7e40bbd6d" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b2073868b99d6c62.webp"></i><i data-key="igor-released-50mm/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7f6c17edca630ee6.mesh"></i></template><script type="application/json" id="model">{"title":"Igor's torn coat","by":"AI","centre":[0,0,25],"height":65,"via":"","blind":false,"open":"arm","aspect":0.7777777777777778,"angles":["Front","Front left","Left side","Back left","Back","Back right","Right side","Front right"],"spots":[{"key":"arm","name":"Torn coat","check":"cloth, not a broken wall","reach":6,"more":false,"depth":3,"shots":[{"name":"Side"},{"name":"From the front"},{"name":"From behind"},{"name":"From below"}]}],"outputs":[{"id":"igor-r10-coat-small","name":"Smaller tear","short":"Smaller","source":"New: a smaller, shallower version of the mix","simplified":false,"bytes":2116817,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The mix again, about 80% as long and wide, with the space behind the arm filled in and the shoulder and shirt covered. The flap lies flat on the coat.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"A","rank":7,"faults":[{"name":"Flap looks stuck on","text":"The flap behind the arm looks like a stuck-on card with one square corner.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Rag looks like a knot","text":"The small rag above the arm looks knotted, not torn.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1.5,29],"width":10,"az":-90,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-shallow","name":"Surface tear","short":"Surface tear","source":"New: the shallowest version, torn only at the surface","simplified":false,"bytes":2098703,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"A shallower tear still, with raised edges and one short flap lying on the coat.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"B","rank":2,"faults":[{"name":"Barely reads as a tear","text":"From a distance it looks like a crease.","matters":"some","sure":"checked","if_left":"The torn coat gets missed","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"Flap looks stuck on","text":"The small flap behind the arm looks like a stuck-on scrap.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-mix","name":"Mixed coat","short":"Mix","source":"New: the burst seam's opening with crisp torn edges","simplified":false,"bytes":2484661,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The burst seam's long rip and folds, with edges cut crisply like the cloth simulation's.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"C","rank":5,"faults":[{"name":"Deep space round the arm","text":"59 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 4.2 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Strip looks stiff","text":"The long strip behind the arm looks like card, not cloth.","matters":"small","sure":"checked","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Stepped edge over the arm","text":"The edge over the arm looks cut in steps.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1.5,29],"width":10,"az":-90,"el":5}},{"name":"A flap could snap","text":"The last 1.3 mm of the big flap hangs clear of the coat.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-5,6.5,23],"width":18,"az":-115,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-cloth","name":"Cloth simulation","short":"Simulation","source":"New: flaps hung by Blender's cloth physics","simplified":false,"bytes":2152346,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The hole and rips were drawn by hand. Physics made the flaps hang, fold and sag.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"D","rank":4,"faults":[{"name":"Deep space round the arm","text":"95 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 3.8 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Flap looks like folded card","text":"The rear flap is a thick, stiff slab.","matters":"small","sure":"checked","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Arm ends in a stump","text":"The top of the arm ends in a rounded stump under the sleeve.","matters":"some","sure":"checked","if_left":"The arm looks plugged in","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Body shows oddly","text":"A smooth patch of his body or shirt shows behind the arm.","matters":"some","sure":"opinion","if_left":"Looks unfinished","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"A flap could snap","text":"The big flap hangs clear from a narrow corner.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-5,6.5,23],"width":18,"az":-115,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-seam","name":"Burst seam","short":"Burst seam","source":"New: the armhole seam has split","simplified":false,"bytes":2571515,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The seam behind the sleeve has split, and the coat behind it sags.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"E","rank":3,"faults":[{"name":"Deep space round the arm","text":"59 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 4.3 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Thin torn edge","text":"Its thinnest edge is 0.44 to 0.50 mm at 50 mm tall.","matters":"some","sure":"measured","if_left":"May chip","view":{"at":[-4.3,5.5,24],"width":10,"az":-120,"el":5}},{"name":"Flaps look melted","text":"The flaps behind the arm look like soft clay.","matters":"some","sure":"checked","if_left":"Reads as melted, not torn","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"A flap could snap","text":"The large flap's hanging tip is its most fragile part.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-5,6.5,23],"width":18,"az":-115,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-rip","name":"Hanging rip","short":"Hanging rip","source":"New: one big rip with drooping cloth","simplified":false,"bytes":2142967,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"One large rip, with the loose cloth slumping over the arm and behind the elbow.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"F","rank":0,"faults":[{"name":"Deep space round the arm","text":"44 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 3.5 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Edges look melted","text":"The torn edges look like dripping wax.","matters":"some","sure":"checked","if_left":"Reads as melted, not torn","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Second hole looks unrelated","text":"A separate ragged hole sits lower on the back.","matters":"small","sure":"checked","if_left":"Looks like a mistake","view":{"at":[-5,6,24],"width":22,"az":-110,"el":5}},{"name":"Body shows oddly","text":"A smooth patch of his body or shirt shows behind the arm.","matters":"some","sure":"opinion","if_left":"Looks unfinished","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"A flap could snap","text":"The tip of the flap over the arm is among its most fragile parts.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-6,1.5,28],"width":18,"az":-90,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-b-softer","name":"Earlier try","short":"Earlier try","source":"From the last round, for comparison","simplified":false,"bytes":2144417,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"Carved straight into the coat's surface, then softened.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"G","rank":1,"reference":true,"faults":[{"name":"Looks like cracked plaster","text":"The regular zigzag edge looks brittle, with no loose cloth.","matters":"some","sure":"checked","if_left":"Reads as a broken wall","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"Tiny thin tips","text":"A few tiny jagged tips are under 0.6 mm at 50 mm tall, one under 0.44 mm.","matters":"small","sure":"measured","if_left":"Tips may chip","view":{"at":[-5.3,-0.4,27.8],"width":10,"az":-60,"el":5}},{"name":"Arm looks plugged in","text":"The top of the arm is blunt and squared.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-released-50mm","name":"Current Igor","short":"Current","source":"The released Igor, unedited","simplified":false,"bytes":1934405,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The released Igor, for comparison.","pictures":[["igor-meshy-var-flash31-r1-in-front","in/960f58e18a"],["igor-meshy-var-flash31-r1-in-clipboard-tilt","in/44144d7c4f"],["igor-meshy-var-flash31-r1-in-back","in/28e387dc87"],["igor-meshy-var-flash31-r1-in-three-quarter","in/f7e40bbd6d"]],"text":"","facts":[["Status","Released; not changing"]]},"letter":"H","rank":6,"reference":true,"faults":[{"name":"Nothing explains the bare arm","text":"There is no tear, so the arm looks stuck on under the sleeve.","matters":"some","sure":"checked","if_left":"Reads as a mistake","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}}]}],"warn":{"matters":"some","sure":"checked"},"checked":["Deep space that could trap resin, measured","Thinnest torn edge, measured","Parts that could snap, by eye","Odd-looking cloth, arm or body, by a fresh AI look"]}</script>
+<dialog id="swap" class="sheet" aria-labelledby="swap-title"><div class="top"><div><strong id="swap-title"></strong></div><button type="button" class="round" id="swap-close" aria-label="Close">&#215;</button></div><div class="sheet-body" id="swap-list"></div></dialog><dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
+<template><i data-key="igor-r10-coat-small/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/94ad3d217ee80924.webp"></i><i data-key="igor-r10-coat-small/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-small/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-small/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f8d48fafad8d3f37.webp"></i><i data-key="igor-r10-coat-small/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7f44fc0dd11f6fb1.webp"></i><i data-key="igor-r10-coat-small/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2f56f918ceb39208.webp"></i><i data-key="igor-r10-coat-small/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ace3453d708a6eb7.webp"></i><i data-key="igor-r10-coat-small/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cf481734bf32c123.webp"></i><i data-key="igor-r10-coat-small/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9980c8c6ed840ad9.webp"></i><i data-key="igor-r10-coat-small/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4c31d00ff7878c39.webp"></i><i data-key="igor-r10-coat-small/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26d0160aa01cd9cf.webp"></i><i data-key="igor-r10-coat-small/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1230749cb467c688.webp"></i><i data-key="igor-r10-coat-small/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26d0160aa01cd9cf.webp"></i><i data-key="igor-r10-coat-small/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/726c08c1b2a47a28.webp"></i><i data-key="igor-r10-coat-small/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9f2b4e403d3d647f.webp"></i><i data-key="igor-r10-coat-small/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a9d381e6fa5ef003.mesh"></i><i data-key="igor-r10-coat-shallow/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f1ebcbf22d425c77.webp"></i><i data-key="igor-r10-coat-shallow/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-shallow/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-shallow/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c0e1684ffb461d2b.webp"></i><i data-key="igor-r10-coat-shallow/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/12bdf98dd48ab7ca.webp"></i><i data-key="igor-r10-coat-shallow/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b741d1d9eb7c8635.webp"></i><i data-key="igor-r10-coat-shallow/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/aed63748bdbc33b2.webp"></i><i data-key="igor-r10-coat-shallow/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c7833eadf7ec084f.webp"></i><i data-key="igor-r10-coat-shallow/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3952df2e8b5f8a58.webp"></i><i data-key="igor-r10-coat-shallow/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/868237a2e1ac879d.webp"></i><i data-key="igor-r10-coat-shallow/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd0925c7f30cbdce.webp"></i><i data-key="igor-r10-coat-shallow/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/76b1b193c20ef6ad.webp"></i><i data-key="igor-r10-coat-shallow/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3952df2e8b5f8a58.webp"></i><i data-key="igor-r10-coat-shallow/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd0925c7f30cbdce.webp"></i><i data-key="igor-r10-coat-shallow/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3aa4a0fbab02ba7f.webp"></i><i data-key="igor-r10-coat-shallow/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/50e5bc2c9bbeb179.mesh"></i><i data-key="igor-r10-coat-mix/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2e62b83d67d23cfa.webp"></i><i data-key="igor-r10-coat-mix/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-mix/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-mix/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fb0a5dcca07720be.webp"></i><i data-key="igor-r10-coat-mix/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3d5339f39f658736.webp"></i><i data-key="igor-r10-coat-mix/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/19226cfacb814287.webp"></i><i data-key="igor-r10-coat-mix/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c7014d6f5927afa0.webp"></i><i data-key="igor-r10-coat-mix/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b40e3c0eb870f07a.webp"></i><i data-key="igor-r10-coat-mix/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c387768a136bd806.webp"></i><i data-key="igor-r10-coat-mix/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ec3c10075fa79cab.webp"></i><i data-key="igor-r10-coat-mix/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b51c38001823e675.webp"></i><i data-key="igor-r10-coat-mix/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e5edd9f7335d9279.webp"></i><i data-key="igor-r10-coat-mix/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e5edd9f7335d9279.webp"></i><i data-key="igor-r10-coat-mix/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b51c38001823e675.webp"></i><i data-key="igor-r10-coat-mix/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/38488a900687c8fd.webp"></i><i data-key="igor-r10-coat-mix/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8701600e83fc3554.webp"></i><i data-key="igor-r10-coat-mix/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/76ce76442fb382fb.webp"></i><i data-key="igor-r10-coat-mix/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e72d081ae78bce20.mesh"></i><i data-key="igor-r10-coat-cloth/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b864f9e51c610845.webp"></i><i data-key="igor-r10-coat-cloth/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6f2f866798bf9667.webp"></i><i data-key="igor-r10-coat-cloth/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-cloth/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5dfa6b10ee6979ae.webp"></i><i data-key="igor-r10-coat-cloth/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4267a12b769e8cc4.webp"></i><i data-key="igor-r10-coat-cloth/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6ad2bd65d6a780e6.webp"></i><i data-key="igor-r10-coat-cloth/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9182d01d7b5945a1.webp"></i><i data-key="igor-r10-coat-cloth/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d201029aba8eba20.webp"></i><i data-key="igor-r10-coat-cloth/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6c9ba9054a2562f5.webp"></i><i data-key="igor-r10-coat-cloth/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1698a693c83d154a.webp"></i><i data-key="igor-r10-coat-cloth/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1d525675b5d2320e.webp"></i><i data-key="igor-r10-coat-cloth/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e1e37bf6ce2f489f.webp"></i><i data-key="igor-r10-coat-cloth/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e1e37bf6ce2f489f.webp"></i><i data-key="igor-r10-coat-cloth/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1d525675b5d2320e.webp"></i><i data-key="igor-r10-coat-cloth/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e1e37bf6ce2f489f.webp"></i><i data-key="igor-r10-coat-cloth/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6c9ba9054a2562f5.webp"></i><i data-key="igor-r10-coat-cloth/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/829e79fd47b2561e.webp"></i><i data-key="igor-r10-coat-cloth/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d11ef9efc3230f6e.webp"></i><i data-key="igor-r10-coat-cloth/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8126274b68437eac.mesh"></i><i data-key="igor-r10-coat-seam/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1771e55b00ba4c1d.webp"></i><i data-key="igor-r10-coat-seam/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/df0cebb0187faf68.webp"></i><i data-key="igor-r10-coat-seam/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-seam/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8575198db3e68d5d.webp"></i><i data-key="igor-r10-coat-seam/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9737aa7d44e2bf68.webp"></i><i data-key="igor-r10-coat-seam/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3f472c74ca8a35c9.webp"></i><i data-key="igor-r10-coat-seam/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/765e76316744473a.webp"></i><i data-key="igor-r10-coat-seam/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9eec8552473e5cff.webp"></i><i data-key="igor-r10-coat-seam/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6eb198f58ac3df55.webp"></i><i data-key="igor-r10-coat-seam/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/53c8839dc5144fc1.webp"></i><i data-key="igor-r10-coat-seam/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f33131c01953fe7b.webp"></i><i data-key="igor-r10-coat-seam/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26b9b52f57325c6b.webp"></i><i data-key="igor-r10-coat-seam/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26b9b52f57325c6b.webp"></i><i data-key="igor-r10-coat-seam/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e96fbffe8e6751b9.webp"></i><i data-key="igor-r10-coat-seam/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f33131c01953fe7b.webp"></i><i data-key="igor-r10-coat-seam/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/786a291a5d2bc061.webp"></i><i data-key="igor-r10-coat-seam/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b59946e4162022c9.webp"></i><i data-key="igor-r10-coat-seam/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ec6ea40c0abff694.mesh"></i><i data-key="igor-r10-coat-rip/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/86bd3f6150c9fb2f.webp"></i><i data-key="igor-r10-coat-rip/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/303001b68c370f3c.webp"></i><i data-key="igor-r10-coat-rip/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/adea6d6d25df883c.webp"></i><i data-key="igor-r10-coat-rip/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/047ee7e3161cecc1.webp"></i><i data-key="igor-r10-coat-rip/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2a2aa5818bb6adaf.webp"></i><i data-key="igor-r10-coat-rip/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b02494ce739a23ce.webp"></i><i data-key="igor-r10-coat-rip/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd5444321d967fff.webp"></i><i data-key="igor-r10-coat-rip/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8283aa63afd3be35.webp"></i><i data-key="igor-r10-coat-rip/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b071a0a9b7b04acb.webp"></i><i data-key="igor-r10-coat-rip/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8aa1804d3fed4f1e.webp"></i><i data-key="igor-r10-coat-rip/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/171200e37962325d.webp"></i><i data-key="igor-r10-coat-rip/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0af929093ba98994.webp"></i><i data-key="igor-r10-coat-rip/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0af929093ba98994.webp"></i><i data-key="igor-r10-coat-rip/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/171200e37962325d.webp"></i><i data-key="igor-r10-coat-rip/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b010009b840e8fad.webp"></i><i data-key="igor-r10-coat-rip/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b071a0a9b7b04acb.webp"></i><i data-key="igor-r10-coat-rip/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/78e9f4ceafc6f422.webp"></i><i data-key="igor-r10-coat-rip/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0d2a6c519bf8f2c9.webp"></i><i data-key="igor-r10-coat-rip/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9dad08a6bc147c3c.mesh"></i><i data-key="igor-r10-coat-b-softer/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6023afdcaf41afe6.webp"></i><i data-key="igor-r10-coat-b-softer/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3d59ab059a1f2e1a.webp"></i><i data-key="igor-r10-coat-b-softer/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bdf1d804dc586c70.webp"></i><i data-key="igor-r10-coat-b-softer/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ee8923126f1c2a8e.webp"></i><i data-key="igor-r10-coat-b-softer/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/aa6dee6f69759565.webp"></i><i data-key="igor-r10-coat-b-softer/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/112123c62a830b30.webp"></i><i data-key="igor-r10-coat-b-softer/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9d2461c033006865.webp"></i><i data-key="igor-r10-coat-b-softer/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/91e4d2facfce3152.webp"></i><i data-key="igor-r10-coat-b-softer/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/73b8de674d018673.webp"></i><i data-key="igor-r10-coat-b-softer/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/be422120da31ae87.webp"></i><i data-key="igor-r10-coat-b-softer/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0df0d9392534a2b6.webp"></i><i data-key="igor-r10-coat-b-softer/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5fe8310a955d1d48.webp"></i><i data-key="igor-r10-coat-b-softer/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/73b8de674d018673.webp"></i><i data-key="igor-r10-coat-b-softer/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4d58185d312d9566.webp"></i><i data-key="igor-r10-coat-b-softer/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5fe8310a955d1d48.webp"></i><i data-key="igor-r10-coat-b-softer/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3711a4a85769af36.webp"></i><i data-key="igor-r10-coat-b-softer/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c4e273bf906ffd7e.mesh"></i><i data-key="igor-released-50mm/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5c05022d8bb9cacb.webp"></i><i data-key="igor-released-50mm/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3d59ab059a1f2e1a.webp"></i><i data-key="igor-released-50mm/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bdf1d804dc586c70.webp"></i><i data-key="igor-released-50mm/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ee8923126f1c2a8e.webp"></i><i data-key="igor-released-50mm/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9961d091fb9e8348.webp"></i><i data-key="igor-released-50mm/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/228cf0d4926453cf.webp"></i><i data-key="igor-released-50mm/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b4aca91c7623128d.webp"></i><i data-key="igor-released-50mm/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/29aae170ac1d578f.webp"></i><i data-key="igor-released-50mm/arm/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3e6b85d032d39db3.webp"></i><i data-key="igor-released-50mm/arm/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6716dce75d0c6fff.webp"></i><i data-key="igor-released-50mm/arm/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c1666c9ce27c1644.webp"></i><i data-key="igor-released-50mm/arm/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e87817d3f90c6d14.webp"></i><i data-key="igor-released-50mm/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3e6b85d032d39db3.webp"></i><i data-key="in/960f58e18a" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c3d7f0ebf7a53840.webp"></i><i data-key="in/44144d7c4f" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8cb17463d44b1760.webp"></i><i data-key="in/28e387dc87" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4ae23fc5d4a00e60.webp"></i><i data-key="in/f7e40bbd6d" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b2073868b99d6c62.webp"></i><i data-key="igor-released-50mm/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7f6c17edca630ee6.mesh"></i></template><script type="application/json" id="model">{"title":"Igor's torn coat","by":"AI","centre":[0,0,25],"height":65,"via":"","blind":false,"open":"arm","aspect":0.7777777777777778,"angles":["Front","Front left","Left side","Back left","Back","Back right","Right side","Front right"],"spots":[{"key":"arm","name":"Torn coat","check":"cloth, not a broken wall","reach":6,"more":false,"depth":3,"shots":[{"name":"Side"},{"name":"From the front"},{"name":"From behind"},{"name":"From below"}]}],"outputs":[{"id":"igor-r10-coat-small","name":"Smaller tear","short":"Smaller","source":"New: a smaller, shallower version of the mix","simplified":false,"bytes":2116817,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The mix again, about 80% as long and wide, with the space behind the arm filled in and the shoulder and shirt covered. The flap lies flat on the coat.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"A","rank":7,"faults":[{"name":"Flap looks stuck on","text":"The flap behind the arm looks like a stuck-on card with one square corner.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Rag looks like a knot","text":"The small rag above the arm looks knotted, not torn.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1.5,29],"width":10,"az":-90,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-shallow","name":"Surface tear","short":"Surface tear","source":"New: the shallowest version, torn only at the surface","simplified":false,"bytes":2098703,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"A shallower tear still, with raised edges and one short flap lying on the coat.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"B","rank":2,"faults":[{"name":"Barely reads as a tear","text":"From a distance it looks like a crease.","matters":"some","sure":"checked","if_left":"The torn coat gets missed","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"Flap looks stuck on","text":"The small flap behind the arm looks like a stuck-on scrap.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-mix","name":"Mixed coat","short":"Mix","source":"New: the burst seam's opening with crisp torn edges","simplified":false,"bytes":2484661,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The burst seam's long rip and folds, with edges cut crisply like the cloth simulation's.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"C","rank":5,"faults":[{"name":"Deep space round the arm","text":"59 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 4.2 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Strip looks stiff","text":"The long strip behind the arm looks like card, not cloth.","matters":"small","sure":"checked","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Stepped edge over the arm","text":"The edge over the arm looks cut in steps.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1.5,29],"width":10,"az":-90,"el":5}},{"name":"A flap could snap","text":"The last 1.3 mm of the big flap hangs clear of the coat.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-5,6.5,23],"width":18,"az":-115,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-cloth","name":"Cloth simulation","short":"Simulation","source":"New: flaps hung by Blender's cloth physics","simplified":false,"bytes":2152346,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The hole and rips were drawn by hand. Physics made the flaps hang, fold and sag.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"D","rank":4,"faults":[{"name":"Deep space round the arm","text":"95 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 3.8 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Flap looks like folded card","text":"The rear flap is a thick, stiff slab.","matters":"small","sure":"checked","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Arm ends in a stump","text":"The top of the arm ends in a rounded stump under the sleeve.","matters":"some","sure":"checked","if_left":"The arm looks plugged in","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Body shows oddly","text":"A smooth patch of his body or shirt shows behind the arm.","matters":"some","sure":"opinion","if_left":"Looks unfinished","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"A flap could snap","text":"The big flap hangs clear from a narrow corner.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-5,6.5,23],"width":18,"az":-115,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-seam","name":"Burst seam","short":"Burst seam","source":"New: the armhole seam has split","simplified":false,"bytes":2571515,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The seam behind the sleeve has split, and the coat behind it sags.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"E","rank":3,"faults":[{"name":"Deep space round the arm","text":"59 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 4.3 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Thin torn edge","text":"Its thinnest edge is 0.44 to 0.50 mm at 50 mm tall.","matters":"some","sure":"measured","if_left":"May chip","view":{"at":[-4.3,5.5,24],"width":10,"az":-120,"el":5}},{"name":"Flaps look melted","text":"The flaps behind the arm look like soft clay.","matters":"some","sure":"checked","if_left":"Reads as melted, not torn","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"A flap could snap","text":"The large flap's hanging tip is its most fragile part.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-5,6.5,23],"width":18,"az":-115,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-rip","name":"Hanging rip","short":"Hanging rip","source":"New: one big rip with drooping cloth","simplified":false,"bytes":2142967,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"One large rip, with the loose cloth slumping over the arm and behind the elbow.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"F","rank":0,"faults":[{"name":"Deep space round the arm","text":"44 mm³ of space is more than 1 mm deep at 50 mm tall, against 4 mm³ on the current Igor. The deepest point is 3.5 mm.","matters":"some","sure":"measured","if_left":"Could trap resin (AI's opinion)","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Edges look melted","text":"The torn edges look like dripping wax.","matters":"some","sure":"checked","if_left":"Reads as melted, not torn","view":{"at":[-6,1,28],"width":18,"az":-135,"el":5}},{"name":"Second hole looks unrelated","text":"A separate ragged hole sits lower on the back.","matters":"small","sure":"checked","if_left":"Looks like a mistake","view":{"at":[-5,6,24],"width":22,"az":-110,"el":5}},{"name":"Body shows oddly","text":"A smooth patch of his body or shirt shows behind the arm.","matters":"some","sure":"opinion","if_left":"Looks unfinished","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"A flap could snap","text":"The tip of the flap over the arm is among its most fragile parts.","matters":"some","sure":"opinion","if_left":"The tip may break off","view":{"at":[-6,1.5,28],"width":18,"az":-90,"el":5}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-r10-coat-b-softer","name":"Earlier try","short":"Earlier try","source":"From the last round, for comparison","simplified":false,"bytes":2144417,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"Carved straight into the coat's surface, then softened.","pictures":[],"text":"","facts":[["Test printed","No"]]},"letter":"G","rank":1,"reference":true,"faults":[{"name":"Looks like cracked plaster","text":"The regular zigzag edge looks brittle, with no loose cloth.","matters":"some","sure":"checked","if_left":"Reads as a broken wall","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}},{"name":"Tiny thin tips","text":"A few tiny jagged tips are under 0.6 mm at 50 mm tall, one under 0.44 mm.","matters":"small","sure":"measured","if_left":"Tips may chip","view":{"at":[-5.3,-0.4,27.8],"width":10,"az":-60,"el":5}},{"name":"Arm looks plugged in","text":"The top of the arm is blunt and squared.","matters":"small","sure":"opinion","if_left":"Looks odd up close","view":{"at":[-6,1,28],"width":18,"az":-70,"el":-30}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}}]},{"id":"igor-released-50mm","name":"Current Igor","short":"Current","source":"The released Igor, unedited","simplified":false,"bytes":1934405,"spots":{"arm":{"at":[-6,1,28],"cams":[{"at":[-6,1,28],"az":-90,"el":5,"width":18},{"at":[-6,1,28],"az":-45,"el":5,"width":18},{"at":[-6,1,28],"az":-135,"el":5,"width":18},{"at":[-6,1,28],"az":-70,"el":-30,"width":18}],"on":[[0.3813,0.4527,0.1846],null,null,null,null,[0.5699,0.4607,0.1846],[0.4802,0.4621,0.1846],[0.4021,0.4588,0.1846]]}},"how":{"summary":"The released Igor, for comparison.","pictures":[["igor-meshy-var-flash31-r1-in-front","in/960f58e18a"],["igor-meshy-var-flash31-r1-in-clipboard-tilt","in/44144d7c4f"],["igor-meshy-var-flash31-r1-in-back","in/28e387dc87"],["igor-meshy-var-flash31-r1-in-three-quarter","in/f7e40bbd6d"]],"text":"","facts":[["Status","Released; not changing"]]},"letter":"H","rank":6,"reference":true,"faults":[{"name":"Nothing explains the bare arm","text":"There is no tear, so the arm looks stuck on under the sleeve.","matters":"some","sure":"checked","if_left":"Reads as a mistake","view":{"at":[-6,1,28],"width":18,"az":-90,"el":5}}]}],"warn":{"matters":"some","sure":"checked"},"checked":["Deep space that could trap resin, measured","Thinnest torn edge, measured","Parts that could snap, by eye","Odd-looking cloth, arm or body, by a fresh AI look"],"together":{"cards":["igor-r10-coat-small","igor-r10-coat-mix","igor-r10-coat-cloth","igor-released-50mm"],"more":"More coats"}}</script>
 <script>'use strict';
 // The 3D view inside a review card: one clay-coloured model, turned by touch or
 // mouse. Written directly on WebGL because that is all it does; the full-screen
@@ -441,6 +479,25 @@ async function fetchMesh(url, onProgress, expected, signal) {
   return readMesh(await new Response(flat).arrayBuffer());
 }
 
+// A rougher set of triangles over the same corners, for drawing while a model
+// moves on a slow device: corners within one `cell` (mm) become one.
+function lighter({ index, points }, cell) {
+  const first = new Map(); const to = new Uint32Array(points.length / 3);
+  for (let i = 0; i < to.length; i += 1) {
+    const [x, y, z] = [0, 1, 2].map((k) => Math.round(points[i * 3 + k] / cell) + 4096);
+    const key = (x * 8192 + y) * 8192 + z;
+    const seen = first.get(key);
+    if (seen === undefined) first.set(key, i);
+    to[i] = seen === undefined ? i : seen;
+  }
+  const kept = new Uint32Array(index.length); let n = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    const a = to[index[i]]; const b = to[index[i + 1]]; const c = to[index[i + 2]];
+    if (a !== b && b !== c && a !== c) { kept[n] = a; kept[n + 1] = b; kept[n + 2] = c; n += 3; }
+  }
+  return kept.slice(0, n);
+}
+
 // Distance from origin along ray to the nearest triangle, or infinity.
 function firstHit({ index, points, runs }, origin, ray) {
   let best = Infinity;
@@ -509,9 +566,12 @@ function create(box, { centre, height, onView }) {
   let flight = null;
   let spin = [0, 0]; // degrees a frame, dying away after a flick
   let frame = 0;
+  let asked = 0; // when that frame was asked for
   let disposed = false;
+  let light = false; // whether to draw a lighter model while it moves
+  let nudged = 0; // the wheel or a key moved it a moment ago
 
-  function draw() {
+  function draw(moving = false) {
     const { right, up, towards } = axes(pose.az, pose.el);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -521,7 +581,9 @@ function create(box, { centre, height, onView }) {
     }
     const tall = (2 * pose.zoom) / height;
     gl.uniform2f(gl.getUniformLocation(program, 'scale'), (tall * canvas.height) / canvas.width, tall);
-    gl.drawElements(gl.TRIANGLES, model.index.length, gl.UNSIGNED_INT, 0);
+    const rough = moving && model.rough;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, rough ? model.rough.slot : model.on.index);
+    gl.drawElements(gl.TRIANGLES, rough ? model.rough.count : model.index.length, gl.UNSIGNED_INT, 0);
   }
   function hold(read) {
     const fill = (target, data) => {
@@ -530,11 +592,19 @@ function create(box, { centre, height, onView }) {
       gl.bufferData(target, data, gl.STATIC_DRAW);
       return slot;
     };
-    return { ...read, on: {
+    return { ...read, read, on: {
       point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
   }
+  function roughen() {
+    if (!light || !model || model.rough) return;
+    const { read } = model;
+    read.lighter = read.lighter || lighter(read, height / 325); // kept with the model, for the next view of it
+    model.rough = { count: read.lighter.length, slot: gl.createBuffer() };
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, model.rough.slot);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, read.lighter, gl.STATIC_DRAW);
+  }
   function show(held) { // null clears the view
-    model = held;
+    model = held; roughen();
     if (!held) { wake(); return; }
     for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
       const slot = gl.getAttribLocation(program, name);
@@ -548,10 +618,12 @@ function create(box, { centre, height, onView }) {
   function drop(held) {
     if (held === model) model = null;
     Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
+    if (held.rough) gl.deleteBuffer(held.rough.slot);
   }
   // Frames are drawn only while something moves, so an idle card costs nothing.
   function tick(now) {
     frame = 0;
+    const waited = performance.now() - asked;
     if (disposed) return;
     if (flight) {
       const t = clamp((now - flight.start) / 650, 0, 1);
@@ -569,12 +641,13 @@ function create(box, { centre, height, onView }) {
       rotate(...spin);
       spin = spin.map((v) => (Math.abs(v) < 0.05 ? 0 : v * 0.9));
     }
-    const moving = !!flight || fingers.size > 0 || spin.some(Boolean);
-    draw();
-    onView(moving);
+    const moving = !!flight || fingers.size > 0 || spin.some(Boolean) || !!nudged;
+    draw(moving);
+    onView(moving, waited);
     if (flight || (!fingers.size && spin.some(Boolean))) wake();
   }
-  function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+  function wake() { if (!frame) { asked = performance.now(); frame = requestAnimationFrame(tick); } }
+  function nudge() { clearTimeout(nudged); nudged = setTimeout(() => { nudged = 0; wake(); }, 180); wake(); }
   function rotate(az, el) { pose = { ...pose, az: pose.az + az, el: clamp(pose.el + el, -89, 89) }; }
   function zoom(by) { pose = { ...pose, zoom: clamp(pose.zoom * by, 0.6, 12) }; }
   function pan(dx, dy) { // pixels
@@ -623,7 +696,7 @@ function create(box, { centre, height, onView }) {
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); flight = null;
-    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); wake();
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge();
   }, { passive: false });
 
   function resize() {
@@ -649,7 +722,10 @@ function create(box, { centre, height, onView }) {
     pose: () => pose,
     // Take another stage's pose, for two views that turn together. It stops any
     // movement of its own and does not call onView.
-    follow(other) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(); },
+    follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
+    turn(az, el) { flight = null; spin = [0, 0]; rotate(az, el); nudge(); },
+    lighten() { light = true; roughen(); },
+    flying: () => !!flight,
     // width: millimetres across the shorter side of the box. jump goes straight
     // there, for the first view of a new model.
     fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
@@ -683,7 +759,7 @@ function create(box, { centre, height, onView }) {
       return null;
     },
     dispose() {
-      disposed = true;
+      disposed = true; clearTimeout(nudged);
       download.abort();
       cancelAnimationFrame(frame);
       watcher.disconnect();
@@ -693,7 +769,246 @@ function create(box, { centre, height, onView }) {
     },
   };
 }
-return { create, project, fetchMesh, readMesh, writeStl, firstHit, boxes };
+return { create, project, fetchMesh, readMesh, writeStl, firstHit, boxes, lighter };
+})();
+</script><script>'use strict';
+// Compare in 3D: up to four outputs side by side that turn and zoom as one.
+// Only a page whose panel file sets "together" carries this file. page.js hands
+// it what it shares with the rest of the page (see Together.create there).
+window.Together = (() => {
+const MOST = 4;
+const TOUCH = 44; // the row under each view
+const GAP = 6;
+// Columns that show a square close-up largest, and the height left to each view.
+function layout(count, width, height) {
+  let best = null;
+  for (let cols = 1; cols <= count; cols += 1) {
+    const w = (width - GAP * (cols - 1)) / cols;
+    const rows = Math.ceil(count / cols);
+    const h = (height - GAP * (rows - 1)) / rows - TOUCH;
+    const size = Math.min(w, h);
+    if (!best || size > best.size) best = { cols, w, h, size };
+  }
+  return { cols: best.cols, h: Math.round(Math.max(best.h, Math.min(best.w, 170))) };
+}
+// Given how long each frame took to come after it was asked for, says when most
+// of the last ten were slow. Not the time between frames: a slow finger asks for few.
+function pacer() {
+  let waits = [];
+  return (waited) => {
+    if (waited < 5000) waits.push(waited); // longer is a page that was put away
+    if (waits.length < 10) return false;
+    const typical = waits.sort((a, b) => a - b)[5];
+    waits = [];
+    return typical > 45;
+  };
+}
+
+function create({ M, outs, first, node, title, nameOf, camera, picture, loading, look, paintKnown, upFront, ordered, layer, openLayer, drawPicks, changed, turned, straight, failed }) {
+  const $ = (id) => document.getElementById(id);
+  const grid = $('sides'); const rest = $('rest'); const swap = $('swap');
+  const byId = (id) => outs.find((o) => o.id === id);
+  const usual = first.map(byId);
+  let shown = [...usual];
+  const sides = new Map(); // output -> its view
+  let leader = null; // the view being turned; the others copy it
+  let linked = true;
+  let slow = false;
+  let eased = false; // whether the lighter models have been made
+  let paused = false; // an enlarged view is open, and has the 3D memory to itself
+  const late = pacer();
+  const views = () => shown.map((o) => sides.get(o)).filter((s) => s && s.stage);
+
+  // Each output may hold the spot in a different place, so a copied view is moved by the difference.
+  function copied(from, to) {
+    const pose = from.stage.pose();
+    const a = camera(from.o).at || M.centre; const b = camera(to.o).at || M.centre;
+    return { ...pose, at: pose.at.map((v, i) => v + b[i] - a[i]) };
+  }
+  function keepUp(moving) { views().forEach((s) => { if (s !== leader) s.stage.follow(copied(leader, s), moving); }); }
+  function moved(side, moving, waited) {
+    if (linked && side !== leader) { // redrawn after a resize, or by a second finger: stay in step
+      if (leader && leader.stage) side.stage.follow(copied(leader, side));
+      return;
+    }
+    if (linked) keepUp(moving);
+    // Not while it flies to a chosen angle, or a second tap would start from the angle it is leaving.
+    if (side === leader && !side.stage.flying()) turned(side.stage.pose().az);
+    if (!slow && moving && late(waited)) slow = true;
+    // Making the lighter models takes a moment, so it waits for the first rest.
+    if (slow && !eased && !moving) { eased = true; views().forEach((s, i) => setTimeout(() => { if (s.stage) s.stage.lighten(); }, 60 * i)); }
+  }
+  // A finger on one view stops the last one, or its flick would pull this one along.
+  function lead(side) {
+    if (leader === side) return;
+    if (linked && leader && leader.stage) leader.stage.follow(leader.stage.pose());
+    leader = side;
+  }
+  function start(side, pose) {
+    const stage = StlStage.create(side.box, { centre: M.centre, height: M.height, onView: (moving, waited) => { if (side.stage) moved(side, moving, waited); } });
+    side.stage = stage;
+    if (eased) stage.lighten();
+    if (side.mesh) stage.show(stage.hold(side.mesh));
+    if (pose) stage.follow(pose);
+    const canvas = side.box.querySelector('canvas');
+    canvas.addEventListener('pointerdown', () => lead(side));
+    canvas.addEventListener('wheel', () => lead(side), { passive: true });
+    // A phone may take the 3D memory back while another app is open.
+    canvas.addEventListener('webglcontextlost', () => {
+      if (side.stage !== stage) return;
+      const was = stage.pose(); side.stage = null; stage.dispose();
+      const again = () => {
+        if (side.stage || side.gone || paused || document.hidden) return;
+        document.removeEventListener('visibilitychange', again);
+        try { start(side, was); } catch { stop(); failed(); }
+      };
+      document.addEventListener('visibilitychange', again); setTimeout(again, 300);
+    });
+  }
+  async function load(side) {
+    const { o } = side;
+    side.load.hidden = false; loading(side.load, 0, o);
+    try {
+      const mesh = await StlStage.fetchMesh(side.url, (f) => { if (!side.gone) loading(side.load, f, o); }, o.bytes, side.cancel.signal);
+      if (side.gone) return;
+      side.mesh = mesh;
+      if (side.stage) side.stage.show(side.stage.hold(mesh));
+      side.el.classList.add('ready'); side.load.hidden = true;
+    } catch {
+      if (side.gone) return;
+      const retry = node('button', 'pill', 'Try again'); retry.type = 'button'; retry.onclick = () => load(side);
+      side.load.replaceChildren('The 3D did not load. ', retry);
+    }
+  }
+  function build(o) {
+    const el = node('div', 'side'); const box = node('div', 'pic'); const img = node('img'); img.alt = '';
+    const side = { o, el, img, box: node('div', 'solid'), load: node('div', 'load'), url: M.meshOf(o), mesh: null, stage: null, gone: false, cancel: new AbortController() };
+    side.load.setAttribute('role', 'status');
+    side.name = node('button', 'pill name'); side.name.type = 'button'; side.name.onclick = () => look(o, [...shown]);
+    side.away = node('button', 'away', '\u00d7'); side.away.type = 'button'; side.away.onclick = () => drop(o);
+    side.known = node('button', 'known'); side.known.type = 'button'; side.known.onclick = () => look(o, [...shown], true);
+    const pick = node('button', 'pick'); pick.type = 'button'; pick.dataset.pick = o.id;
+    const foot = node('div', 'under-side'); foot.append(side.known, pick);
+    if (o.reference) box.append(node('span', 'badge only', 'For comparison'));
+    if (o.simplified) box.append(node('span', 'light', 'Simplified'));
+    box.prepend(img, side.box, side.load); box.append(side.name, side.away); el.append(box, foot);
+    if (o.reference) el.classList.add('reference');
+    if (o.group) el.classList.add('grouped', `g${M.groups.indexOf(o.group)}`);
+    return side;
+  }
+  function remove(side) {
+    side.gone = true; side.cancel.abort();
+    const { stage } = side; side.stage = null;
+    if (stage) stage.dispose();
+    side.el.remove(); sides.delete(side.o);
+  }
+  function size() {
+    if (grid.hidden) return;
+    const top = grid.getBoundingClientRect().top + scrollY;
+    // What comes next must be in sight too, because a drag on a view turns it
+    // instead of scrolling: the buttons on a phone, the closed section elsewhere.
+    const tools = $('side-tools'); const under = tools.getBoundingClientRect().top + scrollY > top ? tools : rest.firstElementChild;
+    const below = under.offsetHeight + 12;
+    const cell = layout(shown.length, grid.clientWidth, innerHeight - top - below - 8);
+    grid.style.gridTemplateColumns = `repeat(${cell.cols}, minmax(0, 1fr))`;
+    grid.classList.toggle('brief', grid.clientWidth / cell.cols < 260); // short names
+    grid.style.setProperty('--tall', `${cell.h}px`);
+  }
+  // Give the 3D memory back while another view needs it; models and angles stay.
+  function pause() {
+    if (paused || grid.hidden) return;
+    paused = true;
+    views().forEach((s) => { const { stage } = s; s.pose = stage.pose(); s.stage = null; stage.dispose(); });
+  }
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    try { [...sides.values()].forEach((s) => { if (!s.stage) start(s, s.pose); }); } catch { stop(); failed(); }
+  }
+  function draw() {
+    resume();
+    grid.hidden = false; rest.hidden = shown.length === outs.length;
+    const before = views()[0];
+    const fresh = shown.filter((o) => !sides.has(o)).map((o) => { const s = build(o); sides.set(o, s); return s; });
+    const pose = before && copied(leader && leader.stage ? leader : before, before);
+    [...sides.values()].filter((s) => !shown.includes(s.o)).forEach(remove);
+    const inOrder = shown.map((o) => sides.get(o));
+    if (inOrder.some((s, i) => grid.children[i] !== s.el)) grid.append(...inOrder.map((s) => s.el));
+    inOrder.forEach((s) => {
+      s.name.replaceChildren(nameOf(s.o)); s.name.setAttribute('aria-label', `Enlarge ${title(s.o)}`);
+      s.away.setAttribute('aria-label', `Put ${title(s.o)} away`); s.away.hidden = shown.length < 2;
+      paintKnown(s.known, s.o, upFront(s.o).length > 0); s.img.src = picture(s.o);
+    });
+    size();
+    try {
+      fresh.forEach((s) => { start(s); if (pose) s.stage.follow(pose); });
+    } catch { stop(); failed(); return; }
+    if (!leader || leader.gone || !leader.stage) leader = views()[0] || null;
+    if (!pose) aim(true);
+    fresh.forEach(load);
+    drawRest(); drawPicks(); size();
+  }
+  function drawRest() {
+    const others = ordered().filter((o) => !shown.includes(o));
+    const warned = others.filter((o) => upFront(o).length).map((o) => o.letter);
+    rest.firstElementChild.replaceChildren(node('span', '', `${M.together.more} (${others.length})`),
+      ...(warned.length ? [node('small', '', `\u26a0 Known faults on ${warned.join(', ')}`)] : []));
+    rest.lastElementChild.replaceChildren(...others.map((o) => {
+      const row = node('div', 'waiting'); const pic = node('button', 'shot'); pic.type = 'button'; pic.setAttribute('aria-label', `Enlarge ${title(o)}`);
+      const img = node('img'); img.alt = ''; img.loading = 'lazy'; img.src = picture(o); pic.append(img); pic.onclick = () => look(o, others);
+      const words = node('div'); const known = node('button', 'known'); known.type = 'button'; known.onclick = () => look(o, others, true);
+      paintKnown(known, o, upFront(o).length > 0); words.append(node('strong', '', title(o)), known);
+      const acts = node('div', 'acts'); const add = node('button', 'add', 'Compare'); add.type = 'button'; add.onclick = () => bring(o);
+      const pick = node('button', 'pick'); pick.type = 'button'; pick.dataset.pick = o.id;
+      acts.append(add, pick); words.append(acts); row.append(pic, words); return row;
+    }));
+  }
+  function drop(o) {
+    shown = shown.filter((x) => x !== o); draw(); changed();
+    const next = sides.get(shown[0]); if (next) next.name.focus({ preventScroll: true });
+  }
+  function bring(o, instead) {
+    if (shown.length >= MOST && !instead) {
+      $('swap-title').textContent = `Show ${title(o)} instead of`;
+      $('swap-list').replaceChildren(...shown.map((x) => {
+        const b = node('button', '', title(x)); b.type = 'button';
+        b.onclick = () => { bring(o, x); history.back(); }; return b;
+      }));
+      openLayer(swap); return;
+    }
+    shown = instead ? shown.map((x) => (x === instead ? o : x)) : [...shown, o];
+    draw(); changed(); scrollTo(0, 0); sides.get(o).name.focus({ preventScroll: true });
+  }
+  layer(swap);
+  $('swap-close').onclick = () => history.back();
+
+  // Every view to the chosen spot and angle, as when the page opened.
+  function aim(jump = false) {
+    if (linked) { if (leader && leader.stage) leader.stage.fly({ ...camera(leader.o), jump }); } else views().forEach((s) => s.stage.fly({ ...camera(s.o), jump }));
+  }
+  const link = $('side-linked');
+  link.onclick = () => {
+    linked = !linked; link.setAttribute('aria-pressed', String(linked));
+    views().forEach((s) => s.stage.follow(s.stage.pose())); // stop any flick
+    if (linked && leader && leader.stage) keepUp(false);
+  };
+  $('side-reset').onclick = () => { straight(); aim(); changed(); };
+  grid.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
+    const side = [...sides.values()].find((s) => s.el.contains(e.target));
+    if (!step || !side || !side.stage) return;
+    e.preventDefault(); lead(side); side.stage.turn(...step);
+  });
+  function stop() { paused = false; [...sides.values()].forEach(remove); leader = null; grid.hidden = true; rest.hidden = true; }
+  return {
+    draw, size, aim, stop, pause, resume,
+    shown: () => [...shown],
+    isUsual: () => shown.length === usual.length && shown.every((o, i) => o === usual[i]),
+    set(list) { shown = list.length ? list.slice(0, MOST) : [...usual]; },
+    focus(o) { const s = sides.get(o); if (s) s.name.focus({ preventScroll: true }); },
+  };
+}
+return { create, layout, pacer, MOST };
 })();
 </script><script>'use strict';
 // Which known faults a page shows up front. tools/review_faults.py has the format.
@@ -730,17 +1045,24 @@ function settings(box, start, changed) {
 }
 const tags = (f) => [f.if_left, f.fix, f.already ? 'There before' : '', SURE[f.sure]].filter(Boolean);
 // One fault in a list: tap it to go there, then say what you think of it.
-const ANSWERS = ['I see it', 'I don’t see it', 'Don’t mind'];
-function row(f, up, answer, show, answered) {
+const ANSWERS = ['Fix this', 'Leave it', 'I don’t see it'];
+// Until 27 Dec 2026 the choices were "I see it", "I don't see it" and "Don't mind". The
+// last means the same as "Leave it". The first never said whether to fix it, so it
+// stays as it was written, and the row asks.
+const EARLIER = 'I see it';
+const current = (answer) => (answer === 'Don’t mind' ? 'Leave it' : answer);
+function row(f, up, saved, show, answered) {
+  let answer = current(saved);
   const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
   const li = make('li');
   const go = make('button', '', { type: 'button', className: 'go', onclick: () => show(li) });
   go.append(make('b', `${up ? '⚠ ' : ''}${f.name}`), f.text);
   const told = make('div', '', { className: 'tags' }); told.append(...tags(f).map((t) => make('span', t)));
   const marks = make('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
-  const paint = () => [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent)));
+  const asks = make('p', `You answered “${EARLIER}” before. Should we fix it?`, { className: 'earlier' });
+  const paint = () => { asks.hidden = answer !== EARLIER; [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent))); };
   marks.append(...ANSWERS.map((a) => make('button', a, { type: 'button', onclick: () => { answer = answer === a ? undefined : a; paint(); answered(answer); } })));
-  paint(); li.append(go, told, marks);
+  paint(); li.append(go, told, asks, marks);
   return li;
 }
 // The one on screen now.
@@ -748,7 +1070,7 @@ function mark(li, on) {
   li.classList.toggle('on', on);
   li.firstElementChild.setAttribute('aria-current', String(on));
 }
-return { level, upFront, settings, tags, row, mark };
+return { level, upFront, settings, tags, row, mark, current };
 })();
 </script><script>'use strict';
 // "Point at something": tap a spot on the 3D model, add a few words, and get a
@@ -800,6 +1122,39 @@ function find(models, { key, version }) {
   return models.find((m) => m.key === key && m.version === version) || models.find((m) => m.version === version) || models.find((m) => m.key === key);
 }
 
+// The spots a reader has pointed at, on this device until they copy them.
+// changed() runs after any change.
+function keeper(store, changed) {
+  let all = []; // [{hash, label, note}], hash being the part of the link that write() made
+  try { all = JSON.parse(localStorage.getItem(store) || '[]').filter((p) => p && is(String(p.hash)) && [p.label, p.note].every((t) => typeof t === 'string')); } catch { /* storage may be blocked */ }
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(all)); } catch { /* it then lasts until the page closes */ }
+    changed();
+  };
+  return {
+    count: () => all.length,
+    // Adds a spot, or replaces `old`, the same spot with other words. Returns it.
+    put(spot, old) {
+      if (all.includes(old)) all[all.indexOf(old)] = spot; else all.push(spot);
+      all = all.filter((p) => p === spot || p.hash !== spot.hash);
+      save();
+      return spot;
+    },
+    clear() { all = []; save(); },
+    lines: () => all.map((p) => `${said(p.label, p.note)}\n${address()}${p.hash}`),
+    // A list with a Remove button on each.
+    draw(list) {
+      list.replaceChildren(...all.map((p) => {
+        const li = make('li'); const what = said(p.label, p.note);
+        li.append(make('span', what), button('Remove', () => { all = all.filter((one) => one !== p); save(); }, { ariaLabel: `Remove ${what}` }));
+        return li;
+      }));
+    },
+  };
+}
+const address = () => location.href.split(/[?#]/)[0];
+const said = (label, note) => `${label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}`;
+
 const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
 const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
 // A line over the page for a link that cannot be followed.
@@ -812,10 +1167,12 @@ function notice(...lines) {
 // box: where the panel goes. areas: the elements that hold a 3D view.
 // views(): the models on screen, [{key, label, version, box, stage}]; stage may be null.
 // go(comment): bring that model and angle on screen and return its key, or '' if it is gone.
+// kept: a keeper(). copyAll(): copy everything the reader has answered.
 // ready(): optional; make sure there is a 3D view to tap.
 // changed(on): the panel has opened or closed.
-function create({ box, areas, title, centre, height, views, go, changed, ready = () => {} }) {
-  let mode = ''; // '', 'aim', 'write' or 'read'
+function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {} }) {
+  let mode = ''; // '', 'aim', 'write', 'added' or 'read'
+  let mine = null; // this spot in `kept`, once it is there
   let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
   const ring = make('i', '', { className: 'point-ring', hidden: true });
   const words = make('textarea', '', { rows: 2, maxLength: MOST, placeholder: 'For example: right cuff joins the collar', ariaLabel: 'What about this spot?' });
@@ -837,7 +1194,7 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   function open(next, ...parts) {
     const was = mode; mode = next;
     box.replaceChildren(...parts); box.hidden = false;
-    areas.forEach((a) => a.classList.toggle('aiming', next !== 'read'));
+    areas.forEach((a) => a.classList.toggle('aiming', next === 'aim' || next === 'write'));
     if (!was) changed(true);
   }
   function stop() {
@@ -850,14 +1207,25 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   const row = (...parts) => { const r = make('div', '', { className: 'point-row' }); r.append(...parts); return r; };
   function aim() {
     ready();
-    spot = null; words.value = ''; follow();
+    spot = null; mine = null; words.value = ''; follow();
     where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
     open('aim', where, row(button('Cancel', stop)));
   }
-  function message() {
+  // A spot someone shares is one of their answers too.
+  function hold() {
     const v = viewOf(spot.key); const note = clean(words.value);
-    const link = location.href.split(/[?#]/)[0] + write({ ...spot, version: v.version, note });
-    return `${title}, ${v.label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}\n${link}`;
+    mine = kept.put({ hash: write({ ...spot, version: v.version, note }), label: v.label, note }, mine);
+    return mine;
+  }
+  function message() {
+    const p = hold();
+    return `${title}, ${said(p.label, p.note)}\n${address()}${p.hash}`;
+  }
+  function add() {
+    hold();
+    open('added', make('p', 'Added to your answers. Nothing is sent until you copy them and paste them into Discord.'),
+      row(button('Copy my answers for Discord', copyAll, { className: 'point-main' })), row(button('Point at another', aim), button('Close', stop)));
+    box.querySelector('.point-main').focus({ preventScroll: true });
   }
   async function copy(b) {
     const text = message();
@@ -873,10 +1241,10 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   function compose() {
     where.textContent = `On ${viewOf(spot.key).label}. Tap again to move the ring.`;
     if (mode === 'write') return;
-    const copies = button('Copy link', () => copy(copies), { className: 'point-main' });
+    const copies = button('Copy link', () => copy(copies));
     const shares = button('Share', () => share(shares));
     words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
-    open('write', where, words, row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
+    open('write', where, words, row(button('Add to my answers', add, { className: 'point-main' })), row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
   }
   function tapped(area, x, y) {
     const v = views().find((one) => one.box === area);
@@ -920,7 +1288,7 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   }
   return { aim, show, stop, follow, on: () => Boolean(mode) };
 }
-return { is, check, write, read, find, create };
+return { is, check, write, read, find, keeper, create };
 })();
 </script><script>'use strict';
 (() => {
@@ -1202,7 +1570,7 @@ function paintKnown(b, o, brief) {
   b.replaceChildren(node('span', '', words));
   if (brief) b.setAttribute('aria-label', `${title(o)}: ${words}`);
 }
-const answered = () => (M.warn ? ordered().flatMap((o) => o.faults.map((f) => [o, f, (answers[o.id] || {})[f.name]])).filter(([, , a]) => a) : []);
+const answered = () => (M.warn ? ordered().flatMap((o) => o.faults.map((f) => [o, f, Faults.current((answers[o.id] || {})[f.name])])).filter(([, , a]) => a) : []);
 function setAnswer(o, f, answer) {
   const mine = { ...answers[o.id] };
   if (answer) mine[f.name] = answer; else delete mine[f.name];
@@ -1223,6 +1591,8 @@ try {
   picks = JSON.parse(localStorage.getItem(store) || '[]').map((id) => outs.find((o) => o.id === id && !o.reference)).filter(Boolean);
 } catch { /* storage may be blocked; picks then last until the page closes */ }
 const sheet = $('picks');
+const points = Point.keeper(`points:${location.pathname}`, () => drawPicks());
+const LONGEST = 2000; // characters in one Discord message
 function drawPicks() {
   document.querySelectorAll('.pick').forEach((b) => {
     const o = outs.find((x) => x.id === b.dataset.pick);
@@ -1231,19 +1601,27 @@ function drawPicks() {
     const on = picks.includes(o);
     b.setAttribute('aria-pressed', String(on));
     b.setAttribute('aria-label', `Pick ${title(o)}`);
-    b.replaceChildren(node('span', '', `${on ? '\u2665' : '\u2661'}\uFE0E`), ...(b.closest('.tile') ? [] : [on ? ' Picked' : ' Pick']));
+    b.replaceChildren(node('span', '', `${on ? '\u2665' : '\u2661'}\uFE0E`), ...(b.closest('.tile, .side') ? [] : [on ? ' Picked' : ' Pick']));
   });
   const letters = M.blind || blind;
-  const name = (o) => (!letters ? o.name : `Model ${o.letter}${blind ? '' : ` (${o.name})`}`);
+  const name = (o) => (!letters ? lettering(o) + o.name : `Model ${o.letter}${blind ? '' : ` (${o.name})`}`);
   const link = `${location.href.split('#')[0]}#${blind && !M.blind ? 'blind/' : ''}compare/all/0/${picks.map((o) => (letters ? o.letter : o.id)).join('+')}`;
   const marks = answered().map(([o, f, a]) => `${name(o)}, ${f.name}: ${a}`);
   $('picks-text').value = [...(picks.length ? [`My picks for ${M.title}:`, ...picks.map((o, i) => `${i + 1}. ${name(o)}`)] : [`About ${M.title}:`]),
-    ...marks, link].join('\n');
-  $('picks-open').textContent = marks.length && !picks.length ? `My answers (${marks.length})` : `My picks (${picks.length})`;
-  const any = picks.length + marks.length > 0;
+    ...marks, ...points.lines(), ...(picks.length ? [link] : points.count() ? [] : [link])].join('\n');
+  const count = picks.length + marks.length + points.count();
+  const any = count > 0;
+  $('picks-open').textContent = `My answers${any ? ` (${count})` : ''}`;
+  const send = $('send');
+  send.classList.toggle('any', any);
+  send.firstElementChild.hidden = !any; send.firstElementChild.textContent = `Copy my answers for Discord (${count})`;
+  send.lastElementChild.textContent = any ? 'Nothing is sent until you paste them there.' : 'Your picks and answers stay on this device until you copy them and paste them into Discord.';
+  $('look-copy').hidden = !any;
+  points.draw($('picks-points'));
   $('picks-text').hidden = !any; $('picks-copy').hidden = !any; $('picks-clear').hidden = !any;
   $('picks-copy').textContent = 'Copy';
-  $('picks-hint').textContent = any ? `Copy this, add why, and send it to whoever asked. If something looks wrong, say which part and what, such as \u201cright hand, bends too far back\u201d.${picks.length ? ' They are listed in the order you picked them.' : ''}` : 'Tap the heart on the ones you like. They collect here, ready to copy.';
+  const long = $('picks-text').value.length > LONGEST ? ' It is too long for one Discord message, so paste it in parts.' : '';
+  $('picks-hint').textContent = any ? `Nothing has been sent from this page. Copy this, paste it into Discord and add why. If something looks wrong, say which part and what, such as \u201cright hand, bends too far back\u201d.${picks.length ? ' Your picks are in the order you made them.' : ''}${long}` : 'Tap the heart on the ones you like. Your answers collect here, ready to copy. Nothing is sent from this page.';
 }
 function setPicks(list) {
   picks = list;
@@ -1257,13 +1635,19 @@ document.addEventListener('click', (e) => {
   if (o) setPicks(picks.includes(o) ? picks.filter((x) => x !== o) : [...picks, o]);
 });
 layer(sheet);
-$('picks-open').onclick = () => { drawPicks(); openLayer(sheet); };
+// Every way in copies straight away, and shows what was copied.
+function copyAll() {
+  drawPicks(); openLayer(sheet);
+  if (!$('picks-copy').hidden) copyPicks();
+}
+document.querySelectorAll('.copy-all, #picks-open').forEach((b) => { b.onclick = copyAll; });
 $('picks-close').onclick = () => history.back();
-$('picks-clear').onclick = () => { answers = {}; if (M.warn) { keepAnswers(); listed = null; } setPicks([]); };
-$('picks-copy').onclick = async () => {
+$('picks-clear').onclick = () => { answers = {}; points.clear(); if (M.warn) { keepAnswers(); listed = null; } setPicks([]); };
+async function copyPicks() {
   const text = $('picks-text');
-  try { await navigator.clipboard.writeText(text.value); $('picks-copy').textContent = 'Copied'; } catch { text.focus(); text.select(); $('picks-copy').textContent = 'Now copy the selected text'; }
-};
+  try { await navigator.clipboard.writeText(text.value); $('picks-copy').textContent = 'Copied'; $('picks-hint').textContent = $('picks-hint').textContent.replace('Copy this, paste it into Discord', 'It is copied: paste it into Discord'); } catch { text.focus(); text.select(); $('picks-copy').textContent = 'Now copy the selected text'; }
+}
+$('picks-copy').onclick = copyPicks;
 
 /* ---- one card per output ---- */
 let live = null; // only one 3D model is held in memory at a time
@@ -1478,7 +1862,7 @@ function setUpCard(el) {
 
 /* ---- compare: one spot, every output ---- */
 const spotAt = (key) => spots.findIndex((s) => s.key === key); // -1, the whole figure, for anything else
-const cmp = { spot: spotAt(M.open), shot: 0, on: new Set(outs) };
+const cmp = { spot: spotAt(M.open), shot: 0, on: new Set(outs), flat: !M.together, sorry: '' }; // flat: pictures, not linked 3D
 const chosen = () => ordered().filter((o) => cmp.on.has(o));
 const tiles = outs.map((o, k) => {
   const tile = node('div', 'tile');
@@ -1520,11 +1904,22 @@ function drawCompare() {
   if (whole) fetchTurns(chosen());
   picker($('cmp-spots'), spotNames, toChip(cmp.spot), (c) => { cmp.spot = toSpot(c); cmp.shot = 0; drawCompare(); remember(); });
   chips($('cmp-shots'), shotNames(cmp.spot), cmp.shot, (i) => { cmp.shot = i; drawCompare(); remember(); });
+  $('tiles').hidden = !cmp.flat; $('choose-open').hidden = !cmp.flat;
+  if (beside) {
+    $('compare').classList.toggle('beside', !cmp.flat);
+    press([...$('side-kind').children], cmp.flat ? 1 : 0);
+    $('side-linked').hidden = cmp.flat; $('side-reset').hidden = cmp.flat;
+    if (cmp.flat) beside.stop();
+    else {
+      $('cmp-check').textContent = `${check(cmp.spot) ? `${check(cmp.spot)}. ` : ''}Drag to turn, pinch or scroll to zoom. Tap a name to enlarge it.`;
+      beside.draw(); beside.aim(); return;
+    }
+  }
   // This line is always there, so the grid below never shifts.
   // Faults below the page's levels get no label, so a bare tile must not pass for a clean one.
   const quiet = M.warn ? chosen().filter((o) => o.faults.length && !upFront(o).length) : [];
   const marked = !blind && !whole && chosen().some((o) => o.spots[spots[cmp.spot].key].note);
-  $('cmp-check').textContent = `${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}${quiet.length ? ` More to know about ${quiet.map((o) => o.letter).join(', ')}: tap to see.` : ''}`;
+  $('cmp-check').textContent = `${cmp.sorry}${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}${quiet.length ? ` More to know about ${quiet.map((o) => o.letter).join(', ')}: tap to see.` : ''}`;
   const all = cmp.on.size === outs.length;
   $('choose-open').textContent = all ? `Showing all ${outs.length}` : `Showing ${cmp.on.size} of ${outs.length}`;
   tiles.forEach((b, k) => {
@@ -1574,9 +1969,10 @@ const nearlySquare = (w, h) => w / h > 0.8 && w / h < 1.25;
 function fit() {
   const grid = $('tiles');
   if ($('compare').hidden) return;
+  if (!cmp.flat) { beside.size(); return; }
   const top = grid.getBoundingClientRect().top + scrollY;
   const warned = chosen().some((o) => upFront(o).length); // a label then needs a row
-  const cell = layout(cmp.on.size, grid.clientWidth, innerHeight - top - 8, M.aspect, FOOT + (warned ? 44 : 0));
+  const cell = layout(cmp.on.size, grid.clientWidth, innerHeight - top - 8 - $('send').offsetHeight, M.aspect, FOOT + (warned ? 44 : 0));
   grid.classList.toggle('warned', warned);
   grid.style.gridTemplateColumns = `repeat(${cell.cols}, ${Math.floor(cell.w)}px)`;
   grid.style.setProperty('--pic', `${Math.floor(cell.h)}px`);
@@ -1586,6 +1982,25 @@ function fit() {
   grid.classList.toggle('fill', nearlySquare(cell.w, cell.h));
 }
 addEventListener('resize', () => { fit(); if (dlg.open) fitLook(); });
+
+/* ---- compare in linked 3D, on pages that ask for it ---- */
+const beside = M.together ? Together.create({
+  M: { ...M, meshOf: (o) => pool[`${o.id}/mesh`] }, outs, first: M.together.cards, node, title, nameOf, loading, paintKnown, upFront, ordered, layer, openLayer,
+  camera: (o) => (cmp.spot < 0 ? wholeView($('sides').querySelector('.solid'), cmp.shot) : o.spots[spots[cmp.spot].key].cams[cmp.shot]),
+  picture: (o) => picture(o, cmp.spot, cmp.shot),
+  look: (o, list, known = false) => look(o, cmp.spot, cmp.shot, list, !known, known),
+  drawPicks, changed() { remember(); },
+  straight() { if (cmp.spot < 0) { cmp.shot = 0; $('cmp-turn').children[1].textContent = M.angles[0]; } },
+  turned(az) {
+    if (cmp.spot >= 0) return;
+    cmp.shot = wrap(Math.round(az / 45), M.angles.length);
+    $('cmp-turn').children[1].textContent = M.angles[cmp.shot];
+  },
+  failed() { cmp.flat = true; cmp.sorry = '3D could not open here, so these are pictures. '; drawCompare(); },
+}) : null;
+if (beside) {
+  [...$('side-kind').children].forEach((b, i) => { b.onclick = () => { cmp.flat = i === 1; cmp.sorry = ''; drawCompare(); remember(); }; });
+}
 
 /* ---- which outputs to compare ---- */
 const choose = $('choose');
@@ -1618,9 +2033,11 @@ function camera(o) {
   if (at.said) return at.said;
   if (at.fault) return at.fault.view;
   if (at.spot >= 0) return o.spots[spots[at.spot].key].cams[at.shot];
-  const box = $('look-solid');
+  return wholeView($('look-solid'), at.shot);
+}
+function wholeView(box, shot) {
   const tall = box.clientWidth / box.clientHeight < M.aspect;
-  return { az: at.shot * 45, width: tall ? M.height * M.aspect : 0 };
+  return { az: shot * 45, width: tall ? M.height * M.aspect : 0 };
 }
 function dropModel() {
   if (model) model.stage.dispose();
@@ -1690,7 +2107,7 @@ function drawKnown(o) {
       row.fault = f;
       return row;
     }));
-    box.nextElementSibling.textContent = o.faults.length ? 'Your answers are kept with your picks, ready to copy.' : 'Our checks found no faults on this one.';
+    box.nextElementSibling.textContent = o.faults.length ? 'Your answers help decide what gets fixed. Nothing is sent until you copy them and paste them into Discord.' : 'Our checks found no faults on this one.';
   }
   [...box.children].forEach((row) => Faults.mark(row, row.fault === at.fault));
 }
@@ -1709,7 +2126,7 @@ if (M.warn) {
 }
 /* ---- pointing at a spot ---- */
 const pointer = Point.create({
-  box: $('point'), areas: [$('look-solid')], title: M.title, centre: M.centre, height: M.height,
+  box: $('point'), areas: [$('look-solid')], title: M.title, centre: M.centre, height: M.height, kept: points, copyAll,
   views() {
     const o = at.list[at.k];
     // On a page that hides names, the message does too.
@@ -1766,13 +2183,15 @@ function drawLook() {
 function look(o, spot, shot, list, solid = false, known = false, said = null) {
   Object.assign(at, { k: list.indexOf(o), spot, shot, list, solid, known: false, fault: null, said });
   if (known) toKnown(true);
+  if (beside) beside.pause();
   openLayer(dlg); drawLook();
 }
 const shut = () => history.back();
 layer(dlg, () => {
   pointer.stop();
   at.solid = false; dropModel();
-  if (view === 'compare') tiles[outs.indexOf(at.list[at.k])].focus({ preventScroll: true });
+  if (beside) beside.resume();
+  if (view === 'compare') (cmp.flat ? tiles[outs.indexOf(at.list[at.k])] : beside).focus(cmp.flat ? { preventScroll: true } : at.list[at.k]);
 });
 $('look-close').onclick = shut;
 const step = (d) => { pointer.stop(); at.k = wrap(at.k + d, at.list.length); if (at.known) toKnown(true); drawLook(); };
@@ -1842,7 +2261,7 @@ $('which').hidden = outs.length < 2;
 before.onclick = () => { showOne(one - 1); visit(); };
 after.onclick = () => { showOne(one + 1); visit(); };
 menu.onchange = () => { showOne(menu.selectedIndex); visit(); };
-const here = () => `#${blind === (M.blind && outs.length > 1) ? '' : `${blind ? 'blind' : 'named'}/`}${view === 'compare' ? `compare/${cmp.spot < 0 ? 'all' : spots[cmp.spot].key}/${cmp.shot}${cmp.on.size < outs.length ? `/${chosen().map(tag).join('+')}` : ''}` : view === 'cards' ? tag(ordered()[one]) : view}`;
+const here = () => { const some = !cmp.flat ? (beside.isUsual() ? [] : beside.shown()) : cmp.on.size < outs.length ? chosen() : []; return `#${blind === (M.blind && outs.length > 1) ? '' : `${blind ? 'blind' : 'named'}/`}${view === 'compare' ? `${beside && cmp.flat ? 'pictures' : 'compare'}/${cmp.spot < 0 ? 'all' : spots[cmp.spot].key}/${cmp.shot}${some.length ? `/${some.map(tag).join('+')}` : ''}` : view === 'cards' ? tag(ordered()[one]) : view}`; };
 const remember = () => { if (!layers.length) history.replaceState(null, '', here()); };
 // A tab or another output is a step Back can undo; smaller changes only keep
 // the address up to date.
@@ -1857,7 +2276,7 @@ function show(name, keep) {
   ['compare', 'cards', 'notes'].forEach((id) => { $(id).hidden = id !== name; });
   press(tabs, tabs.findIndex((b) => b.dataset.view === name));
   if (name !== 'cards' && live) live();
-  if (name === 'compare') drawCompare();
+  if (name === 'compare') drawCompare(); else if (beside) beside.stop();
   if (!keep) remember();
 }
 tabs[0].hidden = outs.length < 2;
@@ -1889,6 +2308,12 @@ function route() {
   cmp.shot = Math.min(Math.max(parseInt(shot, 10) || 0, 0), shotNames(cmp.spot).length - 1);
   const some = outs.filter((o) => (ids || '').split('+').includes(tag(o)));
   cmp.on = new Set(some.length ? some : outs);
+  if (beside) {
+    // A link to more than fit in 3D, such as someone's picks, shows them all as pictures.
+    cmp.flat = name === 'pictures' || some.length > Together.MOST;
+    if (!cmp.flat) cmp.on = new Set(outs); // the ids are for 3D, so Pictures has everything
+    beside.set((ids || '').split('+').map((t) => outs.find((o) => tag(o) === t)).filter((o, i, all) => o && all.indexOf(o) === i));
+  }
   show('compare', true);
 }
 cards.forEach(setUpCard);
