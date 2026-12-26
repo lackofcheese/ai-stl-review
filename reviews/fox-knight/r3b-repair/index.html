@@ -24,11 +24,13 @@ dialog{width:min(560px,100vw);max-width:100vw;border:0;border-radius:16px;paddin
 @media(max-width:480px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
 @media(min-width:700px){#pair{flex-direction:row}#edit,#more,#point{width:min(760px,100%);margin:0 auto}#more{flex:1 1 0}}
 @media(orientation:landscape) and (max-height:500px){body{flex-direction:row}#pair{flex:1.7 1 0;flex-direction:row}#edit,#more,#point{flex:1 1 0;overflow:auto;width:auto;margin:0}}
+.copy-all{width:100%;margin-top:6px;background:#7cc7ff;color:#06121b;font-weight:650}#unsent{margin:8px 0 2px;color:var(--dim);font-size:.95rem}#told{margin:10px 0 6px}
 .faults{--hot:#ffb84d;list-style:none;margin:0;padding:0}.faults button{min-height:44px;cursor:pointer}
 .faults li{border-top:1px solid var(--line);padding:4px 0 11px}.faults .go{display:block;width:100%;padding:5px 0;background:none;border-radius:0;text-align:left}.faults .go b{display:block}
 .faults li.on .go b::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:3px solid var(--hot);border-radius:50%}
 .tags,.marks{display:flex;flex-wrap:wrap;gap:6px}.tags span{border-radius:8px;padding:3px 8px;background:var(--fill);font-size:.87rem}
 .marks{margin-top:8px}.marks button{background:none;border:1px solid var(--line);border-radius:11px;font-size:.92rem;padding:4px 11px}.marks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.faults .earlier{margin:8px 0 0}.faults .earlier[hidden]{display:none}
 /* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
 .point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
 .point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
@@ -39,15 +41,18 @@ dialog{width:min(560px,100vw);max-width:100vw;border:0;border-radius:16px;paddin
 .point textarea{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .point-row{display:flex;gap:8px}.point-row button,.point-notice button{flex:1;min-height:46px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft));font-weight:600}.point-row .point-main{background:#7cc7ff;color:#06121b}
 .point-notice{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:auto;padding:14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.point-row+.point-row{margin-top:8px}
+/* The reader's own spots, listed where they copy their answers. */
+.point-kept{list-style:none;margin:10px 0 0;padding:0}.point-kept li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0}.point-kept span{flex:1;min-width:0;overflow-wrap:anywhere}.point-kept button{flex:none;min-height:44px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft))}
 </style></head><body>
 <main id="pair" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><figcaption>H · Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><figcaption>H2 · After</figcaption></figure><p id="load" role="status" hidden></p><button type="button" class="pill point-start" id="point-start">Point at something</button></main>
 <section id="point" class="point" aria-label="Pointing at a spot" hidden></section>
 <section id="edit"><nav id="edits" aria-label="Edits"></nav><h1 id="headline"></h1><p id="was"></p>
-<button type="button" id="open"><span></span></button><p id="next"><b>What’s next:</b> H3 is ready: see “Club knight H2 to H3” in the list of review pages.</p><button type="button" id="ask">H2 is the STL already shared. Notes on H3 are more useful now: they shape the next version.</button></section>
+<button type="button" id="open"><span></span></button><p id="next"><b>What’s next:</b> H3 is ready: see “Club knight H2 to H3” in the list of review pages.</p><button type="button" id="ask">H2 is the STL already shared. Notes on H3 are more useful now: they shape the next version.</button><button type="button" id="send" class="copy-all" hidden></button></section>
 <section id="more" hidden aria-labelledby="more-name"><div class="top"><h2 id="more-name">Still not perfect</h2><button type="button" id="close">Close</button></div>
-<ul id="faults" class="faults"></ul><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed</li><li>She is one piece</li><li>Her surface never passes through itself</li><li>No walls under 0.4 mm</li><li>No thin sheets under 0.8 mm</li><li>Two hands on two arms, by a fresh look</li></ul></details><details><summary>About this page</summary><p>The after (H2) is the same model as the STL already shared, shown at 65 mm. Not test printed yet.</p></details></section>
+<ul id="faults" class="faults"></ul><p id="unsent">Your answers help decide what gets fixed. Nothing is sent until you copy them and paste them into Discord.</p><button type="button" class="copy-all">Copy my answers for Discord</button><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed</li><li>She is one piece</li><li>Her surface never passes through itself</li><li>No walls under 0.4 mm</li><li>No thin sheets under 0.8 mm</li><li>Two hands on two arms, by a fresh look</li></ul></details><details><summary>About this page</summary><p>The after (H2) is the same model as the STL already shared, shown at 65 mm. Not test printed yet.</p></details></section>
 <dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">H2 is the STL already shared. Notes on H3 are more useful now: they shape the next version.</h2><textarea id="words" rows="3" placeholder="Which part, and what’s wrong? For example: right hand, bends too far back" aria-label="Your answer"></textarea>
-<p>Copy this and paste it on Discord.</p><textarea id="reply" rows="5" readonly aria-label="What will be copied"></textarea><div><button type="button" id="copy">Copy</button><button type="button" id="done">Close</button></div></dialog>
+<ul id="points" class="point-kept" aria-label="Spots you pointed at"></ul><p id="told"></p><textarea id="reply" rows="5" readonly aria-label="What will be copied"></textarea><div><button type="button" id="copy">Copy for Discord</button><button type="button" id="done">Close</button></div></dialog>
 <template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d8d3e1258bd11845.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f9c5f1456d69b0ad.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/20eaf78c2f8d3f93.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6e46f61305b2ae1e.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a78eeed818959864.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b00f1b57dc53d62f.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/57d340033e8a0d90.mesh"></i></template><script type="application/json" id="model">{"title":"Club knight before and after (the after is the STL already shared)","question":"H2 is the STL already shared. Notes on H3 are more useful now: they shape the next version.","view":{"centre":[0,2,35],"height":76},"edits":[{"name":"Hands","headline":"Two hands, each on its own arm","before":"One hand had no arm; both arms ended in the other.","view":{"at":[-17.5,-5,50],"width":15,"az":180,"el":15},"ring":{"at":[-15.2,-2.5,48],"radius":2.6}},{"name":"Ears","headline":"Thicker ears that should print","before":"Thin, hollow ears, 0.75 mm in most places.","view":{"at":[-5,-4,62],"width":12,"az":0,"el":5}},{"name":"Robe hem","headline":"Sturdier edges on the robe","before":"Two thin edges, about 1 mm, easy to chip.","view":{"at":[-20,2,15.5],"width":15,"az":240,"el":10}}],"faults":[{"name":"Right hand at an odd angle","text":"It comes off the wrist at an awkward angle.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":false,"view":{"at":[-15.2,-2.5,49],"width":14,"az":180,"el":15}},{"name":"Right arm has no guard","text":"Her left forearm has an armoured guard. The repair left her right one plain and thin.","matters":"some","sure":"checked","if_left":"Looks unfinished","fix":"Planned for the next version","already":false,"view":{"at":[-16.5,-2,47],"width":11,"az":180,"el":15}},{"name":"Cuff runs into the collar","text":"The trim of her collar runs down into her right cuff.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[-14.8,-2,49],"width":11,"az":180,"el":15}},{"name":"Club runs into her hair","text":"The club goes through and under her hair.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[-2.5,3,58],"width":20,"az":180,"el":20}},{"name":"Club end does not match","text":"The spikes at the end point every way and do not match the rest of the club.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[19,13,62.5],"width":20,"az":150,"el":10}},{"name":"One club spike may snap","text":"One spike at the far end of the club is under 1 mm thick and could break off.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","already":true,"view":{"at":[18.78,13.15,63.71],"width":14,"az":150,"el":15}},{"name":"Closed sleeve is plain","text":"The cloth that closes the old sleeve opening is smoother than the rest.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","already":false,"view":{"at":[-20,-4,41],"width":20,"az":-25,"el":8}}],"warn":{"matters":"some","sure":"checked"},"body":"0","patches":[{"key":"hands","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"ears","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"hems","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]}],"bytes":{"0":2643597,"1":575840,"2":853595,"3":27370,"4":69955,"5":250524,"6":549445}}</script>
 <script>'use strict';
 // The 3D view inside a review card: one clay-coloured model, turned by touch or
@@ -504,17 +509,24 @@ function settings(box, start, changed) {
 }
 const tags = (f) => [f.if_left, f.fix, f.already ? 'There before' : '', SURE[f.sure]].filter(Boolean);
 // One fault in a list: tap it to go there, then say what you think of it.
-const ANSWERS = ['I see it', 'I don’t see it', 'Don’t mind'];
-function row(f, up, answer, show, answered) {
+const ANSWERS = ['Fix this', 'Leave it', 'I don’t see it'];
+// Until 27 Dec 2026 the choices were "I see it", "I don't see it" and "Don't mind". The
+// last means the same as "Leave it". The first never said whether to fix it, so it
+// stays as it was written, and the row asks.
+const EARLIER = 'I see it';
+const current = (answer) => (answer === 'Don’t mind' ? 'Leave it' : answer);
+function row(f, up, saved, show, answered) {
+  let answer = current(saved);
   const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
   const li = make('li');
   const go = make('button', '', { type: 'button', className: 'go', onclick: () => show(li) });
   go.append(make('b', `${up ? '⚠ ' : ''}${f.name}`), f.text);
   const told = make('div', '', { className: 'tags' }); told.append(...tags(f).map((t) => make('span', t)));
   const marks = make('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
-  const paint = () => [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent)));
+  const asks = make('p', `You answered “${EARLIER}” before. Should we fix it?`, { className: 'earlier' });
+  const paint = () => { asks.hidden = answer !== EARLIER; [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent))); };
   marks.append(...ANSWERS.map((a) => make('button', a, { type: 'button', onclick: () => { answer = answer === a ? undefined : a; paint(); answered(answer); } })));
-  paint(); li.append(go, told, marks);
+  paint(); li.append(go, told, asks, marks);
   return li;
 }
 // The one on screen now.
@@ -522,7 +534,7 @@ function mark(li, on) {
   li.classList.toggle('on', on);
   li.firstElementChild.setAttribute('aria-current', String(on));
 }
-return { level, upFront, settings, tags, row, mark };
+return { level, upFront, settings, tags, row, mark, current };
 })();
 </script><script>'use strict';
 // "Point at something": tap a spot on the 3D model, add a few words, and get a
@@ -574,6 +586,39 @@ function find(models, { key, version }) {
   return models.find((m) => m.key === key && m.version === version) || models.find((m) => m.version === version) || models.find((m) => m.key === key);
 }
 
+// The spots a reader has pointed at, on this device until they copy them.
+// changed() runs after any change.
+function keeper(store, changed) {
+  let all = []; // [{hash, label, note}], hash being the part of the link that write() made
+  try { all = JSON.parse(localStorage.getItem(store) || '[]').filter((p) => p && is(String(p.hash)) && [p.label, p.note].every((t) => typeof t === 'string')); } catch { /* storage may be blocked */ }
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(all)); } catch { /* it then lasts until the page closes */ }
+    changed();
+  };
+  return {
+    count: () => all.length,
+    // Adds a spot, or replaces `old`, the same spot with other words. Returns it.
+    put(spot, old) {
+      if (all.includes(old)) all[all.indexOf(old)] = spot; else all.push(spot);
+      all = all.filter((p) => p === spot || p.hash !== spot.hash);
+      save();
+      return spot;
+    },
+    clear() { all = []; save(); },
+    lines: () => all.map((p) => `${said(p.label, p.note)}\n${address()}${p.hash}`),
+    // A list with a Remove button on each.
+    draw(list) {
+      list.replaceChildren(...all.map((p) => {
+        const li = make('li'); const what = said(p.label, p.note);
+        li.append(make('span', what), button('Remove', () => { all = all.filter((one) => one !== p); save(); }, { ariaLabel: `Remove ${what}` }));
+        return li;
+      }));
+    },
+  };
+}
+const address = () => location.href.split(/[?#]/)[0];
+const said = (label, note) => `${label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}`;
+
 const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
 const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
 // A line over the page for a link that cannot be followed.
@@ -586,10 +631,12 @@ function notice(...lines) {
 // box: where the panel goes. areas: the elements that hold a 3D view.
 // views(): the models on screen, [{key, label, version, box, stage}]; stage may be null.
 // go(comment): bring that model and angle on screen and return its key, or '' if it is gone.
+// kept: a keeper(). copyAll(): copy everything the reader has answered.
 // ready(): optional; make sure there is a 3D view to tap.
 // changed(on): the panel has opened or closed.
-function create({ box, areas, title, centre, height, views, go, changed, ready = () => {} }) {
-  let mode = ''; // '', 'aim', 'write' or 'read'
+function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {} }) {
+  let mode = ''; // '', 'aim', 'write', 'added' or 'read'
+  let mine = null; // this spot in `kept`, once it is there
   let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
   const ring = make('i', '', { className: 'point-ring', hidden: true });
   const words = make('textarea', '', { rows: 2, maxLength: MOST, placeholder: 'For example: right cuff joins the collar', ariaLabel: 'What about this spot?' });
@@ -611,7 +658,7 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   function open(next, ...parts) {
     const was = mode; mode = next;
     box.replaceChildren(...parts); box.hidden = false;
-    areas.forEach((a) => a.classList.toggle('aiming', next !== 'read'));
+    areas.forEach((a) => a.classList.toggle('aiming', next === 'aim' || next === 'write'));
     if (!was) changed(true);
   }
   function stop() {
@@ -624,14 +671,25 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   const row = (...parts) => { const r = make('div', '', { className: 'point-row' }); r.append(...parts); return r; };
   function aim() {
     ready();
-    spot = null; words.value = ''; follow();
+    spot = null; mine = null; words.value = ''; follow();
     where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
     open('aim', where, row(button('Cancel', stop)));
   }
-  function message() {
+  // A spot someone shares is one of their answers too.
+  function hold() {
     const v = viewOf(spot.key); const note = clean(words.value);
-    const link = location.href.split(/[?#]/)[0] + write({ ...spot, version: v.version, note });
-    return `${title}, ${v.label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}\n${link}`;
+    mine = kept.put({ hash: write({ ...spot, version: v.version, note }), label: v.label, note }, mine);
+    return mine;
+  }
+  function message() {
+    const p = hold();
+    return `${title}, ${said(p.label, p.note)}\n${address()}${p.hash}`;
+  }
+  function add() {
+    hold();
+    open('added', make('p', 'Added to your answers. Nothing is sent until you copy them and paste them into Discord.'),
+      row(button('Copy my answers for Discord', copyAll, { className: 'point-main' })), row(button('Point at another', aim), button('Close', stop)));
+    box.querySelector('.point-main').focus({ preventScroll: true });
   }
   async function copy(b) {
     const text = message();
@@ -647,10 +705,10 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   function compose() {
     where.textContent = `On ${viewOf(spot.key).label}. Tap again to move the ring.`;
     if (mode === 'write') return;
-    const copies = button('Copy link', () => copy(copies), { className: 'point-main' });
+    const copies = button('Copy link', () => copy(copies));
     const shares = button('Share', () => share(shares));
     words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
-    open('write', where, words, row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
+    open('write', where, words, row(button('Add to my answers', add, { className: 'point-main' })), row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
   }
   function tapped(area, x, y) {
     const v = views().find((one) => one.box === area);
@@ -694,7 +752,7 @@ function create({ box, areas, title, centre, height, views, go, changed, ready =
   }
   return { aim, show, stop, follow, on: () => Boolean(mode) };
 }
-return { is, check, write, read, find, create };
+return { is, check, write, read, find, keeper, create };
 })();
 </script><script>'use strict';
 const $ = (id) => document.getElementById(id);
@@ -704,6 +762,7 @@ const el = (tag, text = '', more = {}) => Object.assign(document.createElement(t
 // What the visitor answered, on their own device until they copy it: {words, marks: {fault name: answer}}
 const store = `repair:${location.pathname}:${M.title}`;
 let saved = { words: '', marks: {} };
+const points = Point.keeper(`points:${location.pathname}`, () => reply());
 try { saved = { ...saved, ...JSON.parse(localStorage.getItem(store) || '{}') }; } catch { /* storage may be blocked */ }
 const keep = () => { try { localStorage.setItem(store, JSON.stringify(saved)); } catch { /* as above */ } };
 
@@ -808,7 +867,7 @@ function drawFaults() {
   // Warnings first, then the rest, each in the panel file's order.
   const order = [...up, ...M.faults.filter((f) => !up.includes(f))];
   $('faults').replaceChildren(...order.map((f) => Faults.row(f, up.includes(f), saved.marks[f.name], (row) => showFault(f, row),
-    (answer) => { if (answer) saved.marks[f.name] = answer; else delete saved.marks[f.name]; keep(); })));
+    (answer) => { if (answer) saved.marks[f.name] = answer; else delete saved.marks[f.name]; keep(); reply(); })));
   if (order.length) showFault(order[0], $('faults').firstElementChild);
 }
 function showFault(f, row) {
@@ -839,7 +898,7 @@ Faults.settings($('settings'), M.warn, () => { drawOpen(); drawFaults(); });
 // ---- pointing at a spot ----
 const plain = () => history.replaceState(null, '', location.pathname + location.search);
 const pointer = Point.create({
-  box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height,
+  box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height, kept: points, copyAll,
   views: () => sides.map((s, i) => ({ key: ['before', 'after'][i], label: s.box.parentNode.querySelector('figcaption').textContent, version: Point.check(s.files.map((k) => M.bytes[k])), box: s.box, stage: s.solid && s.stage })),
   go(said) { if (!['before', 'after'].includes(said.key)) return ''; fly(said); return said.key; },
   changed(on) {
@@ -853,19 +912,28 @@ $('point-start').onclick = pointer.aim;
 
 // ---- the answer ----
 function reply() {
-  const marks = M.faults.filter((f) => saved.marks[f.name]).map((f) => `${f.name}: ${saved.marks[f.name]}`);
-  $('reply').value = [M.title, M.question, saved.words.trim() || '(no answer yet)', ...marks, location.href.split('#')[0]].join('\n');
-  $('copy').textContent = 'Copy';
+  const marks = M.faults.filter((f) => saved.marks[f.name]).map((f) => `${f.name}: ${Faults.current(saved.marks[f.name])}`);
+  const words = saved.words.trim(); const count = marks.length + points.count() + (words ? 1 : 0);
+  $('reply').value = [M.title, M.question, ...(words ? [words] : count ? [] : ['(no answer yet)']), ...marks, ...points.lines(), ...(points.count() ? [] : [location.href.split('#')[0]])].join('\n');
+  $('copy').textContent = 'Copy for Discord';
+  $('told').textContent = `Nothing has been sent from this page. Copy this and paste it into Discord.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}`;
+  $('send').hidden = !count; $('send').textContent = `Copy my answers for Discord (${count})`;
+  points.draw($('points'));
 }
 $('words').value = saved.words;
 $('words').oninput = () => { saved.words = $('words').value; keep(); reply(); };
 $('ask').onclick = () => { reply(); $('answer').showModal(); };
+// Copies straight away, and shows what was copied.
+function copyAll() { reply(); $('answer').showModal(); $('copy').focus(); copyReply(); }
+document.querySelectorAll('.copy-all').forEach((b) => { b.onclick = copyAll; });
 $('done').onclick = () => $('answer').close();
 $('answer').addEventListener('click', (ev) => { if (ev.target === $('answer')) $('answer').close(); });
-$('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('reply').value); $('copy').textContent = 'Copied'; } catch { $('reply').focus(); $('reply').select(); $('copy').textContent = 'Press Copy on the text'; }
-};
+async function copyReply() {
+  try { await navigator.clipboard.writeText($('reply').value); $('copy').textContent = 'Copied'; $('told').textContent = 'Copied. Nothing is sent until you paste it into Discord.'; } catch { $('reply').focus(); $('reply').select(); $('copy').textContent = 'Press Copy on the text'; }
+}
+$('copy').onclick = copyReply;
 
+reply();
 drawOpen();
 try { sides.forEach(start); load(); } catch { say('This browser cannot show 3D.'); }
 showEdit(0, true);
