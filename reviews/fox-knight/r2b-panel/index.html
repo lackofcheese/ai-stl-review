@@ -112,7 +112,7 @@ dialog[open]{display:flex;flex-direction:column}
 .cmp-line{min-height:50px}
 /* On a wide screen all the controls share one line, leaving the height to pictures. */
 @media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
-.wide #compare{display:contents}.wide #cmp-check,.wide #tiles{grid-column:1/-1}
+.wide #compare{display:contents}.wide #cmp-check,.wide #cmp-key,.wide #tiles{grid-column:1/-1}
 .wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
 .tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
 .brief .via{display:none}
@@ -154,6 +154,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
    relabel() in page.js puts the letter here instead while names are hidden. */
 @media(max-width:480px){.stepper:not([hidden])~.card h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:1.05rem}}
 .zoomed .spot{visibility:hidden}
+.pointing .under>:not(#point),.pointing .view>.pill,.pointing .view>.kind{display:none!important}.view>.point-start{top:auto;left:auto;margin:0;width:auto;height:auto;border-radius:22px;padding:0 14px;font-size:1rem}
 /* If a picture fails, its description shows instead of an empty panel. */
 .pic img,.view img,.frame img{color:#fff;font-size:.85rem;-webkit-user-drag:none}
 /* On a phone the pictures are big and the page scrolls; the spot picker stays in reach. */
@@ -165,6 +166,34 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
 .wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
 .load progress{display:block;width:min(220px,60vw);height:8px;margin:8px auto 4px;accent-color:#fff}.load small{font-size:.85rem;font-variant-numeric:tabular-nums}
+/* Known faults. Orange only for what the page's levels put first. */
+:root{--fill:var(--soft)}
+.known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known.hot span{background:#ffb84d;color:#1d1300}
+.tile .known{width:100%;padding:0 6px 4px;font-size:.88rem;line-height:1.2}.slim .known{font-size:.74rem;padding:0 3px 3px}.slim .known span{padding:5px 6px}.grid:not(.roomy) .known span{white-space:nowrap}
+#look-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;border:3px solid #ffb84d;border-radius:50%;pointer-events:none}.zoomed~#look-ring{display:none}
+#look-faults{max-height:36vh;max-height:36dvh;overflow:auto;overscroll-behavior:contain;min-width:0}#look-faults>ul li:first-child{border-top:0}#look-faults details ul{margin:0 0 10px;padding-left:20px}
+.levels label{display:block;margin:0 0 12px;color:var(--dim)}.levels select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.warned .tile .open{flex:none}
+@media(min-width:900px){#look.faulty[open]{display:grid;grid-template:auto 1fr/1.7fr minmax(340px,1fr)}.faulty .view{grid-row:1/3;grid-column:1}#look.faulty .top,.faulty .under{grid-column:2}.faulty .under{overflow:auto;align-content:start}.faulty #look-faults{max-height:none}}
+.faulty #look-note,.faulty #look-check,.faulty #look-shots,.faulty #look-spots,.faulty #look-all{display:none}
+/* Groups. Middling colours: 3:1 against both themes' cards, and dark words on them pass 4.5:1. */
+.g0{--group:#4b8df0}.g1{--group:#e0559b}.g2{--group:#1f9e7c}.g3{--group:#9a7cf2}
+.badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--group);color:#0a0d10;font:650 .8rem/1.35 system-ui,sans-serif;white-space:nowrap}.badge.only{background:#0a1216;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
+.badges{display:flex;flex-wrap:wrap;gap:5px}.badges:empty{display:none}.card header .badges{margin:4px 0}
+.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.tile .pic .badges .num{position:static}.slim .badge{font-size:.7rem;padding:1px 5px}
+.grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
+.tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
+#cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
+/* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
+.point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
+.point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
+.aiming canvas{cursor:crosshair}
+.point-start{position:absolute;right:8px;bottom:8px;z-index:1;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(10,18,22,.85);color:#fff;font-weight:600}
+.point p,.point-notice p{margin:0 0 8px;overflow-wrap:anywhere}.point-who{color:var(--dim);font-size:.92rem}
+.point .point-words,.point-notice .point-words{padding:8px 12px;border-left:4px dashed #7cc7ff;font-size:1.06rem;overflow:hidden}
+.point textarea{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.point-row{display:flex;gap:8px}.point-row button,.point-notice button{flex:1;min-height:46px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft));font-weight:600}.point-row .point-main{background:#7cc7ff;color:#06121b}
+.point-notice{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:auto;padding:14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.4)}
 </style></head><body><main>
 <h1>Fox-masked knight: eight 3D versions</h1><p class="lead">Eight knights made by Meshy, an AI service that makes 3D models, from written descriptions alone. Beside them is one built in Blender by an AI assistant. Drag to turn one, or use Compare all to see them side by side. None has been test printed.</p>
 <div class="ask"><p><b aria-hidden="true">Fox-masked knight: eight 3D versions</b> Which would you print, and why? None has been test printed.</p><button type="button" id="picks-open"></button></div>
@@ -269,12 +298,12 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.28% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r1-club-solid-display-proxy.stl">Download simplified 3D model</button></div></details>
 </div></article></div>
-<section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button></div><p class="lead" id="cmp-check"></p><div class="grid" id="tiles"></div></section>
+<section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button></div><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div></section>
 <section id="notes" hidden><div class="callout"><b>These are drafts.</b> On all eight Meshy knights she holds the club in her right hand, and it runs over her right shoulder and behind her neck. <b>Full brief 2 has a hand on the club with no arm: both her arms end in the other hand.</b></div><div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which do you like best?</span><span class="who">Everyone</span><p class="d">"None of them" is a perfectly good answer. Say what puts you off, too.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Knights made from the concept pictures</span><span class="when">after the picture picks</span><p class="d">These use a favourite picture instead of words alone.</p></li><li><span class="t">Fix up the favourite</span><span class="when">after that</span><p class="d">Thicken thin parts and repair the hands.</p></li></ol></div><footer>None of these has been test printed.</footer></section>
 </main>
-<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small></div><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
-<div class="view" id="look-view"><img id="look-img" alt=""><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button></div>
-<div class="under"><div id="look-note"></div><p class="lead" id="look-check"></p><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button></div></div></dialog>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
+<div class="view" id="look-view"><img id="look-img" alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
+<div class="under"><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button></div></div></dialog>
 <dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">My picks</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><p id="picks-hint"></p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy</button><button type="button" id="picks-clear">Clear all</button></div></div></dialog>
 <dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
 <dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
@@ -624,6 +653,9 @@ function create(box, { centre, height, onView }) {
     show,
     drop,
     pose: () => pose,
+    // Take another stage's pose, for two views that turn together. It stops any
+    // movement of its own and does not call onView.
+    follow(other) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(); },
     // width: millimetres across the shorter side of the box. jump goes straight
     // there, for the first view of a new model.
     fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
@@ -641,6 +673,21 @@ function create(box, { centre, height, onView }) {
       const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
       return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
     },
+    // What is under a tap (page pixels), as the spot and view that fly() takes,
+    // or null. A fingertip is wide, so a near miss counts.
+    pick(px, py) {
+      const box = canvas.getBoundingClientRect();
+      const { right, up, towards } = axes(pose.az, pose.el);
+      const mm = height / pose.zoom / box.height;
+      const away = towards.map((v) => -v);
+      for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
+        const x = (px + dx - box.left - box.width / 2) * mm; const y = (box.top + box.height / 2 - py - dy) * mm;
+        const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
+        const hit = model ? firstHit(model, from, away) : Infinity;
+        if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(box.width, box.height) * mm };
+      }
+      return null;
+    },
     dispose() {
       disposed = true;
       download.abort();
@@ -652,7 +699,179 @@ function create(box, { centre, height, onView }) {
     },
   };
 }
-return { create, project, fetchMesh, readMesh, writeStl, firstHit };
+return { create, project, fetchMesh, readMesh, writeStl, firstHit, boxes };
+})();
+</script><script>'use strict';
+// "Point at something": tap a spot on the 3D model, add a few words, and get a
+// link that opens the same page at that spot. Everything is in the link, after
+// the #, so nothing is stored and no server sees it:
+//   #point/<which model>/<x,y,z>/<az,el,width>/<model check>/<the words>
+// Millimetres and degrees, as in a fault's view. ANYONE CAN WRITE SUCH A LINK, so
+// read() refuses anything odd, and the words only ever reach the page as plain
+// text, labelled as a comment.
+window.Point = (() => {
+const START = '#point/';
+const MOST = 120; // characters; a link then fits in one Discord message in any alphabet
+const NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
+// One line of ordinary text: no control or invisible characters, none that reverse
+// the line, and no towers of accents. Two invisible ones stay, since emoji need them.
+function clean(text) {
+  const plain = String(text).replace(/\s+/gu, ' ').replace(/(?![\u200d\ufe0f])[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Default_Ignorable_Code_Point}]/gu, '').replace(/(\p{M}{3})\p{M}+/gu, '$1');
+  return [...plain].slice(0, MOST).join('').trim();
+}
+const is = (hash) => hash.startsWith(START);
+// A short check of which files a model came from, to notice a page that has changed.
+function check(of) {
+  let h = 2166136261;
+  for (const c of String(of)) h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  return (h >>> 0).toString(36);
+}
+const round = (v, by) => Math.round(v * by) / by + 0; // + 0 turns -0 into 0
+function write({ key, version, at, az, el, width, note }) {
+  const turn = ((Math.round(az) % 360) + 360) % 360;
+  // Chat apps drop punctuation from the end of a link, so all of it is encoded.
+  const words = encodeURIComponent(clean(note)).replace(/[.!~*'()]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`).replace(/%20/g, '+');
+  return `${START}${key}/${at.map((v) => round(v, 10))}/${[turn, Math.round(el), round(width, 10)]}/${version}/${words}`;
+}
+// The link's contents, or null if any part is not what write() could have made.
+function read(hash, { centre, height }) {
+  if (!is(hash) || hash.length > 3000) return null;
+  const [key, spot, view, version, ...rest] = hash.slice(START.length).split('/');
+  const numbers = (text) => { const all = (text || '').replace(/%2C/gi, ',').split(','); return all.length === 3 && all.every((t) => NUMBER.test(t)) ? all.map(Number) : null; };
+  const at = numbers(spot); const angle = numbers(view);
+  if (!/^[\w-]{1,40}$/.test(key) || !/^[0-9a-z]{1,8}$/.test(version || '') || !at || !angle || !rest.length) return null;
+  const [az, el, width] = angle;
+  if (at.some((v, i) => Math.abs(v - centre[i]) > 2 * height) || Math.abs(az) > 360 || Math.abs(el) > 89 || width < height / 100 || width > height * 3) return null;
+  try { return { key, version, at, az, el, width, note: clean(decodeURIComponent(rest.join('/').replace(/\+/g, ' '))) }; } catch { return null; }
+}
+
+// Which of a page's models ([{key, version}]) a link means. A letter can move to
+// another model when a page gains one, so the model itself counts for more.
+function find(models, { key, version }) {
+  return models.find((m) => m.key === key && m.version === version) || models.find((m) => m.version === version) || models.find((m) => m.key === key);
+}
+
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A line over the page for a link that cannot be followed.
+function notice(...lines) {
+  const box = make('div', '', { className: 'point-notice' }); box.setAttribute('role', 'alert');
+  box.append(...lines, button('Close', () => box.remove()));
+  document.body.append(box);
+}
+
+// box: where the panel goes. areas: the elements that hold a 3D view.
+// views(): the models on screen, [{key, label, version, box, stage}]; stage may be null.
+// go(comment): bring that model and angle on screen and return its key, or '' if it is gone.
+// ready(): optional; make sure there is a 3D view to tap.
+// changed(on): the panel has opened or closed.
+function create({ box, areas, title, centre, height, views, go, changed, ready = () => {} }) {
+  let mode = ''; // '', 'aim', 'write' or 'read'
+  let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
+  const ring = make('i', '', { className: 'point-ring', hidden: true });
+  const words = make('textarea', '', { rows: 2, maxLength: MOST, placeholder: 'For example: right cuff joins the collar', ariaLabel: 'What about this spot?' });
+  const where = make('p'); where.setAttribute('role', 'status');
+  const viewOf = (key) => views().find((v) => v.key === key);
+
+  let seen = 0; let later = 0;
+  // Call whenever the model moves. Looking behind the model is slow, so not every time.
+  function follow(moving) {
+    const v = spot && viewOf(spot.key);
+    if (!v || !v.stage) { ring.hidden = true; return; }
+    if (ring.parentNode !== v.box) v.box.append(ring);
+    const p = StlStage.project(spot.at, v.stage.pose(), height, v.box.clientWidth / v.box.clientHeight);
+    ring.style.left = `${p.x * 100}%`; ring.style.top = `${p.y * 100}%`;
+    clearTimeout(later);
+    if (moving && performance.now() - seen < 120) { later = setTimeout(follow, 140); return; }
+    ring.hidden = v.stage.locate(spot.at, 1).hidden; seen = performance.now();
+  }
+  function open(next, ...parts) {
+    const was = mode; mode = next;
+    box.replaceChildren(...parts); box.hidden = false;
+    areas.forEach((a) => a.classList.toggle('aiming', next !== 'read'));
+    if (!was) changed(true);
+  }
+  function stop() {
+    if (!mode) return;
+    mode = ''; spot = null; follow();
+    box.hidden = true; box.replaceChildren();
+    areas.forEach((a) => a.classList.remove('aiming'));
+    changed(false);
+  }
+  const row = (...parts) => { const r = make('div', '', { className: 'point-row' }); r.append(...parts); return r; };
+  function aim() {
+    ready();
+    spot = null; words.value = ''; follow();
+    where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
+    open('aim', where, row(button('Cancel', stop)));
+  }
+  function message() {
+    const v = viewOf(spot.key); const note = clean(words.value);
+    const link = location.href.split(/[?#]/)[0] + write({ ...spot, version: v.version, note });
+    return `${title}, ${v.label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}\n${link}`;
+  }
+  async function copy(b) {
+    const text = message();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch {
+      const all = make('textarea', '', { value: text, readOnly: true, rows: 4, ariaLabel: 'What to copy' });
+      box.querySelectorAll('.point-copy').forEach((n) => n.remove());
+      all.className = 'point-copy'; box.append(all); all.focus(); all.select(); b.textContent = 'Now copy the selected text';
+    }
+  }
+  async function share(b) {
+    try { await navigator.share({ text: message() }); } catch (error) { if (error.name !== 'AbortError') await copy(b); }
+  }
+  function compose() {
+    where.textContent = `On ${viewOf(spot.key).label}. Tap again to move the ring.`;
+    if (mode === 'write') return;
+    const copies = button('Copy link', () => copy(copies), { className: 'point-main' });
+    const shares = button('Share', () => share(shares));
+    words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
+    open('write', where, words, row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
+  }
+  function tapped(area, x, y) {
+    const v = views().find((one) => one.box === area);
+    if (!v || !v.stage) return;
+    const hit = v.stage.pick(x, y);
+    if (!hit) { where.textContent = 'That missed the model. Tap on the model itself.'; return; }
+    spot = { key: v.key, ...hit };
+    compose(); words.oninput(); follow();
+  }
+  // A tap is one finger that comes up where it went down; anything else turns the model.
+  let from = null; // shared, so a finger on each of two views is not a tap
+  areas.forEach((area) => {
+    area.addEventListener('pointerdown', (e) => {
+      from = e.isPrimary && !e.button && !e.shiftKey ? { x: e.clientX, y: e.clientY, time: e.timeStamp } : null;
+    });
+    area.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) from = null; });
+    area.addEventListener('pointercancel', () => { from = null; });
+    area.addEventListener('pointerup', (e) => {
+      const tap = from && e.timeStamp - from.time < 700; from = null;
+      if (tap && (mode === 'aim' || mode === 'write')) tapped(area, e.clientX, e.clientY);
+    });
+  });
+  // Show a link's spot. False if there is nothing to show; the reader is told why.
+  function show(hash) {
+    document.querySelectorAll('.point-notice').forEach((n) => n.remove());
+    const said = read(hash, { centre, height });
+    if (!said) { notice(make('p', 'This link is damaged, so its spot cannot be shown.')); return false; }
+    const key = go(said);
+    if (!key) {
+      notice(make('p', 'This link points at a model that is no longer on this page. The comment was:'), make('p', said.note || '(no words)', { className: 'point-words' }));
+      return false;
+    }
+    spot = { ...said, key };
+    const v = viewOf(key);
+    open('read', make('p', `Someone\u2019s comment on ${v.label}, from this link`, { className: 'point-who' }),
+      make('p', said.note || '(no words, just the spot)', { className: 'point-words' }),
+      ...(said.version === v.version ? [] : [make('p', 'The model has changed since this was written, so the spot may have moved.', { className: 'point-who' })]),
+      row(button('Add yours', aim), button('Close', stop)));
+    follow();
+    return true;
+  }
+  return { aim, show, stop, follow, on: () => Boolean(mode) };
+}
+return { is, check, write, read, find, create };
 })();
 </script><script>'use strict';
 (() => {
@@ -869,6 +1088,7 @@ function layer(d, closed = () => {}) {
   d.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
   d.addEventListener('click', (e) => { if (e.target === d) history.back(); });
   d.addEventListener('close', () => {
+    if (d.open) return; // a link has opened it again since
     closed();
     const k = layers.indexOf(d);
     if (k >= 0) { layers.splice(k, 1); dropped = true; history.back(); }
@@ -897,33 +1117,84 @@ function explain(o) {
 layer(how);
 $('how-close').onclick = () => history.back();
 
+/* ---- groups, and models shown only for comparison ---- */
+const ONLY = 'For comparison';
+const badge = (g) => node('span', `badge g${M.groups.indexOf(g)}`, g);
+const badges = (o) => [...(o.group ? [badge(o.group)] : []), ...(o.reference ? [node('span', 'badge only', ONLY)] : [])];
+function dress(el, o) { // colour is never the only cue: badges() has the words
+  if (o.group) el.classList.add('grouped', `g${M.groups.indexOf(o.group)}`);
+  if (o.reference) el.classList.add('reference');
+}
+if (M.groups) {
+  $('cmp-key').hidden = false;
+  $('cmp-key').append(...M.groups.map((g) => {
+    const these = lettered.filter((o) => o.group === g).map((o) => o.letter).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const n = node('span'); n.append(badge(g), ` ${these.join(' ')}`); return n;
+  }));
+}
+
+/* ---- known faults ---- */
+// Only on a page whose panel file lists them. tools/review_faults.py has the format.
+const answerStore = `faults:${location.pathname}`;
+let answers = {}; // {output id: {fault name: answer}}, on this device only
+try { answers = JSON.parse(localStorage.getItem(answerStore) || '{}') || {}; } catch { /* as for picks, below */ }
+if (M.warn) outs.forEach((o) => o.faults.forEach((f, i) => { f.picture = `${o.id}/fault/${i}`; }));
+const upFront = (o) => (M.warn ? Faults.upFront(o.faults, Faults.level(M.warn)) : []);
+// Warnings first, then the rest, each in the panel file's order.
+const faultsOf = (o) => { const up = upFront(o); return [...up, ...o.faults.filter((f) => !up.includes(f))]; };
+function paintKnown(b, o, brief) {
+  const up = upFront(o).length; const rest = M.warn ? o.faults.length - up : 0;
+  b.hidden = !M.warn || (brief && !up);
+  if (b.hidden) return;
+  const things = `${rest} ${up ? 'other ' : ''}thing${rest > 1 ? 's' : ''} to know`;
+  const words = up ? `\u26a0 ${faultsOf(o)[0].name}${up > 1 ? ` +${up - 1}` : ''}${rest && !brief ? ` \u00b7 ${things}` : ''}`
+    : rest ? things : 'Our checks found no faults';
+  b.classList.toggle('hot', up > 0);
+  b.replaceChildren(node('span', '', words));
+  if (brief) b.setAttribute('aria-label', `${title(o)}: ${words}`);
+}
+const answered = () => (M.warn ? ordered().flatMap((o) => o.faults.map((f) => [o, f, (answers[o.id] || {})[f.name]])).filter(([, , a]) => a) : []);
+function setAnswer(o, f, answer) {
+  const mine = { ...answers[o.id] };
+  if (answer) mine[f.name] = answer; else delete mine[f.name];
+  answers = { ...answers, [o.id]: mine };
+  keepAnswers();
+}
+function keepAnswers() {
+  try { localStorage.setItem(answerStore, JSON.stringify(answers)); } catch { /* as for picks, below */ }
+  drawPicks();
+}
+
 /* ---- picks ---- */
 // Kept on this device only. The message uses the names this page opens with, so
 // it means the same to everyone who gets the link.
 const store = `picks:${location.pathname}`;
 let picks = [];
 try {
-  picks = JSON.parse(localStorage.getItem(store) || '[]').map((id) => outs.find((o) => o.id === id)).filter(Boolean);
+  picks = JSON.parse(localStorage.getItem(store) || '[]').map((id) => outs.find((o) => o.id === id && !o.reference)).filter(Boolean);
 } catch { /* storage may be blocked; picks then last until the page closes */ }
 const sheet = $('picks');
 function drawPicks() {
   document.querySelectorAll('.pick').forEach((b) => {
     const o = outs.find((x) => x.id === b.dataset.pick);
     if (!o) return;
+    b.hidden = Boolean(o.reference);
     const on = picks.includes(o);
     b.setAttribute('aria-pressed', String(on));
     b.setAttribute('aria-label', `Pick ${title(o)}`);
     b.replaceChildren(node('span', '', `${on ? '\u2665' : '\u2661'}\uFE0E`), ...(b.closest('.tile') ? [] : [on ? ' Picked' : ' Pick']));
   });
-  $('picks-open').textContent = `My picks (${picks.length})`;
   const letters = M.blind || blind;
   const name = (o) => (!letters ? o.name : `Model ${o.letter}${blind ? '' : ` (${o.name})`}`);
   const link = `${location.href.split('#')[0]}#${blind && !M.blind ? 'blind/' : ''}compare/all/0/${picks.map((o) => (letters ? o.letter : o.id)).join('+')}`;
-  $('picks-text').value = [`My picks for ${M.title}:`, ...picks.map((o, i) => `${i + 1}. ${name(o)}`), link].join('\n');
-  const any = picks.length > 0;
+  const marks = answered().map(([o, f, a]) => `${name(o)}, ${f.name}: ${a}`);
+  $('picks-text').value = [...(picks.length ? [`My picks for ${M.title}:`, ...picks.map((o, i) => `${i + 1}. ${name(o)}`)] : [`About ${M.title}:`]),
+    ...marks, link].join('\n');
+  $('picks-open').textContent = marks.length && !picks.length ? `My answers (${marks.length})` : `My picks (${picks.length})`;
+  const any = picks.length + marks.length > 0;
   $('picks-text').hidden = !any; $('picks-copy').hidden = !any; $('picks-clear').hidden = !any;
   $('picks-copy').textContent = 'Copy';
-  $('picks-hint').textContent = any ? 'Copy this, add why, and send it to whoever asked. They are listed in the order you picked them.' : 'Tap the heart on the ones you like. They collect here, ready to copy.';
+  $('picks-hint').textContent = any ? `Copy this, add why, and send it to whoever asked. If something looks wrong, say which part and what, such as \u201cright hand, bends too far back\u201d.${picks.length ? ' They are listed in the order you picked them.' : ''}` : 'Tap the heart on the ones you like. They collect here, ready to copy.';
 }
 function setPicks(list) {
   picks = list;
@@ -939,7 +1210,7 @@ document.addEventListener('click', (e) => {
 layer(sheet);
 $('picks-open').onclick = () => { drawPicks(); openLayer(sheet); };
 $('picks-close').onclick = () => history.back();
-$('picks-clear').onclick = () => setPicks([]);
+$('picks-clear').onclick = () => { answers = {}; if (M.warn) { keepAnswers(); listed = null; } setPicks([]); };
 $('picks-copy').onclick = async () => {
   const text = $('picks-text');
   try { await navigator.clipboard.writeText(text.value); $('picks-copy').textContent = 'Copied'; } catch { text.focus(); text.select(); $('picks-copy').textContent = 'Now copy the selected text'; }
@@ -1097,6 +1368,13 @@ function setUpCard(el) {
   kinds[0].onclick = () => toPictures();
   kinds[1].onclick = toSolid;
   el.querySelector('.how').onclick = () => explain(o);
+  const known = node('button', 'known'); known.type = 'button';
+  known.onclick = () => look(o, -1, 0, ordered(), false, true);
+  el.querySelector('.body').prepend(known);
+  dress(el, o);
+  if (badges(o).length) { const row = node('div', 'badges'); row.append(...badges(o)); el.querySelector('h2').after(row); }
+  el.known = () => paintKnown(known, o);
+  el.known();
   row.forEach((b, i) => { b.onclick = () => choose(i); });
   const [back, on] = el.querySelectorAll('.turn button');
   back.onclick = () => turn(-1); on.onclick = () => turn(1);
@@ -1156,7 +1434,8 @@ const tiles = outs.map((o, k) => {
   const tile = node('div', 'tile');
   const b = node('button', 'open'); b.type = 'button';
   const pic = node('span', 'pic'); const img = node('img'); img.loading = 'lazy'; img.decoding = 'async';
-  pic.append(img, node('span', 'num')); b.append(pic, node('span', 'cap'));
+  const row = node('span', 'badges'); row.append(node('span', 'num'), ...(o.group ? [badge(o.group)] : []));
+  pic.append(img, row); b.append(pic, node('span', 'cap'));
   b.onclick = () => look(o, cmp.spot, cmp.shot, chosen());
   let base = 0;
   swipe(b, {
@@ -1170,7 +1449,10 @@ const tiles = outs.map((o, k) => {
   deep.onclick = () => look(o, cmp.spot, cmp.shot, chosen(), true);
   const foot = node('div', 'foot'); foot.append(b.lastChild, made);
   const pick = node('button', 'pick'); pick.type = 'button'; pick.dataset.pick = o.id;
-  tile.append(b, foot, deep, pick); $('tiles').append(tile);
+  const known = node('button', 'known'); known.type = 'button';
+  known.onclick = () => look(o, -1, 0, chosen(), false, true);
+  tile.append(b, foot, known, deep, pick); dress(tile, o);
+  if (o.reference) tile.append(node('span', 'badge only', ONLY)); $('tiles').append(tile);
   return b;
 });
 const shotNames = (s) => (s < 0 ? M.angles : spots[s].shots.map((x) => x.name));
@@ -1189,8 +1471,10 @@ function drawCompare() {
   picker($('cmp-spots'), spotNames, toChip(cmp.spot), (c) => { cmp.spot = toSpot(c); cmp.shot = 0; drawCompare(); remember(); });
   chips($('cmp-shots'), shotNames(cmp.spot), cmp.shot, (i) => { cmp.shot = i; drawCompare(); remember(); });
   // This line is always there, so the grid below never shifts.
+  // Faults below the page's levels get no label, so a bare tile must not pass for a clean one.
+  const quiet = M.warn ? chosen().filter((o) => o.faults.length && !upFront(o).length) : [];
   const marked = !blind && !whole && chosen().some((o) => o.spots[spots[cmp.spot].key].note);
-  $('cmp-check').textContent = `${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}`;
+  $('cmp-check').textContent = `${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}${quiet.length ? ` More to know about ${quiet.map((o) => o.letter).join(', ')}: tap to see.` : ''}`;
   const all = cmp.on.size === outs.length;
   $('choose-open').textContent = all ? `Showing all ${outs.length}` : `Showing ${cmp.on.size} of ${outs.length}`;
   tiles.forEach((b, k) => {
@@ -1199,6 +1483,7 @@ function drawCompare() {
     const key = whole || spots[cmp.spot].more ? '' : String(cmp.spot + 1);
     b.querySelector('.num').hidden = !key; b.querySelector('.num').textContent = key;
     if (!cmp.on.has(o)) return;
+    paintKnown(b.parentNode.querySelector('.known'), o, true);
     img.src = picture(o, cmp.spot, cmp.shot);
     img.alt = `${title(o)}: ${cmp.spot < 0 ? 'Whole figure' : spots[cmp.spot].name}, ${shotNames(cmp.spot)[cmp.shot].toLowerCase()}`;
     b.parentNode.querySelector('.cap').replaceChildren(nameOf(o), noteOf(o, spots[cmp.spot]) || (blind ? '' : node('span', 'source', o.source)));
@@ -1214,7 +1499,7 @@ function drawCompare() {
 const GAP = 8;
 const FOOT = 46; // caption and border
 const PHONE = 560; // matches the narrow rules in page.css
-function layout(count, width, height, aspect) {
+function layout(count, width, height, aspect, foot = FOOT) {
   if (width < PHONE && count > 2) {
     const w = (width - GAP) / 2;
     return { cols: 2, w, h: w * 1.22, scrolls: true, roomy: true };
@@ -1223,7 +1508,7 @@ function layout(count, width, height, aspect) {
   for (let cols = 1; cols <= count; cols += 1) {
     const rows = Math.ceil(count / cols);
     const w = (width - GAP * (cols - 1)) / cols;
-    const h = (height - GAP * (rows - 1)) / rows - FOOT;
+    const h = (height - GAP * (rows - 1)) / rows - foot;
     const square = Math.min(w, h);
     // A cell much taller than it is wide is mostly empty backdrop.
     const score = square * Math.min(w / aspect, h) * Math.min(1, (1.6 * w) / h);
@@ -1240,7 +1525,9 @@ function fit() {
   const grid = $('tiles');
   if ($('compare').hidden) return;
   const top = grid.getBoundingClientRect().top + scrollY;
-  const cell = layout(cmp.on.size, grid.clientWidth, innerHeight - top - 8, M.aspect);
+  const warned = chosen().some((o) => upFront(o).length); // a label then needs a row
+  const cell = layout(cmp.on.size, grid.clientWidth, innerHeight - top - 8, M.aspect, FOOT + (warned ? 44 : 0));
+  grid.classList.toggle('warned', warned);
   grid.style.gridTemplateColumns = `repeat(${cell.cols}, ${Math.floor(cell.w)}px)`;
   grid.style.setProperty('--pic', `${Math.floor(cell.h)}px`);
   grid.classList.toggle('roomy', Boolean(cell.roomy)); // captions wrap and take the height they need
@@ -1272,11 +1559,14 @@ $('choose-close').onclick = () => history.back();
 layer(choose);
 
 /* ---- one close-up, full screen ---- */
-const at = { k: 0, spot: 0, shot: 0, list: outs, solid: false };
+// known: the known faults are listed; fault: the one on screen, if there is one.
+const at = { k: 0, spot: 0, shot: 0, list: outs, solid: false, known: false, fault: null, said: null };
 // The enlarged view's own 3D model: which output it is, and whether it is ready.
 let model = null;
 const lookKinds = [...document.querySelectorAll('#look-kind button')];
 function camera(o) {
+  if (at.said) return at.said;
+  if (at.fault) return at.fault.view;
   if (at.spot >= 0) return o.spots[spots[at.spot].key].cams[at.shot];
   const box = $('look-solid');
   const tall = box.clientWidth / box.clientHeight < M.aspect;
@@ -1288,7 +1578,8 @@ function dropModel() {
   $('look-solid').classList.remove('ready'); $('look-img').hidden = false;
 }
 function settle(moving) {
-  if (moving || !model.ready || at.spot >= 0) return;
+  pointer.follow(moving);
+  if (moving || !model.ready || at.spot >= 0 || at.fault || pointer.on()) return;
   at.shot = wrap(Math.round(model.stage.pose().az / 45), M.angles.length);
   $('look-turn').children[1].textContent = M.angles[at.shot];
 }
@@ -1311,7 +1602,8 @@ async function showModel(o) {
     $('look-solid').classList.add('ready'); $('look-img').hidden = true;
   } catch (error) {
     if (model !== mine) return;
-    at.solid = false; dropModel(); press(lookKinds, 0);
+    at.solid = false; dropModel(); press(lookKinds, 0); fitLook();
+    if (!at.said) pointer.stop(); // a link's words still show, without the spot
     load.hidden = false; load.textContent = '3D could not open here. The pictures still work.';
   }
 }
@@ -1323,16 +1615,84 @@ lookKinds[1].onclick = () => setSolid(true);
 const dlg = $('look');
 function fitLook() {
   const box = $('look-view');
-  box.classList.toggle('fill', at.spot >= 0 && nearlySquare(box.clientWidth, box.clientHeight));
+  const fill = (at.spot >= 0 || at.fault) && nearlySquare(box.clientWidth, box.clientHeight);
+  box.classList.toggle('fill', Boolean(fill));
+  // A fault's picture is centred on it, so its ring needs only a size.
+  const ring = $('look-ring'); ring.hidden = !at.fault || at.solid;
+  ring.style.width = `${Math[fill ? 'max' : 'min'](box.clientWidth, box.clientHeight) / 3}px`; ring.style.height = ring.style.width;
 }
+// Known faults, listed under the picture. The list is rebuilt only for another
+// output or other levels, so a tap in it keeps its place.
+let listed = null;
+function drawKnown(o) {
+  dlg.classList.toggle('faulty', at.known);
+  $('look-faults').hidden = !at.known;
+  paintKnown($('look-known'), o);
+  $('look-back').hidden = !at.known;
+  if (!at.known) return;
+  $('look-known').hidden = true;
+  const box = $('look-faults').firstElementChild;
+  if (listed !== o) {
+    listed = o;
+    const up = upFront(o);
+    box.replaceChildren(...faultsOf(o).map((f) => {
+      const row = Faults.row(f, up.includes(f), (answers[o.id] || {})[f.name], () => { at.fault = f; drawLook(); }, (a) => setAnswer(o, f, a));
+      row.fault = f;
+      return row;
+    }));
+    box.nextElementSibling.textContent = o.faults.length ? 'Your answers are kept with your picks, ready to copy.' : 'Our checks found no faults on this one.';
+  }
+  [...box.children].forEach((row) => Faults.mark(row, row.fault === at.fault));
+}
+function toKnown(yes) {
+  const o = at.list[at.k];
+  Object.assign(at, { known: yes, fault: yes ? faultsOf(o)[0] || null : null, spot: -1, shot: 0 });
+  listed = null;
+  $('look-faults').scrollTop = 0; $('look-faults').parentNode.scrollTop = 0;
+}
+if (M.warn) {
+  $('look-known').onclick = () => { toKnown(true); drawLook(); $('look-back').focus({ preventScroll: true }); };
+  $('look-back').onclick = () => { toKnown(false); drawLook(); $('look-known').focus({ preventScroll: true }); };
+  const [checked, levels] = $('look-faults').querySelectorAll('details');
+  checked.lastElementChild.append(...M.checked.map((t) => node('li', '', t)));
+  Faults.settings(levels.lastElementChild, M.warn, () => { listed = null; drawKnown(at.list[at.k]); drawCompare(); cards.forEach((c) => c.known()); });
+}
+/* ---- pointing at a spot ---- */
+const pointer = Point.create({
+  box: $('point'), areas: [$('look-solid')], title: M.title, centre: M.centre, height: M.height,
+  views() {
+    const o = at.list[at.k];
+    // On a page that hides names, the message does too.
+    return [{ key: o.letter, label: M.blind || blind ? `Model ${o.letter}` : title(o), version: Point.check(o.bytes), box: $('look-solid'), stage: model && model.ready ? model.stage : null }];
+  },
+  go(said) {
+    const found = Point.find(outs.map((o) => ({ o, key: o.letter, version: Point.check(o.bytes) })), said);
+    if (!found) return '';
+    const link = location.hash;
+    history.replaceState(null, '', here()); // Close leads back to the page's usual address
+    look(found.o, -1, 0, ordered(), true, false, said);
+    history.replaceState(history.state, '', link);
+    return found.key;
+  },
+  ready() { if (!at.solid) setSolid(true); },
+  changed(on) {
+    dlg.classList.toggle('pointing', on);
+    if (on) return;
+    at.said = null;
+    if (dlg.open && Point.is(location.hash)) history.replaceState(history.state, '', here());
+  },
+});
+$('point-start').onclick = pointer.aim;
 function drawLook() {
   const o = at.list[at.k];
+  drawKnown(o);
   $('look-name').textContent = title(o);
   $('look-count').textContent = `${blind ? '' : `${o.source} · `}${at.k + 1} of ${at.list.length}`;
+  $('look-badges').replaceChildren(...badges(o));
   const img = $('look-img');
   lookZoom.reset();
-  img.src = picture(o, at.spot, at.shot);
-  img.alt = `${title(o)}: ${at.spot < 0 ? 'whole figure' : spots[at.spot].name}, ${shotNames(at.spot)[at.shot].toLowerCase()}`;
+  img.src = at.fault ? pool[at.fault.picture] : picture(o, at.spot, at.shot);
+  img.alt = at.fault ? `${title(o)}: ${at.fault.name}` : `${title(o)}: ${at.spot < 0 ? 'whole figure' : spots[at.spot].name}, ${shotNames(at.spot)[at.shot].toLowerCase()}`;
   $('look-check').textContent = check(at.spot);
   $('look-check').hidden = at.spot < 0;
   press(lookKinds, at.solid ? 1 : 0);
@@ -1346,36 +1706,39 @@ function drawLook() {
   $('look-note').replaceChildren(...(note ? [`${M.by === 'AI' ? 'An AI' : M.by}'s view: `, note] : []));
   chips($('look-shots'), shotNames(at.spot), at.shot, (i) => { at.shot = i; drawLook(); });
   $('look-shots').hidden = at.spot < 0 || shotNames(at.spot).length < 2;
-  $('look-turn').hidden = at.spot >= 0;
+  $('look-turn').hidden = at.spot >= 0 || Boolean(at.fault);
   $('look-turn').children[1].textContent = M.angles[at.spot < 0 ? at.shot : 0];
   if (at.spot < 0) fetchTurns([o]);
   picker($('look-spots'), spotNames, toChip(at.spot), (c) => { at.spot = toSpot(c); at.shot = 0; drawLook(); });
   fitLook();
   [1, -1].forEach((d) => { new Image().src = picture(at.list[wrap(at.k + d, at.list.length)], at.spot, at.shot); });
 }
-function look(o, spot, shot, list, solid = false) {
-  Object.assign(at, { k: list.indexOf(o), spot, shot, list, solid });
+function look(o, spot, shot, list, solid = false, known = false, said = null) {
+  Object.assign(at, { k: list.indexOf(o), spot, shot, list, solid, known: false, fault: null, said });
+  if (known) toKnown(true);
   openLayer(dlg); drawLook();
 }
 const shut = () => history.back();
 layer(dlg, () => {
+  pointer.stop();
   at.solid = false; dropModel();
   if (view === 'compare') tiles[outs.indexOf(at.list[at.k])].focus({ preventScroll: true });
 });
 $('look-close').onclick = shut;
-const step = (d) => { at.k = wrap(at.k + d, at.list.length); drawLook(); };
+const step = (d) => { pointer.stop(); at.k = wrap(at.k + d, at.list.length); if (at.known) toKnown(true); drawLook(); };
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 // Dragging turns the whole figure; on a close-up it moves to the next output.
 let lookBase = 0;
 const lookZoom = zoomable($('look-view'), $('look-img'), () => !at.solid);
 swipe($('look-view'), {
   start() { lookBase = at.shot; return !at.solid && !lookZoom.active(); },
-  move(dx) { const next = turned(lookBase, dx); if (at.spot < 0 && next !== at.shot) { at.shot = next; drawLook(); } },
-  end(dx) { if (at.spot >= 0 && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); },
+  move(dx) { const next = turned(lookBase, dx); if (at.spot < 0 && !at.fault && next !== at.shot) { at.shot = next; drawLook(); } },
+  end(dx) { if ((at.spot >= 0 || at.fault) && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); },
 });
 turner($('look-turn'), (d) => { at.shot = wrap(at.shot + d, M.angles.length); drawLook(); });
 turner($('cmp-turn'), (d) => { cmp.shot = wrap(cmp.shot + d, M.angles.length); drawCompare(); remember(); });
 dlg.addEventListener('keydown', (e) => {
+  if (e.target.closest('select, textarea')) return; // the arrows move its choice
   const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (d) { e.preventDefault(); step(d); }
 });
@@ -1453,9 +1816,16 @@ tabs.forEach((b) => { b.onclick = () => { show(b.dataset.view, true); visit(); s
 addEventListener('popstate', (e) => {
   const depth = (e.state && e.state.depth) || 0;
   while (layers.length > depth) { layers.pop().close(); dropped = true; }
-  if (dropped && !layers.length) { dropped = false; remember(); }
+  if (dropped && !layers.length) { dropped = false; if (!Point.is(location.hash)) remember(); }
 });
 function route() {
+  if (Point.is(location.hash)) {
+    pointer.stop();
+    setBlind(outs.length > 1 && M.blind);
+    if (outs.length > 1) show('compare', true); else { showOne(0); show('cards', true); }
+    if (!pointer.show(location.hash)) remember();
+    return;
+  }
   const parts = location.hash.slice(1).split('/');
   const asked = ['named', 'blind'].indexOf(parts[0]);
   if (asked >= 0) parts.shift();
