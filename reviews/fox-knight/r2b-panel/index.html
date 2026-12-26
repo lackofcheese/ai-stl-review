@@ -270,7 +270,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 100,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Thinner than 1.5 mm</dt><dd>0.28% of her volume</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r1-club-solid-display-proxy.stl">Download simplified 3D model</button></div></details>
 </div></article></div>
 <section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button></div><p class="lead" id="cmp-check"></p><div class="grid" id="tiles"></div></section>
-<section id="notes" hidden><div class="callout"><b>These are drafts.</b> On all eight Meshy knights she holds the club in her right hand, and it runs over her right shoulder and behind her neck. <b>Full brief 2 has an extra hand on the club.</b></div><div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which do you like best?</span><span class="who">Everyone</span><p class="d">"None of them" is a perfectly good answer. Say what puts you off, too.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Knights made from the concept pictures</span><span class="when">after the picture picks</span><p class="d">These use a favourite picture instead of words alone.</p></li><li><span class="t">Fix up the favourite</span><span class="when">after that</span><p class="d">Thicken thin parts and repair the hands.</p></li></ol></div><footer>None of these has been test printed.</footer></section>
+<section id="notes" hidden><div class="callout"><b>These are drafts.</b> On all eight Meshy knights she holds the club in her right hand, and it runs over her right shoulder and behind her neck. <b>Full brief 2 has a hand on the club with no arm: both her arms end in the other hand.</b></div><div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which do you like best?</span><span class="who">Everyone</span><p class="d">"None of them" is a perfectly good answer. Say what puts you off, too.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Knights made from the concept pictures</span><span class="when">after the picture picks</span><p class="d">These use a favourite picture instead of words alone.</p></li><li><span class="t">Fix up the favourite</span><span class="when">after that</span><p class="d">Thicken thin parts and repair the hands.</p></li></ol></div><footer>None of these has been test printed.</footer></section>
 </main>
 <dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small></div><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
 <div class="view" id="look-view"><img id="look-img" alt=""><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button></div>
@@ -500,6 +500,32 @@ function create(box, { centre, height, onView }) {
     gl.uniform2f(gl.getUniformLocation(program, 'scale'), (tall * canvas.height) / canvas.width, tall);
     gl.drawElements(gl.TRIANGLES, model.index.length, gl.UNSIGNED_INT, 0);
   }
+  function hold(read) {
+    const fill = (target, data) => {
+      const slot = gl.createBuffer();
+      gl.bindBuffer(target, slot);
+      gl.bufferData(target, data, gl.STATIC_DRAW);
+      return slot;
+    };
+    return { ...read, on: {
+      point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
+  }
+  function show(held) { // null clears the view
+    model = held;
+    if (!held) { wake(); return; }
+    for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
+      const slot = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.on[name]);
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot, size, type, type === gl.SHORT, stride, 0);
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, held.on.index);
+    wake();
+  }
+  function drop(held) {
+    if (held === model) model = null;
+    Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
+  }
   // Frames are drawn only while something moves, so an idle card costs nothing.
   function tick(now) {
     frame = 0;
@@ -590,19 +616,13 @@ function create(box, { centre, height, onView }) {
   return {
     async load(url, onProgress, expected) {
       const read = await fetchMesh(url, onProgress, expected, download.signal);
-      if (disposed) return;
-      model = read;
-      for (const [name, data, size, type, stride] of [['point', model.points, 3, gl.FLOAT, 0], ['normal', normalsOf(model), 3, gl.SHORT, 8]]) {
-        const slot = gl.getAttribLocation(program, name);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(slot);
-        gl.vertexAttribPointer(slot, size, type, type === gl.SHORT, stride, 0);
-      }
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, model.index, gl.STATIC_DRAW);
-      wake();
+      if (!disposed) show(hold(read));
     },
+    // For switching between models at the same angle: hold(mesh)
+    // once, then show it as often as needed; drop frees its memory.
+    hold,
+    show,
+    drop,
     pose: () => pose,
     // width: millimetres across the shorter side of the box. jump goes straight
     // there, for the first view of a new model.
