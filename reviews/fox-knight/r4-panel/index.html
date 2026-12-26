@@ -1,0 +1,1911 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Rifle and naginata knights: eight from Meshy</title><meta property="og:type" content="website"><meta property="og:title" content="Rifle and naginata knights: eight from Meshy"><meta property="og:description" content="Which rifle knight and which naginata knight would you print?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/eaf8e0a1f57c44bb.jpg" data-full="../../../assets/eaf8e0a1f57c44bb.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f4f3f1;--card:#fff;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#eceae6;--good:#1d6b3f;--bad:#a52a2f;--warn:#80550a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}
+/* One backdrop for pictures and 3D. The page theme never changes it. */
+:root{--stage:linear-gradient(152deg,#152e38,#165060)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:auto;padding:16px 14px 72px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .3rem}h2{font-size:1.2rem;margin:0}p{margin:0}
+.lead{color:var(--dim)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f8fff;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;margin:12px -14px 14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{min-height:42px;padding:0 16px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.spotrow button{min-height:44px;padding:4px 14px;border-radius:12px;background:var(--soft);text-align:left}
+.chips button[aria-pressed=true],.spotrow button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips.small button{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.chips.small button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* A lane is one row that scrolls sideways when it does not fit. */
+.lane{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;margin:0 -14px;padding:3px 14px;scrollbar-width:none;min-width:0}
+.lane .chips{flex-wrap:nowrap;flex:none}.lane button{flex:none}
+.more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
+.others .spotrow{padding-bottom:12px}
+.num{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#15232a;font:700 14px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #15232a}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
+.card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
+.stage{position:relative;width:100%;aspect-ratio:7/9;max-height:62vh;max-height:62svh;background:var(--stage);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.stage:focus-visible{outline-offset:-4px}
+.frame{pointer-events:none;position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:7/9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
+.solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
+.spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
+.spot .num{position:absolute;right:4%;top:4%}
+@media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
+.pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
+.pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
+.kind{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:3px;border-radius:25px;background:rgba(10,18,22,.78)}
+.kind .pill{min-height:40px;background:none}.kind .pill[aria-pressed=true]{background:#fff}
+.turn{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.turn>*{pointer-events:auto}.turn button{width:46px;height:46px;padding:0;font-size:1.5rem;line-height:1}
+.turn span{pointer-events:none;padding:4px 12px;border-radius:14px;background:rgba(10,18,22,.78);color:#fff;font-size:.92rem}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:20px;background:rgba(10,18,22,.85);color:#fff;text-align:center;max-width:86%}
+.body{padding:12px 14px 14px;display:grid;gap:12px}
+.spotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spotrow button{display:flex;align-items:center;gap:10px;line-height:1.2;min-height:50px;padding:6px 10px}
+.fly{display:grid;gap:8px;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.verdict{display:grid;gap:6px}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+details dl{margin:0;display:grid;gap:8px}dt{color:var(--dim);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts>*{min-height:44px;padding:9px 14px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+
+#compare{display:grid;gap:6px;min-width:0}
+.terse main{padding-top:0}.terse .bar{margin-top:0;padding:6px 14px}
+.wide main{max-width:none;padding-bottom:8px}.terse h1,.terse main>.lead,.stepper:not([hidden])~.card h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wide .bar{margin-bottom:4px}
+#cmp-check{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.grid{display:grid;justify-content:center;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.tile .pic{display:block;height:var(--pic);background:var(--stage)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tile .open{display:block;width:100%;text-align:left;flex:1}
+.how{min-height:44px;font-weight:600;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;text-align:left}.card header{padding-bottom:4px}
+.foot{display:flex;align-items:center;height:44px;overflow:hidden}
+.foot .cap{flex:1;min-width:0;padding-left:8px;font-size:.88rem;line-height:1.2}
+.foot .cap strong,.foot .cap .source,.foot .cap .note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deep,.tile .pick{position:absolute;top:calc(var(--pic) - 46px);width:46px;height:44px;display:grid;place-items:center}.deep{left:0}.tile .pick{right:0}.deep span{padding:4px 7px;border-radius:9px;background:rgba(10,18,22,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif}
+.info{flex:none;width:44px;height:44px;display:grid;place-items:center;font:italic 700 1rem/1 Georgia,serif;position:relative}
+.info::before{content:"";position:absolute;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%}
+/* Small tiles keep the mark; the words are on the enlarged picture. */
+.foot .source{color:var(--dim)}.slim .foot .cap{font-size:.76rem;line-height:1.1;padding-left:5px}.slim .foot .cap .source{display:none}.slim .info{display:none}.slim .foot .cap strong{white-space:normal}.slim .foot .cap .note{display:inline}
+.slim .foot .note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{display:block}.note b{font-weight:700}.note.good b{color:var(--good)}.note.bad b{color:var(--bad)}.note.warn b{color:var(--warn)}
+
+#look{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0}
+dialog{padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}.top div{flex:1;min-width:0}.top small{display:block;color:var(--dim);font-size:.9rem}
+.round{flex:none;width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:1.5rem;line-height:1}
+.view{position:relative;flex:1;min-height:0;background:var(--stage);touch-action:pan-y;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view>.pill{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1}
+#prev{left:8px}#next{right:8px}
+.under{display:grid;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/1.2fr 1fr}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start}}
+
+/* The popup: a sheet from the bottom on a phone, a centred box elsewhere. */
+.sheet{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:hidden}
+@media(min-width:620px){.sheet{margin:auto;border-radius:18px}}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+.sheet-body{overflow:auto;min-height:0;padding:4px 16px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#how-body h3{font-size:1rem;margin:16px 0 8px}#how-body dl{margin:0;display:grid;gap:8px}
+#how-body blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.given{display:grid;grid-template-columns:1fr 1fr;gap:10px}.given figure{margin:0}.given img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}.given figcaption{padding:4px 2px;color:var(--dim);font-size:.92rem}
+@media(max-width:480px){.seg button{padding:0 10px;font-size:.95rem}.lane .chips button{padding:4px 11px}}
+.cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
+.tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+.turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}.tile .pic .num{position:absolute;left:6px;top:6px}
+/* Problem areas: a square close-up with its number and what is wrong. */
+.grid.areas .tile{border-color:var(--dim)}
+.spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
+.spotrow.areas .num{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas button[aria-pressed=true] .note b{color:inherit}
+@media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
+.cmp-line{min-height:50px}
+/* On a wide screen all the controls share one line, leaving the height to pictures. */
+@media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.wide #compare{display:contents}.wide #cmp-check,.wide #cmp-key,.wide #tiles{grid-column:1/-1}
+.wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
+.tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
+.brief .via{display:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 6px}.tools .kind{position:static}
+.grid.areas.fill img,.view.fill img{object-fit:cover}
+/* In a tiny cell the mark sits on the picture, leaving the caption to the name. */
+.slim .foot .cap .note{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:.85rem;white-space:pre}
+.slim .foot .cap{font-size:.74rem;letter-spacing:-.01em}
+.callout{max-width:620px;margin:0 auto 16px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.callout .boxhead{font-weight:700;margin-bottom:8px}.callout ol,.callout ul{margin:0;padding-left:1.3em}.callout li{margin:0 0 8px}.callout .q,.callout .t{font-weight:600}.callout .who,.callout .when{margin-left:8px;color:var(--dim);font-size:.9rem}.callout .d{color:var(--dim)}
+footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
+@media(min-width:900px){.callout,footer{max-width:none;width:100%;margin:0}
+.card{display:grid;grid-template:auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none;margin:0}.card .stage{grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:auto;height:calc(100vh - 150px);min-height:360px;max-height:none}.card header,.card .body{grid-column:2}.card .body{align-content:start}
+.card .spotrow.areas{grid-template-columns:1fr 1fr}.card .spotrow.areas img{aspect-ratio:3/2;object-fit:cover}#notes{display:grid;gap:16px;max-width:720px}}
+.proxy{display:none;position:absolute;left:8px;top:8px;max-width:58%;padding:5px 10px;border-radius:10px;background:rgba(10,18,22,.78);color:#fff;font-size:.82rem;line-height:1.3;pointer-events:none}.solid.ready~.proxy{display:block}
+.card .proxy{position:static;max-width:none;padding:0;background:none;color:var(--dim);font-size:.92rem}.card:has(.solid.ready) .proxy{display:block}
+.stepper{display:flex;align-items:center;gap:8px;max-width:620px;margin:0 auto 12px}.stepper select{flex:1;min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 1rem system-ui,sans-serif}
+@media(min-width:900px){.stepper{margin-left:0}}
+#blind{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 4px;font-size:.95rem}
+#blind::before{content:"";width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 50%,#fff 7.5px,transparent 8.5px) var(--dim)}
+#blind[aria-pressed=true]::before{background:radial-gradient(circle at 27px 50%,#fff 7.5px,transparent 8.5px) var(--good)}
+.blind .card header p,.blind .how,.blind .verdict,.blind .card .body>details:not(.others),.blind .info,.blind .note,.blind #look-how{display:none}
+@media(max-width:480px){.bar{gap:6px;flex-wrap:nowrap}.seg button{padding:0 7px;font-size:.86rem}#blind{flex-direction:column;gap:2px;padding:0;font-size:.7rem;line-height:1;white-space:nowrap}#blind::before{width:34px;height:20px}#blind[aria-pressed=true]::before{background:radial-gradient(circle at 23px 50%,#fff 7.5px,transparent 8.5px) var(--good)}}
+@media(min-width:1760px){.wide #blind{margin-left:12px}}
+/* The question comes first, and stays with names hidden. */
+.ask{display:none;align-items:center;gap:12px;padding:8px 0 2px}.terse .ask{display:flex}.ask p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+#picks-open{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.95rem}
+@media(min-width:1760px){.wide .ask{grid-column:1/-1}}
+.pick{min-height:44px;font-weight:600;white-space:nowrap}.tools .pick{font-size:.94rem}.tile .pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,22,.78);color:#fff;font-size:1.15rem;line-height:1}
+.tile .pick[aria-pressed=true] span{background:#fff;color:#c2263a}.tools .pick[aria-pressed=true],.acts .pick[aria-pressed=true]{color:var(--bad)}
+#picks textarea{display:block;width:100%;min-height:9.5em;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;font-size:.95rem;resize:vertical}#picks textarea[hidden]{display:none}
+.short{display:none}.brief .short{display:inline}.brief .full{display:none}
+.slim .foot .cap strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media(max-width:480px){.under .acts{flex-wrap:nowrap;gap:6px}.under .acts>*{padding:9px;font-size:.86rem;white-space:nowrap}}
+.by{color:var(--dim);font-size:.9rem}.blind .by{display:none}
+@media(max-width:480px){.chips.lane button{padding:4px 10px}.chips.lane{gap:6px}.cmp-line{gap:8px}}
+#look-note .note{display:inline}
+/* The menu is too narrow for a long name on a phone, so the card says it whole.
+   relabel() in page.js puts the letter here instead while names are hidden. */
+@media(max-width:480px){.stepper:not([hidden])~.card h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:1.05rem}}
+.zoomed .spot{visibility:hidden}
+.pointing .under>:not(#point),.pointing .view>.pill,.pointing .view>.kind{display:none!important}.view>.point-start{top:auto;left:auto;margin:0;width:auto;height:auto;border-radius:22px;padding:0 14px;font-size:1rem}
+/* If a picture fails, its description shows instead of an empty panel. */
+.pic img,.view img,.frame img{color:#fff;font-size:.85rem;-webkit-user-drag:none}
+/* On a phone the pictures are big and the page scrolls; the spot picker stays in reach. */
+.roomy .tile .open{flex:none}.roomy .foot{flex:1;height:auto;min-height:44px;align-items:flex-start;overflow:visible}
+.roomy .foot .cap{padding:8px 0 9px 9px;font-size:.92rem;line-height:1.25}.roomy .foot .cap strong{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* Two lines for the rest, always, so cards stay put between views; the enlarged picture has it whole. */
+.roomy .foot .cap .source,.roomy .foot .cap .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.5em;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:559px){.tile button{scroll-margin-top:68px}.wide .bar{position:static}.wide #compare{display:flex;flex-direction:column}.wide #compare[hidden]{display:none}
+.wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
+.load progress{display:block;width:min(220px,60vw);height:8px;margin:8px auto 4px;accent-color:#fff}.load small{font-size:.85rem;font-variant-numeric:tabular-nums}
+/* Known faults. Orange only for what the page's levels put first. */
+:root{--fill:var(--soft)}
+.known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known.hot span{background:#ffb84d;color:#1d1300}
+.tile .known{width:100%;padding:0 6px 4px;font-size:.88rem;line-height:1.2}.slim .known{font-size:.74rem;padding:0 3px 3px}.slim .known span{padding:5px 6px}.grid:not(.roomy) .known span{white-space:nowrap}
+#look-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;border:3px solid #ffb84d;border-radius:50%;pointer-events:none}.zoomed~#look-ring{display:none}
+#look-faults{max-height:36vh;max-height:36dvh;overflow:auto;overscroll-behavior:contain;min-width:0}#look-faults>ul li:first-child{border-top:0}#look-faults details ul{margin:0 0 10px;padding-left:20px}
+.levels label{display:block;margin:0 0 12px;color:var(--dim)}.levels select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.warned .tile .open{flex:none}
+@media(min-width:900px){#look.faulty[open]{display:grid;grid-template:auto 1fr/1.7fr minmax(340px,1fr)}.faulty .view{grid-row:1/3;grid-column:1}#look.faulty .top,.faulty .under{grid-column:2}.faulty .under{overflow:auto;align-content:start}.faulty #look-faults{max-height:none}}
+.faulty #look-note,.faulty #look-check,.faulty #look-shots,.faulty #look-spots,.faulty #look-all{display:none}
+/* Groups. Middling colours: 3:1 against both themes' cards, and dark words on them pass 4.5:1. */
+.g0{--group:#4b8df0}.g1{--group:#e0559b}.g2{--group:#1f9e7c}.g3{--group:#9a7cf2}
+.badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--group);color:#0a0d10;font:650 .8rem/1.35 system-ui,sans-serif;white-space:nowrap}.badge.only{background:#0a1216;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
+.badges{display:flex;flex-wrap:wrap;gap:5px}.badges:empty{display:none}.card header .badges{margin:4px 0}
+.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.tile .pic .badges .num{position:static}.slim .badge{font-size:.7rem;padding:1px 5px}
+.grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
+.tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
+#cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
+.faults{--hot:#ffb84d;list-style:none;margin:0;padding:0}.faults button{min-height:44px;cursor:pointer}
+.faults li{border-top:1px solid var(--line);padding:4px 0 11px}.faults .go{display:block;width:100%;padding:5px 0;background:none;border-radius:0;text-align:left}.faults .go b{display:block}
+.faults li.on .go b::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:3px solid var(--hot);border-radius:50%}
+.tags,.marks{display:flex;flex-wrap:wrap;gap:6px}.tags span{border-radius:8px;padding:3px 8px;background:var(--fill);font-size:.87rem}
+.marks{margin-top:8px}.marks button{background:none;border:1px solid var(--line);border-radius:11px;font-size:.92rem;padding:4px 11px}.marks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
+.point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
+.point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
+.aiming canvas{cursor:crosshair}
+.point-start{position:absolute;right:8px;bottom:8px;z-index:1;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(10,18,22,.85);color:#fff;font-weight:600}
+.point p,.point-notice p{margin:0 0 8px;overflow-wrap:anywhere}.point-who{color:var(--dim);font-size:.92rem}
+.point .point-words,.point-notice .point-words{padding:8px 12px;border-left:4px dashed #7cc7ff;font-size:1.06rem;overflow:hidden}
+.point textarea{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.point-row{display:flex;gap:8px}.point-row button,.point-notice button{flex:1;min-height:46px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft));font-weight:600}.point-row .point-main{background:#7cc7ff;color:#06121b}
+.point-notice{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:auto;padding:14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+</style></head><body><main>
+<h1>Rifle and naginata knights: eight from Meshy</h1><p class="lead">Four poses, two tries of each, beside the repaired club knight. All nine are shown at the same scale, 45 mm from soles to ear tips.</p>
+<div class="ask"><p><b aria-hidden="true">Rifle and naginata knights: eight from Meshy</b> Which rifle knight and which naginata knight would you print?</p><button type="button" id="picks-open"></button></div>
+<div class="bar"><div class="seg" id="tabs" role="group" aria-label="Layout"><button type="button" data-view="compare">Compare all</button><button type="button" data-view="cards">One by one</button><button type="button" data-view="notes">Questions</button></div><button type="button" id="blind" aria-pressed="false"><span>Hide names</span></button></div>
+<div id="cards" hidden><div class="stepper" id="which" role="group" aria-label="Choose one"><button type="button" class="round" aria-label="Previous one">&#8249;</button><select aria-label="Which one"><option>Club knight, repaired</option><option>Rifle across chest 1</option><option>Rifle across chest 2</option><option>Rifle low 1</option><option>Rifle low 2</option><option>Naginata upright 1</option><option>Naginata upright 2</option><option>Naginata across 1</option><option>Naginata across 2</option></select><button type="button" class="round" aria-label="Next one">&#8250;</button></div><article class="card" data-output="fox-knight-h2-45mm">
+<header><h2>Club knight, repaired</h2><p>Already chosen, here for comparison</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-h2-45mm"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Club knight, repaired. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 958,640 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>45.8 mm</dd></div><div><dt>Resin</dt><dd>5.4 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-h2-45mm.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-rifle-chest-m1">
+<header><h2>Rifle across chest 1</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-rifle-chest-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Rifle across chest 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,405,766 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>45 mm</dd></div><div><dt>Resin</dt><dd>5.4 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-rifle-chest-m1.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-rifle-chest-m2">
+<header><h2>Rifle across chest 2</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-rifle-chest-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Rifle across chest 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,353,516 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>45 mm</dd></div><div><dt>Resin</dt><dd>4.3 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-rifle-chest-m2.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-rifle-low-m1">
+<header><h2>Rifle low 1</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-rifle-low-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Rifle low 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,573,024 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>45 mm</dd></div><div><dt>Resin</dt><dd>4.3 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-rifle-low-m1.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-rifle-low-m2">
+<header><h2>Rifle low 2</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-rifle-low-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Rifle low 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,351,390 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>45 mm</dd></div><div><dt>Resin</dt><dd>4.4 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-rifle-low-m2.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-naginata-upright-m1">
+<header><h2>Naginata upright 1</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-naginata-upright-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Naginata upright 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,552,148 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>50.4 mm</dd></div><div><dt>Resin</dt><dd>4.3 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-naginata-upright-m1.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-naginata-upright-m2">
+<header><h2>Naginata upright 2</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-naginata-upright-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Naginata upright 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,834,718 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>50.3 mm</dd></div><div><dt>Resin</dt><dd>4.0 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-naginata-upright-m2.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-naginata-across-m1">
+<header><h2>Naginata across 1</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-naginata-across-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Naginata across 1. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,554,876 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>46.7 mm</dd></div><div><dt>Resin</dt><dd>4.9 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-naginata-across-m1.stl">Download 3D model</button></div></details>
+</div></article><article class="card" data-output="fox-knight-r4-naginata-across-m2">
+<header><h2>Naginata across 2</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="fox-knight-r4-naginata-across-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
+<div class="stage" tabindex="0" role="group" aria-label="Naginata across 2. Left and right arrow keys turn it.">
+<div class="solid" hidden></div><div class="frame"></div>
+<div class="load" role="status" hidden></div>
+<div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
+</div>
+<div class="body"><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
+<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Her right hand</button><button type="button"><span class="num">2</span>Her left hand</button><button type="button"><span class="num">3</span>Mask and ears</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Back and tail</button><button type="button">Feet</button></div></details>
+<div class="verdict"></div>
+<details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 2,260,876 triangles. It loads when you open 3D.</dd></div><div><dt>Height</dt><dd>45 mm to the ear tips</dd></div><div><dt>Total height with weapon</dt><dd>45 mm</dd></div><div><dt>Resin</dt><dd>4.4 ml, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button><button type="button" data-download="fox-knight-r4-naginata-across-m2.stl">Download 3D model</button></div></details>
+</div></article></div>
+<section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button></div><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div></section>
+<section id="notes" hidden><div class="callout"><b>Very fine lacing, fur and stitching will print almost smooth</b> at this size. Nobody has checked supports or a real print yet.</div><div class="callout asks"><p class="boxhead">What we need from you</p><ol><li><span class="q">Which rifle knight, and which naginata knight?</span><p class="d">"Neither" is a good answer too.</p></li><li><span class="q">What should change on the ones you like?</span><p class="d">Say which part and what is wrong, like "the pole bends at her lower hand".</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Fix the chosen two</span><span class="when">free</span><p class="d">Thicken the weapon, ears and hair ends for 45 mm, straighten the pole, and tidy anything you point out.</p></li><li><span class="t">Club knight, next version (H3)</span><span class="when">free</span><p class="d">Another pass on her right arm, her hair and the end of the club.</p></li><li><span class="t">Test print</span><span class="when">after that</span><p class="d">None of the nine has been printed yet.</p></li></ol></div><footer>Not test printed. <a href="../r4-runbook/">The plan for this round</a></footer></section>
+</main>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
+<div class="view" id="look-view"><img id="look-img" alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
+<div class="under"><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button></div></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">My picks</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><p id="picks-hint"></p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy</button><button type="button" id="picks-clear">Clear all</button></div></div></dialog>
+<dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
+<dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
+<template><i data-key="fox-knight-h2-45mm/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cee17c40f3f0a547.webp"></i><i data-key="fox-knight-h2-45mm/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/41dce1f5ad11467a.webp"></i><i data-key="fox-knight-h2-45mm/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/253141cf5d9bfda5.webp"></i><i data-key="fox-knight-h2-45mm/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5d00e9223e88b59e.webp"></i><i data-key="fox-knight-h2-45mm/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/814b23c1a67e01be.webp"></i><i data-key="fox-knight-h2-45mm/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/83fa16e27cee5cd2.webp"></i><i data-key="fox-knight-h2-45mm/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1ede5dc621f70c49.webp"></i><i data-key="fox-knight-h2-45mm/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/75269deb76e3df1a.webp"></i><i data-key="fox-knight-h2-45mm/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9d0962dfc4111219.webp"></i><i data-key="fox-knight-h2-45mm/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/eeed1daff677f785.webp"></i><i data-key="fox-knight-h2-45mm/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2af5f4818b599515.webp"></i><i data-key="fox-knight-h2-45mm/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e97ecd622ed5fc4b.webp"></i><i data-key="fox-knight-h2-45mm/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0f27e6bfc8a00c57.webp"></i><i data-key="fox-knight-h2-45mm/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/90de1f380d9346b6.webp"></i><i data-key="fox-knight-h2-45mm/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/786330e57dd84ee4.webp"></i><i data-key="fox-knight-h2-45mm/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/813a2c6d03a3592c.webp"></i><i data-key="fox-knight-h2-45mm/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/aaed341fe0205e39.webp"></i><i data-key="fox-knight-h2-45mm/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d58f7e2ffff4c6f5.webp"></i><i data-key="fox-knight-h2-45mm/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f27ff102243d9859.webp"></i><i data-key="fox-knight-h2-45mm/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ba7f5512b4eb440d.webp"></i><i data-key="fox-knight-h2-45mm/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0855a4c540cbe0cd.webp"></i><i data-key="fox-knight-h2-45mm/fault/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6c557a09175e570a.webp"></i><i data-key="fox-knight-h2-45mm/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/535e64b8a25a128b.mesh"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/395a50c1fb852c05.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/aaab69d45f355df4.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1f8972cbb5f33841.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c5bb127c83e151ce.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0b139fdd64cad141.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0029f08222400d08.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/955a3fdab84336be.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/96b1c618ffdd4c23.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/60ab946165ea8cbb.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/36f55f5c3bdc1bd8.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6df472ff8c9fcc2a.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/47e4c5c458609aab.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4a9ab77afc7efd7c.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3e7509949510d4e8.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a24a666198101bd6.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e86275c22a1eeb7f.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/123bd0a8139bbc42.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/435cd50e84635e0a.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0e7f08951fe48af0.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3c2eb717dae57472.webp"></i><i data-key="fox-knight-r4-rifle-chest-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/730ec9094cb46ace.mesh"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/484806b69b70602d.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f215671c041d2631.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d687142bccc24707.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7f5bdb26523a77c7.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0e88495f368d959d.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f38c1780693423b4.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b3294fc90d9ddd0e.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2d7a0bca5c22f89f.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6ed96a42a087c58b.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/739db20d8b890b3d.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7d9998215d752474.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f63b44aa1cc666d2.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d8ae6cd9a0816ad6.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/40dac000e3e7f6e2.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/68f35b17ff2f68c7.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e2a610481afd47e3.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/76474da4814fb7e1.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c5ea2de62e43426a.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/470cff774bb5825f.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/00eb2f0e0133ba4e.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ad8c36fcd5a8906d.webp"></i><i data-key="fox-knight-r4-rifle-chest-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e4d5b1b51a005a23.mesh"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/362ef68c219b4263.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/700def7a559a6696.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/41fe11193bcf7a83.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/618c26d036c21355.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9e5bcdf3522b6b83.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4db0ec6e645e65d8.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2f89610485bf34c0.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4fb59ffe69575456.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1f7af82e6a1d4f62.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1f6fb71f7f85ff99.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ec4d32a5e77f2b77.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ac8228389c4f75f2.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/730769ac6078dfc2.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f261485bf9c99503.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/050c4fd66ff69d70.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1046d8e5de7a19b8.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/828f027dd2742914.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bcf737273d014e62.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/57cdc052ea588942.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ea3a3b593f149805.webp"></i><i data-key="fox-knight-r4-rifle-low-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a56bf2d4d8d61f4e.mesh"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7af50e16700c873b.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/54b4df4f8a9a7416.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/efc093c83f05594c.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3d645966e11413fa.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1cf96ad2b5226fc2.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/73828082108c8174.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e3449b56d943a4b3.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/32d3991af3c487b5.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/86a699f589adcdd0.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3f44a1dfa5c411f1.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a89d7bb649c9fb70.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9e039d732cfca9ef.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8dc1a8d670760983.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4fe7e2208bf5fe5b.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a003990e29aadc6d.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/55caa9b18bc57c6d.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b4228d25d7832846.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/93321f817cf819f8.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a30168704313de5f.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4a3eb8507dc76ea9.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/14c70afb1801bab0.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/fault/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f3a57152ffe3df86.webp"></i><i data-key="fox-knight-r4-rifle-low-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b618e174ab4e756b.mesh"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2e832a3f71ab1a54.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/268582c131229965.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d04b86f683a3634a.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/78163de376e4f88f.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/637fcce97baa4255.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cdd394f3614198f2.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b5a4fc5fbb2c6dd6.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/bab8544d6f413b08.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b1114948e81c6060.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9a463a8cf16530b5.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8f991c2a506077a8.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3fe0833c8cef8d09.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/480cecfe0f5b416b.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e6c1c5b6f9ff93c6.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f253185e91518f12.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0f89dc0ddfc6e683.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ea66339f5e257fe7.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6a42c60e0311a162.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7c56767d8fa6b1ff.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c8a3817e490561da.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/28c3e59ebdcb0e88.webp"></i><i data-key="fox-knight-r4-naginata-upright-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/48cde72877c5be1e.mesh"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b9355da1e4474118.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/60a45522a8005008.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/45273d0aadb26ad4.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2415d5a779bc5422.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/78fe08bafbc901d0.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/76b5a6e235dffee8.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f7d01d04663c2ab0.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/22231f64011e2c70.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d52f4f19f3ebbf8a.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fd7be30770138bda.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6ac918021a106683.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/576629576d058cce.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c546a1d70bb7ec73.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/41cb3e8af88e1cf3.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c8fac2a6a4d90728.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8ed8caa534b41431.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/202b5aaccf7103b0.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/77cbec5e7e174012.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9dce9baf1a6d3431.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1b53d7c6787db743.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a5e9525eeff5f4b0.webp"></i><i data-key="fox-knight-r4-naginata-upright-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cad71af5ecd88adf.mesh"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f9cd734d40101d42.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f381ec2dbe51ebd2.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/20b7bf686741f87a.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8edadc7fa4bee7df.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9663180de762ed58.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8ffeaf68d3fd0acb.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/63a35e448b3071e9.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2458a18a6fa758e0.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9484890b74bb3a9b.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/44fc744ec0016be9.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/292e782d3cd2f69f.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7b9327dac83499f2.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/97c69ab532d79f81.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/35396e1105287d14.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1303fb173ca578e0.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0fe42160f8994225.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/761b36a38a29e65c.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8783322cefd662fd.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a123f709c075347c.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0a5ea01e792c5360.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2f0f6c1392039edb.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/fault/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3f38eb9016c66d62.webp"></i><i data-key="fox-knight-r4-naginata-across-m1/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cf3b8db7ed34100e.mesh"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8b78fc676d579003.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b122b954961023ee.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3dfefcb66d8e4533.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e451618a33048811.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3901dbc373fb322d.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c5df39226d59887c.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cad719fcfdc16c76.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5041282a68c2184e.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/right/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8e277ecddac31de8.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/right/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/849b03915781db0d.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/left/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2628441f1d763bc6.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/left/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f36971e1d438a0d7.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/mask/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a1185a9b3a17a876.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/back/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8f5c1adfdfc80d79.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/feet/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ad18a8be4d0a409e.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f60f7b30af625cb6.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6bc07e6701f107b1.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/69893da8bc7a7bf2.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4086c7739e54e592.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/dd1a5d32bee012ed.webp"></i><i data-key="fox-knight-r4-naginata-across-m2/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e5e23d7ebe1c6001.mesh"></i></template><script type="application/json" id="model">{"title":"Rifle and naginata knights: eight from Meshy","by":"AI","centre":[0,1,25],"height":54,"via":"","blind":false,"aspect":0.7777777777777778,"angles":["Front","Front left","Left side","Back left","Back","Back right","Right side","Front right"],"spots":[{"key":"right","name":"Her right hand","check":"on its own arm, gripping the weapon","reach":2.8,"more":false,"depth":4,"shots":[{"name":"Front"},{"name":"Other side"}]},{"key":"left","name":"Her left hand","check":"on its own arm, gripping the weapon","reach":2.8,"more":false,"depth":4,"shots":[{"name":"Front"},{"name":"From the side"}]},{"key":"mask","name":"Mask and ears","check":"solid mask, thick ears","reach":4,"more":false,"depth":5,"shots":[{"name":"Front"}]},{"key":"back","name":"Back and tail","check":"one tail, joined to the robe","reach":4,"more":true,"depth":8,"shots":[{"name":"From behind"}]},{"key":"feet","name":"Feet","check":"flat on the ground","reach":4,"more":true,"depth":8,"shots":[{"name":"Front"}]}],"outputs":[{"id":"fox-knight-h2-45mm","name":"Club knight, repaired","short":"Club knight","source":"Meshy 7.5, then repaired in Blender","simplified":false,"bytes":4002694,"spots":{"right":{"at":[-10.39,-1.71,33.5],"cams":[{"at":[-10.39,-1.71,33.5],"az":0,"el":8,"width":11},{"at":[-10.39,-1.71,33.5],"az":180,"el":15,"width":11}],"on":[[0.2526,0.3476,0.1037],null,null,null,[0.7474,0.3388,0.1037],[0.7205,0.352,0.1037],[0.5645,0.36,0.1037],null]},"left":{"at":[-11.96,-5.47,36.24],"cams":[{"at":[-11.96,-5.47,36.24],"az":0,"el":8,"width":11},{"at":[-11.96,-5.47,36.24],"az":65,"el":10,"width":11}],"on":[[0.2152,0.3031,0.1037],[0.1897,0.2864,0.1037],[0.346,0.2733,0.1037],null,[0.7848,0.2822,0.1037],[0.8103,0.2989,0.1037],[0.654,0.3119,0.1037],[0.4076,0.3137,0.1037]]},"mask":{"at":[-1.78,-6,40.34],"cams":[{"at":[-1.78,-6,40.34],"az":0,"el":0,"width":13}],"on":[[0.4576,0.2283,0.1481],[0.3522,0.223,0.1481],[0.3333,0.2141,0.1481],null,null,null,[0.6667,0.2199,0.1481],[0.5879,0.227,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"The chosen club knight, with her hands and sleeve repaired.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, tall ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, armored boots. Both hands grip the thick handle of a huge studded iron war club resting on her right shoulder. One big bushy fox tail curls out behind and touches the robe. Plate edges and tail tip are frozen into thick jagged ice. Four fingers and a thumb on each hand. Thick solid parts, crisp folds. Heroic scale: oversized head and hands, exaggerated features, simple thick shapes, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"H2","rank":8,"group":"Club","reference":true,"faults":[{"name":"Right hand at an odd angle","text":"It comes off the wrist at an awkward angle.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Fixable","view":{"at":[-10.39,-1.71,33.5],"width":9.6,"az":180,"el":15}},{"name":"Right arm has no guard","text":"Her left forearm has an armoured guard. The repair left her right one plain and thin.","matters":"some","sure":"checked","if_left":"Looks unfinished","fix":"Fixable","view":{"at":[-11.28,-1.37,32.13],"width":7.5,"az":180,"el":15}},{"name":"Cuff runs into the collar","text":"The trim of her collar runs down into her right cuff.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Fixable","view":{"at":[-10.12,-1.37,33.5],"width":7.5,"az":180,"el":15}},{"name":"Club runs into her hair","text":"The club goes through and under her hair.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Fixable","view":{"at":[-1.71,2.05,39.65],"width":13.7,"az":180,"el":20}},{"name":"Club end does not match","text":"The spikes at the end point every way and do not match the rest of the club.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Fixable","view":{"at":[12.99,8.89,42.73],"width":13.7,"az":150,"el":10}},{"name":"Spikes too thin","text":"One spike is under 0.4 mm thick at its tip.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[13.61,9.91,42.59],"width":6.8,"az":120,"el":10}},{"name":"Closed sleeve is plain","text":"The repaired cloth is smoother than the rest.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-13.67,-2.73,28.03],"width":13.7,"az":-25,"el":8}}]},{"id":"fox-knight-r4-rifle-chest-m1","name":"Rifle across chest 1","short":"Rifle chest 1","source":"Meshy 7.5","simplified":false,"bytes":9687939,"spots":{"right":{"at":[-4.36,-6.23,28.11],"cams":[{"at":[-4.36,-6.23,28.11],"az":0,"el":8,"width":11},{"at":[-4.36,-6.23,28.11],"az":180,"el":15,"width":11}],"on":[[0.3962,0.4543,0.1037],[0.3049,0.4459,0.1037],null,null,null,null,[0.6721,0.4497,0.1037],[0.5483,0.4559,0.1037]]},"left":{"at":[3.39,-6.23,32.33],"cams":[{"at":[3.39,-6.23,32.33],"az":0,"el":8,"width":11},{"at":[3.39,-6.23,32.33],"az":65,"el":10,"width":11}],"on":[[0.5807,0.3764,0.1037],[0.4354,0.3769,0.1037],[0.3279,0.3702,0.1037],null,null,null,null,[0.6788,0.3692,0.1037]]},"mask":{"at":[-2.91,-6,40.85],"cams":[{"at":[-2.91,-6,40.85],"az":0,"el":0,"width":13}],"on":[[0.4307,0.2189,0.1481],[0.3332,0.2123,0.1481],[0.3333,0.2029,0.1481],null,null,[0.6668,0.2029,0.1481],[0.6667,0.2123,0.1481],[0.5689,0.2189,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. She holds one bulky trench rifle and thick bayonet diagonally across her chest, muzzle up: right hand on the grip, left hand under the barrel. One big bushy fox tail behind her touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"A1","rank":6,"group":"Rifle","faults":[{"name":"Bayonet is too thin","text":"It is only 0.4 to 0.5 mm thick, so it would probably snap.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[13.85,-8.1,40.57],"width":18.0,"az":0,"el":5}},{"name":"Thin hair strands","text":"A few loose strands by her tail are about 0.3 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[5.54,2.77,15.92],"width":9.7,"az":150,"el":5}},{"name":"Scope barely attached","text":"The scope hangs on one mount 0.5 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-1.73,-7.2,32.33],"width":9.0,"az":-30,"el":20}},{"name":"Thin ears","text":"Her ears are about 0.4 mm thick at the edges, close to the thinnest a printer can make.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[-3.05,-2.98,42.92],"width":9.0,"az":0,"el":5}},{"name":"No clear gun muzzle","text":"The end of the barrel has no clear opening.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[10.8,-7.89,38.77],"width":7.6,"az":0,"el":5}}]},{"id":"fox-knight-r4-rifle-chest-m2","name":"Rifle across chest 2","short":"Rifle chest 2","source":"Meshy 7.5","simplified":false,"bytes":9453205,"spots":{"right":{"at":[-3.25,-6.23,28.32],"cams":[{"at":[-3.25,-6.23,28.32],"az":0,"el":8,"width":11},{"at":[-3.25,-6.23,28.32],"az":180,"el":15,"width":11}],"on":[[0.4226,0.4504,0.1037],[0.3236,0.4433,0.1037],[0.3279,0.4335,0.1037],null,null,null,null,[0.567,0.4507,0.1037]]},"left":{"at":[5.33,-6.23,33.65],"cams":[{"at":[5.33,-6.23,33.65],"az":0,"el":8,"width":11},{"at":[5.33,-6.23,33.65],"az":65,"el":10,"width":11}],"on":[[0.6269,0.3521,0.1037],[0.468,0.3548,0.1037],[0.3279,0.349,0.1037],[0.2885,0.3383,0.1037],[0.3731,0.3288,0.1037],null,[0.6721,0.3318,0.1037],[0.7115,0.3426,0.1037]]},"mask":{"at":[-2.98,-6,40.85],"cams":[{"at":[-2.98,-6,40.85],"az":0,"el":0,"width":13}],"on":[[0.429,0.2189,0.1481],[0.332,0.2122,0.1481],[0.3333,0.2028,0.1481],[0.4323,0.1962,0.1481],null,[0.668,0.203,0.1481],[0.6667,0.2124,0.1481],[0.5677,0.219,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. She holds one bulky trench rifle and thick bayonet diagonally across her chest, muzzle up: right hand on the grip, left hand under the barrel. One big bushy fox tail behind her touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"A2","rank":4,"group":"Rifle","faults":[{"name":"Messy bayonet","text":"Stray spikes and beads run along the bayonet, and the end of the barrel is muddled.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Fixable","view":{"at":[12.81,-7.27,39.95],"width":13.8,"az":0,"el":5}},{"name":"Bayonet is too thin","text":"It is only 0.7 to 0.9 mm thick, so it would probably snap.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[15.92,-7.34,41.88],"width":12.5,"az":0,"el":5}},{"name":"Cord ties gun to chest","text":"A beaded cord about 0.3 mm thick joins the gun to her chest.","matters":"small","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-2.77,-6.23,31.5],"width":8.3,"az":-20,"el":15}},{"name":"Thin hanging tassels","text":"The rope ends down her front are about 0.5 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[0.0,-6.02,19.66],"width":11.1,"az":-50,"el":5}},{"name":"Thin ears","text":"Her ears are about 0.5 mm thick at the edges, close to the thinnest a printer can make.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[-4.29,-2.77,43.61],"width":9.0,"az":0,"el":5}},{"name":"Unfinished lacing","text":"The lacing on the back of her skirt stops part way, beside the tail.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-2.42,4.85,21.46],"width":12.5,"az":170,"el":5}}]},{"id":"fox-knight-r4-rifle-low-m1","name":"Rifle low 1","short":"Rifle low 1","source":"Meshy 7.5","simplified":false,"bytes":10364878,"spots":{"right":{"at":[-5.68,-6.23,26.45],"cams":[{"at":[-5.68,-6.23,26.45],"az":0,"el":8,"width":11},{"at":[-5.68,-6.23,26.45],"az":180,"el":15,"width":11}],"on":[[0.3648,0.4849,0.1037],[0.2826,0.475,0.1037],[0.3279,0.4641,0.1037],null,null,null,[0.6721,0.4824,0.1037],[0.5261,0.488,0.1037]]},"left":{"at":[4.36,-6.23,23.4],"cams":[{"at":[4.36,-6.23,23.4],"az":0,"el":8,"width":11},{"at":[4.36,-6.23,23.4],"az":65,"el":10,"width":11}],"on":[[0.6038,0.5412,0.1037],[0.4517,0.5427,0.1037],null,[0.3049,0.5262,0.1037],null,null,[0.6721,0.5225,0.1037],[0.6951,0.5328,0.1037]]},"mask":{"at":[-2.49,-6,40.85],"cams":[{"at":[-2.49,-6,40.85],"az":0,"el":0,"width":13}],"on":[[0.4407,0.2189,0.1481],[0.3402,0.2127,0.1481],[0.3333,0.2036,0.1481],[0.4241,0.1968,0.1481],null,[0.6598,0.2025,0.1481],[0.6667,0.2116,0.1481],[0.5759,0.2184,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. She holds one bulky trench rifle low at her right hip, thick bayonet pointing forward: right hand on the grip, left hand under the barrel. One big bushy fox tail behind her touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"B1","rank":7,"group":"Rifle","faults":[{"name":"Bayonet is too thin","text":"It is only 0.5 to 0.6 mm thick, so it would probably snap.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[15.58,-9.14,20.49],"width":18.0,"az":0,"el":5}},{"name":"Thin loose strand","text":"A strand behind her head hangs free and is under 0.5 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[0.69,5.19,36.0],"width":12.5,"az":120,"el":5}},{"name":"Gun stock vanishes","text":"The back of the gun runs into her hanging sleeve and never comes out.","matters":"small","sure":"checked","if_left":"Looks only","fix":"Fixable","view":{"at":[-8.31,-2.77,25.62],"width":13.8,"az":-30,"el":-10}},{"name":"Thin tassel cord","text":"The cord behind her right shoulder is about 0.4 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-12.05,4.5,30.6],"width":9.7,"az":-120,"el":5}},{"name":"Odd gun bolt","text":"The small handle on the side of the gun is misshapen.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-3.88,-6.58,27.28],"width":6.9,"az":-15,"el":15}}]},{"id":"fox-knight-r4-rifle-low-m2","name":"Rifle low 2","short":"Rifle low 2","source":"Meshy 7.5","simplified":false,"bytes":9540914,"spots":{"right":{"at":[-4.57,-6.23,24.92],"cams":[{"at":[-4.57,-6.23,24.92],"az":0,"el":8,"width":11},{"at":[-4.57,-6.23,24.92],"az":180,"el":15,"width":11}],"on":[[0.3912,0.5131,0.1037],[0.3013,0.5045,0.1037],null,null,null,null,[0.6721,0.5089,0.1037],[0.5448,0.5149,0.1037]]},"left":{"at":[4.15,-6.23,22.85],"cams":[{"at":[4.15,-6.23,22.85],"az":0,"el":8,"width":11},{"at":[4.15,-6.23,22.85],"az":65,"el":10,"width":11}],"on":[[0.5988,0.5513,0.1037],[0.4481,0.5527,0.1037],[0.3279,0.5464,0.1037],null,null,null,[0.6721,0.533,0.1037],[0.6916,0.5432,0.1037]]},"mask":{"at":[-2.49,-6,40.85],"cams":[{"at":[-2.49,-6,40.85],"az":0,"el":0,"width":13}],"on":[[0.4407,0.2189,0.1481],[0.3402,0.2127,0.1481],[0.3333,0.2036,0.1481],[0.4241,0.1968,0.1481],null,[0.6598,0.2025,0.1481],[0.6667,0.2116,0.1481],[0.5759,0.2184,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. She holds one bulky trench rifle low at her right hip, thick bayonet pointing forward: right hand on the grip, left hand under the barrel. One big bushy fox tail behind her touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"B2","rank":2,"group":"Rifle","faults":[{"name":"Gun has no proper stock","text":"Behind her hand the gun tapers into something like cloth, with no clear stock.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Fixable","view":{"at":[-8.31,-4.15,23.88],"width":12.5,"az":-20,"el":-15}},{"name":"Bayonet is too thin","text":"It is only 0.6 to 0.8 mm thick, so it would probably snap.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[13.85,-9.14,19.87],"width":18.0,"az":0,"el":5}},{"name":"Many thin hair tips","text":"Many loose tips behind her are 0.4 to 0.5 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-12.67,2.98,24.3],"width":12.5,"az":-140,"el":5}},{"name":"Thin armour edges","text":"Some edges of her armour and robe are under 0.4 mm thick.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[5.88,-2.08,15.78],"width":13.8,"az":40,"el":5}},{"name":"Thin ears","text":"Her ears are about 0.5 mm thick at the edges, close to the thinnest a printer can make.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[-3.39,-2.35,43.27],"width":9.0,"az":0,"el":5}},{"name":"Stray cuff spikes","text":"Loose spikes stick out from her left cuff.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[8.65,-4.5,26.86],"width":9.7,"az":35,"el":10}},{"name":"Shoulders do not match","text":"Her left shoulder has tall upright spikes and her right one does not.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[3.12,-1.38,36.69],"width":16.6,"az":0,"el":8}}]},{"id":"fox-knight-r4-naginata-upright-m1","name":"Naginata upright 1","short":"Upright 1","source":"Meshy 7.5","simplified":false,"bytes":10229488,"spots":{"right":{"at":[-8.51,-4.84,34.59],"cams":[{"at":[-8.51,-4.84,34.59],"az":0,"el":8,"width":11},{"at":[-8.51,-4.84,34.59],"az":180,"el":15,"width":11}],"on":[[0.2974,0.3325,0.1037],[0.2584,0.32,0.1037],[0.361,0.3093,0.1037],null,[0.7026,0.3137,0.1037],[0.7416,0.3261,0.1037],[0.639,0.3368,0.1037],[0.455,0.3395,0.1037]]},"left":{"at":[-6.09,-6.23,25.81],"cams":[{"at":[-6.09,-6.23,25.81],"az":0,"el":8,"width":11},{"at":[-6.09,-6.23,25.81],"az":65,"el":10,"width":11}],"on":[[0.355,0.4967,0.1037],[0.2757,0.4864,0.1037],null,null,null,null,[0.6721,0.4949,0.1037],[0.5192,0.5003,0.1037]]},"mask":{"at":[-2.56,-6,40.82],"cams":[{"at":[-2.56,-6,40.82],"az":0,"el":0,"width":13}],"on":[[0.439,0.2194,0.1481],[0.339,0.2132,0.1481],[0.3333,0.204,0.1481],[0.4252,0.1972,0.1481],null,[0.661,0.2031,0.1481],[0.6667,0.2123,0.1481],[0.5748,0.2191,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. One oversized naginata stands upright on the ground at her right, broad thick blade overhead; right hand grips its thick pole chest-high, left hand waist-high. One big bushy fox tail behind touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"C1","rank":0,"group":"Naginata","faults":[{"name":"Pole bends at her hand","text":"It changes direction by about 5 degrees at her lower hand.","matters":"some","sure":"measured","if_left":"Looks bent","fix":"Fixable","view":{"at":[-6.09,-5.88,25.6],"width":23.5,"az":0,"el":5}},{"name":"Pole is thin","text":"It is 1.2 mm thick and long, so it could snap when the supports come off.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-4.84,-5.54,13.84],"width":18.0,"az":0,"el":5}},{"name":"Thin ears","text":"Her ears are about 0.4 mm thick at the edges, close to the thinnest a printer can make.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[-4.29,-1.94,43.31],"width":9.0,"az":0,"el":5}},{"name":"Thin hair ornament","text":"One loop beside her ear is only 0.25 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-4.83,-1.45,40.75],"width":6.9,"az":-40,"el":5}},{"name":"Thin tassel cord","text":"A chest tassel hangs from a cord under 0.5 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-1.31,-4.08,32.93],"width":6.9,"az":-10,"el":5}},{"name":"Bumps on the coat","text":"Small round blisters near the hem look like leftovers.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-9.34,2.98,11.0],"width":11.1,"az":-120,"el":5}}]},{"id":"fox-knight-r4-naginata-upright-m2","name":"Naginata upright 2","short":"Upright 2","source":"Meshy 7.5","simplified":false,"bytes":11369196,"spots":{"right":{"at":[-8.51,-4.85,32.67],"cams":[{"at":[-8.51,-4.85,32.67],"az":0,"el":8,"width":11},{"at":[-8.51,-4.85,32.67],"az":180,"el":15,"width":11}],"on":[[0.2974,0.3679,0.1037],[0.2582,0.3555,0.1037],null,null,null,[0.7418,0.3615,0.1037],[0.6393,0.3722,0.1037],[0.4552,0.3749,0.1037]]},"left":{"at":[-6.85,-6.23,25.27],"cams":[{"at":[-6.85,-6.23,25.27],"az":0,"el":8,"width":11},{"at":[-6.85,-6.23,25.27],"az":65,"el":10,"width":11}],"on":[[0.3369,0.5067,0.1037],[0.263,0.4955,0.1037],null,null,null,null,[0.6721,0.5061,0.1037],[0.5064,0.5111,0.1037]]},"mask":{"at":[-1.73,-6,40.84],"cams":[{"at":[-1.73,-6,40.84],"az":0,"el":0,"width":13}],"on":[[0.4588,0.2191,0.1481],[0.353,0.2138,0.1481],[0.3333,0.205,0.1481],[0.4113,0.1978,0.1481],null,[0.647,0.2018,0.1481],[0.6667,0.2106,0.1481],[0.5887,0.2177,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. One oversized naginata stands upright on the ground at her right, broad thick blade overhead; right hand grips its thick pole chest-high, left hand waist-high. One big bushy fox tail behind touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"C2","rank":1,"group":"Naginata","faults":[{"name":"Pole bends at her hand","text":"It changes direction by about 5 degrees at her lower hand.","matters":"some","sure":"measured","if_left":"Looks bent","fix":"Fixable","view":{"at":[-6.85,-5.88,25.27],"width":23.5,"az":0,"el":5}},{"name":"Pole is thin","text":"It is 1.05 mm thick and long, so it could snap when the supports come off.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-4.98,-5.68,13.84],"width":18.0,"az":0,"el":5}},{"name":"Blade has thin edges","text":"The blade is about 0.6 mm thick, and thinner along its edges.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-10.73,-2.77,43.61],"width":15.2,"az":-70,"el":5}},{"name":"Thin ears","text":"Her ears are about 0.4 mm thick at the edges, close to the thinnest a printer can make.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[-3.18,-2.01,43.61],"width":9.0,"az":0,"el":5}},{"name":"Thin hair ends","text":"Hair ends behind her are under 0.4 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[1.38,5.54,22.15],"width":18.0,"az":165,"el":5}},{"name":"Flat left forearm","text":"Her left forearm has flat sides, like a plank. The right one is round.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-4.15,-5.54,25.96],"width":9.7,"az":10,"el":20}}]},{"id":"fox-knight-r4-naginata-across-m1","name":"Naginata across 1","short":"Across 1","source":"Meshy 7.5","simplified":false,"bytes":10275518,"spots":{"right":{"at":[-5.89,-6.23,21.13],"cams":[{"at":[-5.89,-6.23,21.13],"az":0,"el":8,"width":11},{"at":[-5.89,-6.23,21.13],"az":180,"el":15,"width":11}],"on":[[0.3598,0.5831,0.1037],[0.2791,0.5729,0.1037],null,null,null,null,null,[0.5226,0.5864,0.1037]]},"left":{"at":[6.44,-5.54,33.25],"cams":[{"at":[6.44,-5.54,33.25],"az":0,"el":8,"width":11},{"at":[6.44,-5.54,33.25],"az":65,"el":10,"width":11}],"on":[[0.6533,0.3584,0.1037],[0.4983,0.3626,0.1037],[0.3443,0.3582,0.1037],[0.2815,0.3477,0.1037],null,null,null,[0.7185,0.3479,0.1037]]},"mask":{"at":[-1.39,-6,40.87],"cams":[{"at":[-1.39,-6,40.87],"az":0,"el":0,"width":13}],"on":[[0.4669,0.2185,0.1481],[0.3587,0.2136,0.1481],null,[0.4056,0.1977,0.1481],null,[0.6413,0.2008,0.1481],[0.6667,0.2095,0.1481],[0.5944,0.2168,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. One oversized naginata crosses her body diagonally, broad thick blade above her left shoulder; left hand high on its thick pole, right hand low by her hip. One big bushy fox tail behind touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"D1","rank":5,"group":"Naginata","faults":[{"name":"Pole is thin","text":"It is 1.05 mm thick and long, so it could snap when the supports come off.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-7.9,-6.86,19.33],"width":18.0,"az":-10,"el":5}},{"name":"Thin hanging cords","text":"The cords down her front are about 0.6 mm thick at the narrow parts.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[3.05,-6.44,21.27],"width":12.5,"az":50,"el":5}},{"name":"Pole bends slightly","text":"It changes direction by about 4 degrees at her lower hand.","matters":"small","sure":"measured","if_left":"Looks only","fix":"Fixable","view":{"at":[-5.89,-6.44,21.13],"width":23.6,"az":-45,"el":5}},{"name":"Thin strands by her arm","text":"Strands behind her right arm are about 0.4 mm thick.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-9.77,0.14,24.87],"width":9.7,"az":-100,"el":5}},{"name":"Loose plate at her waist","text":"A flat plate sticks out above the rope belt.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-0.21,-6.51,30.89],"width":8.3,"az":-60,"el":10}},{"name":"Odd strap on her arm","text":"A short strap below the shoulder armour joins nothing.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-3.74,-3.46,30.41],"width":9.7,"az":0,"el":5}},{"name":"Surface crosses itself once","text":"One tiny spot above her foot. Print software normally handles this.","matters":"small","sure":"measured","if_left":"Nothing likely","fix":"Fixable","view":{"at":[9.01,-0.69,3.46],"width":8.3,"az":90,"el":5}}]},{"id":"fox-knight-r4-naginata-across-m2","name":"Naginata across 2","short":"Across 2","source":"Meshy 7.5","simplified":false,"bytes":9161842,"spots":{"right":{"at":[-8.52,-5.54,21.88],"cams":[{"at":[-8.52,-5.54,21.88],"az":0,"el":8,"width":11},{"at":[-8.52,-5.54,21.88],"az":180,"el":15,"width":11}],"on":[[0.2971,0.5681,0.1037],[0.2465,0.5553,0.1037],null,null,null,null,[0.6557,0.5713,0.1037],[0.4667,0.5747,0.1037]]},"left":{"at":[5.33,-5.54,32.88],"cams":[{"at":[5.33,-5.54,32.88],"az":0,"el":8,"width":11},{"at":[5.33,-5.54,32.88],"az":65,"el":10,"width":11}],"on":[[0.6269,0.3652,0.1037],[0.4796,0.3682,0.1037],[0.3443,0.3632,0.1037],[0.3002,0.3532,0.1037],null,null,[0.6557,0.346,0.1037],[0.6998,0.356,0.1037]]},"mask":{"at":[-1.45,-6,40.85],"cams":[{"at":[-1.45,-6,40.85],"az":0,"el":0,"width":13}],"on":[[0.4655,0.2189,0.1481],[0.3577,0.2139,0.1481],[0.3333,0.2053,0.1481],[0.4066,0.198,0.1481],null,[0.6423,0.2013,0.1481],[0.6667,0.2099,0.1481],[0.5934,0.2172,0.1481]]},"back":{"at":[0,5,24],"cams":[{"at":[0,5,24],"az":180,"el":5,"width":50}],"on":[null,null,null,null,null,null,null,null]},"feet":{"at":[-3,-3,3],"cams":[{"at":[-3,-3,3],"az":0,"el":8,"width":30}],"on":[null,null,null,null,null,null,null,null]}},"how":{"summary":"Words only. Two tries of each pose.","pictures":[],"text":"Full-figure resin miniature of a tall female knight in a gothic Japanese style, feet planted wide and flat on the ground, no base. She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks. Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots. Exactly two arms and two hands. One oversized naginata crosses her body diagonally, broad thick blade above her left shoulder; left hand high on its thick pole, right hand low by her hip. One big bushy fox tail behind touches the robe. Plate edges and tail tip are thick jagged ice. Realistic adult proportions, natural-sized head and hands. Thick solid parts, no holes or deep hollows.","facts":[["Meshy version","7.5"],["Pictures used","None"],["Cost","20 credits"]]},"letter":"D2","rank":3,"group":"Naginata","faults":[{"name":"Pole is thin","text":"It is 1.0 to 1.3 mm thick and long, so it could snap when the supports come off.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","view":{"at":[-10.38,-4.57,19.59],"width":18.0,"az":-10,"el":5}},{"name":"Thin ears","text":"Her ears are about 0.45 mm thick at the edges, close to the thinnest a printer can make.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[-2.15,-1.87,43.89],"width":9.0,"az":0,"el":5}},{"name":"Thin blade tip","text":"The last part of the blade is about 0.6 mm thick.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[19.04,-7.27,44.03],"width":9.7,"az":0,"el":5}},{"name":"Thin hair ends","text":"Hair ends behind her are under 0.4 mm thick.","matters":"some","sure":"measured","if_left":"Could chip","fix":"Fixable","view":{"at":[-2.08,5.88,24.92],"width":15.2,"az":180,"el":5}},{"name":"Hollow shoulder armour","text":"The top of her right shoulder armour is open, leaving a gap by the neck.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","view":{"at":[-6.92,-0.35,37.73],"width":9.7,"az":-20,"el":40}}]}],"groups":["Club","Rifle","Naginata"],"warn":{"matters":"some","sure":"checked"},"checked":["Every hand has its own arm","Four fingers on every hand","Parts too thin to print safely","Loose pieces and sealed hollows","The surface is closed","Mask, ears, feet and tail are complete","Left and right arms and armour match","The weapon does not pass through her hair"]}</script>
+<script>'use strict';
+// The 3D view inside a review card: one clay-coloured model, turned by touch or
+// mouse. Written directly on WebGL because that is all it does; the full-screen
+// viewer of the default layout keeps its bundled library (tools/vendor/).
+//
+// The camera is the picture renderer's: orthographic, millimetres, Z up, front
+// facing -Y, azimuth 0 = front and 90 = the model's left. So a 3D view lines up
+// with the picture taken from the same angle. A pose is {at, az, el, zoom}.
+window.StlStage = (() => {
+const RAD = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const minus = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+// Camera right, up and towards-camera; the same vectors as _axes in
+// tools/review_cards.py.
+function axes(az, el) {
+  const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
+  return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
+}
+// Where a point lands in a box showing `height` mm from top to bottom, 0..1.
+function project(point, pose, height, aspect) {
+  const { right, up } = axes(pose.az, pose.el);
+  const rel = minus(point, pose.at);
+  return {
+    x: 0.5 + (dot(rel, right) * pose.zoom) / (height * aspect),
+    y: 0.5 - (dot(rel, up) * pose.zoom) / height,
+  };
+}
+
+// Undo tools/mesh_pack.py, which describes the layout: every triangle of the
+// full model, with corners shared so that light rolls over the surface.
+function readMesh(buffer) {
+  const head = new DataView(buffer);
+  if (buffer.byteLength < 28 || head.getUint32(0, true) !== 0x3148534d) throw new Error('not a packed model');
+  const corners = head.getUint32(4, true); const sides = head.getUint32(8, true);
+  if (buffer.byteLength !== 28 + 9 * (corners + sides)) throw new Error('packed model is incomplete');
+  const low = [12, 16, 20].map((at) => head.getFloat32(at, true));
+  const step = head.getFloat32(24, true);
+  const column = (from, count, k) => {
+    const at = from + 3 * count * k;
+    return [0, 1, 2].map((p) => new Uint8Array(buffer, at + p * count, count));
+  };
+  const index = new Uint32Array(sides * 3);
+  const turns = [0, 1, 2].map((k) => column(28, sides, k));
+  let seen = 0;
+  for (let i = 0; i < sides; i += 1) {
+    for (let k = 0; k < 3; k += 1) {
+      const [a, b, c] = turns[k];
+      const at = seen - (a[i] | (b[i] << 8) | (c[i] << 16));
+      if (at === seen) seen += 1;
+      index[i * 3 + k] = at;
+    }
+  }
+  const points = new Float32Array(corners * 3);
+  for (let k = 0; k < 3; k += 1) {
+    const [a, b, c] = column(28 + 9 * sides, corners, k);
+    for (let i = 0, v = 0; i < corners; i += 1) {
+      const z = a[i] | (b[i] << 8) | (c[i] << 16);
+      v += z & 1 ? -(z + 1) / 2 : z / 2;
+      points[i * 3 + k] = low[k] + v * step;
+    }
+  }
+  return { index, points, runs: boxes(index, points) };
+}
+function normalsOf({ index, points }) {
+  const sum = new Float32Array(points.length);
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const ux = points[b] - points[a]; const uy = points[b + 1] - points[a + 1]; const uz = points[b + 2] - points[a + 2];
+    const vx = points[c] - points[a]; const vy = points[c + 1] - points[a + 1]; const vz = points[c + 2] - points[a + 2];
+    const x = uy * vz - uz * vy; const y = uz * vx - ux * vz; const z = ux * vy - uy * vx; // longer for bigger faces
+    sum[a] += x; sum[a + 1] += y; sum[a + 2] += z;
+    sum[b] += x; sum[b + 1] += y; sum[b + 2] += z;
+    sum[c] += x; sum[c + 1] += y; sum[c + 2] += z;
+  }
+  const normals = new Int16Array((sum.length / 3) * 4); // four to a corner: graphics chips like whole words
+  for (let i = 0, o = 0; i < sum.length; i += 3, o += 4) {
+    const long = 32767 / (Math.hypot(sum[i], sum[i + 1], sum[i + 2]) || 1);
+    normals[o] = sum[i] * long; normals[o + 1] = sum[i + 1] * long; normals[o + 2] = sum[i + 2] * long;
+  }
+  return normals;
+}
+// The box around each run of neighbouring triangles, so a ray can skip most of
+// a model with millions of them.
+const RUN = 192 * 3;
+function boxes(index, points) {
+  const runs = new Float32Array(Math.ceil(index.length / RUN) * 6);
+  for (let r = 0; r * RUN < index.length; r += 1) {
+    const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    for (let i = r * RUN; i < Math.min((r + 1) * RUN, index.length); i += 1) {
+      for (let k = 0; k < 3; k += 1) {
+        const v = points[index[i] * 3 + k];
+        if (v < box[k]) box[k] = v;
+        if (v > box[k + 3]) box[k + 3] = v;
+      }
+    }
+    runs.set(box, r * 6);
+  }
+  return runs;
+}
+function misses(runs, r, origin, ray) {
+  let near = 0; let far = Infinity;
+  for (let k = 0; k < 3; k += 1) {
+    const low = runs[r * 6 + k] - 1e-3 - origin[k]; const high = runs[r * 6 + k + 3] + 1e-3 - origin[k];
+    if (Math.abs(ray[k]) < 1e-9) { if (low > 0 || high < 0) return true; continue; }
+    near = Math.max(near, Math.min(low / ray[k], high / ray[k]));
+    far = Math.min(far, Math.max(low / ray[k], high / ray[k]));
+  }
+  return near > far;
+}
+// The model as an ordinary STL file, for people who want to print it.
+function writeStl({ index, points }) {
+  const sides = index.length / 3;
+  const file = new DataView(new ArrayBuffer(84 + sides * 50));
+  file.setUint32(80, sides, true);
+  for (let i = 0; i < index.length; i += 1) {
+    const at = 84 + Math.floor(i / 3) * 50 + 12 + (i % 3) * 12;
+    for (let k = 0; k < 3; k += 1) file.setFloat32(at + k * 4, points[index[i] * 3 + k], true);
+  }
+  return file.buffer;
+}
+// Fetch and unpack one model. onProgress gets 0..1, and 1 while it unpacks.
+// expected: the file's size, so the bar is right however the server answers.
+async function fetchMesh(url, onProgress, expected, signal) {
+  const reply = await fetch(url, { signal });
+  if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+  const parts = []; let got = 0;
+  for (const reader = reply.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    onProgress(Math.min(got / expected, 0.99));
+  }
+  onProgress(1);
+  await new Promise((go) => { setTimeout(go, 40); }); // let the page show that
+  const flat = new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+  return readMesh(await new Response(flat).arrayBuffer());
+}
+
+// Distance from origin along ray to the nearest triangle, or infinity.
+function firstHit({ index, points, runs }, origin, ray) {
+  let best = Infinity;
+  for (let i = 0; i < index.length; i += 3) {
+    if (i % RUN === 0 && misses(runs, i / RUN, origin, ray)) { i += RUN - 3; continue; }
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const e1x = points[b] - points[a]; const e1y = points[b + 1] - points[a + 1]; const e1z = points[b + 2] - points[a + 2];
+    const e2x = points[c] - points[a]; const e2y = points[c + 1] - points[a + 1]; const e2z = points[c + 2] - points[a + 2];
+    const px = ray[1] * e2z - ray[2] * e2y; const py = ray[2] * e2x - ray[0] * e2z; const pz = ray[0] * e2y - ray[1] * e2x;
+    const det = e1x * px + e1y * py + e1z * pz;
+    if (Math.abs(det) < 1e-12) continue;
+    const tx = origin[0] - points[a]; const ty = origin[1] - points[a + 1]; const tz = origin[2] - points[a + 2];
+    const u = (tx * px + ty * py + tz * pz) / det;
+    if (u < 0 || u > 1) continue;
+    const qx = ty * e1z - tz * e1y; const qy = tz * e1x - tx * e1z; const qz = tx * e1y - ty * e1x;
+    const v = (ray[0] * qx + ray[1] * qy + ray[2] * qz) / det;
+    if (v < 0 || u + v > 1) continue;
+    const d = (e2x * qx + e2y * qy + e2z * qz) / det;
+    if (d > 0 && d < best) best = d;
+  }
+  return best;
+}
+
+const VERTEX = `
+attribute vec3 point, normal;
+uniform vec3 at, right, up, towards; uniform vec2 scale;
+varying vec3 facing;
+void main() {
+  vec3 p = point - at;
+  gl_Position = vec4(dot(p, right) * scale.x, dot(p, up) * scale.y, -dot(p, towards) / 400.0, 1.0);
+  facing = vec3(dot(normal, right), dot(normal, up), dot(normal, towards));
+}`;
+// The lamps ride with the camera, like the studio light in the pictures.
+const FRAGMENT = `
+precision mediump float;
+varying vec3 facing;
+void main() {
+  vec3 n = normalize(facing);
+  if (n.z < 0.0) n = -n;
+  float key = max(dot(n, normalize(vec3(-3.0, 5.0, 5.0))), 0.0);
+  float fill = max(dot(n, normalize(vec3(5.0, -1.0, 3.0))), 0.0);
+  float light = 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
+  gl_FragColor = vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
+}`;
+
+function create(box, { centre, height, onView }) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
+  if (!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('no WebGL');
+  const program = gl.createProgram();
+  for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'shader failed');
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  canvas.style.touchAction = 'none';
+  box.append(canvas);
+
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const download = new AbortController();
+  let pose = { at: centre, az: 0, el: 5, zoom: 1 };
+  let model = null;
+  let flight = null;
+  let spin = [0, 0]; // degrees a frame, dying away after a flick
+  let frame = 0;
+  let disposed = false;
+
+  function draw() {
+    const { right, up, towards } = axes(pose.az, pose.el);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!model) return;
+    for (const [name, value] of Object.entries({ at: pose.at, right, up, towards })) {
+      gl.uniform3fv(gl.getUniformLocation(program, name), value);
+    }
+    const tall = (2 * pose.zoom) / height;
+    gl.uniform2f(gl.getUniformLocation(program, 'scale'), (tall * canvas.height) / canvas.width, tall);
+    gl.drawElements(gl.TRIANGLES, model.index.length, gl.UNSIGNED_INT, 0);
+  }
+  function hold(read) {
+    const fill = (target, data) => {
+      const slot = gl.createBuffer();
+      gl.bindBuffer(target, slot);
+      gl.bufferData(target, data, gl.STATIC_DRAW);
+      return slot;
+    };
+    return { ...read, on: {
+      point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
+  }
+  function show(held) { // null clears the view
+    model = held;
+    if (!held) { wake(); return; }
+    for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
+      const slot = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.on[name]);
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot, size, type, type === gl.SHORT, stride, 0);
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, held.on.index);
+    wake();
+  }
+  function drop(held) {
+    if (held === model) model = null;
+    Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
+  }
+  // Frames are drawn only while something moves, so an idle card costs nothing.
+  function tick(now) {
+    frame = 0;
+    if (disposed) return;
+    if (flight) {
+      const t = clamp((now - flight.start) / 650, 0, 1);
+      const k = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      const mix = (a, b) => a + (b - a) * k;
+      const { from, to } = flight;
+      pose = {
+        at: from.at.map((v, i) => mix(v, to.at[i])),
+        az: mix(from.az, to.az),
+        el: mix(from.el, to.el),
+        zoom: from.zoom * (to.zoom / from.zoom) ** k,
+      };
+      if (t === 1) flight = null;
+    } else if (!fingers.size && (spin[0] || spin[1])) {
+      rotate(...spin);
+      spin = spin.map((v) => (Math.abs(v) < 0.05 ? 0 : v * 0.9));
+    }
+    const moving = !!flight || fingers.size > 0 || spin.some(Boolean);
+    draw();
+    onView(moving);
+    if (flight || (!fingers.size && spin.some(Boolean))) wake();
+  }
+  function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+  function rotate(az, el) { pose = { ...pose, az: pose.az + az, el: clamp(pose.el + el, -89, 89) }; }
+  function zoom(by) { pose = { ...pose, zoom: clamp(pose.zoom * by, 0.6, 12) }; }
+  function pan(dx, dy) { // pixels
+    const { right, up } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / box.clientHeight;
+    pose = { ...pose, at: pose.at.map((v, i) => v - right[i] * dx * mm + up[i] * dy * mm) };
+  }
+
+  // One finger or the mouse turns it; two fingers zoom and move it; the wheel
+  // zooms; the right button, or Shift, moves it.
+  const fingers = new Map();
+  const spread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
+  const middle = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    flight = null; spin = [0, 0];
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was || fingers.size > 2) return;
+    const before = [...fingers.values()];
+    const now = { x: e.clientX, y: e.clientY };
+    fingers.set(e.pointerId, now);
+    const after = [...fingers.values()];
+    if (after.length === 2) {
+      if (spread(before) > 0) zoom(spread(after) / spread(before));
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
+      spin = [0, 0];
+    } else if (e.shiftKey || e.buttons === 2) {
+      pan(now.x - was.x, now.y - was.y);
+    } else {
+      const turn = 360 / box.clientHeight;
+      spin = [-(now.x - was.x) * turn, (now.y - was.y) * turn];
+      rotate(...spin);
+    }
+    wake();
+  });
+  const lift = (e) => {
+    fingers.delete(e.pointerId);
+    if (fingers.size || still() || e.type === 'pointercancel') spin = [0, 0];
+    wake();
+  };
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault(); flight = null;
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); wake();
+  }, { passive: false });
+
+  function resize() {
+    const dense = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(box.clientWidth * dense));
+    canvas.height = Math.max(1, Math.round(box.clientHeight * dense));
+    wake();
+  }
+  const watcher = new ResizeObserver(resize);
+  watcher.observe(box);
+  resize();
+
+  return {
+    async load(url, onProgress, expected) {
+      const read = await fetchMesh(url, onProgress, expected, download.signal);
+      if (!disposed) show(hold(read));
+    },
+    // For switching between models at the same angle: hold(mesh)
+    // once, then show it as often as needed; drop frees its memory.
+    hold,
+    show,
+    drop,
+    pose: () => pose,
+    // Take another stage's pose, for two views that turn together. It stops any
+    // movement of its own and does not call onView.
+    follow(other) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(); },
+    // width: millimetres across the shorter side of the box. jump goes straight
+    // there, for the first view of a new model.
+    fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
+      const shown = height * Math.min(1, box.clientWidth / box.clientHeight);
+      const turn = ((((az - pose.az) % 360) + 540) % 360) - 180;
+      const to = { at, az: pose.az + turn, el, zoom: width ? shown / width : 1 };
+      spin = [0, 0];
+      flight = jump || still() ? null : { from: pose, to, start: performance.now() };
+      if (!flight) pose = to;
+      wake();
+    },
+    // Where a point lands in the box, and whether the model hides it.
+    locate(at, reach) {
+      const { towards } = axes(pose.az, pose.el);
+      const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
+      return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
+    },
+    // What is under a tap (page pixels), as the spot and view that fly() takes,
+    // or null. A fingertip is wide, so a near miss counts.
+    pick(px, py) {
+      const box = canvas.getBoundingClientRect();
+      const { right, up, towards } = axes(pose.az, pose.el);
+      const mm = height / pose.zoom / box.height;
+      const away = towards.map((v) => -v);
+      for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
+        const x = (px + dx - box.left - box.width / 2) * mm; const y = (box.top + box.height / 2 - py - dy) * mm;
+        const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
+        const hit = model ? firstHit(model, from, away) : Infinity;
+        if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(box.width, box.height) * mm };
+      }
+      return null;
+    },
+    dispose() {
+      disposed = true;
+      download.abort();
+      cancelAnimationFrame(frame);
+      watcher.disconnect();
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      canvas.remove();
+    },
+  };
+}
+return { create, project, fetchMesh, readMesh, writeStl, firstHit, boxes };
+})();
+</script><script>'use strict';
+// Which known faults a page shows up front. tools/review_faults.py has the format.
+window.Faults = (() => {
+const LEVELS = {
+  matters: [['serious', 'Serious faults only'], ['some', 'Also parts that could snap, or that most people would notice'], ['small', 'Everything']],
+  sure: [['measured', 'Only what we measured'], ['checked', 'Also what a second look confirmed'], ['opinion', 'Also the AI’s unconfirmed opinions']],
+};
+const SURE = { measured: 'Measured', checked: 'Confirmed by a second look', opinion: 'AI’s opinion, not measured' };
+const STORE = 'warnings'; // one choice for every page of the site
+const rank = (key, value) => LEVELS[key].findIndex(([v]) => v === value);
+let mine = {}; // the reader's own choice
+try { mine = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch { /* storage may be blocked */ }
+function level(start) {
+  return Object.fromEntries(Object.keys(LEVELS).map((k) => [k, rank(k, mine[k]) < 0 ? start[k] : mine[k]]));
+}
+const upFront = (faults, at) => faults.filter((f) => Object.keys(LEVELS).every((k) => rank(k, f[k]) <= rank(k, at[k])));
+// Two choices, in words. changed() runs after either moves.
+function settings(box, start, changed) {
+  const now = level(start);
+  box.replaceChildren(...Object.entries(LEVELS).map(([key, options]) => {
+    const label = document.createElement('label');
+    label.textContent = key === 'matters' ? 'How much it matters' : 'How sure we are';
+    const pick = document.createElement('select');
+    pick.append(...options.map(([value, words]) => new Option(words, value, false, value === now[key])));
+    pick.onchange = () => {
+      now[key] = pick.value; mine = { ...now };
+      try { localStorage.setItem(STORE, JSON.stringify(now)); } catch { /* it then lasts until the page closes */ }
+      changed();
+    };
+    label.append(pick);
+    return label;
+  }));
+}
+const tags = (f) => [f.if_left, f.fix, f.already ? 'There before' : '', SURE[f.sure]].filter(Boolean);
+// One fault in a list: tap it to go there, then say what you think of it.
+const ANSWERS = ['I see it', 'I don’t see it', 'Don’t mind'];
+function row(f, up, answer, show, answered) {
+  const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+  const li = make('li');
+  const go = make('button', '', { type: 'button', className: 'go', onclick: () => show(li) });
+  go.append(make('b', `${up ? '⚠ ' : ''}${f.name}`), f.text);
+  const told = make('div', '', { className: 'tags' }); told.append(...tags(f).map((t) => make('span', t)));
+  const marks = make('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
+  const paint = () => [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent)));
+  marks.append(...ANSWERS.map((a) => make('button', a, { type: 'button', onclick: () => { answer = answer === a ? undefined : a; paint(); answered(answer); } })));
+  paint(); li.append(go, told, marks);
+  return li;
+}
+// The one on screen now.
+function mark(li, on) {
+  li.classList.toggle('on', on);
+  li.firstElementChild.setAttribute('aria-current', String(on));
+}
+return { level, upFront, settings, tags, row, mark };
+})();
+</script><script>'use strict';
+// "Point at something": tap a spot on the 3D model, add a few words, and get a
+// link that opens the same page at that spot. Everything is in the link, after
+// the #, so nothing is stored and no server sees it:
+//   #point/<which model>/<x,y,z>/<az,el,width>/<model check>/<the words>
+// Millimetres and degrees, as in a fault's view. ANYONE CAN WRITE SUCH A LINK, so
+// read() refuses anything odd, and the words only ever reach the page as plain
+// text, labelled as a comment.
+window.Point = (() => {
+const START = '#point/';
+const MOST = 120; // characters; a link then fits in one Discord message in any alphabet
+const NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
+// One line of ordinary text: no control or invisible characters, none that reverse
+// the line, and no towers of accents. Two invisible ones stay, since emoji need them.
+function clean(text) {
+  const plain = String(text).replace(/\s+/gu, ' ').replace(/(?![\u200d\ufe0f])[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Default_Ignorable_Code_Point}]/gu, '').replace(/(\p{M}{3})\p{M}+/gu, '$1');
+  return [...plain].slice(0, MOST).join('').trim();
+}
+const is = (hash) => hash.startsWith(START);
+// A short check of which files a model came from, to notice a page that has changed.
+function check(of) {
+  let h = 2166136261;
+  for (const c of String(of)) h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  return (h >>> 0).toString(36);
+}
+const round = (v, by) => Math.round(v * by) / by + 0; // + 0 turns -0 into 0
+function write({ key, version, at, az, el, width, note }) {
+  const turn = ((Math.round(az) % 360) + 360) % 360;
+  // Chat apps drop punctuation from the end of a link, so all of it is encoded.
+  const words = encodeURIComponent(clean(note)).replace(/[.!~*'()]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`).replace(/%20/g, '+');
+  return `${START}${key}/${at.map((v) => round(v, 10))}/${[turn, Math.round(el), round(width, 10)]}/${version}/${words}`;
+}
+// The link's contents, or null if any part is not what write() could have made.
+function read(hash, { centre, height }) {
+  if (!is(hash) || hash.length > 3000) return null;
+  const [key, spot, view, version, ...rest] = hash.slice(START.length).split('/');
+  const numbers = (text) => { const all = (text || '').replace(/%2C/gi, ',').split(','); return all.length === 3 && all.every((t) => NUMBER.test(t)) ? all.map(Number) : null; };
+  const at = numbers(spot); const angle = numbers(view);
+  if (!/^[\w-]{1,40}$/.test(key) || !/^[0-9a-z]{1,8}$/.test(version || '') || !at || !angle || !rest.length) return null;
+  const [az, el, width] = angle;
+  if (at.some((v, i) => Math.abs(v - centre[i]) > 2 * height) || Math.abs(az) > 360 || Math.abs(el) > 89 || width < height / 100 || width > height * 3) return null;
+  try { return { key, version, at, az, el, width, note: clean(decodeURIComponent(rest.join('/').replace(/\+/g, ' '))) }; } catch { return null; }
+}
+
+// Which of a page's models ([{key, version}]) a link means. A letter can move to
+// another model when a page gains one, so the model itself counts for more.
+function find(models, { key, version }) {
+  return models.find((m) => m.key === key && m.version === version) || models.find((m) => m.version === version) || models.find((m) => m.key === key);
+}
+
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A line over the page for a link that cannot be followed.
+function notice(...lines) {
+  const box = make('div', '', { className: 'point-notice' }); box.setAttribute('role', 'alert');
+  box.append(...lines, button('Close', () => box.remove()));
+  document.body.append(box);
+}
+
+// box: where the panel goes. areas: the elements that hold a 3D view.
+// views(): the models on screen, [{key, label, version, box, stage}]; stage may be null.
+// go(comment): bring that model and angle on screen and return its key, or '' if it is gone.
+// ready(): optional; make sure there is a 3D view to tap.
+// changed(on): the panel has opened or closed.
+function create({ box, areas, title, centre, height, views, go, changed, ready = () => {} }) {
+  let mode = ''; // '', 'aim', 'write' or 'read'
+  let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
+  const ring = make('i', '', { className: 'point-ring', hidden: true });
+  const words = make('textarea', '', { rows: 2, maxLength: MOST, placeholder: 'For example: right cuff joins the collar', ariaLabel: 'What about this spot?' });
+  const where = make('p'); where.setAttribute('role', 'status');
+  const viewOf = (key) => views().find((v) => v.key === key);
+
+  let seen = 0; let later = 0;
+  // Call whenever the model moves. Looking behind the model is slow, so not every time.
+  function follow(moving) {
+    const v = spot && viewOf(spot.key);
+    if (!v || !v.stage) { ring.hidden = true; return; }
+    if (ring.parentNode !== v.box) v.box.append(ring);
+    const p = StlStage.project(spot.at, v.stage.pose(), height, v.box.clientWidth / v.box.clientHeight);
+    ring.style.left = `${p.x * 100}%`; ring.style.top = `${p.y * 100}%`;
+    clearTimeout(later);
+    if (moving && performance.now() - seen < 120) { later = setTimeout(follow, 140); return; }
+    ring.hidden = v.stage.locate(spot.at, 1).hidden; seen = performance.now();
+  }
+  function open(next, ...parts) {
+    const was = mode; mode = next;
+    box.replaceChildren(...parts); box.hidden = false;
+    areas.forEach((a) => a.classList.toggle('aiming', next !== 'read'));
+    if (!was) changed(true);
+  }
+  function stop() {
+    if (!mode) return;
+    mode = ''; spot = null; follow();
+    box.hidden = true; box.replaceChildren();
+    areas.forEach((a) => a.classList.remove('aiming'));
+    changed(false);
+  }
+  const row = (...parts) => { const r = make('div', '', { className: 'point-row' }); r.append(...parts); return r; };
+  function aim() {
+    ready();
+    spot = null; words.value = ''; follow();
+    where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
+    open('aim', where, row(button('Cancel', stop)));
+  }
+  function message() {
+    const v = viewOf(spot.key); const note = clean(words.value);
+    const link = location.href.split(/[?#]/)[0] + write({ ...spot, version: v.version, note });
+    return `${title}, ${v.label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}\n${link}`;
+  }
+  async function copy(b) {
+    const text = message();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch {
+      const all = make('textarea', '', { value: text, readOnly: true, rows: 4, ariaLabel: 'What to copy' });
+      box.querySelectorAll('.point-copy').forEach((n) => n.remove());
+      all.className = 'point-copy'; box.append(all); all.focus(); all.select(); b.textContent = 'Now copy the selected text';
+    }
+  }
+  async function share(b) {
+    try { await navigator.share({ text: message() }); } catch (error) { if (error.name !== 'AbortError') await copy(b); }
+  }
+  function compose() {
+    where.textContent = `On ${viewOf(spot.key).label}. Tap again to move the ring.`;
+    if (mode === 'write') return;
+    const copies = button('Copy link', () => copy(copies), { className: 'point-main' });
+    const shares = button('Share', () => share(shares));
+    words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
+    open('write', where, words, row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
+  }
+  function tapped(area, x, y) {
+    const v = views().find((one) => one.box === area);
+    if (!v || !v.stage) return;
+    const hit = v.stage.pick(x, y);
+    if (!hit) { where.textContent = 'That missed the model. Tap on the model itself.'; return; }
+    spot = { key: v.key, ...hit };
+    compose(); words.oninput(); follow();
+  }
+  // A tap is one finger that comes up where it went down; anything else turns the model.
+  let from = null; // shared, so a finger on each of two views is not a tap
+  areas.forEach((area) => {
+    area.addEventListener('pointerdown', (e) => {
+      from = e.isPrimary && !e.button && !e.shiftKey ? { x: e.clientX, y: e.clientY, time: e.timeStamp } : null;
+    });
+    area.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) from = null; });
+    area.addEventListener('pointercancel', () => { from = null; });
+    area.addEventListener('pointerup', (e) => {
+      const tap = from && e.timeStamp - from.time < 700; from = null;
+      if (tap && (mode === 'aim' || mode === 'write')) tapped(area, e.clientX, e.clientY);
+    });
+  });
+  // Show a link's spot. False if there is nothing to show; the reader is told why.
+  function show(hash) {
+    document.querySelectorAll('.point-notice').forEach((n) => n.remove());
+    const said = read(hash, { centre, height });
+    if (!said) { notice(make('p', 'This link is damaged, so its spot cannot be shown.')); return false; }
+    const key = go(said);
+    if (!key) {
+      notice(make('p', 'This link points at a model that is no longer on this page. The comment was:'), make('p', said.note || '(no words)', { className: 'point-words' }));
+      return false;
+    }
+    spot = { ...said, key };
+    const v = viewOf(key);
+    open('read', make('p', `Someone\u2019s comment on ${v.label}, from this link`, { className: 'point-who' }),
+      make('p', said.note || '(no words, just the spot)', { className: 'point-words' }),
+      ...(said.version === v.version ? [] : [make('p', 'The model has changed since this was written, so the spot may have moved.', { className: 'point-who' })]),
+      row(button('Add yours', aim), button('Close', stop)));
+    follow();
+    return true;
+  }
+  return { aim, show, stop, follow, on: () => Boolean(mode) };
+}
+return { is, check, write, read, find, create };
+})();
+</script><script>'use strict';
+(() => {
+const $ = (id) => document.getElementById(id);
+const M = JSON.parse($('model').textContent);
+const outs = M.outputs;
+// "Hide names" shuffles the outputs and shows letters instead of anything that
+// says how one was made. Each output's letter is fixed when the page is built,
+// so a letter someone quotes can be looked up. A page opens as its panel file
+// says (M.blind); the address records the other choice, so a link keeps it.
+let blind = false;
+const lettered = [...outs].sort((a, b) => a.rank - b.rank);
+const ordered = () => (blind ? lettered : outs);
+// The letter also stands before the name, so people can answer with letters either way.
+const lettering = (o) => (outs.length > 1 && !blind ? `${o.letter} \u00b7 ` : '');
+const title = (o) => (blind ? `Model ${o.letter}` : lettering(o) + o.name);
+const tag = (o) => (blind ? o.letter : o.id); // what the page address calls it
+const spots = M.spots;
+const pool = {};
+document.querySelectorAll('template').forEach((t) => t.content.querySelectorAll('[data-key]')
+  .forEach((n) => { pool[n.dataset.key] = n.dataset.full || n.dataset.src; }));
+const turnKey = (o, a) => `${o.id}/turn/${a}`;
+const shotKey = (o, s, i) => `${o.id}/${s.key}/${i}`;
+const node = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+const press = (list, on) => list.forEach((b, i) => b.setAttribute('aria-pressed', String(i === on)));
+const wrap = (i, n) => ((i % n) + n) % n;
+const MARK = { good: '✓ ', bad: '✕ ', warn: '! ' };
+function noteOf(o, s) {
+  const found = s && o.spots[s.key].note;
+  if (!found || blind) return null;
+  const n = node('span', `note ${found.c}`);
+  n.append(node('b', '', MARK[found.c]), node('span', '', found.t));
+  return n;
+}
+// "Text → Meshy 7.5 #1": the shared middle part is dropped where cells are tiny.
+function nameOf(o) {
+  const n = node('strong');
+  n.append(lettering(o));
+  if (!blind && o.short) { n.append(node('span', 'full', o.name), node('span', 'short', o.short)); return n; }
+  const cut = M.via && !blind ? o.name.indexOf(M.via) : -1;
+  if (cut < 0) n.append(blind ? title(o) : o.name);
+  else n.append(o.name.slice(0, cut), node('span', 'via', M.via), o.name.slice(cut + M.via.length));
+  return n;
+}
+// The bar shown while a model downloads. Models are full size, and are fetched
+// only when someone opens one.
+const megabytes = (n) => (n < 1e7 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6));
+function loading(box, done, { bytes, simplified }) {
+  if (!box.querySelector('progress')) {
+    const bar = node('progress'); bar.max = 1; bar.setAttribute('aria-label', 'Loading the 3D model');
+    const words = node('small'); words.setAttribute('aria-hidden', 'true');
+    box.replaceChildren(`Loading the ${simplified ? 'simplified' : 'full'} 3D model`, bar, words);
+  }
+  box.hidden = false;
+  box.querySelector('progress').value = done;
+  box.querySelector('small').textContent = done < 1 ? `${megabytes(done * bytes)} of ${megabytes(bytes)} MB` : 'Getting it ready\u2026';
+}
+// A chip row is rebuilt only when its labels change, so focus is not lost.
+function chips(box, labels, on, pick) {
+  const same = box.children.length === labels.length
+    && labels.every((t, i) => box.children[i].textContent === t);
+  if (!same) box.replaceChildren(...labels.map((t) => node('button', '', t)));
+  [...box.children].forEach((b, i) => { b.type = 'button'; b.onclick = () => pick(i); });
+  press([...box.children], on);
+  const b = box.children[on];
+  const lane = box.closest('.lane');
+  if (b && lane && lane.scrollWidth > lane.clientWidth) {
+    lane.scrollLeft += b.getBoundingClientRect().left - lane.getBoundingClientRect().left
+      - (lane.clientWidth - b.offsetWidth) / 2;
+  }
+}
+// Key views stay in sight; the rest wait behind "More views", which opens by
+// itself when one of them is the view on screen.
+function picker(box, labels, on, pick) {
+  if (!box.firstChild) {
+    const more = node('button', 'more', 'More views'); more.type = 'button';
+    box.append(node('div', 'chips'), more, node('div', 'chips'));
+    more.onclick = () => { expand(box, box.lastChild.hidden); fit(); };
+    expand(box, false);
+    more.hidden = !spots.some((s) => s.more);
+  }
+  const cut = 1 + spots.filter((s) => !s.more).length;
+  chips(box.firstChild, labels.slice(0, cut), on < cut ? on : -1, pick);
+  chips(box.lastChild, labels.slice(cut), on - cut, (i) => pick(i + cut));
+  if (on >= cut) expand(box, true);
+}
+function expand(box, yes) {
+  box.lastChild.hidden = !yes;
+  box.children[1].setAttribute('aria-expanded', String(yes));
+}
+// The whole figure is turned, by dragging or with two buttons; dragging right
+// brings his left side round, as it does in 3D.
+function turner(box, step) {
+  const [back, on] = box.querySelectorAll('button');
+  back.onclick = () => step(-1); on.onclick = () => step(1);
+}
+const turned = (from, dx) => wrap(from - Math.round(dx / 42), M.angles.length);
+const fetched = new Set();
+function fetchTurns(list) {
+  list.forEach((o) => {
+    if (fetched.has(o)) return;
+    fetched.add(o);
+    M.angles.forEach((_, a) => { new Image().src = pool[turnKey(o, a)]; });
+  });
+}
+function swipe(el, { start, move, end }) {
+  el.addEventListener('dragstart', (e) => e.preventDefault()); // a mouse would drag the picture file
+  let from = null;
+  let dragged = false;
+  el.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) { from = null; dragged = false; return; } // a second finger: a pinch, not a swipe
+    if (e.button || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    if (start() === false) return;
+    from = e.clientX; dragged = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (from === null || !e.isPrimary) return;
+    const dx = e.clientX - from;
+    if (!dragged && Math.abs(dx) > 8) { dragged = true; el.setPointerCapture(e.pointerId); }
+    if (dragged) move(dx);
+  });
+  const stop = (e) => {
+    if (from === null || !e.isPrimary) return;
+    const dx = e.clientX - from; from = null;
+    if (dragged && e.type === 'pointerup') end(dx);
+    setTimeout(() => { if (from === null) dragged = false; }, 60);
+  };
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointercancel', stop);
+  // A drag that happens to end on a button must not also press it.
+  el.addEventListener('click', (e) => {
+    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+  }, true);
+}
+
+/* ---- zooming a picture ---- */
+// Pinch, or double-tap, enlarges only the picture; one finger then moves it.
+// `on` says whether a picture is what is showing (3D has its own controls).
+function zoomable(el, picture, on) {
+  const fingers = new Map();
+  let k = 1; let x = 0; let y = 0; let from = null;
+  const local = (p) => {
+    const box = el.getBoundingClientRect();
+    return { x: p.x - box.left - picture.offsetLeft, y: p.y - box.top - picture.offsetTop };
+  };
+  const within = (v, room, start, size) => {
+    const lo = room - start - size * k; const hi = -start;
+    return lo > hi ? (lo + hi) / 2 : Math.min(Math.max(v, lo), hi);
+  };
+  function apply() {
+    if (k < 1.03) { k = 1; x = 0; y = 0; } else {
+      x = within(x, el.clientWidth, picture.offsetLeft, picture.offsetWidth);
+      y = within(y, el.clientHeight, picture.offsetTop, picture.offsetHeight);
+    }
+    picture.style.transformOrigin = '0 0';
+    picture.style.transform = k === 1 ? '' : `translate(${x}px, ${y}px) scale(${k})`;
+    el.style.touchAction = k === 1 ? '' : 'none';
+    picture.classList.toggle('zoomed', k > 1);
+  }
+  // Scale to `next` keeping the picture's point under `was` below `now`.
+  function scale(next, was, now) {
+    const at = { x: (was.x - x) / k, y: (was.y - y) / k };
+    k = Math.min(Math.max(next, 1), 6);
+    x = now.x - at.x * k; y = now.y - at.y * k;
+    apply();
+  }
+  const pair = () => {
+    const [a, b] = [...fingers.values()].map(local);
+    return { gap: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+  };
+  el.addEventListener('pointerdown', (e) => {
+    if (!on() || e.pointerType === 'mouse') return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    from = fingers.size === 2 ? pair() : null;
+  });
+  el.addEventListener('pointermove', (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (from) {
+      const now = pair();
+      scale((k * now.gap) / from.gap, from.mid, now.mid);
+      from = now;
+    } else if (k > 1) { x += e.clientX - was.x; y += e.clientY - was.y; apply(); }
+  });
+  const lift = (e) => { fingers.delete(e.pointerId); from = null; };
+  el.addEventListener('pointerup', lift);
+  el.addEventListener('pointercancel', lift);
+  el.addEventListener('dblclick', (e) => {
+    if (!on() || e.target.closest('button')) return;
+    const p = local({ x: e.clientX, y: e.clientY });
+    scale(k > 1 ? 1 : 2.5, p, p);
+  });
+  return { reset() { k = 1; apply(); }, active: () => k > 1 || fingers.size > 1 };
+}
+
+/* ---- layers ---- */
+// Each open layer owns one history entry, so the phone's Back closes the top
+// one. A browser may also close a layer by itself (Esc twice in a row); the
+// close event then drops that layer's entry, and either way runs its clean-up.
+const layers = [];
+let dropped = false; // a layer has closed since the page address was last written
+function openLayer(d) {
+  layers.push(d);
+  history.pushState({ depth: layers.length }, '');
+  d.showModal();
+}
+function layer(d, closed = () => {}) {
+  d.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  d.addEventListener('click', (e) => { if (e.target === d) history.back(); });
+  d.addEventListener('close', () => {
+    if (d.open) return; // a link has opened it again since
+    closed();
+    const k = layers.indexOf(d);
+    if (k >= 0) { layers.splice(k, 1); dropped = true; history.back(); }
+  });
+}
+
+/* ---- how one output was made ---- */
+const how = $('how');
+function explain(o) {
+  const h = o.how;
+  $('how-name').textContent = o.name;
+  $('how-source').textContent = `How it was made: ${o.source}`;
+  const pics = h.pictures.map(([label, key]) => {
+    const f = node('figure'); const i = node('img'); i.src = pool[key]; i.alt = `Picture given: ${label}`;
+    f.append(i, node('figcaption', '', label)); return f;
+  });
+  const strip = node('div', 'given'); strip.append(...pics);
+  const facts = node('dl');
+  h.facts.forEach(([k, v]) => { const d = node('div'); d.append(node('dt', '', k), node('dd', '', v)); facts.append(d); });
+  $('how-body').replaceChildren(node('p', '', h.summary), node('h3', '', 'What it was given'),
+    ...(pics.length ? [strip] : []), ...(h.text ? [node('blockquote', '', h.text)] : []),
+    node('h3', '', 'Method'), facts);
+  $('how-body').scrollTop = 0;
+  openLayer(how);
+}
+layer(how);
+$('how-close').onclick = () => history.back();
+
+/* ---- groups, and models shown only for comparison ---- */
+const ONLY = 'For comparison';
+const badge = (g) => node('span', `badge g${M.groups.indexOf(g)}`, g);
+const badges = (o) => [...(o.group ? [badge(o.group)] : []), ...(o.reference ? [node('span', 'badge only', ONLY)] : [])];
+function dress(el, o) { // colour is never the only cue: badges() has the words
+  if (o.group) el.classList.add('grouped', `g${M.groups.indexOf(o.group)}`);
+  if (o.reference) el.classList.add('reference');
+}
+if (M.groups) {
+  $('cmp-key').hidden = false;
+  $('cmp-key').append(...M.groups.map((g) => {
+    const these = lettered.filter((o) => o.group === g).map((o) => o.letter).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const n = node('span'); n.append(badge(g), ` ${these.join(' ')}`); return n;
+  }));
+}
+
+/* ---- known faults ---- */
+// Only on a page whose panel file lists them. tools/review_faults.py has the format.
+const answerStore = `faults:${location.pathname}`;
+let answers = {}; // {output id: {fault name: answer}}, on this device only
+try { answers = JSON.parse(localStorage.getItem(answerStore) || '{}') || {}; } catch { /* as for picks, below */ }
+if (M.warn) outs.forEach((o) => o.faults.forEach((f, i) => { f.picture = `${o.id}/fault/${i}`; }));
+const upFront = (o) => (M.warn ? Faults.upFront(o.faults, Faults.level(M.warn)) : []);
+// Warnings first, then the rest, each in the panel file's order.
+const faultsOf = (o) => { const up = upFront(o); return [...up, ...o.faults.filter((f) => !up.includes(f))]; };
+function paintKnown(b, o, brief) {
+  const up = upFront(o).length; const rest = M.warn ? o.faults.length - up : 0;
+  b.hidden = !M.warn || (brief && !up);
+  if (b.hidden) return;
+  const things = `${rest} ${up ? 'other ' : ''}thing${rest > 1 ? 's' : ''} to know`;
+  const words = up ? `\u26a0 ${faultsOf(o)[0].name}${up > 1 ? ` +${up - 1}` : ''}${rest && !brief ? ` \u00b7 ${things}` : ''}`
+    : rest ? things : 'Our checks found no faults';
+  b.classList.toggle('hot', up > 0);
+  b.replaceChildren(node('span', '', words));
+  if (brief) b.setAttribute('aria-label', `${title(o)}: ${words}`);
+}
+const answered = () => (M.warn ? ordered().flatMap((o) => o.faults.map((f) => [o, f, (answers[o.id] || {})[f.name]])).filter(([, , a]) => a) : []);
+function setAnswer(o, f, answer) {
+  const mine = { ...answers[o.id] };
+  if (answer) mine[f.name] = answer; else delete mine[f.name];
+  answers = { ...answers, [o.id]: mine };
+  keepAnswers();
+}
+function keepAnswers() {
+  try { localStorage.setItem(answerStore, JSON.stringify(answers)); } catch { /* as for picks, below */ }
+  drawPicks();
+}
+
+/* ---- picks ---- */
+// Kept on this device only. The message uses the names this page opens with, so
+// it means the same to everyone who gets the link.
+const store = `picks:${location.pathname}`;
+let picks = [];
+try {
+  picks = JSON.parse(localStorage.getItem(store) || '[]').map((id) => outs.find((o) => o.id === id && !o.reference)).filter(Boolean);
+} catch { /* storage may be blocked; picks then last until the page closes */ }
+const sheet = $('picks');
+function drawPicks() {
+  document.querySelectorAll('.pick').forEach((b) => {
+    const o = outs.find((x) => x.id === b.dataset.pick);
+    if (!o) return;
+    b.hidden = Boolean(o.reference);
+    const on = picks.includes(o);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', `Pick ${title(o)}`);
+    b.replaceChildren(node('span', '', `${on ? '\u2665' : '\u2661'}\uFE0E`), ...(b.closest('.tile') ? [] : [on ? ' Picked' : ' Pick']));
+  });
+  const letters = M.blind || blind;
+  const name = (o) => (!letters ? o.name : `Model ${o.letter}${blind ? '' : ` (${o.name})`}`);
+  const link = `${location.href.split('#')[0]}#${blind && !M.blind ? 'blind/' : ''}compare/all/0/${picks.map((o) => (letters ? o.letter : o.id)).join('+')}`;
+  const marks = answered().map(([o, f, a]) => `${name(o)}, ${f.name}: ${a}`);
+  $('picks-text').value = [...(picks.length ? [`My picks for ${M.title}:`, ...picks.map((o, i) => `${i + 1}. ${name(o)}`)] : [`About ${M.title}:`]),
+    ...marks, link].join('\n');
+  $('picks-open').textContent = marks.length && !picks.length ? `My answers (${marks.length})` : `My picks (${picks.length})`;
+  const any = picks.length + marks.length > 0;
+  $('picks-text').hidden = !any; $('picks-copy').hidden = !any; $('picks-clear').hidden = !any;
+  $('picks-copy').textContent = 'Copy';
+  $('picks-hint').textContent = any ? `Copy this, add why, and send it to whoever asked. If something looks wrong, say which part and what, such as \u201cright hand, bends too far back\u201d.${picks.length ? ' They are listed in the order you picked them.' : ''}` : 'Tap the heart on the ones you like. They collect here, ready to copy.';
+}
+function setPicks(list) {
+  picks = list;
+  try { localStorage.setItem(store, JSON.stringify(picks.map((o) => o.id))); } catch { /* as above */ }
+  drawPicks();
+}
+// One listener serves every heart, wherever it is.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pick');
+  const o = b && outs.find((x) => x.id === b.dataset.pick);
+  if (o) setPicks(picks.includes(o) ? picks.filter((x) => x !== o) : [...picks, o]);
+});
+layer(sheet);
+$('picks-open').onclick = () => { drawPicks(); openLayer(sheet); };
+$('picks-close').onclick = () => history.back();
+$('picks-clear').onclick = () => { answers = {}; if (M.warn) { keepAnswers(); listed = null; } setPicks([]); };
+$('picks-copy').onclick = async () => {
+  const text = $('picks-text');
+  try { await navigator.clipboard.writeText(text.value); $('picks-copy').textContent = 'Copied'; } catch { text.focus(); text.select(); $('picks-copy').textContent = 'Now copy the selected text'; }
+};
+
+/* ---- one card per output ---- */
+let live = null; // only one 3D model is held in memory at a time
+function setUpCard(el) {
+  const o = outs.find((x) => x.id === el.dataset.output);
+  const stageBox = el.querySelector('.stage');
+  const frame = el.querySelector('.frame');
+  const solid = el.querySelector('.solid');
+  const load = el.querySelector('.load');
+  const label = el.querySelector('.turn span');
+  const kinds = [...el.querySelectorAll('.kind button')];
+  const row = [...el.querySelectorAll('.spotrow button')];
+  const fly = el.querySelector('.fly');
+  row.slice(0, spots.filter((s) => !s.more).length).forEach((b, i) => {
+    const pic = node('span', 'pic'); const img = node('img');
+    Object.assign(img, { alt: '', loading: 'lazy', width: 840, height: 840, src: pool[shotKey(o, spots[i], 0)] });
+    pic.append(img, b.firstChild);
+    const words = node('span', 'words'); words.append(node('strong', '', spots[i].name), ...[noteOf(o, spots[i])].filter(Boolean));
+    b.replaceChildren(pic, words);
+  });
+  const count = M.angles.length;
+  let angle = 0;
+  let stage = null; // the 3D view, once its model is on screen
+  let pending = null; // the same, while the model is still loading
+  let wanted = 0; // rises on every switch, so a late load can tell it is stale
+  let spotOn = -1;
+
+  const imgs = M.angles.map((name, a) => {
+    const i = node('img'); i.alt = ''; frame.append(i); return i;
+  });
+  const fetchPic = (a) => { if (!imgs[a].src) imgs[a].src = pool[turnKey(o, a)]; };
+  const fetchAll = () => imgs.forEach((_, a) => fetchPic(a));
+
+  const marks = spots.map((s, i) => {
+    const b = node('button', 'spot');
+    b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
+    b.append(node('span', 'num', String(i + 1)));
+    b.onclick = () => choose(i);
+    if (s.more) b.hidden = true; else frame.append(b);
+    return b;
+  });
+  function mark(b, x, y, d, show) {
+    b.hidden = !show;
+    if (show) Object.assign(b.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${d}px`, height: `${d}px` });
+  }
+  function draw() {
+    label.textContent = M.angles[angle];
+    fetchPic(angle);
+    const shown = imgs[angle];
+    imgs.forEach((i) => { i.alt = ''; });
+    const show = () => {
+      if (imgs[angle] === shown) imgs.forEach((i) => i.classList.toggle('on', i === shown));
+    };
+    if (shown.complete && shown.naturalWidth) show(); else { shown.onload = show; shown.onerror = show; }
+    shown.alt = `${title(o)}, ${M.angles[angle].toLowerCase()}`;
+    if (stage) return;
+    spots.forEach((s, i) => {
+      if (s.more) return;
+      const at = o.spots[s.key].on[angle];
+      mark(marks[i], at && at[0], at && at[1], at && at[2] * frame.clientHeight, !!at);
+    });
+    spread();
+  }
+  function turn(step) {
+    if (stage) {
+      const near = Math.round(stage.pose().az / 45) + step;
+      spotOn = -1; showFly(); stage.fly({ az: near * 45 });
+    } else { angle = wrap(angle + step, count); draw(); }
+  }
+  // Numbers that would cover each other are moved apart, one below the other.
+  function spread() {
+    const shown = marks.filter((b) => !b.hidden && b.isConnected).map((b) => ({
+      num: b.firstChild, x: b.offsetLeft + b.offsetWidth * 0.46, y: b.offsetTop - b.offsetHeight * 0.46, push: 0,
+    })).sort((a, b) => a.y - b.y);
+    shown.forEach((low, i) => {
+      shown.slice(0, i).forEach((high) => {
+        const gap = low.y + low.push - high.y - high.push;
+        if (Math.abs(low.x - high.x) < 28 && Math.abs(gap) < 28) low.push += 28 - gap;
+      });
+      low.num.style.transform = low.push ? `translateY(${low.push}px)` : '';
+    });
+  }
+  let seen = 0;
+  function onView(moving) {
+    if (!stage) return;
+    const now = performance.now();
+    if (moving && now - seen < 120) return; // looking behind the model is slow
+    seen = now;
+    angle = wrap(Math.round(stage.pose().az / 45), count);
+    label.textContent = M.angles[angle];
+    const wide = solid.clientWidth; const fw = frame.clientWidth;
+    spots.forEach((s, i) => {
+      if (s.more) return;
+      const at = stage.locate(o.spots[s.key].at, s.depth || s.reach);
+      const x = (at.x * wide - (wide - fw) / 2) / fw;
+      const d = (2 * s.reach / M.height) * frame.clientHeight * stage.pose().zoom;
+      const inside = at.x > 0.02 && at.x < 0.98 && at.y > 0.02 && at.y < 0.98;
+      mark(marks[i], x, at.y, d, inside && !at.hidden && spotOn < 0);
+    });
+    spread();
+  }
+  function showFly() {
+    press(row, spotOn);
+    fly.hidden = spotOn < 0;
+    if (spotOn < 0) return;
+    const s = spots[spotOn];
+    fly.firstElementChild.textContent = `Look for: ${s.check}`;
+    chips(fly.querySelector('.chips'), [...(s.shots.length > 1 ? s.shots.map((x) => x.name) : []), 'Back to the whole figure'], s.shots.length > 1 ? fly.shot : -1, (i) => {
+      if (s.shots.length < 2 || i === s.shots.length) { spotOn = -1; showFly(); stage.fly({ az: angle * 45 }); } else flyTo(spotOn, i);
+    });
+  }
+  function flyTo(i, shot) {
+    spotOn = i; fly.shot = shot; showFly();
+    stage.fly(o.spots[spots[i].key].cams[shot]);
+  }
+  function choose(i) { if (stage) flyTo(i, 0); else look(o, i, 0, ordered()); }
+
+  function toPictures(message) {
+    wanted += 1;
+    if (stage || pending) (stage || pending).dispose();
+    stage = null; pending = null;
+    solid.classList.remove('ready');
+    if (live === toPictures) live = null;
+    solid.hidden = true; imgs.forEach((i) => { i.style.visibility = ''; });
+    load.hidden = !message; if (message) load.textContent = message;
+    spotOn = -1; showFly(); press(row, -1); press(kinds, 0); draw();
+  }
+  async function toSolid() {
+    if (stage || pending) return;
+    if (live) live();
+    wanted += 1;
+    const mine = wanted;
+    zoom.reset();
+    press(kinds, 1); loading(load, 0, o);
+    solid.hidden = false; live = toPictures;
+    try {
+      pending = StlStage.create(solid, { centre: M.centre, height: M.height, onView });
+      await pending.load(pool[`${o.id}/mesh`], (f) => {
+        if (mine === wanted) loading(load, f, o);
+      }, o.bytes);
+      if (mine !== wanted) return;
+      // The picture stays up until now, so 3D opens from the same angle.
+      stage = pending; pending = null;
+      stage.fly({ az: angle * 45, jump: true });
+      solid.classList.add('ready'); load.hidden = true;
+      imgs.forEach((i) => { i.style.visibility = 'hidden'; });
+    } catch (error) {
+      if (mine === wanted) toPictures('3D could not open here. The pictures still work.');
+    }
+  }
+  kinds[0].onclick = () => toPictures();
+  kinds[1].onclick = toSolid;
+  el.querySelector('.how').onclick = () => explain(o);
+  const known = node('button', 'known'); known.type = 'button';
+  known.onclick = () => look(o, -1, 0, ordered(), false, true);
+  el.querySelector('.body').prepend(known);
+  dress(el, o);
+  if (badges(o).length) { const row = node('div', 'badges'); row.append(...badges(o)); el.querySelector('h2').after(row); }
+  el.known = () => paintKnown(known, o);
+  el.known();
+  row.forEach((b, i) => { b.onclick = () => choose(i); });
+  const [back, on] = el.querySelectorAll('.turn button');
+  back.onclick = () => turn(-1); on.onclick = () => turn(1);
+  let base = 0;
+  const zoom = zoomable(stageBox, frame, () => !stage);
+  el.unzoom = zoom.reset;
+  swipe(frame.parentElement, {
+    start() { if (stage || zoom.active()) return false; base = angle; fetchAll(); return true; },
+    move(dx) {
+      const next = turned(base, dx);
+      if (next !== angle) { angle = next; draw(); }
+    },
+    end() {},
+  });
+  stageBox.addEventListener('keydown', (e) => {
+    if (e.target !== stageBox) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); turn(step); }
+  });
+  el.relabel = () => {
+    el.querySelector('h2').textContent = title(o);
+    stageBox.setAttribute('aria-label', `${title(o)}. Left and right arrow keys turn it.`);
+    if (frame.clientWidth) draw();
+  };
+  // A card is laid out, and its other angles fetched, once it is on screen.
+  new ResizeObserver(() => {
+    if (!frame.clientWidth) return;
+    if (stage) onView(false); else { draw(); fetchAll(); }
+  }).observe(frame);
+  el.querySelectorAll('[data-copy]').forEach((b) => {
+    b.onclick = async () => {
+      const text = b.dataset.copy === 'link' ? `${location.href.split('#')[0]}#${o.id}` : o.id;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = text; }
+    };
+  });
+  const get = el.querySelector('[data-download]');
+  const words = get.textContent;
+  get.onclick = async () => {
+    get.disabled = true;
+    try {
+      const solidModel = await StlStage.fetchMesh(pool[`${o.id}/mesh`], (f) => {
+        get.textContent = f < 1 ? `Downloading\u2026 ${Math.round(f * 100)}%` : 'Getting it ready\u2026';
+      }, o.bytes);
+      const a = node('a'); a.download = get.dataset.download;
+      a.href = URL.createObjectURL(new Blob([StlStage.writeStl(solidModel)], { type: 'model/stl' }));
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      get.textContent = words;
+    } catch { get.textContent = 'The download failed. Try again'; }
+    get.disabled = false;
+  };
+}
+
+/* ---- compare: one spot, every output ---- */
+const cmp = { spot: -1, shot: 0, on: new Set(outs) }; // spot -1 is the whole figure
+const chosen = () => ordered().filter((o) => cmp.on.has(o));
+const tiles = outs.map((o, k) => {
+  const tile = node('div', 'tile');
+  const b = node('button', 'open'); b.type = 'button';
+  const pic = node('span', 'pic'); const img = node('img'); img.loading = 'lazy'; img.decoding = 'async';
+  const row = node('span', 'badges'); row.append(node('span', 'num'), ...(o.group ? [badge(o.group)] : []));
+  pic.append(img, row); b.append(pic, node('span', 'cap'));
+  b.onclick = () => look(o, cmp.spot, cmp.shot, chosen());
+  let base = 0;
+  swipe(b, {
+    start() { base = cmp.shot; return cmp.spot < 0; },
+    move(dx) { const next = turned(base, dx); if (next !== cmp.shot) { cmp.shot = next; drawCompare(); } },
+    end() { remember(); },
+  });
+  const made = node('button', 'info', 'i'); made.type = 'button';
+  made.onclick = () => explain(o);
+  const deep = node('button', 'deep'); deep.type = 'button'; deep.append(node('span', '', '3D'));
+  deep.onclick = () => look(o, cmp.spot, cmp.shot, chosen(), true);
+  const foot = node('div', 'foot'); foot.append(b.lastChild, made);
+  const pick = node('button', 'pick'); pick.type = 'button'; pick.dataset.pick = o.id;
+  const known = node('button', 'known'); known.type = 'button';
+  known.onclick = () => look(o, -1, 0, chosen(), false, true);
+  tile.append(b, foot, known, deep, pick); dress(tile, o);
+  if (o.reference) tile.append(node('span', 'badge only', ONLY)); $('tiles').append(tile);
+  return b;
+});
+const shotNames = (s) => (s < 0 ? M.angles : spots[s].shots.map((x) => x.name));
+const picture = (o, s, i) => pool[s < 0 ? turnKey(o, i) : shotKey(o, spots[s], i)];
+const spotNames = ['Whole figure', ...spots.map((s, i) => (s.more ? s.name : `${i + 1}  ${s.name}`))];
+const toChip = (s) => s + 1;
+const toSpot = (c) => c - 1;
+const check = (s) => (s < 0 ? '' : `Look for: ${spots[s].check}`);
+function drawCompare() {
+  const whole = cmp.spot < 0;
+  $('cmp-shots').hidden = whole || shotNames(cmp.spot).length < 2;
+  $('cmp-turn').hidden = !whole;
+  $('cmp-turn').children[1].textContent = M.angles[whole ? cmp.shot : 0];
+  $('tiles').classList.toggle('areas', !whole);
+  if (whole) fetchTurns(chosen());
+  picker($('cmp-spots'), spotNames, toChip(cmp.spot), (c) => { cmp.spot = toSpot(c); cmp.shot = 0; drawCompare(); remember(); });
+  chips($('cmp-shots'), shotNames(cmp.spot), cmp.shot, (i) => { cmp.shot = i; drawCompare(); remember(); });
+  // This line is always there, so the grid below never shifts.
+  // Faults below the page's levels get no label, so a bare tile must not pass for a clean one.
+  const quiet = M.warn ? chosen().filter((o) => o.faults.length && !upFront(o).length) : [];
+  const marked = !blind && !whole && chosen().some((o) => o.spots[spots[cmp.spot].key].note);
+  $('cmp-check').textContent = `${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}${quiet.length ? ` More to know about ${quiet.map((o) => o.letter).join(', ')}: tap to see.` : ''}`;
+  const all = cmp.on.size === outs.length;
+  $('choose-open').textContent = all ? `Showing all ${outs.length}` : `Showing ${cmp.on.size} of ${outs.length}`;
+  tiles.forEach((b, k) => {
+    const o = outs[k]; const img = b.querySelector('img');
+    b.parentNode.hidden = !cmp.on.has(o);
+    const key = whole || spots[cmp.spot].more ? '' : String(cmp.spot + 1);
+    b.querySelector('.num').hidden = !key; b.querySelector('.num').textContent = key;
+    if (!cmp.on.has(o)) return;
+    paintKnown(b.parentNode.querySelector('.known'), o, true);
+    img.src = picture(o, cmp.spot, cmp.shot);
+    img.alt = `${title(o)}: ${cmp.spot < 0 ? 'Whole figure' : spots[cmp.spot].name}, ${shotNames(cmp.spot)[cmp.shot].toLowerCase()}`;
+    b.parentNode.querySelector('.cap').replaceChildren(nameOf(o), noteOf(o, spots[cmp.spot]) || (blind ? '' : node('span', 'source', o.source)));
+  });
+  fit();
+}
+
+// One grid serves every view, so an output keeps its place and size when the
+// view changes. Cells fill the screen; the column count is the one that draws
+// both square close-ups and tall whole figures largest. A screen too small to
+// hold them all scrolls instead, and so does a phone with more than two: two
+// columns of big pictures, with the spot picker pinned above them.
+const GAP = 8;
+const FOOT = 46; // caption and border
+const PHONE = 560; // matches the narrow rules in page.css
+function layout(count, width, height, aspect, foot = FOOT) {
+  if (width < PHONE && count > 2) {
+    const w = (width - GAP) / 2;
+    return { cols: 2, w, h: w * 1.22, scrolls: true, roomy: true };
+  }
+  let best = null;
+  for (let cols = 1; cols <= count; cols += 1) {
+    const rows = Math.ceil(count / cols);
+    const w = (width - GAP * (cols - 1)) / cols;
+    const h = (height - GAP * (rows - 1)) / rows - foot;
+    const square = Math.min(w, h);
+    // A cell much taller than it is wide is mostly empty backdrop.
+    const score = square * Math.min(w / aspect, h) * Math.min(1, (1.6 * w) / h);
+    if (square >= 70 && (!best || score > best.score)) best = { cols, w: Math.min(w, h * 1.6), h, score };
+  }
+  if (best) return best;
+  const cols = Math.max(2, Math.floor((width + GAP) / 190));
+  const w = (width - GAP * (cols - 1)) / cols;
+  return { cols, w, h: w, scrolls: true };
+}
+// A square close-up fills a nearly square box, so its cut edge never shows.
+const nearlySquare = (w, h) => w / h > 0.8 && w / h < 1.25;
+function fit() {
+  const grid = $('tiles');
+  if ($('compare').hidden) return;
+  const top = grid.getBoundingClientRect().top + scrollY;
+  const warned = chosen().some((o) => upFront(o).length); // a label then needs a row
+  const cell = layout(cmp.on.size, grid.clientWidth, innerHeight - top - 8, M.aspect, FOOT + (warned ? 44 : 0));
+  grid.classList.toggle('warned', warned);
+  grid.style.gridTemplateColumns = `repeat(${cell.cols}, ${Math.floor(cell.w)}px)`;
+  grid.style.setProperty('--pic', `${Math.floor(cell.h)}px`);
+  grid.classList.toggle('roomy', Boolean(cell.roomy)); // captions wrap and take the height they need
+  grid.classList.toggle('slim', cell.w < 170 && !cell.roomy);
+  grid.classList.toggle('brief', cell.w < 400); // no room for the shared part of the names
+  grid.classList.toggle('fill', nearlySquare(cell.w, cell.h));
+}
+addEventListener('resize', () => { fit(); if (dlg.open) fitLook(); });
+
+/* ---- which outputs to compare ---- */
+const choose = $('choose');
+const ticks = outs.map((o) => {
+  const row = node('label', 'tick'); const box = node('input'); box.type = 'checkbox';
+  box.onchange = () => { if (box.checked) cmp.on.add(o); else cmp.on.delete(o); tick(); };
+  row.append(box, node('span')); $('choose-list').append(row);
+  return box;
+});
+function tick() {
+  // The last one stays ticked, so Compare is never empty.
+  ticks.forEach((box, k) => {
+    box.checked = cmp.on.has(outs[k]);
+    box.disabled = box.checked && cmp.on.size === 1;
+  });
+  drawCompare();
+}
+$('choose-all').onclick = () => { cmp.on = new Set(outs); tick(); };
+$('choose-open').onclick = () => { tick(); openLayer(choose); };
+$('choose-close').onclick = () => history.back();
+layer(choose);
+
+/* ---- one close-up, full screen ---- */
+// known: the known faults are listed; fault: the one on screen, if there is one.
+const at = { k: 0, spot: 0, shot: 0, list: outs, solid: false, known: false, fault: null, said: null };
+// The enlarged view's own 3D model: which output it is, and whether it is ready.
+let model = null;
+const lookKinds = [...document.querySelectorAll('#look-kind button')];
+function camera(o) {
+  if (at.said) return at.said;
+  if (at.fault) return at.fault.view;
+  if (at.spot >= 0) return o.spots[spots[at.spot].key].cams[at.shot];
+  const box = $('look-solid');
+  const tall = box.clientWidth / box.clientHeight < M.aspect;
+  return { az: at.shot * 45, width: tall ? M.height * M.aspect : 0 };
+}
+function dropModel() {
+  if (model) model.stage.dispose();
+  model = null;
+  $('look-solid').classList.remove('ready'); $('look-img').hidden = false;
+}
+function settle(moving) {
+  pointer.follow(moving);
+  if (moving || !model.ready || at.spot >= 0 || at.fault || pointer.on()) return;
+  at.shot = wrap(Math.round(model.stage.pose().az / 45), M.angles.length);
+  $('look-turn').children[1].textContent = M.angles[at.shot];
+}
+async function showModel(o) {
+  if (model && model.o === o) { if (model.ready) model.stage.fly(camera(o)); return; }
+  dropModel();
+  if (live) live();
+  const load = $('look-load');
+  loading(load, 0, o);
+  let mine = null;
+  try {
+    mine = { o, ready: false, stage: StlStage.create($('look-solid'), { centre: M.centre, height: M.height, onView(moving) { if (model === mine) settle(moving); } }) };
+    model = mine;
+    await mine.stage.load(pool[`${o.id}/mesh`], (f) => {
+      if (model === mine) loading(load, f, o);
+    }, o.bytes);
+    if (model !== mine) return;
+    mine.ready = true; load.hidden = true;
+    mine.stage.fly({ ...camera(o), jump: true });
+    $('look-solid').classList.add('ready'); $('look-img').hidden = true;
+  } catch (error) {
+    if (model !== mine) return;
+    at.solid = false; dropModel(); press(lookKinds, 0); fitLook();
+    if (!at.said) pointer.stop(); // a link's words still show, without the spot
+    load.hidden = false; load.textContent = '3D could not open here. The pictures still work.';
+  }
+}
+function setSolid(yes) {
+  at.solid = yes; drawLook();
+}
+lookKinds[0].onclick = () => setSolid(false);
+lookKinds[1].onclick = () => setSolid(true);
+const dlg = $('look');
+function fitLook() {
+  const box = $('look-view');
+  const fill = (at.spot >= 0 || at.fault) && nearlySquare(box.clientWidth, box.clientHeight);
+  box.classList.toggle('fill', Boolean(fill));
+  // A fault's picture is centred on it, so its ring needs only a size.
+  const ring = $('look-ring'); ring.hidden = !at.fault || at.solid;
+  ring.style.width = `${Math[fill ? 'max' : 'min'](box.clientWidth, box.clientHeight) / 3}px`; ring.style.height = ring.style.width;
+}
+// Known faults, listed under the picture. The list is rebuilt only for another
+// output or other levels, so a tap in it keeps its place.
+let listed = null;
+function drawKnown(o) {
+  dlg.classList.toggle('faulty', at.known);
+  $('look-faults').hidden = !at.known;
+  paintKnown($('look-known'), o);
+  $('look-back').hidden = !at.known;
+  if (!at.known) return;
+  $('look-known').hidden = true;
+  const box = $('look-faults').firstElementChild;
+  if (listed !== o) {
+    listed = o;
+    const up = upFront(o);
+    box.replaceChildren(...faultsOf(o).map((f) => {
+      const row = Faults.row(f, up.includes(f), (answers[o.id] || {})[f.name], () => { at.fault = f; drawLook(); }, (a) => setAnswer(o, f, a));
+      row.fault = f;
+      return row;
+    }));
+    box.nextElementSibling.textContent = o.faults.length ? 'Your answers are kept with your picks, ready to copy.' : 'Our checks found no faults on this one.';
+  }
+  [...box.children].forEach((row) => Faults.mark(row, row.fault === at.fault));
+}
+function toKnown(yes) {
+  const o = at.list[at.k];
+  Object.assign(at, { known: yes, fault: yes ? faultsOf(o)[0] || null : null, spot: -1, shot: 0 });
+  listed = null;
+  $('look-faults').scrollTop = 0; $('look-faults').parentNode.scrollTop = 0;
+}
+if (M.warn) {
+  $('look-known').onclick = () => { toKnown(true); drawLook(); $('look-back').focus({ preventScroll: true }); };
+  $('look-back').onclick = () => { toKnown(false); drawLook(); $('look-known').focus({ preventScroll: true }); };
+  const [checked, levels] = $('look-faults').querySelectorAll('details');
+  checked.lastElementChild.append(...M.checked.map((t) => node('li', '', t)));
+  Faults.settings(levels.lastElementChild, M.warn, () => { listed = null; drawKnown(at.list[at.k]); drawCompare(); cards.forEach((c) => c.known()); });
+}
+/* ---- pointing at a spot ---- */
+const pointer = Point.create({
+  box: $('point'), areas: [$('look-solid')], title: M.title, centre: M.centre, height: M.height,
+  views() {
+    const o = at.list[at.k];
+    // On a page that hides names, the message does too.
+    return [{ key: o.letter, label: M.blind || blind ? `Model ${o.letter}` : title(o), version: Point.check(o.bytes), box: $('look-solid'), stage: model && model.ready ? model.stage : null }];
+  },
+  go(said) {
+    const found = Point.find(outs.map((o) => ({ o, key: o.letter, version: Point.check(o.bytes) })), said);
+    if (!found) return '';
+    const link = location.hash;
+    history.replaceState(null, '', here()); // Close leads back to the page's usual address
+    look(found.o, -1, 0, ordered(), true, false, said);
+    history.replaceState(history.state, '', link);
+    return found.key;
+  },
+  ready() { if (!at.solid) setSolid(true); },
+  changed(on) {
+    dlg.classList.toggle('pointing', on);
+    if (on) return;
+    at.said = null;
+    if (dlg.open && Point.is(location.hash)) history.replaceState(history.state, '', here());
+  },
+});
+$('point-start').onclick = pointer.aim;
+function drawLook() {
+  const o = at.list[at.k];
+  drawKnown(o);
+  $('look-name').textContent = title(o);
+  $('look-count').textContent = `${blind ? '' : `${o.source} · `}${at.k + 1} of ${at.list.length}`;
+  $('look-badges').replaceChildren(...badges(o));
+  const img = $('look-img');
+  lookZoom.reset();
+  img.src = at.fault ? pool[at.fault.picture] : picture(o, at.spot, at.shot);
+  img.alt = at.fault ? `${title(o)}: ${at.fault.name}` : `${title(o)}: ${at.spot < 0 ? 'whole figure' : spots[at.spot].name}, ${shotNames(at.spot)[at.shot].toLowerCase()}`;
+  $('look-check').textContent = check(at.spot);
+  $('look-check').hidden = at.spot < 0;
+  press(lookKinds, at.solid ? 1 : 0);
+  dlg.querySelector('.proxy').hidden = !o.simplified;
+  $('prev').hidden = at.list.length < 2; $('next').hidden = at.list.length < 2;
+  if (at.solid) showModel(o); else { dropModel(); $('look-load').hidden = true; }
+  $('look-pick').dataset.pick = o.id; drawPicks();
+  $('look-how').onclick = () => explain(o);
+  const note = noteOf(o, spots[at.spot]);
+  $('look-note').hidden = !note;
+  $('look-note').replaceChildren(...(note ? [`${M.by === 'AI' ? 'An AI' : M.by}'s view: `, note] : []));
+  chips($('look-shots'), shotNames(at.spot), at.shot, (i) => { at.shot = i; drawLook(); });
+  $('look-shots').hidden = at.spot < 0 || shotNames(at.spot).length < 2;
+  $('look-turn').hidden = at.spot >= 0 || Boolean(at.fault);
+  $('look-turn').children[1].textContent = M.angles[at.spot < 0 ? at.shot : 0];
+  if (at.spot < 0) fetchTurns([o]);
+  picker($('look-spots'), spotNames, toChip(at.spot), (c) => { at.spot = toSpot(c); at.shot = 0; drawLook(); });
+  fitLook();
+  [1, -1].forEach((d) => { new Image().src = picture(at.list[wrap(at.k + d, at.list.length)], at.spot, at.shot); });
+}
+function look(o, spot, shot, list, solid = false, known = false, said = null) {
+  Object.assign(at, { k: list.indexOf(o), spot, shot, list, solid, known: false, fault: null, said });
+  if (known) toKnown(true);
+  openLayer(dlg); drawLook();
+}
+const shut = () => history.back();
+layer(dlg, () => {
+  pointer.stop();
+  at.solid = false; dropModel();
+  if (view === 'compare') tiles[outs.indexOf(at.list[at.k])].focus({ preventScroll: true });
+});
+$('look-close').onclick = shut;
+const step = (d) => { pointer.stop(); at.k = wrap(at.k + d, at.list.length); if (at.known) toKnown(true); drawLook(); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+// Dragging turns the whole figure; on a close-up it moves to the next output.
+let lookBase = 0;
+const lookZoom = zoomable($('look-view'), $('look-img'), () => !at.solid);
+swipe($('look-view'), {
+  start() { lookBase = at.shot; return !at.solid && !lookZoom.active(); },
+  move(dx) { const next = turned(lookBase, dx); if (at.spot < 0 && !at.fault && next !== at.shot) { at.shot = next; drawLook(); } },
+  end(dx) { if ((at.spot >= 0 || at.fault) && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); },
+});
+turner($('look-turn'), (d) => { at.shot = wrap(at.shot + d, M.angles.length); drawLook(); });
+turner($('cmp-turn'), (d) => { cmp.shot = wrap(cmp.shot + d, M.angles.length); drawCompare(); remember(); });
+dlg.addEventListener('keydown', (e) => {
+  if (e.target.closest('select, textarea')) return; // the arrows move its choice
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (d) { e.preventDefault(); step(d); }
+});
+$('look-all').onclick = () => {
+  Object.assign(cmp, { spot: at.spot, shot: at.shot });
+  addEventListener('popstate', () => { show('compare', true); visit(); scrollTo(0, 0); }, { once: true });
+  shut();
+};
+
+/* ---- page ---- */
+const tabs = [...document.querySelectorAll('#tabs button')];
+let view = 'compare';
+let one = 0; // which output "One by one" shows, counted in the order on screen
+const cards = [...document.querySelectorAll('.card')];
+const [before, after] = $('which').querySelectorAll('button');
+const menu = $('which').querySelector('select');
+function showOne(k) {
+  one = wrap(k, outs.length);
+  if (live) live();
+  menu.selectedIndex = one;
+  cards.forEach((c) => { c.unzoom(); c.hidden = c.dataset.output !== ordered()[one].id; });
+}
+function relabel() {
+  document.body.classList.toggle('blind', blind);
+  $('blind').setAttribute('aria-pressed', String(blind));
+  $('tabs').querySelectorAll('[data-view=notes]').forEach((b) => { b.hidden = blind; }); // the prose names methods
+  menu.replaceChildren(...ordered().map((o) => node('option', '', title(o))));
+  cards.forEach((c) => c.relabel());
+  ordered().forEach((o) => {
+    const k = outs.indexOf(o);
+    const tile = tiles[k].parentNode;
+    tile.querySelector('.info').setAttribute('aria-label', `How ${o.name} was made`);
+    tile.querySelector('.deep').setAttribute('aria-label', `Open ${title(o)} in 3D at this view`);
+    $('tiles').append(tile);
+    const row = ticks[k].parentNode;
+    row.lastChild.replaceChildren(node('strong', '', title(o)), ...(blind ? [] : [node('small', '', o.source)]));
+    $('choose-list').append(row);
+  });
+  drawPicks();
+}
+function setBlind(on) {
+  if (on === blind) return;
+  if (live) live();
+  blind = on;
+  relabel();
+  showOne(0); // staying on the same one would give its letter away
+}
+$('blind').hidden = outs.length < 2;
+$('blind').onclick = () => { setBlind(!blind); show(blind && view === 'notes' ? 'compare' : view); };
+$('which').hidden = outs.length < 2;
+before.onclick = () => { showOne(one - 1); visit(); };
+after.onclick = () => { showOne(one + 1); visit(); };
+menu.onchange = () => { showOne(menu.selectedIndex); visit(); };
+const here = () => `#${blind === (M.blind && outs.length > 1) ? '' : `${blind ? 'blind' : 'named'}/`}${view === 'compare' ? `compare/${cmp.spot < 0 ? 'all' : spots[cmp.spot].key}/${cmp.shot}${cmp.on.size < outs.length ? `/${chosen().map(tag).join('+')}` : ''}` : view === 'cards' ? tag(ordered()[one]) : view}`;
+const remember = () => { if (!layers.length) history.replaceState(null, '', here()); };
+// A tab or another output is a step Back can undo; smaller changes only keep
+// the address up to date.
+function visit() {
+  if (layers.length || here() === location.hash) return;
+  history.pushState(null, '', here());
+}
+function show(name, keep) {
+  view = name;
+  document.body.classList.toggle('wide', name === 'compare');
+  document.body.classList.toggle('terse', name !== 'notes'); // title and intro belong with the prose
+  ['compare', 'cards', 'notes'].forEach((id) => { $(id).hidden = id !== name; });
+  press(tabs, tabs.findIndex((b) => b.dataset.view === name));
+  if (name !== 'cards' && live) live();
+  if (name === 'compare') drawCompare();
+  if (!keep) remember();
+}
+tabs[0].hidden = outs.length < 2;
+$('tabs').hidden = tabs.filter((b) => !b.hidden).length < 2;
+tabs.forEach((b) => { b.onclick = () => { show(b.dataset.view, true); visit(); scrollTo(0, 0); }; });
+addEventListener('popstate', (e) => {
+  const depth = (e.state && e.state.depth) || 0;
+  while (layers.length > depth) { layers.pop().close(); dropped = true; }
+  if (dropped && !layers.length) { dropped = false; if (!Point.is(location.hash)) remember(); }
+});
+function route() {
+  if (Point.is(location.hash)) {
+    pointer.stop();
+    setBlind(outs.length > 1 && M.blind);
+    if (outs.length > 1) show('compare', true); else { showOne(0); show('cards', true); }
+    if (!pointer.show(location.hash)) remember();
+    return;
+  }
+  const parts = location.hash.slice(1).split('/');
+  const asked = ['named', 'blind'].indexOf(parts[0]);
+  if (asked >= 0) parts.shift();
+  setBlind(outs.length > 1 && (asked < 0 ? M.blind : asked === 1));
+  const [name, key, shot, ids] = parts;
+  // Compare is the front door; a link to one output, or a lone output, is not.
+  if (name === 'notes' && !blind && tabs.some((b) => b.dataset.view === name)) { show(name, true); return; }
+  const named = ordered().findIndex((o) => tag(o) === name);
+  if (named >= 0 || outs.length < 2) { showOne(Math.max(named, 0)); show('cards', true); scrollTo(0, 0); return; }
+  cmp.spot = spots.findIndex((s) => s.key === key); // -1, the whole figure, for anything else
+  cmp.shot = Math.min(Math.max(parseInt(shot, 10) || 0, 0), shotNames(cmp.spot).length - 1);
+  const some = outs.filter((o) => (ids || '').split('+').includes(tag(o)));
+  cmp.on = new Set(some.length ? some : outs);
+  show('compare', true);
+}
+cards.forEach(setUpCard);
+relabel();
+showOne(0);
+addEventListener('hashchange', route);
+history.replaceState(null, ''); // a reload starts with every layer closed
+route();
+})();
+</script></body></html>
