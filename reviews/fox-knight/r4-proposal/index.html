@@ -1,44 +1,99 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Next up: the rifle and naginata knights</title>
-<meta property="og:type" content="website"><meta property="og:title" content="Next up: the rifle and naginata knights"><meta property="og:description" content="Two more knights to match the one with the club. Anything you'd change before we make them?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/a02c6d3ea9aeb10c.jpg" data-full="../../../assets/a02c6d3ea9aeb10c.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Next up: the rifle and naginata knights"><meta property="og:description" content="Two more knights to match the one with the club. Anything you'd change?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/a02c6d3ea9aeb10c.jpg" data-full="../../../assets/a02c6d3ea9aeb10c.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bg:#f6f6f3;--ink:#1d2327;--soft:#5a656c;--card:#fff;--line:#d9dcda;--hot:#0b6476}
-@media(prefers-color-scheme:dark){:root{--bg:#12181b;--ink:#eef1f1;--soft:#a5b1b7;--card:#1b2428;--line:#324046;--hot:#7fd0e2}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
-main{max-width:680px;margin:auto;padding:20px 16px 40px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.15rem;margin:1.7rem 0 .5rem}
-p{margin:.5rem 0}.soft,figcaption{color:var(--soft);font-size:.92rem}figure{margin:1rem 0}img{width:100%;height:auto;display:block;border-radius:10px}
-.ask{border-left:5px solid var(--hot);background:var(--card);padding:.7rem 1rem;font-size:1.15rem;font-weight:650;border-radius:6px;margin:1rem 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}.card b{display:block}.card p{margin:.2rem 0 0;font-size:.95rem}
-a{color:var(--hot);font-weight:600}ul{padding-left:1.2rem;margin:.4rem 0}li{margin:.3rem 0}
+:root{--bg:#f6f5f2;--ink:#1d1c1a;--soft:#625e56;--card:#fff;--line:#d9d5cb;--body:#a19c92;--arm:#5d594f;--hot:#ffb84d;--link:#0b6476}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--ink:#fff;--soft:#b0aba1;--card:#1f1e1c;--line:#3a3833;--body:#8e8a82;--arm:#d8d3c8;--link:#7fd0e2}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding-bottom:40px}.hero{width:100%;height:auto;display:block}.pad{padding:12px 14px}
+h1{font-size:1.4rem;line-height:1.2;margin:0 0 4px}p{margin:.6rem 0}.soft{color:var(--soft);font-size:.92rem}h1+.soft{margin:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:inherit;text-decoration:none;font-size:.93rem}
+.card svg{display:block;height:104px;margin:0 auto 4px}.body{fill:var(--body)}.arms{stroke:var(--arm)}
+.ask{margin:14px;background:var(--hot);color:#1d1300;border-radius:12px;padding:11px 14px}.ask b{display:block;font-size:1.15rem}
+details{margin:0 14px;border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}details[open]>summary::after{transform:rotate(-135deg)}
+small{display:block;color:var(--soft);font-size:.9rem}.in{padding-bottom:14px}ul{padding-left:1.2rem;margin:.2rem 0}li{margin:.45rem 0}a{color:var(--link)}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs a{flex:1;text-align:center;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700}.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+h3{font-size:1.1rem;margin:0}.pane .soft{margin:.1rem 0 .6rem}.words{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 14px}mark{display:block;background:var(--hot);color:#1d1300;border-radius:8px;padding:8px 10px;margin:0 -10px}
+#prompts{scroll-margin-top:0}
 </style></head><body><main>
-<h1>Next up: the rifle and naginata knights</h1>
-<p>We have a knight with a huge club. Next we'd like two more to stand beside her: one with a trench rifle and bayonet, one with an oversized naginata. An AI service called Meshy makes each 3D model from a written description.</p>
-<p class="ask">Anything you'd change before we make them?</p>
-<p><a href="../r4-runbook/">Read the full plan, with the exact prompts</a></p>
-<figure><img src="../../../assets/9d4e04a0962d9a24.jpg" width="1500" height="1000" alt="A fox-masked knight with a studded club over her shoulder, seen from the front and the back"><figcaption>The chosen club knight, front and back. The new two should look like her sisters: same smooth fox mask, long hair, wide-sleeved kimono, layered armour, rope sash, big tail and icy edges.</figcaption></figure>
-<h2>Four poses, two tries of each</h2>
-<div class="grid">
-<div class="card"><b>A. Rifle across her chest</b><p>Muzzle up, one hand on the grip and one under the barrel. Compact and sturdy.</p></div>
-<div class="card"><b>B. Rifle low</b><p>Held at her hip with the bayonet pointing forward. Livelier, but the bayonet could snap.</p></div>
-<div class="card"><b>C. Naginata upright</b><p>Its end on the ground beside her, the broad blade above her head. The ground helps hold it up.</p></div>
-<div class="card"><b>D. Naginata across her body</b><p>Blade up past one shoulder, both hands on the pole. Livelier, but harder to get right.</p></div>
+<img class="hero" src="../../../assets/9d4e04a0962d9a24.jpg" width="1500" height="1000" alt="A fox-masked knight with a studded club over her shoulder, seen from the front and the back">
+<div class="pad"><h1>Next: two knights to match her</h1><p class="soft">One with a trench rifle, one with a naginata (a bladed pole). Tap a pose to read its prompt.</p></div>
+<div class="cards">
+<a class="card" href="#prompt-a"><svg aria-hidden="true" viewBox="0 0 100 120"><g class="body"><path d="M41 22 L43 8 L49 17 L51 17 L57 8 L59 22 A9 11 0 0 1 41 22Z"/><path d="M38 35 Q50 31 62 35 L60 62 L70 98 L30 98 L40 62Z"/><rect x="37" y="98" width="9" height="14"/><rect x="54" y="98" width="9" height="14"/></g>
+<g class="arm2" stroke="#ffb84d" stroke-width="4" stroke-linecap="round" fill="none"><path d="M34 74 L70 32" stroke-width="6"/><path d="M70 32 L82 18" stroke-width="2.5"/></g><g class="arms" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M40 39 L30 56 L43 64"/><path d="M60 39 L71 50 L59 47"/></g></svg><span><b>A</b> Rifle across chest</span></a>
+<a class="card" href="#prompt-b"><svg aria-hidden="true" viewBox="0 0 100 120"><g class="body"><path d="M41 22 L43 8 L49 17 L51 17 L57 8 L59 22 A9 11 0 0 1 41 22Z"/><path d="M38 35 Q50 31 62 35 L60 62 L70 98 L30 98 L40 62Z"/><rect x="37" y="98" width="9" height="14"/><rect x="54" y="98" width="9" height="14"/></g>
+<g class="arm2" stroke="#ffb84d" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 68 L76 64" stroke-width="6"/><path d="M76 64 L95 62.5" stroke-width="2.5"/></g><g class="arms" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M40 39 L29 54 L38 66"/><path d="M60 39 L70 55 L62 65"/></g></svg><span><b>B</b> Rifle low</span></a>
+<a class="card" href="#prompt-c"><svg aria-hidden="true" viewBox="0 0 100 120"><g class="body"><path d="M41 22 L43 8 L49 17 L51 17 L57 8 L59 22 A9 11 0 0 1 41 22Z"/><path d="M38 35 Q50 31 62 35 L60 62 L70 98 L30 98 L40 62Z"/><rect x="37" y="98" width="9" height="14"/><rect x="54" y="98" width="9" height="14"/></g>
+<g class="arm2" stroke="#ffb84d" stroke-width="4" stroke-linecap="round" fill="none"><path d="M22 112 L22 28"/><path d="M22 28 Q17 14 25 3 Q29 16 22 28Z" fill="#ffb84d" stroke-width="2"/></g><g class="arms" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M40 39 L30 52 L22 47"/><path d="M60 39 L58 60 L23 68"/></g></svg><span><b>C</b> Naginata upright</span></a>
+<a class="card" href="#prompt-d"><svg aria-hidden="true" viewBox="0 0 100 120"><g class="body"><path d="M41 22 L43 8 L49 17 L51 17 L57 8 L59 22 A9 11 0 0 1 41 22Z"/><path d="M38 35 Q50 31 62 35 L60 62 L70 98 L30 98 L40 62Z"/><rect x="37" y="98" width="9" height="14"/><rect x="54" y="98" width="9" height="14"/></g>
+<g class="arm2" stroke="#ffb84d" stroke-width="4" stroke-linecap="round" fill="none"><path d="M16 86 L78 37"/><path d="M78 37 Q86 22 97 20 Q94 33 78 37Z" fill="#ffb84d" stroke-width="2"/></g><g class="arms" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M40 39 L28 56 L38 69"/><path d="M60 39 L73 46 L64 49"/></g></svg><span><b>D</b> Naginata across</span></a>
 </div>
-<p>That makes eight knights. We'd keep one with a rifle and one with a naginata.</p>
-<h2>What's different this time</h2>
-<ul>
-<li><b>Realistic proportions.</b> Natural-sized head and hands, not oversized ones.</li>
-<li><b>Thick, solid ears.</b> Thin ones could break.</li>
-<li><b>Two hands, each with a job.</b> On the club knight, one hand had no arm and both arms ended in the other. That is now repaired, as pictured.</li>
-<li><b>Loose trousers,</b> like the ones under the club knight's skirts.</li>
-</ul>
-<h2>What could go wrong</h2>
-<ul>
-<li>Muddled hands or fingers. We'll check these first, close up.</li>
-<li>A bent or too-thin barrel, bayonet or pole.</li>
-<li>Knights that don't look like a set.</li>
-</ul>
-<p>We can fix small faults in Blender, a 3D program, at no cost. None of the knights has been test printed yet.</p>
-<h2>Cost</h2>
-<p>160 Meshy credits: eight knights at 20 each. Nothing is spent until the budget is approved, and the first knight is made alone as a check.</p>
-</main></body></html>
+<div class="ask"><b>Anything you’d change?</b>Reply on Discord. Ideas that come too late for these can shape the next ones.</div>
+<details id="prompts"><summary><span><b>Prompts</b><small>Same knight in all four; only the pose changes</small></span></summary><div class="in"><p class="soft">Meshy, an AI service, makes each 3D model from these exact words. The highlighted part is the pose.</p><nav class="tabs" aria-label="Pose"><a href="#prompt-a" aria-label="A, Rifle across chest">A</a><a href="#prompt-b" aria-label="B, Rifle low">B</a><a href="#prompt-c" aria-label="C, Naginata upright">C</a><a href="#prompt-d" aria-label="D, Naginata across">D</a></nav>
+<section class="pane" id="prompt-a">
+<h3>A · Rifle across chest</h3>
+<p class="soft">Compact and sturdy. Two tries.</p>
+<div class="words"><p>Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base.</p>
+<p>She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks.</p>
+<p>Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots.</p>
+<p>Exactly two arms and two hands.</p>
+<p><mark>She holds one bulky trench rifle and thick bayonet diagonally across her chest, muzzle up: right hand on the grip, left hand under the barrel.</mark></p>
+<p>One big bushy fox tail behind her touches the robe.</p>
+<p>Plate edges and tail tip are thick jagged ice.</p>
+<p>Realistic adult proportions, natural-sized head and hands.</p>
+<p>Thick solid parts, no holes or deep hollows.</p></div></section>
+<section class="pane" id="prompt-b" hidden>
+<h3>B · Rifle low</h3>
+<p class="soft">Livelier, but the bayonet could snap. Two tries.</p>
+<div class="words"><p>Full-figure resin miniature of a tall female knight in a gothic Japanese style, standing with feet planted wide and flat on the ground, no base.</p>
+<p>She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks.</p>
+<p>Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots.</p>
+<p>Exactly two arms and two hands.</p>
+<p><mark>She holds one bulky trench rifle low at her right hip, thick bayonet pointing forward: right hand on the grip, left hand under the barrel.</mark></p>
+<p>One big bushy fox tail behind her touches the robe.</p>
+<p>Plate edges and tail tip are thick jagged ice.</p>
+<p>Realistic adult proportions, natural-sized head and hands.</p>
+<p>Thick solid parts, no holes or deep hollows.</p></div></section>
+<section class="pane" id="prompt-c" hidden>
+<h3>C · Naginata upright</h3>
+<p class="soft">The ground helps hold the pole up. Two tries.</p>
+<div class="words"><p>Full-figure resin miniature of a tall female knight in a gothic Japanese style, feet planted wide and flat on the ground, no base.</p>
+<p>She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks.</p>
+<p>Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots.</p>
+<p>Exactly two arms and two hands.</p>
+<p><mark>One oversized naginata stands upright on the ground at her right, broad thick blade overhead; right hand grips its thick pole chest-high, left hand waist-high.</mark></p>
+<p>One big bushy fox tail behind touches the robe.</p>
+<p>Plate edges and tail tip are thick jagged ice.</p>
+<p>Realistic adult proportions, natural-sized head and hands.</p>
+<p>Thick solid parts, no holes or deep hollows.</p></div></section>
+<section class="pane" id="prompt-d" hidden>
+<h3>D · Naginata across</h3>
+<p class="soft">Livelier, but harder to get right. Two tries.</p>
+<div class="words"><p>Full-figure resin miniature of a tall female knight in a gothic Japanese style, feet planted wide and flat on the ground, no base.</p>
+<p>She is a snow spirit in a smooth solid fox mask, shallow eyes, thick solid ears, very long hair down her back in thick locks.</p>
+<p>Oversized kimono with wide sleeves under heavy layered lamellar plates on shoulders, chest and thighs, thick rope sash, loose trousers, armored boots.</p>
+<p>Exactly two arms and two hands.</p>
+<p><mark>One oversized naginata crosses her body diagonally, broad thick blade above her left shoulder; left hand high on its thick pole, right hand low by her hip.</mark></p>
+<p>One big bushy fox tail behind touches the robe.</p>
+<p>Plate edges and tail tip are thick jagged ice.</p>
+<p>Realistic adult proportions, natural-sized head and hands.</p>
+<p>Thick solid parts, no holes or deep hollows.</p></div></section>
+</div></details>
+<details id="new"><summary><span><b>What’s new</b><small>Natural proportions, thick ears, loose trousers</small></span></summary><div class="in"><ul><li><b>Realistic proportions.</b> Natural-sized head and hands, not oversized ones.</li><li><b>Thick, solid ears.</b> Thin ones could break.</li><li><b>Two hands, each with a job.</b> On the club knight, one hand had no arm and both arms ended in the other. That is repaired in the picture above.</li><li><b>Loose trousers,</b> like the ones under her skirts.</li></ul></div></details>
+<details id="risks"><summary><span><b>Risks</b><small>Muddled hands; bent or thin weapons</small></span></summary><div class="in"><ul><li>Muddled hands or fingers. We check these first, close up.</li><li>A bent or too-thin barrel, bayonet or pole.</li><li>Knights that don’t look like a set.</li></ul><p>We can fix small faults in Blender, a 3D program, at no cost. None of the knights has been test printed yet.</p></div></details>
+<details id="cost"><summary><span><b>Cost</b><small>8 tries, 160 Meshy credits, approved</small></span></summary><div class="in"><p>Four poses, two tries of each, at 20 credits a try. The first knight is made alone as a check. We’d keep one with a rifle and one with a naginata.</p><p><a href="../r4-runbook/">Full technical plan</a></p></div></details>
+</main>
+<script>
+// Each pose has its own address, so the Back button returns to where the reader was.
+const panes = [...document.querySelectorAll('.pane')], tabs = [...document.querySelectorAll('.tabs a')];
+function show(jump) {
+  const want = panes.find((p) => `#${p.id}` === location.hash) || panes[0];
+  panes.forEach((p) => { p.hidden = p !== want; });
+  tabs.forEach((t) => t.hash === `#${want.id}` ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+  if (jump && location.hash === `#${want.id}`) { const box = document.getElementById('prompts'); box.open = true; box.scrollIntoView(); }
+}
+tabs.forEach((t) => { t.onclick = (e) => { e.preventDefault(); history.replaceState(null, '', t.hash); show(false); }; });
+addEventListener('hashchange', () => show(true)); show(true);
+</script></body></html>
