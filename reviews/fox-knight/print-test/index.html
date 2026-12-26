@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Three knights at 45 mm: would these print well?</title><meta property="og:type" content="website"><meta property="og:title" content="Three knights at 45 mm: would these print well?"><meta property="og:description" content="Does anything look too thin, or hard to support or clean up? Three STL files to download."><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/31712647cfa99867.jpg" data-full="../../../assets/31712647cfa99867.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f6f5f2;--ink:#1d1c1a;--dim:#625e56;--card:#fff;--fill:#e9e6e0;--line:#d9d5cb;--hot:#ffb84d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--ink:#fff;--dim:#b0aba1;--card:#1d1c1a;--fill:#2e2c28;--line:#3a3833}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:0 auto;padding:16px 14px max(28px,env(safe-area-inset-bottom))}
+h1{margin:0 0 6px;font-size:1.45rem;line-height:1.2}h2{margin:0;font-size:1.2rem}h3{margin:14px 0 4px;font-size:1rem}p{margin:0 0 8px}
+small{color:var(--dim);font-size:.92rem}ul{margin:0;padding-left:20px}li{margin:0 0 8px}
+#warning{padding:10px 14px;border-left:4px solid var(--hot);background:var(--card)}
+#cards{display:grid;gap:16px;margin:16px 0;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+article{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+figure{position:relative;margin:0;aspect-ratio:1;background:linear-gradient(152deg,#152e38,#165060)}figure img{display:block;width:100%;height:100%;object-fit:contain}
+.solid,.solid canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.load{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:14px;background:rgba(10,18,22,.88);color:#fff;white-space:nowrap}
+.words{padding:14px}.size{margin:2px 0 12px}
+button{min-height:44px;padding:6px 14px;border:0;border-radius:12px;background:var(--fill);color:inherit;font:600 1rem/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button span{font-weight:400}:focus-visible{outline:3px solid #2f8fff;outline-offset:2px}
+.get,.turn{display:block;width:100%}.get{min-height:54px;background:#7cc7ff;color:#06121b;font-size:1.1rem}.get:disabled{opacity:.75}.turn{margin-top:8px}.told{margin:6px 0 0;font-size:.95rem}.told:empty{display:none}
+.spot{display:block;margin-top:4px;padding:6px 12px;font-size:.92rem}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+#ask{margin:0 0 14px;padding:14px;border-radius:16px;background:var(--hot);color:#1d1300}#ask p{margin:4px 0 0}#ask h2{line-height:1.3}
+#after{margin:0 0 14px}#after h2{margin:0 0 6px}#after li{margin:0 0 4px}
+/* Buttons for the 3D views (review_3d.js). The bar sits below a view, never on the model. */
+.v3-bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 8px;min-width:0;flex:none}.v3-bar[hidden]{display:none}
+.v3-bar button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.v3-bar .v3-big{font-size:1.5rem}
+.v3-mode{display:flex;border-radius:12px;background:var(--fill,var(--soft))}.v3-mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.v3-get{min-height:44px;padding:0 14px;border:0;border-radius:22px;font:600 .95rem/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.v3-moves .solid canvas,.v3-moves #solid canvas{cursor:move}.aiming canvas{cursor:crosshair!important}
+/* A mouse click also hands the keys to a view, so it shows the ring too; a touch does not. */
+.v3-keys:focus-visible{outline:3px solid #7cc7ff;outline-offset:-3px}
+@media(hover:hover){.v3-keys:focus{outline:3px solid #7cc7ff;outline-offset:-3px}}
+.v3-sheet{width:min(460px,100vw);max-width:100vw;max-height:88vh;max-height:88dvh;margin:auto;padding:16px;overflow:auto;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}.v3-sheet::backdrop{background:rgba(0,0,0,.55)}
+.v3-sheet[open]{display:block}.v3-sheet h2{margin:0 0 8px;font-size:1.15rem}.v3-sheet h3{margin:12px 0 2px;font-size:1rem}.v3-sheet p{margin:6px 0}.v3-sheet small{display:block;color:var(--dim);font-size:.92rem}
+.v3-sheet dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}.v3-sheet dt{font-weight:600;color:inherit;font-size:1rem}.v3-sheet dd{margin:0}
+.v3-sheet button{width:100%;min-height:48px;margin-top:10px;padding:6px 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:inherit;font:600 1rem/1.2 system-ui,sans-serif}
+.v3-sheet .v3-file{display:flex;align-items:center;gap:12px;margin:0;padding:8px 0;border-top:1px solid var(--line)}.v3-sheet .v3-file>div{display:block;flex:1;margin:0;min-width:0;overflow-wrap:anywhere}.v3-sheet .v3-file button{flex:none;width:auto;margin:0;background:#7cc7ff;color:#06121b}.v3-sheet .v3-file button:disabled{opacity:.7}
+@media(max-width:480px){.v3-sheet{margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+@media(max-width:345px){.v3-bar{gap:4px;padding:4px 2px}.v3-bar button{padding:0 7px}}
+</style></head><body><main>
+<header><h1>Three knights at 45 mm: would these print well?</h1><p>Three fox-masked knights to print in resin: club, rifle and naginata. Each download is the finished model with every triangle exact, in millimetres.</p><p id="warning">None of these has been test printed. Supports are not included, and each knight needs gluing to a base. 45 mm is our working size: the base sizes are not confirmed yet, so it may change.</p></header>
+<section id="ask"><h2>Does anything look too thin, or hard to support or clean up?</h2><p>If you are happy with them, a test print of any one would be very welcome.</p></section>
+<div id="cards"><article><figure><img src="../../../assets/952b5bb57f1e0812.webp" alt="Club knight, front view"><div class="solid" hidden></div><p class="load" role="status" hidden></p></figure>
+<div class="v3-bar" role="toolbar" aria-label="Move the 3D view" hidden></div>
+<div class="words"><h2>Club knight</h2><p class="size"><b>45 mm from soles to ear tips</b>. No supports.<br><small>Whole model 35 × 30.6 × 49.2 mm (wide, deep, tall)</small></p>
+<button type="button" class="get">Download STL <span>50 MB</span></button><p class="told" role="status"></p>
+<button type="button" class="turn">Turn it in 3D <span>6.2 MB</span></button>
+<h3>May go wrong</h3><ul><li><b>Ice tips can snap.</b> The thinnest ice spikes are about 0.7 to 0.8 mm thick, and about a dozen small points are under 0.4 mm. <small>Some may break with the supports, or not form.</small> <button type="button" class="spot" data-i="0" aria-label="Show me: Ice tips can snap">Show me</button></li><li><b>Club can snap.</b> The iced end hangs from one spot a little over 2 mm thick, where the club leaves her shoulder. By our estimate it holds about 200 g. <small>Could break if dropped or squeezed.</small> <button type="button" class="spot" data-i="1" aria-label="Show me: Club can snap">Show me</button></li></ul><details><summary>4 smaller things</summary><ul><li><b>Thin sleeve edge.</b> The edge of her right sleeve is mostly 0.6 to 0.85 mm thick, and about 0.5 mm at one corner. <small>Could chip.</small> <button type="button" class="spot" data-i="2" aria-label="Show me: Thin sleeve edge">Show me</button></li><li><b>Thin robe edge.</b> One robe edge is about 0.7 mm thick. <small>Could chip.</small> <button type="button" class="spot" data-i="3" aria-label="Show me: Thin robe edge">Show me</button></li><li><b>Narrow gaps.</b> About ten small gaps in her clothes and the ice are 0.15 to 0.25 mm wide. <small>Resin may close them.</small> <button type="button" class="spot" data-i="4" aria-label="Show me: Narrow gaps">Show me</button></li><li><b>Shallow grooves.</b> Fine lines in her hair, armour and boots are under 0.25 mm wide. <small>Some may print nearly smooth.</small> <button type="button" class="spot" data-i="5" aria-label="Show me: Shallow grooves">Show me</button></li></ul></details></div></article><article><figure><img src="../../../assets/119a5f470de3cd0c.webp" alt="Rifle knight, front view"><div class="solid" hidden></div><p class="load" role="status" hidden></p></figure>
+<div class="v3-bar" role="toolbar" aria-label="Move the 3D view" hidden></div>
+<div class="words"><h2>Rifle knight</h2><p class="size"><b>45 mm from soles to ear tips</b>. No supports.<br><small>Whole model 37.5 × 17.4 × 45 mm (wide, deep, tall)</small></p>
+<button type="button" class="get">Download STL <span>110 MB</span></button><p class="told" role="status"></p>
+<button type="button" class="turn">Turn it in 3D <span>13 MB</span></button>
+<h3>May go wrong</h3><ul><li><b>Bayonet can snap.</b> It is long, and about 0.85 to 1.1 mm thick near its root. By our estimate a push of about 40 g on the tip could break it. <small>Needs care when removing supports.</small> <button type="button" class="spot" data-i="0" aria-label="Show me: Bayonet can snap">Show me</button></li><li><b>Thin ears.</b> Her ears are about 0.4 mm thick at the edges. <small>Could chip.</small> <button type="button" class="spot" data-i="1" aria-label="Show me: Thin ears">Show me</button></li></ul><details><summary>4 smaller things</summary><ul><li><b>Thin cloth panels.</b> Two hanging panels at her front are a little under 0.5 mm thick. <small>Could chip or warp.</small> <button type="button" class="spot" data-i="2" aria-label="Show me: Thin cloth panels">Show me</button></li><li><b>Tiny edges.</b> Three small edges are under 0.4 mm: two in her hair ornament and one at her side. <small>May not form.</small> <button type="button" class="spot" data-i="3" aria-label="Show me: Tiny edges">Show me</button></li><li><b>Narrow gaps.</b> Some gaps between her hair, arms and clothes are about 0.25 mm wide. <small>Resin may close them.</small> <button type="button" class="spot" data-i="4" aria-label="Show me: Narrow gaps">Show me</button></li><li><b>Shallow grooves.</b> Fine lines in her hair, armour and boots are under 0.25 mm wide. <small>Some may print nearly smooth.</small> <button type="button" class="spot" data-i="5" aria-label="Show me: Shallow grooves">Show me</button></li></ul></details></div></article><article><figure><img src="../../../assets/101786cf13243a70.webp" alt="Naginata knight, front view"><div class="solid" hidden></div><p class="load" role="status" hidden></p></figure>
+<div class="v3-bar" role="toolbar" aria-label="Move the 3D view" hidden></div>
+<div class="words"><h2>Naginata knight</h2><p class="size"><b>45 mm from soles to ear tips</b>. No supports.<br><small>Whole model 30.1 × 15.8 × 50.4 mm (wide, deep, tall)</small></p>
+<button type="button" class="get">Download STL <span>120 MB</span></button><p class="told" role="status"></p>
+<button type="button" class="turn">Turn it in 3D <span>15 MB</span></button>
+<h3>May go wrong</h3><ul><li><b>Pole can snap.</b> It is long, and 1.3 to 1.5 mm thick. By our estimate a push of about 70 g could break it. Gluing its end to the base will help. <small>Needs care when removing supports.</small> <button type="button" class="spot" data-i="0" aria-label="Show me: Pole can snap">Show me</button></li><li><b>Thin armour and cloth.</b> The fringe on her right shoulder and some cloth at her chest are a little under 0.5 mm thick. The hem of her coat is 0.5 to 0.6 mm. <small>Could chip or warp.</small> <button type="button" class="spot" data-i="1" aria-label="Show me: Thin armour and cloth">Show me</button></li></ul><details><summary>4 smaller things</summary><ul><li><b>Thin ears.</b> Her ears are about 0.55 to 0.65 mm thick. <small>Could chip.</small> <button type="button" class="spot" data-i="2" aria-label="Show me: Thin ears">Show me</button></li><li><b>Thin tassel cord.</b> The cord is 0.7 mm at its thinnest. <small>Could snap.</small> <button type="button" class="spot" data-i="3" aria-label="Show me: Thin tassel cord">Show me</button></li><li><b>Narrow gaps.</b> Some gaps between her hair, arms and clothes are about 0.25 mm wide. <small>Resin may close them.</small> <button type="button" class="spot" data-i="4" aria-label="Show me: Narrow gaps">Show me</button></li><li><b>Shallow grooves.</b> Fine lines in her hair and clothes are under 0.25 mm wide. <small>Some may print nearly smooth.</small> <button type="button" class="spot" data-i="5" aria-label="Show me: Shallow grooves">Show me</button></li></ul></details></div></article></div>
+<section id="after"><h2>If you print one</h2><ul><li>What failed to print?</li><li>What broke while removing supports, washing or curing?</li><li>What broke later, and how: normal handling or a drop?</li><li>What did you check that held up fine?</li><li>If it’s easy, please add the resin, layer height, print angle and supports you used.</li></ul></section><details><summary>What we checked</summary><ul><li>Each file is closed, in one piece, and has no crossing or repeated triangles.</li><li>No sealed hollows were found, so nothing should trap resin inside.</li><li>Thicknesses are measured on the files. Strengths are rough estimates, not tests.</li></ul></details></main>
+<template><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2a9c26cfbf061d40.mesh"></i><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6d66f1e28ae8bec0.mesh"></i><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f0c8bc58333b040a.mesh"></i></template><script type="application/json" id="model">{"title":"Three knights at 45 mm: would these print well?","models":[{"name":"Club knight","at":[0,0,25.2],"span":54,"save":"fox-knight-h5-club-45mm.stl","fetch":6194049,"faults":[{"at":[7.5,16.5,43],"width":13,"az":150,"el":5},{"at":[-5.9,3.2,38.5],"width":10,"az":180,"el":15},{"at":[-11.6,-0.7,32.1],"width":9,"az":240,"el":25},{"at":[-14.2,1.3,11.1],"width":10,"az":240,"el":10},{"at":[-7.2,-5.3,19.7],"width":15,"az":-30,"el":5},{"at":[-1.4,5.5,26.3],"width":17,"az":180,"el":5}]},{"name":"Rifle knight","at":[0,0,25.2],"span":54,"save":"fox-knight-r5-rifle-45mm.stl","fetch":13273379,"faults":[{"at":[11,-8,38.8],"width":16,"az":0,"el":5},{"at":[-1.5,-3,43],"width":10,"az":20,"el":10},{"at":[-0.5,-7,15.7],"width":12,"az":10,"el":5},{"at":[-4.2,-0.5,41.7],"width":8,"az":290,"el":10},{"at":[1.8,-3.9,26.9],"width":16,"az":0,"el":5},{"at":[0,5,27],"width":20,"az":180,"el":5}]},{"name":"Naginata knight","at":[0,0,25.2],"span":54,"save":"fox-knight-r5-naginata-45mm.stl","fetch":14534536,"faults":[{"at":[-6.5,-4.6,24],"width":40,"az":-20,"el":5},{"at":[-7.4,2.2,34.8],"width":12,"az":230,"el":5},{"at":[-2.5,-2,43.5],"width":10,"az":0,"el":5},{"at":[-1.3,-4.1,33],"width":8,"az":-10,"el":5},{"at":[-5.2,-0.3,27.2],"width":16,"az":-60,"el":5},{"at":[-1,5,30],"width":20,"az":180,"el":5}]}]}</script>
+<script>'use strict';
+// The 3D view inside a review card: one clay-coloured model, turned by touch or
+// mouse. Written directly on WebGL because that is all it does; the full-screen
+// viewer of the default layout keeps its bundled library (tools/vendor/).
+//
+// The camera is the picture renderer's: orthographic, millimetres, Z up, front
+// facing -Y, azimuth 0 = front and 90 = the model's left. So a 3D view lines up
+// with the picture taken from the same angle. A pose is {at, az, el, zoom}.
+window.StlStage = (() => {
+const RAD = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const minus = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+// Camera right, up and towards-camera; the same vectors as _axes in
+// tools/review_cards.py.
+function axes(az, el) {
+  const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
+  return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
+}
+// Where a point lands in a box showing `height` mm from top to bottom, 0..1.
+function project(point, pose, height, aspect) {
+  const { right, up } = axes(pose.az, pose.el);
+  const rel = minus(point, pose.at);
+  return {
+    x: 0.5 + (dot(rel, right) * pose.zoom) / (height * aspect),
+    y: 0.5 - (dot(rel, up) * pose.zoom) / height,
+  };
+}
+
+// Undo tools/mesh_pack.py, which describes the layout: every triangle of the
+// full model, with corners shared so that light rolls over the surface. MSH1 is
+// rounded, for looking at; MSH2 is a file to print, exact to the last bit.
+function readMesh(buffer) {
+  const head = new DataView(buffer);
+  const kind = buffer.byteLength < 28 ? 0 : head.getUint32(0, true);
+  if (kind !== 0x3148534d && kind !== 0x3248534d) throw new Error('not a packed model');
+  const exact = kind === 0x3248534d; const from = exact ? 12 : 28; const wide = exact ? 4 : 3;
+  const corners = head.getUint32(4, true); const sides = head.getUint32(8, true);
+  if (buffer.byteLength !== from + 9 * sides + 3 * wide * corners) throw new Error('packed model is incomplete');
+  const low = exact ? [] : [12, 16, 20].map((at) => head.getFloat32(at, true));
+  const step = exact ? 0 : head.getFloat32(24, true);
+  const column = (start, count, k, size = 3) => {
+    const at = start + size * count * k;
+    return [0, 1, 2, 3].slice(0, size).map((p) => new Uint8Array(buffer, at + p * count, count));
+  };
+  const index = new Uint32Array(sides * 3);
+  const turns = [0, 1, 2].map((k) => column(from, sides, k));
+  let seen = 0;
+  for (let i = 0; i < sides; i += 1) {
+    for (let k = 0; k < 3; k += 1) {
+      const [a, b, c] = turns[k];
+      const at = seen - (a[i] | (b[i] << 8) | (c[i] << 16));
+      if (at === seen) seen += 1;
+      index[i * 3 + k] = at;
+    }
+  }
+  const points = new Float32Array(corners * 3); const bits = new Int32Array(points.buffer);
+  for (let k = 0; k < 3; k += 1) {
+    const [a, b, c, d] = column(from + 9 * sides, corners, k, wide);
+    for (let i = 0, v = 0; i < corners; i += 1) {
+      if (exact) {
+        const z = a[i] | (b[i] << 8) | (c[i] << 16) | (d[i] << 24);
+        v = (v + ((z >>> 1) ^ -(z & 1))) | 0; bits[i * 3 + k] = v; continue;
+      }
+      const z = a[i] | (b[i] << 8) | (c[i] << 16);
+      v += z & 1 ? -(z + 1) / 2 : z / 2;
+      points[i * 3 + k] = low[k] + v * step;
+    }
+  }
+  return { index, points, runs: boxes(index, points) };
+}
+function normalsOf({ index, points }) {
+  const sum = new Float32Array(points.length);
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const ux = points[b] - points[a]; const uy = points[b + 1] - points[a + 1]; const uz = points[b + 2] - points[a + 2];
+    const vx = points[c] - points[a]; const vy = points[c + 1] - points[a + 1]; const vz = points[c + 2] - points[a + 2];
+    const x = uy * vz - uz * vy; const y = uz * vx - ux * vz; const z = ux * vy - uy * vx; // longer for bigger faces
+    sum[a] += x; sum[a + 1] += y; sum[a + 2] += z;
+    sum[b] += x; sum[b + 1] += y; sum[b + 2] += z;
+    sum[c] += x; sum[c + 1] += y; sum[c + 2] += z;
+  }
+  const normals = new Int16Array((sum.length / 3) * 4); // four to a corner: graphics chips like whole words
+  for (let i = 0, o = 0; i < sum.length; i += 3, o += 4) {
+    const long = 32767 / (Math.hypot(sum[i], sum[i + 1], sum[i + 2]) || 1);
+    normals[o] = sum[i] * long; normals[o + 1] = sum[i + 1] * long; normals[o + 2] = sum[i + 2] * long;
+  }
+  return normals;
+}
+// The box around each run of neighbouring triangles, so a ray can skip most of
+// a model with millions of them.
+const RUN = 192 * 3;
+function boxes(index, points) {
+  const runs = new Float32Array(Math.ceil(index.length / RUN) * 6);
+  for (let r = 0; r * RUN < index.length; r += 1) {
+    const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    for (let i = r * RUN; i < Math.min((r + 1) * RUN, index.length); i += 1) {
+      for (let k = 0; k < 3; k += 1) {
+        const v = points[index[i] * 3 + k];
+        if (v < box[k]) box[k] = v;
+        if (v > box[k + 3]) box[k + 3] = v;
+      }
+    }
+    runs.set(box, r * 6);
+  }
+  return runs;
+}
+function misses(runs, r, origin, ray) {
+  let near = 0; let far = Infinity;
+  for (let k = 0; k < 3; k += 1) {
+    const low = runs[r * 6 + k] - 1e-3 - origin[k]; const high = runs[r * 6 + k + 3] + 1e-3 - origin[k];
+    if (Math.abs(ray[k]) < 1e-9) { if (low > 0 || high < 0) return true; continue; }
+    near = Math.max(near, Math.min(low / ray[k], high / ray[k]));
+    far = Math.min(far, Math.max(low / ray[k], high / ray[k]));
+  }
+  return near > far;
+}
+// The model as an ordinary STL file, for people who want to print it.
+function writeStl({ index, points }) {
+  const sides = index.length / 3;
+  const file = new DataView(new ArrayBuffer(84 + sides * 50));
+  file.setUint32(80, sides, true);
+  for (let i = 0; i < index.length; i += 1) {
+    const at = 84 + Math.floor(i / 3) * 50 + 12 + (i % 3) * 12;
+    for (let k = 0; k < 3; k += 1) file.setFloat32(at + k * 4, points[index[i] * 3 + k], true);
+  }
+  return file.buffer;
+}
+// Fetch and unpack one model. onProgress gets 0..1, and 1 while it unpacks.
+// expected: the file's size, so the bar is right however the server answers.
+async function fetchMesh(url, onProgress, expected, signal) {
+  const reply = await fetch(url, { signal });
+  if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+  const parts = []; let got = 0;
+  for (const reader = reply.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    onProgress(Math.min(got / expected, 0.99));
+  }
+  onProgress(1);
+  await new Promise((go) => { setTimeout(go, 40); }); // let the page show that
+  const flat = new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+  return readMesh(await new Response(flat).arrayBuffer());
+}
+
+// A rougher set of triangles over the same corners, for drawing while a model
+// moves on a slow device: corners within one `cell` (mm) become one.
+function lighter({ index, points }, cell) {
+  const first = new Map(); const to = new Uint32Array(points.length / 3);
+  for (let i = 0; i < to.length; i += 1) {
+    const [x, y, z] = [0, 1, 2].map((k) => Math.round(points[i * 3 + k] / cell) + 4096);
+    const key = (x * 8192 + y) * 8192 + z;
+    const seen = first.get(key);
+    if (seen === undefined) first.set(key, i);
+    to[i] = seen === undefined ? i : seen;
+  }
+  const kept = new Uint32Array(index.length); let n = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    const a = to[index[i]]; const b = to[index[i + 1]]; const c = to[index[i + 2]];
+    if (a !== b && b !== c && a !== c) { kept[n] = a; kept[n + 1] = b; kept[n + 2] = c; n += 3; }
+  }
+  return kept.slice(0, n);
+}
+
+// Distance from origin along ray to the nearest triangle, or infinity.
+function firstHit({ index, points, runs }, origin, ray) {
+  let best = Infinity;
+  for (let i = 0; i < index.length; i += 3) {
+    if (i % RUN === 0 && misses(runs, i / RUN, origin, ray)) { i += RUN - 3; continue; }
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const e1x = points[b] - points[a]; const e1y = points[b + 1] - points[a + 1]; const e1z = points[b + 2] - points[a + 2];
+    const e2x = points[c] - points[a]; const e2y = points[c + 1] - points[a + 1]; const e2z = points[c + 2] - points[a + 2];
+    const px = ray[1] * e2z - ray[2] * e2y; const py = ray[2] * e2x - ray[0] * e2z; const pz = ray[0] * e2y - ray[1] * e2x;
+    const det = e1x * px + e1y * py + e1z * pz;
+    if (Math.abs(det) < 1e-12) continue;
+    const tx = origin[0] - points[a]; const ty = origin[1] - points[a + 1]; const tz = origin[2] - points[a + 2];
+    const u = (tx * px + ty * py + tz * pz) / det;
+    if (u < 0 || u > 1) continue;
+    const qx = ty * e1z - tz * e1y; const qy = tz * e1x - tx * e1z; const qz = tx * e1y - ty * e1x;
+    const v = (ray[0] * qx + ray[1] * qy + ray[2] * qz) / det;
+    if (v < 0 || u + v > 1) continue;
+    const d = (e2x * qx + e2y * qy + e2z * qz) / det;
+    if (d > 0 && d < best) best = d;
+  }
+  return best;
+}
+
+const VERTEX = `
+attribute vec3 point, normal;
+uniform vec3 at, right, up, towards; uniform vec2 scale;
+varying vec3 facing;
+void main() {
+  vec3 p = point - at;
+  gl_Position = vec4(dot(p, right) * scale.x, dot(p, up) * scale.y, -dot(p, towards) / 400.0, 1.0);
+  facing = vec3(dot(normal, right), dot(normal, up), dot(normal, towards));
+}`;
+// The lamps ride with the camera, like the studio light in the pictures.
+const CLAY = `
+vec4 clay(vec3 n) {
+  if (n.z < 0.0) n = -n;
+  float key = max(dot(n, normalize(vec3(-3.0, 5.0, 5.0))), 0.0);
+  float fill = max(dot(n, normalize(vec3(5.0, -1.0, 3.0))), 0.0);
+  float light = 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
+  return vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
+}`;
+const FRAGMENT = `
+precision mediump float;
+varying vec3 facing;
+${CLAY}
+void main() { gl_FragColor = clay(normalize(facing)); }`;
+function link(gl, vertex, fragment) {
+  const program = gl.createProgram();
+  for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'shader failed');
+  return program;
+}
+
+// What dragging with one finger or the plain mouse does, in every view: turn, or move.
+let sliding = false;
+
+// painter: optional, for a page that draws its models its own way. painter(gl) gives
+// {hold(read), draw(model, camera), drop(on)}: hold returns what drop takes back.
+function create(box, { centre, height, onView, painter }) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
+  if (!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('no WebGL');
+  const own = painter && painter(gl);
+  const program = own ? null : link(gl, VERTEX, FRAGMENT);
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  canvas.style.touchAction = 'none';
+  box.append(canvas);
+
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const download = new AbortController();
+  let pose = { at: centre, az: 0, el: 5, zoom: 1 };
+  let model = null;
+  let flight = null;
+  let spin = [0, 0]; // degrees a frame, dying away after a flick
+  let frame = 0;
+  let asked = 0; // when that frame was asked for
+  let disposed = false;
+  let light = false; // whether to draw a lighter model while it moves
+  let nudged = 0; // the wheel or a key moved it a moment ago
+
+  function draw(moving = false) {
+    const { right, up, towards } = axes(pose.az, pose.el);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!model) return;
+    const tall = (2 * pose.zoom) / height;
+    const scale = [(tall * canvas.height) / canvas.width, tall];
+    if (own) { own.draw(model, { at: pose.at, right, up, towards, scale }); return; }
+    for (const [name, value] of Object.entries({ at: pose.at, right, up, towards })) {
+      gl.uniform3fv(gl.getUniformLocation(program, name), value);
+    }
+    gl.uniform2fv(gl.getUniformLocation(program, 'scale'), scale);
+    const rough = moving && model.rough;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, rough ? model.rough.slot : model.on.index);
+    gl.drawElements(gl.TRIANGLES, rough ? model.rough.count : model.index.length, gl.UNSIGNED_INT, 0);
+  }
+  function hold(read) {
+    if (own) return { ...read, read, on: own.hold(read) };
+    const fill = (target, data) => {
+      const slot = gl.createBuffer();
+      gl.bindBuffer(target, slot);
+      gl.bufferData(target, data, gl.STATIC_DRAW);
+      return slot;
+    };
+    return { ...read, read, on: {
+      point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
+  }
+  function roughen() {
+    if (!light || !model || model.rough) return;
+    const { read } = model;
+    read.lighter = read.lighter || lighter(read, height / 325); // kept with the model, for the next view of it
+    model.rough = { count: read.lighter.length, slot: gl.createBuffer() };
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, model.rough.slot);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, read.lighter, gl.STATIC_DRAW);
+  }
+  function show(held) { // null clears the view
+    model = held; roughen();
+    if (!held || own) { wake(); return; }
+    for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
+      const slot = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.on[name]);
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot, size, type, type === gl.SHORT, stride, 0);
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, held.on.index);
+    wake();
+  }
+  function drop(held) {
+    if (held === model) model = null;
+    if (own) { own.drop(held.on); return; }
+    Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
+    if (held.rough) gl.deleteBuffer(held.rough.slot);
+  }
+  // Frames are drawn only while something moves, so an idle card costs nothing.
+  function tick(now) {
+    frame = 0;
+    const waited = performance.now() - asked;
+    if (disposed) return;
+    if (flight) {
+      const t = clamp((now - flight.start) / 650, 0, 1);
+      const k = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      const mix = (a, b) => a + (b - a) * k;
+      const { from, to } = flight;
+      pose = {
+        at: from.at.map((v, i) => mix(v, to.at[i])),
+        az: mix(from.az, to.az),
+        el: mix(from.el, to.el),
+        zoom: from.zoom * (to.zoom / from.zoom) ** k,
+      };
+      if (t === 1) flight = null;
+    } else if (!fingers.size && (spin[0] || spin[1])) {
+      rotate(...spin);
+      spin = spin.map((v) => (Math.abs(v) < 0.05 ? 0 : v * 0.9));
+    }
+    const moving = !!flight || fingers.size > 0 || spin.some(Boolean) || !!nudged;
+    draw(moving);
+    onView(moving, waited);
+    if (flight || (!fingers.size && spin.some(Boolean))) wake();
+  }
+  function wake() { if (!frame) { asked = performance.now(); frame = requestAnimationFrame(tick); } }
+  function nudge() { clearTimeout(nudged); nudged = setTimeout(() => { nudged = 0; wake(); }, 180); wake(); }
+  function rotate(az, el) { pose = { ...pose, az: pose.az + az, el: clamp(pose.el + el, -89, 89) }; }
+  function zoom(by) { pose = { ...pose, zoom: clamp(pose.zoom * by, 0.6, 12) }; }
+  function pan(dx, dy) { // pixels; the model cannot be lost far outside the view
+    const { right, up } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / box.clientHeight;
+    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
+  }
+
+  // One finger or the mouse turns it; two fingers zoom and move it; the wheel
+  // zooms; the right button, Shift, or the page's Move button moves it. Two quick
+  // taps on one spot centre it and zoom in, unless taps are pointing at something.
+  const fingers = new Map();
+  let press = null; // a finger that has not moved: it may be a tap
+  let tap = null; // the last tap
+  const near = (a, b, reach) => Math.hypot(a.x - b.x, a.y - b.y) <= reach;
+  const spread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
+  const middle = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    flight = null; spin = [0, 0];
+    press = fingers.size === 1 && !e.button ? { x: e.clientX, y: e.clientY, time: e.timeStamp } : null;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was || fingers.size > 2) return;
+    const before = [...fingers.values()];
+    const now = { x: e.clientX, y: e.clientY };
+    if (press && !near(press, now, 9)) press = null;
+    fingers.set(e.pointerId, now);
+    const after = [...fingers.values()];
+    if (after.length === 2) {
+      if (spread(before) > 0) zoom(spread(after) / spread(before));
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
+      spin = [0, 0];
+    } else if (sliding || e.shiftKey || e.buttons === 2) {
+      pan(now.x - was.x, now.y - was.y);
+    } else {
+      const turn = 360 / box.clientHeight;
+      spin = [-(now.x - was.x) * turn, (now.y - was.y) * turn];
+      rotate(...spin);
+    }
+    wake();
+  });
+  const lift = (e) => {
+    fingers.delete(e.pointerId);
+    if (fingers.size || still() || e.type === 'pointercancel') spin = [0, 0];
+    wake();
+    const done = e.type === 'pointerup' && press && e.timeStamp - press.time < 350 && !box.classList.contains('aiming') ? press : null;
+    press = null;
+    const twice = done && tap && done.time - tap.time < 450 && near(done, tap, 25);
+    tap = twice ? null : done;
+    if (twice) { const hit = pick(done.x, done.y); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
+  };
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault(); flight = null;
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge();
+  }, { passive: false });
+
+  function resize() {
+    const dense = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(box.clientWidth * dense));
+    canvas.height = Math.max(1, Math.round(box.clientHeight * dense));
+    wake();
+  }
+  // width: millimetres across the shorter side of the box. jump goes straight
+  // there, for the first view of a new model.
+  function fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
+    const shown = height * Math.min(1, box.clientWidth / box.clientHeight);
+    const turn = ((((az - pose.az) % 360) + 540) % 360) - 180;
+    head({ at, az: pose.az + turn, el, zoom: width ? shown / width : 1 }, jump);
+  }
+  function head(to, jump) {
+    spin = [0, 0];
+    flight = jump || still() ? null : { from: pose, to, start: performance.now() };
+    if (!flight) pose = to;
+    wake();
+  }
+  // What is under a tap (page pixels), as the spot and view that fly() takes,
+  // or null. A fingertip is wide, so a near miss counts.
+  function pick(px, py) {
+    const rect = canvas.getBoundingClientRect();
+    const { right, up, towards } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / rect.height;
+    const away = towards.map((v) => -v);
+    for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
+      const x = (px + dx - rect.left - rect.width / 2) * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
+      const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
+      const hit = model ? firstHit(model, from, away) : Infinity;
+      if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(rect.width, rect.height) * mm };
+    }
+    return null;
+  }
+
+  const watcher = new ResizeObserver(resize);
+  watcher.observe(box);
+  resize();
+
+  return {
+    async load(url, onProgress, expected) {
+      const read = await fetchMesh(url, onProgress, expected, download.signal);
+      if (!disposed) show(hold(read));
+    },
+    // For switching between models at the same angle: hold(mesh)
+    // once, then show it as often as needed; drop frees its memory.
+    hold,
+    show,
+    drop,
+    pose: () => pose,
+    // Take another stage's pose, for two views that turn together. It stops any
+    // movement of its own and does not call onView.
+    follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
+    // For keys, which repeat while held.
+    turn(az, el) { flight = null; spin = [0, 0]; rotate(az, el); nudge(); },
+    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
+    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
+    // For a zoom button; quick taps add up.
+    glide(by) { const to = flight ? flight.to : pose; head({ ...to, zoom: clamp(to.zoom * by, 0.6, 12) }); },
+    lighten() { light = true; roughen(); },
+    flying: () => !!flight,
+    fly,
+    // Where a point lands in the box, and whether the model hides it.
+    locate(at, reach) {
+      const { towards } = axes(pose.az, pose.el);
+      const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
+      return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
+    },
+    pick,
+    dispose() {
+      disposed = true; clearTimeout(nudged);
+      download.abort();
+      cancelAnimationFrame(frame);
+      watcher.disconnect();
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      canvas.remove();
+    },
+  };
+}
+return { create, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; }, project, fetchMesh, readMesh, writeStl, firstHit, boxes, lighter };
+})();
+</script><script>'use strict';
+// What goes with a page's 3D views: a bar of buttons, the same moves on the
+// keyboard, a list of the controls, and the STL download. The views themselves
+// are stage.js; a page says which of its views a button or key acts on.
+window.View3d = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+
+function sheet(name, ...parts) {
+  const box = make('dialog', '', { className: 'v3-sheet', ariaLabel: name });
+  const close = () => box.close();
+  box.append(make('h2', name), ...parts, button('Close', close));
+  box.onclick = (e) => { if (e.target === box) close(); };
+  addEventListener('popstate', close); // Back leaves this too, not only what is under it
+  box.onclose = () => { removeEventListener('popstate', close); box.remove(); };
+  document.body.append(box); box.showModal();
+}
+
+const CONTROLS = {
+  Touch: [['Drag', 'Turn or move, as chosen'], ['Two fingers', 'Zoom and move'], ['Double tap', 'Zoom in on that spot']],
+  Mouse: [['Drag', 'Turn or move, as chosen'], ['Right drag', 'Move'], ['Scroll', 'Zoom'], ['Double click', 'Zoom in on that spot']],
+  'Keys, after clicking a view': [['Arrows', 'Turn'], ['Shift + arrows', 'Move'], ['+ and \u2212', 'Zoom'], ['0', 'Reset']],
+};
+const help = () => sheet('Controls', ...Object.entries(CONTROLS).flatMap(([kind, all]) => {
+  const list = make('dl'); list.append(...all.flatMap(([how, what]) => [make('dt', how), make('dd', what)]));
+  return [make('h3', kind), list];
+}));
+
+// One switch for the whole page, so every bar on it shows the same thing.
+function setMoves(on) {
+  StlStage.setMoves(on);
+  document.body.classList.toggle('v3-moves', on);
+  document.querySelectorAll('.v3-mode button').forEach((b, i) => b.setAttribute('aria-pressed', String(on === (i % 2 === 1))));
+}
+// stage(): the view to act on, or null. home(): back to the starting view.
+function bar(box, { stage, home }) {
+  const mode = make('div', '', { className: 'v3-mode' });
+  mode.setAttribute('role', 'group'); mode.setAttribute('aria-label', 'What dragging does');
+  mode.append(button('Turn', () => setMoves(false)), button('Move', () => setMoves(true)));
+  [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
+  const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
+  box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
+    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls' }));
+}
+// Acts on a key pressed while a view has the focus. False if the key is not one of ours.
+// lead(): optional; makes that view the one stage() gives, before one of our keys acts.
+function key(e, { stage, home }, lead) {
+  if (!/^(Arrow(Left|Right|Up|Down)|[-+=_0])$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey) return false;
+  if (lead) lead();
+  const s = stage();
+  if (!s) return false;
+  const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (way && e.shiftKey) s.shift(way[0] * 40, way[1] * -40);
+  else if (way) s.turn(way[0] * 10, way[1] * 10);
+  else if (e.key === '+' || e.key === '=') s.grow(1.2);
+  else if (e.key === '-' || e.key === '_') s.grow(1 / 1.2);
+  else home();
+  e.preventDefault();
+  return true;
+}
+
+// ---- the download ----
+const size = (n) => `${n < 1e7 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6)} MB`;
+// {bytes, tall} of the STL that a loaded model makes.
+function measure({ index, points }) {
+  let low = Infinity; let high = -Infinity;
+  for (let i = 2; i < points.length; i += 3) { if (points[i] < low) low = points[i]; if (points[i] > high) high = points[i]; }
+  return { bytes: 84 + (index.length / 3) * 50, tall: high - low };
+}
+function save(solid, name) {
+  const a = make('a', '', { download: name, href: URL.createObjectURL(new Blob([StlStage.writeStl(solid)], { type: 'model/stl' })) });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+// files: [{label, name, bytes, tall, simplified, pieces, exact, scaled, read}]: read(onProgress) gives
+// the loaded model, and pieces means it was joined from parts, so is not a print file;
+// exact means every triangle is the finished file's own, not a rounded copy's.
+// scaled is the height the page shows it at, if that is not the file's. more: extra lines, such as the printed height. faults: whether any are known.
+function download(files, { faults = false, more = [] } = {}) {
+  const told = make('p'); told.setAttribute('role', 'status');
+  const rows = files.map((f) => {
+    const row = make('div', '', { className: 'v3-file' }); const words = make('div');
+    words.append(make('strong', f.label), make('small', `${size(f.bytes)}, ${f.tall.toFixed(1).replace(/\.0$/, '')} mm tall${f.simplified ? '. Simplified, not the full model' : ''}${f.pieces ? '. Joined from the pieces on this page, so not the print file' : ''}${f.scaled ? `. Shown here at ${Math.round(f.scaled)} mm` : ''}`));
+    const get = button('Download', async () => {
+      get.disabled = true;
+      try {
+        const solid = await f.read((done) => { get.textContent = done < 1 ? `${Math.round(done * 100)}%` : 'Almost\u2026'; });
+        save(solid, f.name);
+        told.textContent = 'Check your downloads. If nothing arrived, open this page in your usual browser and try again.';
+      } catch { told.textContent = 'The download failed. Try again.'; }
+      get.textContent = 'Download'; get.disabled = false;
+    }, { ariaLabel: `Download ${f.label}` });
+    row.append(words, get); return row;
+  });
+  const line = (some, text) => (some.length ? [`${some.length < files.length ? `${some.map((f) => f.label).join(', ')}: ` : ''}${text}`] : []);
+  const about = [
+    ...line(files.filter((f) => f.exact), 'the full model, with every triangle exact.'),
+    ...line(files.filter((f) => !f.exact), 'for viewing, not a print file. Corners are rounded by less than 0.01 mm, so a mesh check may find small faults.'),
+  ].map((t) => t[0].toUpperCase() + t.slice(1));
+  sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
+}
+return { bar, key, download, measure, save, sheet, size };
+})();
+</script><script>'use strict';
+const M = JSON.parse(document.getElementById('model').textContent);
+const address = [...document.querySelector('template').content.querySelectorAll('i')].map((i) => i.dataset.src);
+const cards = [...document.querySelectorAll('article')].map((card, i) => {
+  const part = (name) => card.querySelector(name);
+  return { ...M.models[i], url: address[i], img: part('img'), box: part('.solid'), load: part('.load'), bar: part('.v3-bar'), get: part('.get'), told: part('.told'), turn: part('.turn'), spots: [...card.querySelectorAll('.spot')], stage: null, coming: null, solid: null };
+});
+let open = null; // the one card in 3D; a phone has no room for three large models
+
+// The finished file, fetched once while its card is in use. tell gets 0..1.
+function read(c, tell) {
+  if (c.solid) return Promise.resolve(c.solid);
+  c.tell = tell;
+  c.coming = c.coming || StlStage.fetchMesh(c.url, (f) => c.tell(f), c.fetch).then((solid) => { c.solid = solid; return solid; }).finally(() => { c.coming = null; });
+  return c.coming;
+}
+const share = (f) => (f < 1 ? `${Math.round(f * 100)}%` : 'Almost…');
+
+function shut(c) {
+  if (c.stage) c.stage.dispose();
+  c.stage = null; c.solid = null;
+  c.box.hidden = true; c.bar.hidden = true; c.load.hidden = true; c.img.hidden = false; c.turn.hidden = false;
+  if (open === c) open = null;
+}
+const home = (c) => ({ stage: () => c.stage, home: () => c.stage.fly({}) });
+function start(c, solid) {
+  c.box.hidden = false; c.img.hidden = true;
+  const mine = StlStage.create(c.box, { centre: c.at, height: c.span, onView() {} });
+  c.stage = mine;
+  mine.show(mine.hold(solid));
+  // A phone may take the 3D memory back while another app is open.
+  c.box.querySelector('canvas').addEventListener('webglcontextlost', () => { if (c.stage === mine) shut(c); });
+}
+async function show(c) {
+  if (open === c && c.stage) return true;
+  if (open && open !== c) shut(open);
+  open = c; c.turn.hidden = true; c.load.hidden = false; c.load.textContent = 'Loading 3D…';
+  try {
+    const solid = await read(c, (f) => { c.load.textContent = `Loading 3D: ${share(f)}`; if (c.get.disabled) c.get.textContent = share(f); });
+    if (open !== c) { if (!c.get.disabled) c.solid = null; return false; } // another card took over: let this one go
+    if (!c.stage) start(c, solid);
+  } catch {
+    if (open !== c) return false;
+    shut(c); c.told.textContent = 'The 3D did not load. The download may still work.';
+    return false;
+  }
+  c.load.hidden = true; c.bar.hidden = false;
+  return true;
+}
+for (const c of cards) {
+  const label = [...c.get.childNodes];
+  c.get.onclick = async () => {
+    c.get.disabled = true; c.told.textContent = '';
+    try {
+      const solid = await read(c, (f) => { c.get.textContent = share(f); if (open === c) c.load.textContent = `Loading 3D: ${share(f)}`; });
+      View3d.save(solid, c.save);
+      c.told.textContent = 'Check your downloads. If nothing arrived, open this page in your usual browser and try again.';
+    } catch { c.told.textContent = 'The download failed. Try again.'; }
+    if (open !== c) c.solid = null;
+    c.get.replaceChildren(...label); c.get.disabled = false;
+  };
+  c.turn.onclick = () => show(c);
+  c.spots.forEach((b, i) => { b.onclick = async () => {
+    c.box.closest('figure').scrollIntoView({ block: 'nearest' });
+    if (await show(c)) c.stage.fly(c.faults[i]);
+  }; });
+  View3d.bar(c.bar, home(c));
+  c.box.tabIndex = 0; c.box.classList.add('v3-keys'); c.box.setAttribute('role', 'group');
+  c.box.setAttribute('aria-label', `${c.name}, in 3D. Arrow keys turn it.`);
+  c.box.addEventListener('keydown', (e) => View3d.key(e, home(c)));
+}
+</script></body></html>
