@@ -87,7 +87,7 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 <ul id="fault-list" class="faults"></ul><p id="unsent">Your answers help decide what gets fixed. Nothing is sent until you copy them and paste them into Discord.</p><button type="button" class="copy-all">Copy my answers for Discord</button><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed</li><li>She is one piece</li><li>Her surface never passes through itself</li><li>No sealed hollows</li><li>No walls under 0.4 mm at 45 mm, apart from the ice</li><li>Four fingers and a thumb on each hand</li><li>Both feet are flat and level for gluing</li></ul></details><details><summary>About this page</summary><p>H5 fixes the two spots marked on H4 and one thin hair tip. Nothing else changed. Shown at 65 mm; the print file is 45 mm to the ear tips. She is top-heavy, so glue her to a base. Not test printed yet.</p></details></section>
 <dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">Is she ready for a test print? If not, what should change first?</h2><textarea id="words" rows="3" placeholder="Which part, and what’s wrong? For example: right hand, bends too far back" aria-label="Your answer"></textarea>
 <ul id="points" class="point-kept" aria-label="Spots you pointed at"></ul><p id="told"></p><textarea id="reply" rows="5" readonly aria-label="What will be copied"></textarea><div><button type="button" id="copy">Copy for Discord</button><button type="button" id="done">Close</button></div></dialog>
-<template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cf3d4e6550fcc00c.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d3d77e03978d96d2.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b331b75fcff4c378.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c70c05eaf21f5090.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f89cee896835c679.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/166302fcc858eaad.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/080299b6ee174569.mesh"></i><i data-key="7" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b0dc4d92ca4026a1.mesh"></i><i data-key="8" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6441cdd04a5d67b5.mesh"></i></template><script type="application/json" id="model">{"title":"Club knight H4 to H5: right cuff and side hair","question":"Is she ready for a test print? If not, what should change first?","view":{"centre":[0,4,36],"height":80},"edits":[{"name":"Right cuff","headline":"Her forearm comes out of the middle of the sleeve","before":"The opening sat behind her arm.","view":{"at":[-17,-1,46],"width":20,"az":240,"el":14}},{"name":"Side hair","headline":"Full strands from the headband over her shoulder","before":"The hair ended in a ragged edge, with a gap beside the front lock.","view":{"at":[-9,-1,55],"width":19,"az":296,"el":15}},{"name":"Hair tip","headline":"A thicker tip","before":"About 0.76 mm thick at 45 mm. Now at least 0.86 mm just above its rounded end.","view":{"at":[-9.2,8.7,35],"width":13,"az":200,"el":5}}],"full":{"before":{"file":"7","bytes":48820584,"tall":49.18,"scaled":71.94},"after":{"file":"8","bytes":50357484,"tall":49.18,"scaled":71.94}},"faults":[{"name":"Lumpy sleeve fold","text":"The cloth where her right forearm meets the sleeve is a little lumpy, with an uneven edge.","matters":"small","sure":"checked","if_left":"Should pass as a fold at 45 mm","fix":"Fixable","already":false,"view":{"at":[-18.4,-3.8,45.2],"width":10,"az":320,"el":12}},{"name":"Thin sleeve edge","text":"The edge of the new sleeve opening is mostly 0.6 to 0.85 mm thick at 45 mm, and about 0.5 mm at the inner back corner.","matters":"small","sure":"measured","if_left":"Could chip","fix":"Fixable","already":false,"view":{"at":[-17,-1,47],"width":13,"az":240,"el":25}},{"name":"Ice tips can snap","text":"The thinnest ice spikes and icicles are about 0.8 mm thick at 45 mm. Nine small ice points and edges are under 0.4 mm.","matters":"some","sure":"measured","if_left":"Some may break when supports come off, and the finest points may not form","fix":"Fixable, with thicker ice","already":true,"view":{"at":[11,24,62],"width":18,"az":150,"el":5}},{"name":"Club can snap","text":"The whole iced end hangs from one spot a little over 2 mm thick at 45 mm, where the club leaves her shoulder.","matters":"some","sure":"measured","if_left":"Could break if dropped or squeezed","fix":"Fixable, with a thicker shaft","already":true,"view":{"at":[-8.6,4.7,56.3],"width":14,"az":180,"el":15}},{"name":"Plainer handle","text":"The new handle has no cord wrap, and its end is softer than before.","matters":"small","sure":"checked","if_left":"Looks only","fix":"Fixable","already":true,"view":{"at":[-22,-9,51],"width":14,"az":-60,"el":0}},{"name":"Shallow grooves","text":"Fine lines in her hair, armour and boots are under 0.25 mm wide at 45 mm.","matters":"small","sure":"measured","if_left":"Some will print nearly smooth","fix":"Hard to fix at this size","already":true,"view":{"at":[-2,8,38],"width":24,"az":180,"el":5}},{"name":"Narrow gaps may fill in","text":"Ten small gaps, in the folds and layers of her clothes and in the ice, are about 0.15 to 0.25 mm wide at 45 mm.","matters":"small","sure":"measured","if_left":"Resin may close some of them, which softens the detail","fix":"Hard to fix at this size","already":true,"view":{"at":[-11.7,-7,30],"width":22,"az":-30,"el":5}},{"name":"Thin robe edge","text":"One robe edge is about 0.7 mm thick at 45 mm.","matters":"small","sure":"measured","if_left":"Could chip","fix":"Fixable","already":true,"view":{"at":[-20.8,2.1,16.2],"width":15,"az":240,"el":10}}],"warn":{"matters":"some","sure":"checked"},"labels":["H4","H5"],"switches":null,"body":"0","patches":[{"key":"cuff","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"hair","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"tip","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]}],"bytes":{"0":3114918,"1":404191,"2":463897,"3":579234,"4":616198,"5":37049,"6":54906,"7":4034501,"8":4154510}}</script>
+<template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cf3d4e6550fcc00c.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d3d77e03978d96d2.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b331b75fcff4c378.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c70c05eaf21f5090.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f89cee896835c679.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/166302fcc858eaad.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/080299b6ee174569.mesh"></i><i data-key="7" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a38308703ee949bf.mesh"></i><i data-key="8" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2a9c26cfbf061d40.mesh"></i></template><script type="application/json" id="model">{"title":"Club knight H4 to H5: right cuff and side hair","question":"Is she ready for a test print? If not, what should change first?","view":{"centre":[0,4,36],"height":80},"edits":[{"name":"Right cuff","headline":"Her forearm comes out of the middle of the sleeve","before":"The opening sat behind her arm.","view":{"at":[-17,-1,46],"width":20,"az":240,"el":14}},{"name":"Side hair","headline":"Full strands from the headband over her shoulder","before":"The hair ended in a ragged edge, with a gap beside the front lock.","view":{"at":[-9,-1,55],"width":19,"az":296,"el":15}},{"name":"Hair tip","headline":"A thicker tip","before":"About 0.76 mm thick at 45 mm. Now at least 0.86 mm just above its rounded end.","view":{"at":[-9.2,8.7,35],"width":13,"az":200,"el":5}}],"full":{"before":{"file":"7","bytes":48835084,"tall":49.18,"scaled":71.94,"exact":true},"after":{"file":"8","bytes":50387084,"tall":49.18,"scaled":71.94,"exact":true}},"faults":[{"name":"Lumpy sleeve fold","text":"The cloth where her right forearm meets the sleeve is a little lumpy, with an uneven edge.","matters":"small","sure":"checked","if_left":"Should pass as a fold at 45 mm","fix":"Fixable","already":false,"view":{"at":[-18.4,-3.8,45.2],"width":10,"az":320,"el":12}},{"name":"Thin sleeve edge","text":"The edge of the new sleeve opening is mostly 0.6 to 0.85 mm thick at 45 mm, and about 0.5 mm at the inner back corner.","matters":"small","sure":"measured","if_left":"Could chip","fix":"Fixable","already":false,"view":{"at":[-17,-1,47],"width":13,"az":240,"el":25}},{"name":"Ice tips can snap","text":"The thinnest ice spikes and icicles are about 0.8 mm thick at 45 mm. Nine small ice points and edges are under 0.4 mm.","matters":"some","sure":"measured","if_left":"Some may break when supports come off, and the finest points may not form","fix":"Fixable, with thicker ice","already":true,"view":{"at":[11,24,62],"width":18,"az":150,"el":5}},{"name":"Club can snap","text":"The whole iced end hangs from one spot a little over 2 mm thick at 45 mm, where the club leaves her shoulder.","matters":"some","sure":"measured","if_left":"Could break if dropped or squeezed","fix":"Fixable, with a thicker shaft","already":true,"view":{"at":[-8.6,4.7,56.3],"width":14,"az":180,"el":15}},{"name":"Plainer handle","text":"The new handle has no cord wrap, and its end is softer than before.","matters":"small","sure":"checked","if_left":"Looks only","fix":"Fixable","already":true,"view":{"at":[-22,-9,51],"width":14,"az":-60,"el":0}},{"name":"Shallow grooves","text":"Fine lines in her hair, armour and boots are under 0.25 mm wide at 45 mm.","matters":"small","sure":"measured","if_left":"Some will print nearly smooth","fix":"Hard to fix at this size","already":true,"view":{"at":[-2,8,38],"width":24,"az":180,"el":5}},{"name":"Narrow gaps may fill in","text":"Ten small gaps, in the folds and layers of her clothes and in the ice, are about 0.15 to 0.25 mm wide at 45 mm.","matters":"small","sure":"measured","if_left":"Resin may close some of them, which softens the detail","fix":"Hard to fix at this size","already":true,"view":{"at":[-11.7,-7,30],"width":22,"az":-30,"el":5}},{"name":"Thin robe edge","text":"One robe edge is about 0.7 mm thick at 45 mm.","matters":"small","sure":"measured","if_left":"Could chip","fix":"Fixable","already":true,"view":{"at":[-20.8,2.1,16.2],"width":15,"az":240,"el":10}}],"warn":{"matters":"some","sure":"checked"},"labels":["H4","H5"],"switches":null,"body":"0","patches":[{"key":"cuff","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"hair","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"tip","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]}],"bytes":{"0":3114918,"1":404191,"2":463897,"3":579234,"4":616198,"5":37049,"6":54906,"7":6019673,"8":6194049}}</script>
 <script>'use strict';
 // The 3D view inside a review card: one clay-coloured model, turned by touch or
 // mouse. Written directly on WebGL because that is all it does; the full-screen
@@ -118,20 +118,23 @@ function project(point, pose, height, aspect) {
 }
 
 // Undo tools/mesh_pack.py, which describes the layout: every triangle of the
-// full model, with corners shared so that light rolls over the surface.
+// full model, with corners shared so that light rolls over the surface. MSH1 is
+// rounded, for looking at; MSH2 is a file to print, exact to the last bit.
 function readMesh(buffer) {
   const head = new DataView(buffer);
-  if (buffer.byteLength < 28 || head.getUint32(0, true) !== 0x3148534d) throw new Error('not a packed model');
+  const kind = buffer.byteLength < 28 ? 0 : head.getUint32(0, true);
+  if (kind !== 0x3148534d && kind !== 0x3248534d) throw new Error('not a packed model');
+  const exact = kind === 0x3248534d; const from = exact ? 12 : 28; const wide = exact ? 4 : 3;
   const corners = head.getUint32(4, true); const sides = head.getUint32(8, true);
-  if (buffer.byteLength !== 28 + 9 * (corners + sides)) throw new Error('packed model is incomplete');
-  const low = [12, 16, 20].map((at) => head.getFloat32(at, true));
-  const step = head.getFloat32(24, true);
-  const column = (from, count, k) => {
-    const at = from + 3 * count * k;
-    return [0, 1, 2].map((p) => new Uint8Array(buffer, at + p * count, count));
+  if (buffer.byteLength !== from + 9 * sides + 3 * wide * corners) throw new Error('packed model is incomplete');
+  const low = exact ? [] : [12, 16, 20].map((at) => head.getFloat32(at, true));
+  const step = exact ? 0 : head.getFloat32(24, true);
+  const column = (start, count, k, size = 3) => {
+    const at = start + size * count * k;
+    return [0, 1, 2, 3].slice(0, size).map((p) => new Uint8Array(buffer, at + p * count, count));
   };
   const index = new Uint32Array(sides * 3);
-  const turns = [0, 1, 2].map((k) => column(28, sides, k));
+  const turns = [0, 1, 2].map((k) => column(from, sides, k));
   let seen = 0;
   for (let i = 0; i < sides; i += 1) {
     for (let k = 0; k < 3; k += 1) {
@@ -141,10 +144,14 @@ function readMesh(buffer) {
       index[i * 3 + k] = at;
     }
   }
-  const points = new Float32Array(corners * 3);
+  const points = new Float32Array(corners * 3); const bits = new Int32Array(points.buffer);
   for (let k = 0; k < 3; k += 1) {
-    const [a, b, c] = column(28 + 9 * sides, corners, k);
+    const [a, b, c, d] = column(from + 9 * sides, corners, k, wide);
     for (let i = 0, v = 0; i < corners; i += 1) {
+      if (exact) {
+        const z = a[i] | (b[i] << 8) | (c[i] << 16) | (d[i] << 24);
+        v = (v + ((z >>> 1) ^ -(z & 1))) | 0; bits[i * 3 + k] = v; continue;
+      }
       const z = a[i] | (b[i] << 8) | (c[i] << 16);
       v += z & 1 ? -(z + 1) / 2 : z / 2;
       points[i * 3 + k] = low[k] + v * step;
@@ -630,8 +637,9 @@ function save(solid, name) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-// files: [{label, name, bytes, tall, simplified, pieces, scaled, read}]: read(onProgress) gives
+// files: [{label, name, bytes, tall, simplified, pieces, exact, scaled, read}]: read(onProgress) gives
 // the loaded model, and pieces means it was joined from parts, so is not a print file;
+// exact means every triangle is the finished file's own, not a rounded copy's.
 // scaled is the height the page shows it at, if that is not the file's. more: extra lines, such as the printed height. faults: whether any are known.
 function download(files, { faults = false, more = [] } = {}) {
   const told = make('p'); told.setAttribute('role', 'status');
@@ -649,10 +657,11 @@ function download(files, { faults = false, more = [] } = {}) {
     }, { ariaLabel: `Download ${f.label}` });
     row.append(words, get); return row;
   });
-  const whole = files.filter((f) => !f.simplified && !f.pieces); const some = whole.length < files.length;
+  const line = (some, text) => (some.length ? [`${some.length < files.length ? `${some.map((f) => f.label).join(', ')}: ` : ''}${text}`] : []);
   const about = [
-    ...(whole.length ? [`${some ? `${whole.map((f) => f.label).join(', ')}: the` : 'The'} full model, with corners rounded by less than 0.01 mm. Triangles too small to survive that are left out.`] : []),
-  ];
+    ...line(files.filter((f) => f.exact), 'the full model, with every triangle exact.'),
+    ...line(files.filter((f) => !f.exact), 'for viewing, not a print file. Corners are rounded by less than 0.01 mm, so a mesh check may find small faults.'),
+  ].map((t) => t[0].toUpperCase() + t.slice(1));
   sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
 }
 return { bar, key, download, measure, sheet, size };
