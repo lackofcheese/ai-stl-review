@@ -4,7 +4,7 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121314;--line:#34373a;--ink:#eceae6;--dim:#b3b0a9;--soft:#282b2e;--main:#8fd3e3;--on:#10242b}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%;display:grid;height:100dvh;grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%;display:grid;height:100dvh;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:44px;padding:4px 12px;border-radius:12px;background:var(--soft)}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 :focus-visible{outline:3px solid #2f8fff;outline-offset:2px}
@@ -16,7 +16,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 #edits div button:first-child[aria-pressed=true]::before{content:"\2713\00a0"}
 #stage{position:relative;background:linear-gradient(152deg,#152e38,#165060);overflow:hidden;cursor:grab}
 #solid,#solid canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#load{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:16px;background:rgba(10,18,22,.85);color:#fff;font-size:.92rem;text-align:center;max-width:90%}#load[hidden]{display:none}#load progress{display:block;width:min(240px,60vw);height:8px;margin:6px auto 2px;accent-color:#7fc4d4}
+#stage .v3-get{position:absolute;right:8px;top:8px;background:rgba(10,18,22,.85);color:#fff}
+#load{position:absolute;left:50%;top:60px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:16px;background:rgba(10,18,22,.85);color:#fff;font-size:.92rem;text-align:center;max-width:90%}#load[hidden]{display:none}#load progress{display:block;width:min(240px,60vw);height:8px;margin:6px auto 2px;accent-color:#7fc4d4}
 #flip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:3px;padding:3px;border-radius:26px;background:rgba(10,18,22,.82);color:#fff}
 #flip button{min-width:84px;border-radius:23px;background:none}#flip button[aria-pressed=true]{background:#fff;color:#15232a}
 /* Camera positions wait behind the right edge. */
@@ -38,11 +39,28 @@ label{display:block;margin:8px 0;color:var(--dim)}textarea{display:block;width:1
 #end{border-top:1px solid var(--line);padding-top:12px}
 details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
 ul,ol{padding-left:20px}li{margin:6px 0}
+/* Buttons for the 3D views (review_3d.js). The bar sits below a view, never on the model. */
+.v3-bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 8px;min-width:0;flex:none}.v3-bar[hidden]{display:none}
+.v3-bar button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.v3-bar .v3-big{font-size:1.5rem}
+.v3-mode{display:flex;border-radius:12px;background:var(--fill,var(--soft))}.v3-mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.v3-get{min-height:44px;padding:0 14px;border:0;border-radius:22px;font:600 .95rem/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.v3-moves .solid canvas,.v3-moves #solid canvas{cursor:move}.aiming canvas{cursor:crosshair!important}
+/* A mouse click also hands the keys to a view, so it shows the ring too; a touch does not. */
+.v3-keys:focus-visible{outline:3px solid #7cc7ff;outline-offset:-3px}
+@media(hover:hover){.v3-keys:focus{outline:3px solid #7cc7ff;outline-offset:-3px}}
+.v3-sheet{width:min(460px,100vw);max-width:100vw;max-height:88vh;max-height:88dvh;margin:auto;padding:16px;overflow:auto;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}.v3-sheet::backdrop{background:rgba(0,0,0,.55)}
+.v3-sheet[open]{display:block}.v3-sheet h2{margin:0 0 8px;font-size:1.15rem}.v3-sheet h3{margin:12px 0 2px;font-size:1rem}.v3-sheet p{margin:6px 0}.v3-sheet small{display:block;color:var(--dim);font-size:.92rem}
+.v3-sheet dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}.v3-sheet dt{font-weight:600;color:inherit;font-size:1rem}.v3-sheet dd{margin:0}
+.v3-sheet button{width:100%;min-height:48px;margin-top:10px;padding:6px 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:inherit;font:600 1rem/1.2 system-ui,sans-serif}
+.v3-sheet .v3-file{display:flex;align-items:center;gap:12px;margin:0;padding:8px 0;border-top:1px solid var(--line)}.v3-sheet .v3-file>div{display:block;flex:1;margin:0;min-width:0;overflow-wrap:anywhere}.v3-sheet .v3-file button{flex:none;width:auto;margin:0;background:#7cc7ff;color:#06121b}.v3-sheet .v3-file button:disabled{opacity:.7}
+@media(max-width:480px){.v3-sheet{margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+@media(max-width:345px){.v3-bar{gap:4px;padding:4px 2px}.v3-bar button{padding:0 7px}}
 </style></head><body>
 <nav id="edits" aria-label="Edits shown"></nav>
-<main id="stage"><div id="solid"></div><p id="load" role="status" hidden></p><div id="flip" role="group" aria-label="Before or after"></div>
+<main id="stage"><div id="solid"></div><button type="button" class="v3-get" id="stl">Download STL</button><p id="load" role="status" hidden></p><div id="flip" role="group" aria-label="Before or after"></div>
 <button type="button" id="notes-open" aria-haspopup="dialog">Notes</button>
-<aside id="cams" aria-label="Views"><button type="button" id="cams-tab" aria-expanded="false" aria-controls="views">Views</button><div id="views"></div></aside></main>
+<aside id="cams" aria-label="Views"><button type="button" id="cams-tab" aria-expanded="false" aria-controls="views">Views</button><div id="views"></div></aside></main><div class="v3-bar" id="bar" role="toolbar" aria-label="Move the 3D view" hidden></div>
 <dialog id="notes" aria-labelledby="notes-name"><div><div class="top"><h1 id="notes-name">Igor edits</h1><button type="button" id="notes-close">Close</button></div>
 <p>Small changes to the current Igor, tried on copies. Switch them on or off along the top, and use Before and After to compare. The ones we like so far are already on. Drag to turn him and pinch to zoom. None of these edits has been test printed.</p><button type="button" class="main" id="copy"></button><div id="about"></div>
 <div id="end"><label>My picks<textarea id="reply" readonly rows="8"></textarea></label><details><summary>How these were made</summary><ul><li>An AI assistant made each change in Blender, on copies of the finished model.</li><li>The 3D models here are in full detail, and load when you open the page.</li></ul></details><details><summary>What happens next</summary><div class="callout asks"><p class="boxhead">Tell us what you think</p><ol><li><span class="q">Which edits would you keep?</span><span class="who">Everyone</span><p class="d">Switch on the ones you like, press "Copy my picks" and paste the result on Discord.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Tidy up the edits that stay, then test print one Igor with all of them.</span></li></ol></div></details></div></div></dialog>
@@ -186,6 +204,25 @@ async function fetchMesh(url, onProgress, expected, signal) {
   return readMesh(await new Response(flat).arrayBuffer());
 }
 
+// A rougher set of triangles over the same corners, for drawing while a model
+// moves on a slow device: corners within one `cell` (mm) become one.
+function lighter({ index, points }, cell) {
+  const first = new Map(); const to = new Uint32Array(points.length / 3);
+  for (let i = 0; i < to.length; i += 1) {
+    const [x, y, z] = [0, 1, 2].map((k) => Math.round(points[i * 3 + k] / cell) + 4096);
+    const key = (x * 8192 + y) * 8192 + z;
+    const seen = first.get(key);
+    if (seen === undefined) first.set(key, i);
+    to[i] = seen === undefined ? i : seen;
+  }
+  const kept = new Uint32Array(index.length); let n = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    const a = to[index[i]]; const b = to[index[i + 1]]; const c = to[index[i + 2]];
+    if (a !== b && b !== c && a !== c) { kept[n] = a; kept[n + 1] = b; kept[n + 2] = c; n += 3; }
+  }
+  return kept.slice(0, n);
+}
+
 // Distance from origin along ray to the nearest triangle, or infinity.
 function firstHit({ index, points, runs }, origin, ray) {
   let best = Infinity;
@@ -231,6 +268,9 @@ void main() {
   gl_FragColor = vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
 }`;
 
+// What dragging with one finger or the plain mouse does, in every view: turn, or move.
+let sliding = false;
+
 function create(box, { centre, height, onView }) {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
@@ -254,9 +294,12 @@ function create(box, { centre, height, onView }) {
   let flight = null;
   let spin = [0, 0]; // degrees a frame, dying away after a flick
   let frame = 0;
+  let asked = 0; // when that frame was asked for
   let disposed = false;
+  let light = false; // whether to draw a lighter model while it moves
+  let nudged = 0; // the wheel or a key moved it a moment ago
 
-  function draw() {
+  function draw(moving = false) {
     const { right, up, towards } = axes(pose.az, pose.el);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -266,7 +309,9 @@ function create(box, { centre, height, onView }) {
     }
     const tall = (2 * pose.zoom) / height;
     gl.uniform2f(gl.getUniformLocation(program, 'scale'), (tall * canvas.height) / canvas.width, tall);
-    gl.drawElements(gl.TRIANGLES, model.index.length, gl.UNSIGNED_INT, 0);
+    const rough = moving && model.rough;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, rough ? model.rough.slot : model.on.index);
+    gl.drawElements(gl.TRIANGLES, rough ? model.rough.count : model.index.length, gl.UNSIGNED_INT, 0);
   }
   function hold(read) {
     const fill = (target, data) => {
@@ -275,11 +320,19 @@ function create(box, { centre, height, onView }) {
       gl.bufferData(target, data, gl.STATIC_DRAW);
       return slot;
     };
-    return { ...read, on: {
+    return { ...read, read, on: {
       point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
   }
+  function roughen() {
+    if (!light || !model || model.rough) return;
+    const { read } = model;
+    read.lighter = read.lighter || lighter(read, height / 325); // kept with the model, for the next view of it
+    model.rough = { count: read.lighter.length, slot: gl.createBuffer() };
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, model.rough.slot);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, read.lighter, gl.STATIC_DRAW);
+  }
   function show(held) { // null clears the view
-    model = held;
+    model = held; roughen();
     if (!held) { wake(); return; }
     for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
       const slot = gl.getAttribLocation(program, name);
@@ -293,10 +346,12 @@ function create(box, { centre, height, onView }) {
   function drop(held) {
     if (held === model) model = null;
     Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
+    if (held.rough) gl.deleteBuffer(held.rough.slot);
   }
   // Frames are drawn only while something moves, so an idle card costs nothing.
   function tick(now) {
     frame = 0;
+    const waited = performance.now() - asked;
     if (disposed) return;
     if (flight) {
       const t = clamp((now - flight.start) / 650, 0, 1);
@@ -314,42 +369,49 @@ function create(box, { centre, height, onView }) {
       rotate(...spin);
       spin = spin.map((v) => (Math.abs(v) < 0.05 ? 0 : v * 0.9));
     }
-    const moving = !!flight || fingers.size > 0 || spin.some(Boolean);
-    draw();
-    onView(moving);
+    const moving = !!flight || fingers.size > 0 || spin.some(Boolean) || !!nudged;
+    draw(moving);
+    onView(moving, waited);
     if (flight || (!fingers.size && spin.some(Boolean))) wake();
   }
-  function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+  function wake() { if (!frame) { asked = performance.now(); frame = requestAnimationFrame(tick); } }
+  function nudge() { clearTimeout(nudged); nudged = setTimeout(() => { nudged = 0; wake(); }, 180); wake(); }
   function rotate(az, el) { pose = { ...pose, az: pose.az + az, el: clamp(pose.el + el, -89, 89) }; }
   function zoom(by) { pose = { ...pose, zoom: clamp(pose.zoom * by, 0.6, 12) }; }
-  function pan(dx, dy) { // pixels
+  function pan(dx, dy) { // pixels; the model cannot be lost far outside the view
     const { right, up } = axes(pose.az, pose.el);
     const mm = height / pose.zoom / box.clientHeight;
-    pose = { ...pose, at: pose.at.map((v, i) => v - right[i] * dx * mm + up[i] * dy * mm) };
+    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
   }
 
   // One finger or the mouse turns it; two fingers zoom and move it; the wheel
-  // zooms; the right button, or Shift, moves it.
+  // zooms; the right button, Shift, or the page's Move button moves it. Two quick
+  // taps on one spot centre it and zoom in, unless taps are pointing at something.
   const fingers = new Map();
+  let press = null; // a finger that has not moved: it may be a tap
+  let tap = null; // the last tap
+  const near = (a, b, reach) => Math.hypot(a.x - b.x, a.y - b.y) <= reach;
   const spread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
   const middle = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
   canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture(e.pointerId);
     fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     flight = null; spin = [0, 0];
+    press = fingers.size === 1 && !e.button ? { x: e.clientX, y: e.clientY, time: e.timeStamp } : null;
   });
   canvas.addEventListener('pointermove', (e) => {
     const was = fingers.get(e.pointerId);
     if (!was || fingers.size > 2) return;
     const before = [...fingers.values()];
     const now = { x: e.clientX, y: e.clientY };
+    if (press && !near(press, now, 9)) press = null;
     fingers.set(e.pointerId, now);
     const after = [...fingers.values()];
     if (after.length === 2) {
       if (spread(before) > 0) zoom(spread(after) / spread(before));
       pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
       spin = [0, 0];
-    } else if (e.shiftKey || e.buttons === 2) {
+    } else if (sliding || e.shiftKey || e.buttons === 2) {
       pan(now.x - was.x, now.y - was.y);
     } else {
       const turn = 360 / box.clientHeight;
@@ -362,13 +424,18 @@ function create(box, { centre, height, onView }) {
     fingers.delete(e.pointerId);
     if (fingers.size || still() || e.type === 'pointercancel') spin = [0, 0];
     wake();
+    const done = e.type === 'pointerup' && press && e.timeStamp - press.time < 350 && !box.classList.contains('aiming') ? press : null;
+    press = null;
+    const twice = done && tap && done.time - tap.time < 450 && near(done, tap, 25);
+    tap = twice ? null : done;
+    if (twice) { const hit = pick(done.x, done.y); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
   };
   canvas.addEventListener('pointerup', lift);
   canvas.addEventListener('pointercancel', lift);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); flight = null;
-    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); wake();
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge();
   }, { passive: false });
 
   function resize() {
@@ -377,6 +444,35 @@ function create(box, { centre, height, onView }) {
     canvas.height = Math.max(1, Math.round(box.clientHeight * dense));
     wake();
   }
+  // width: millimetres across the shorter side of the box. jump goes straight
+  // there, for the first view of a new model.
+  function fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
+    const shown = height * Math.min(1, box.clientWidth / box.clientHeight);
+    const turn = ((((az - pose.az) % 360) + 540) % 360) - 180;
+    head({ at, az: pose.az + turn, el, zoom: width ? shown / width : 1 }, jump);
+  }
+  function head(to, jump) {
+    spin = [0, 0];
+    flight = jump || still() ? null : { from: pose, to, start: performance.now() };
+    if (!flight) pose = to;
+    wake();
+  }
+  // What is under a tap (page pixels), as the spot and view that fly() takes,
+  // or null. A fingertip is wide, so a near miss counts.
+  function pick(px, py) {
+    const rect = canvas.getBoundingClientRect();
+    const { right, up, towards } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / rect.height;
+    const away = towards.map((v) => -v);
+    for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
+      const x = (px + dx - rect.left - rect.width / 2) * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
+      const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
+      const hit = model ? firstHit(model, from, away) : Infinity;
+      if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(rect.width, rect.height) * mm };
+    }
+    return null;
+  }
+
   const watcher = new ResizeObserver(resize);
   watcher.observe(box);
   resize();
@@ -392,25 +488,27 @@ function create(box, { centre, height, onView }) {
     show,
     drop,
     pose: () => pose,
-    // width: millimetres across the shorter side of the box. jump goes straight
-    // there, for the first view of a new model.
-    fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
-      const shown = height * Math.min(1, box.clientWidth / box.clientHeight);
-      const turn = ((((az - pose.az) % 360) + 540) % 360) - 180;
-      const to = { at, az: pose.az + turn, el, zoom: width ? shown / width : 1 };
-      spin = [0, 0];
-      flight = jump || still() ? null : { from: pose, to, start: performance.now() };
-      if (!flight) pose = to;
-      wake();
-    },
+    // Take another stage's pose, for two views that turn together. It stops any
+    // movement of its own and does not call onView.
+    follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
+    // For keys, which repeat while held.
+    turn(az, el) { flight = null; spin = [0, 0]; rotate(az, el); nudge(); },
+    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
+    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
+    // For a zoom button; quick taps add up.
+    glide(by) { const to = flight ? flight.to : pose; head({ ...to, zoom: clamp(to.zoom * by, 0.6, 12) }); },
+    lighten() { light = true; roughen(); },
+    flying: () => !!flight,
+    fly,
     // Where a point lands in the box, and whether the model hides it.
     locate(at, reach) {
       const { towards } = axes(pose.az, pose.el);
       const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
       return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
     },
+    pick,
     dispose() {
-      disposed = true;
+      disposed = true; clearTimeout(nudged);
       download.abort();
       cancelAnimationFrame(frame);
       watcher.disconnect();
@@ -420,8 +518,136 @@ function create(box, { centre, height, onView }) {
     },
   };
 }
-return { create, project, fetchMesh, readMesh, writeStl, firstHit };
+return { create, moves: () => sliding, setMoves(on) { sliding = on; }, project, fetchMesh, readMesh, writeStl, firstHit, boxes, lighter };
 })();
+</script><script>'use strict';
+// What goes with a page's 3D views: a bar of buttons, the same moves on the
+// keyboard, a list of the controls, and the STL download. The views themselves
+// are stage.js; a page says which of its views a button or key acts on.
+window.View3d = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+
+function sheet(name, ...parts) {
+  const box = make('dialog', '', { className: 'v3-sheet', ariaLabel: name });
+  const close = () => box.close();
+  box.append(make('h2', name), ...parts, button('Close', close));
+  box.onclick = (e) => { if (e.target === box) close(); };
+  addEventListener('popstate', close); // Back leaves this too, not only what is under it
+  box.onclose = () => { removeEventListener('popstate', close); box.remove(); };
+  document.body.append(box); box.showModal();
+}
+
+const CONTROLS = {
+  Touch: [['Drag', 'Turn or move, as chosen'], ['Two fingers', 'Zoom and move'], ['Double tap', 'Zoom in on that spot']],
+  Mouse: [['Drag', 'Turn or move, as chosen'], ['Right drag', 'Move'], ['Scroll', 'Zoom'], ['Double click', 'Zoom in on that spot']],
+  'Keys, after clicking a view': [['Arrows', 'Turn'], ['Shift + arrows', 'Move'], ['+ and \u2212', 'Zoom'], ['0', 'Reset']],
+};
+const help = () => sheet('Controls', ...Object.entries(CONTROLS).flatMap(([kind, all]) => {
+  const list = make('dl'); list.append(...all.flatMap(([how, what]) => [make('dt', how), make('dd', what)]));
+  return [make('h3', kind), list];
+}));
+
+// One switch for the whole page, so every bar on it shows the same thing.
+function setMoves(on) {
+  StlStage.setMoves(on);
+  document.body.classList.toggle('v3-moves', on);
+  document.querySelectorAll('.v3-mode button').forEach((b, i) => b.setAttribute('aria-pressed', String(on === (i % 2 === 1))));
+}
+// stage(): the view to act on, or null. home(): back to the starting view.
+function bar(box, { stage, home }) {
+  const mode = make('div', '', { className: 'v3-mode' });
+  mode.setAttribute('role', 'group'); mode.setAttribute('aria-label', 'What dragging does');
+  mode.append(button('Turn', () => setMoves(false)), button('Move', () => setMoves(true)));
+  [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
+  const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
+  box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
+    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls' }));
+}
+// Acts on a key pressed while a view has the focus. False if the key is not one of ours.
+// lead(): optional; makes that view the one stage() gives, before one of our keys acts.
+function key(e, { stage, home }, lead) {
+  if (!/^(Arrow(Left|Right|Up|Down)|[-+=_0])$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey) return false;
+  if (lead) lead();
+  const s = stage();
+  if (!s) return false;
+  const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (way && e.shiftKey) s.shift(way[0] * 40, way[1] * -40);
+  else if (way) s.turn(way[0] * 10, way[1] * 10);
+  else if (e.key === '+' || e.key === '=') s.grow(1.2);
+  else if (e.key === '-' || e.key === '_') s.grow(1 / 1.2);
+  else home();
+  e.preventDefault();
+  return true;
+}
+
+// ---- the download ----
+const size = (n) => `${n < 1e7 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6)} MB`;
+// {bytes, tall} of the STL that a loaded model makes.
+function measure({ index, points }) {
+  let low = Infinity; let high = -Infinity;
+  for (let i = 2; i < points.length; i += 3) { if (points[i] < low) low = points[i]; if (points[i] > high) high = points[i]; }
+  return { bytes: 84 + (index.length / 3) * 50, tall: high - low };
+}
+function save(solid, name) {
+  const a = make('a', '', { download: name, href: URL.createObjectURL(new Blob([StlStage.writeStl(solid)], { type: 'model/stl' })) });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+// files: [{label, name, bytes, tall, simplified, pieces, scaled, read}]: read(onProgress) gives
+// the loaded model, and pieces means it was joined from parts, so is not a print file;
+// scaled is the height the page shows it at, if that is not the file's. more: extra lines, such as the printed height. faults: whether any are known.
+function download(files, { faults = false, more = [] } = {}) {
+  const told = make('p'); told.setAttribute('role', 'status');
+  const rows = files.map((f) => {
+    const row = make('div', '', { className: 'v3-file' }); const words = make('div');
+    words.append(make('strong', f.label), make('small', `${size(f.bytes)}, ${f.tall.toFixed(1).replace(/\.0$/, '')} mm tall${f.simplified ? '. Simplified, not the full model' : ''}${f.pieces ? '. Joined from the pieces on this page, so not the print file' : ''}${f.scaled ? `. Shown here at ${Math.round(f.scaled)} mm` : ''}`));
+    const get = button('Download', async () => {
+      get.disabled = true;
+      try {
+        const solid = await f.read((done) => { get.textContent = done < 1 ? `${Math.round(done * 100)}%` : 'Almost\u2026'; });
+        save(solid, f.name);
+        told.textContent = 'Check your downloads. If nothing arrived, open this page in your usual browser and try again.';
+      } catch { told.textContent = 'The download failed. Try again.'; }
+      get.textContent = 'Download'; get.disabled = false;
+    }, { ariaLabel: `Download ${f.label}` });
+    row.append(words, get); return row;
+  });
+  const whole = files.filter((f) => !f.simplified && !f.pieces); const some = whole.length < files.length;
+  const about = [
+    ...(whole.length ? [`${some ? `${whole.map((f) => f.label).join(', ')}: the` : 'The'} full model, with corners rounded by less than 0.01 mm. Triangles too small to survive that are left out.`] : []),
+  ];
+  sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
+}
+return { bar, key, download, measure };
+})();
+</script><script>'use strict';
+// Every file sits on one grid, so corners on a cut are equal to the last bit.
+function join(meshes) {
+  const corners = meshes.reduce((n, m) => n + m.points.length / 3, 0);
+  const points = new Float32Array(corners * 3);
+  const bits = new Int32Array(points.buffer);
+  const index = new Uint32Array(meshes.reduce((n, m) => n + m.index.length, 0));
+  const slots = new Int32Array(2 ** Math.ceil(Math.log2(corners * 2))).fill(-1);
+  let used = 0; let at = 0;
+  for (const m of meshes) {
+    const from = new Int32Array(m.points.buffer, m.points.byteOffset, m.points.length);
+    const number = new Uint32Array(from.length / 3);
+    for (let i = 0; i < number.length; i += 1) {
+      const x = from[i * 3]; const y = from[i * 3 + 1]; const z = from[i * 3 + 2];
+      let h = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791);
+      h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 13;
+      for (h &= slots.length - 1; ; h = (h + 1) & (slots.length - 1)) {
+        const n = slots[h];
+        if (n < 0) { slots[h] = used; bits[used * 3] = x; bits[used * 3 + 1] = y; bits[used * 3 + 2] = z; number[i] = used; used += 1; break; }
+        if (bits[n * 3] === x && bits[n * 3 + 1] === y && bits[n * 3 + 2] === z) { number[i] = n; break; }
+      }
+    }
+    for (let i = 0; i < m.index.length; i += 1) index[at + i] = number[m.index[i]];
+    at += m.index.length;
+  }
+  return { index, points: points.slice(0, used * 3) };
+}
 </script><script>'use strict';
 const $ = (id) => document.getElementById(id);
 const M = JSON.parse($('model').textContent);
@@ -471,38 +697,13 @@ function filesFor(ids) {
     return p.states.find((s) => s.when.length === new Set(mine).size && s.when.every((i) => mine.includes(i))).file;
   })];
 }
-// Every file sits on one grid, so corners on a cut are equal to the last bit.
-function join(meshes) {
-  const corners = meshes.reduce((n, m) => n + m.points.length / 3, 0);
-  const points = new Float32Array(corners * 3);
-  const bits = new Int32Array(points.buffer);
-  const index = new Uint32Array(meshes.reduce((n, m) => n + m.index.length, 0));
-  const slots = new Int32Array(2 ** Math.ceil(Math.log2(corners * 2))).fill(-1);
-  let used = 0; let at = 0;
-  for (const m of meshes) {
-    const from = new Int32Array(m.points.buffer, m.points.byteOffset, m.points.length);
-    const number = new Uint32Array(from.length / 3);
-    for (let i = 0; i < number.length; i += 1) {
-      const x = from[i * 3]; const y = from[i * 3 + 1]; const z = from[i * 3 + 2];
-      let h = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791);
-      h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 13;
-      for (h &= slots.length - 1; ; h = (h + 1) & (slots.length - 1)) {
-        const n = slots[h];
-        if (n < 0) { slots[h] = used; bits[used * 3] = x; bits[used * 3 + 1] = y; bits[used * 3 + 2] = z; number[i] = used; used += 1; break; }
-        if (bits[n * 3] === x && bits[n * 3 + 1] === y && bits[n * 3 + 2] === z) { number[i] = n; break; }
-      }
-    }
-    for (let i = 0; i < m.index.length; i += 1) index[at + i] = number[m.index[i]];
-    at += m.index.length;
-  }
-  return { index, points: points.slice(0, used * 3) };
-}
 async function modelOf(ids) {
   const files = filesFor(ids);
   const key = files.join();
   if (!held.has(key)) {
     waiting = files.filter((k) => done[k] !== 1);
     const solid = join(await Promise.all(files.map(part)));
+    solid.runs = StlStage.boxes(solid.index, solid.points); // for finding what a double tap is on
     if (!held.has(key)) held.set(key, stage.hold(solid));
   }
   const model = held.get(key);
@@ -654,6 +855,22 @@ function start() {
 }
 start();
 $('solid').addEventListener('pointerdown', () => { mark(null); drawer(false); });
+const move = { stage: () => stage, home: () => look(M.views[0], $('views').querySelector('button')) };
+View3d.bar($('bar'), move); $('bar').hidden = false;
+Object.assign($('solid'), { tabIndex: 0, className: 'v3-keys', ariaLabel: '3D view. Arrow keys turn it.' }); $('solid').setAttribute('role', 'group');
+$('solid').addEventListener('keydown', (e) => { if (View3d.key(e, move) && e.key !== '0') mark(null); });
+$('stl').onclick = async () => {
+  let files = [];
+  $('stl').disabled = true; $('stl').textContent = 'Getting it ready\u2026';
+  try {
+    const picked = chosen();
+    files = await Promise.all([['Before', []], ...(picked.length ? [['After, with your picks', picked]] : [])].map(async ([label, ids]) => {
+      const solid = join(await Promise.all(filesFor(ids).map(part)));
+      return { label, name: `${`${M.title} ${ids.length ? ids.join(' ') : 'before'}`.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.stl`, ...View3d.measure(solid), pieces: true, read: async () => solid };
+    }));
+  } catch { say('The 3D did not load. Try again.'); return; } finally { $('stl').disabled = false; $('stl').textContent = 'Download STL'; }
+  View3d.download(files, { faults: M.edits.some((e) => e.options.some((o) => o.flaw)), more: M.real ? [`Made at ${M.tall} mm, to print at about ${M.real} mm.`] : [] });
+};
 draw();
 look(M.views[0], $('views').querySelector('button'));
 flip(true);
