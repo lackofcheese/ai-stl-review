@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Club knight before and after (the after is the STL already shared)</title><meta property="og:type" content="website"><meta property="og:title" content="Club knight before and after (the after is the STL already shared)"><meta property="og:description" content="Two hands on two arms, thicker ears and sturdier robe edges. What should change next?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/d68e105f2d07ddff.jpg" data-full="../../../assets/d68e105f2d07ddff.jpg"><meta name="twitter:card" content="summary_large_image">
-<style>:root{color-scheme:light;--bg:#f6f5f2;--ink:#1d1c1a;--dim:#625e56;--card:#e9e6e0;--line:#d9d5cb;--hot:#ffb84d}
+<style>:root{color-scheme:light;--bg:#f6f5f2;--ink:#1d1c1a;--dim:#625e56;--card:#e9e6e0;--fill:var(--card);--line:#d9d5cb;--hot:#ffb84d}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--ink:#fff;--dim:#b0aba1;--card:#262522;--line:#3a3833}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;-webkit-text-size-adjust:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -12,28 +12,43 @@ figure{position:relative;flex:1 1 0;margin:0;overflow:hidden;background:linear-g
 figcaption{position:absolute;left:10px;top:max(8px,env(safe-area-inset-top));padding:3px 9px;border-radius:7px;background:rgba(0,0,0,.7);color:#fff;font-weight:650;pointer-events:none}
 .ring{position:absolute;transform:translate(-50%,-50%);border:3px solid var(--hot);border-radius:50%;pointer-events:none}
 #load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:8px 14px;border-radius:14px;background:rgba(10,18,22,.88);color:#fff;text-align:center;font-size:.92rem}#load progress{display:block;width:min(240px,60vw);height:8px;margin:6px auto 2px;accent-color:var(--hot)}
-#edit{padding:9px 14px max(12px,env(safe-area-inset-bottom))}#edits{display:flex;flex-wrap:wrap;gap:8px}#edits button{flex:1 1 auto;font-weight:600}#edits button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#edit,#point{padding:9px 14px max(12px,env(safe-area-inset-bottom))}#edits{display:flex;flex-wrap:wrap;gap:8px}#edits button{flex:1 1 auto;font-weight:600}#edits button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 h1{font-size:1.12rem;line-height:1.25;margin:9px 0 1px}#was{margin:0 0 9px;color:var(--dim);font-size:.95rem}
 #open{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:7px 0;border-radius:0;border-top:1px solid var(--line);background:none}#open::after{content:"\203a";font-size:1.4rem;padding:0 4px}#open b,#open small{display:block}small{color:var(--dim);font-size:.9rem}
+#next{margin:4px 0;font-size:.95rem}
 #ask{width:100%;margin-top:6px;padding:9px 14px;background:var(--hot);color:#1d1300;font-weight:650;font-size:1.06rem;text-align:left}
 #more{flex:1.6 1 0;overflow:auto;overscroll-behavior:contain;padding:0 14px max(16px,env(safe-area-inset-bottom))}.top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 0}h2{font-size:1.12rem;margin:0}
-#faults{list-style:none;margin:0;padding:0}#faults li{border-top:1px solid var(--line);padding:4px 0 11px}#faults .go{display:block;width:100%;padding:5px 0;background:none;border-radius:0;text-align:left}#faults .go b{display:block}#faults li.on .go b::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:3px solid var(--hot);border-radius:50%}
-.tags,.marks{display:flex;flex-wrap:wrap;gap:6px}.tags span{border-radius:8px;padding:3px 8px;background:var(--card);font-size:.87rem}.marks{margin-top:8px}.marks button{background:none;border:1px solid var(--line);font-size:.92rem;padding:4px 11px}.marks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}details ul{padding-left:20px}
 label{display:block;margin:0 0 12px;color:var(--dim)}select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 dialog{width:min(560px,100vw);max-width:100vw;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}dialog div{display:flex;gap:8px;margin-top:12px}dialog div button{flex:1}#copy{background:var(--hot);color:#1d1300;font-weight:650}
 @media(max-width:480px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
-@media(min-width:700px){#pair{flex-direction:row}#edit,#more{width:min(760px,100%);margin:0 auto}#more{flex:1 1 0}}
-@media(orientation:landscape) and (max-height:500px){body{flex-direction:row}#pair{flex:1.7 1 0;flex-direction:row}#edit,#more{flex:1 1 0;overflow:auto;width:auto;margin:0}}
+@media(min-width:700px){#pair{flex-direction:row}#edit,#more,#point{width:min(760px,100%);margin:0 auto}#more{flex:1 1 0}}
+@media(orientation:landscape) and (max-height:500px){body{flex-direction:row}#pair{flex:1.7 1 0;flex-direction:row}#edit,#more,#point{flex:1 1 0;overflow:auto;width:auto;margin:0}}
+.faults{--hot:#ffb84d;list-style:none;margin:0;padding:0}.faults button{min-height:44px;cursor:pointer}
+.faults li{border-top:1px solid var(--line);padding:4px 0 11px}.faults .go{display:block;width:100%;padding:5px 0;background:none;border-radius:0;text-align:left}.faults .go b{display:block}
+.faults li.on .go b::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:3px solid var(--hot);border-radius:50%}
+.tags,.marks{display:flex;flex-wrap:wrap;gap:6px}.tags span{border-radius:8px;padding:3px 8px;background:var(--fill);font-size:.87rem}
+.marks{margin-top:8px}.marks button{background:none;border:1px solid var(--line);border-radius:11px;font-size:.92rem;padding:4px 11px}.marks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
+.point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
+.point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
+.aiming canvas{cursor:crosshair}
+.point-start{position:absolute;right:8px;bottom:8px;z-index:1;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(10,18,22,.85);color:#fff;font-weight:600}
+.point p,.point-notice p{margin:0 0 8px;overflow-wrap:anywhere}.point-who{color:var(--dim);font-size:.92rem}
+.point .point-words,.point-notice .point-words{padding:8px 12px;border-left:4px dashed #7cc7ff;font-size:1.06rem;overflow:hidden}
+.point textarea{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.point-row{display:flex;gap:8px}.point-row button,.point-notice button{flex:1;min-height:46px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft));font-weight:600}.point-row .point-main{background:#7cc7ff;color:#06121b}
+.point-notice{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:auto;padding:14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.4)}
 </style></head><body>
-<main id="pair" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><figcaption>H · Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><figcaption>H2 · After</figcaption></figure><p id="load" role="status" hidden></p></main>
+<main id="pair" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><figcaption>H · Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><figcaption>H2 · After</figcaption></figure><p id="load" role="status" hidden></p><button type="button" class="pill point-start" id="point-start">Point at something</button></main>
+<section id="point" class="point" aria-label="Pointing at a spot" hidden></section>
 <section id="edit"><nav id="edits" aria-label="Edits"></nav><h1 id="headline"></h1><p id="was"></p>
-<button type="button" id="open"><span></span></button><button type="button" id="ask">H2 is the STL already shared. What else should change in the next pass? Say which part and what&#x27;s wrong, like “right cuff joins the collar”.</button></section>
+<button type="button" id="open"><span></span></button><p id="next"><b>What’s next:</b> H3 is under way, at 45 mm: right hand and arm, cuff, the club through her hair, and the club&#x27;s end.</p><button type="button" id="ask">H2 is the STL already shared. Anything to add for H3? Say which part and what&#x27;s wrong, like “the tail joins the robe oddly”.</button></section>
 <section id="more" hidden aria-labelledby="more-name"><div class="top"><h2 id="more-name">Still not perfect</h2><button type="button" id="close">Close</button></div>
-<ul id="faults"></ul><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed</li><li>She is one piece</li><li>Her surface never passes through itself</li><li>No walls under 0.4 mm</li><li>No thin sheets under 0.8 mm</li><li>Two hands on two arms, by a fresh look</li></ul></details><details><summary>About this page</summary><p>The after (H2) is the same model as the STL already shared, shown at 65 mm. The next version will be 45 mm, with another pass on the right arm and the club. Not test printed yet.</p></details></section>
-<dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">H2 is the STL already shared. What else should change in the next pass? Say which part and what&#x27;s wrong, like “right cuff joins the collar”.</h2><textarea id="words" rows="3" aria-label="Your answer"></textarea>
+<ul id="faults" class="faults"></ul><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed</li><li>She is one piece</li><li>Her surface never passes through itself</li><li>No walls under 0.4 mm</li><li>No thin sheets under 0.8 mm</li><li>Two hands on two arms, by a fresh look</li></ul></details><details><summary>About this page</summary><p>The after (H2) is the same model as the STL already shared, shown at 65 mm. Not test printed yet.</p></details></section>
+<dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">H2 is the STL already shared. Anything to add for H3? Say which part and what&#x27;s wrong, like “the tail joins the robe oddly”.</h2><textarea id="words" rows="3" placeholder="Which part, and what’s wrong? For example: right hand, bends too far back" aria-label="Your answer"></textarea>
 <p>Copy this and paste it on Discord.</p><textarea id="reply" rows="5" readonly aria-label="What will be copied"></textarea><div><button type="button" id="copy">Copy</button><button type="button" id="done">Close</button></div></dialog>
-<template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d8d3e1258bd11845.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f9c5f1456d69b0ad.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/20eaf78c2f8d3f93.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6e46f61305b2ae1e.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a78eeed818959864.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b00f1b57dc53d62f.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/57d340033e8a0d90.mesh"></i></template><script type="application/json" id="model">{"title":"Club knight before and after (the after is the STL already shared)","question":"H2 is the STL already shared. What else should change in the next pass? Say which part and what's wrong, like “right cuff joins the collar”.","view":{"centre":[0,2,35],"height":76},"edits":[{"name":"Hands","headline":"Two hands, each on its own arm","before":"One hand had no arm; both arms ended in the other.","view":{"at":[-17.5,-5,50],"width":15,"az":180,"el":15},"ring":{"at":[-15.2,-2.5,48],"radius":2.6}},{"name":"Ears","headline":"Thicker ears that should print","before":"Thin, hollow ears, 0.75 mm in most places.","view":{"at":[-5,-4,62],"width":12,"az":0,"el":5}},{"name":"Robe hem","headline":"Sturdier edges on the robe","before":"Two thin edges, about 1 mm, easy to chip.","view":{"at":[-20,2,15.5],"width":15,"az":240,"el":10}}],"faults":[{"name":"Right hand at an odd angle","text":"It comes off the wrist at an awkward angle.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":false,"view":{"at":[-15.2,-2.5,49],"width":14,"az":180,"el":15}},{"name":"Right arm has no guard","text":"Her left forearm has an armoured guard. The repair left her right one plain and thin.","matters":"some","sure":"checked","if_left":"Looks unfinished","fix":"Planned for the next version","already":false,"view":{"at":[-16.5,-2,47],"width":11,"az":180,"el":15}},{"name":"Cuff runs into the collar","text":"The trim of her collar runs down into her right cuff.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[-14.8,-2,49],"width":11,"az":180,"el":15}},{"name":"Club runs into her hair","text":"The club goes through and under her hair.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[-2.5,3,58],"width":20,"az":180,"el":20}},{"name":"Club end does not match","text":"The spikes at the end point every way and do not match the rest of the club.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[19,13,62.5],"width":20,"az":150,"el":10}},{"name":"One club spike may snap","text":"One spike at the far end of the club is under 1 mm thick and could break off.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","already":true,"view":{"at":[18.78,13.15,63.71],"width":14,"az":150,"el":15}},{"name":"Closed sleeve is plain","text":"The cloth that closes the old sleeve opening is smoother than the rest.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","already":false,"view":{"at":[-20,-4,41],"width":20,"az":-25,"el":8}}],"warn":{"matters":"some","sure":"checked"},"body":"0","patches":[{"key":"hands","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"ears","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"hems","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]}],"bytes":{"0":2643597,"1":575840,"2":853595,"3":27370,"4":69955,"5":250524,"6":549445}}</script>
+<template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d8d3e1258bd11845.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/f9c5f1456d69b0ad.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/20eaf78c2f8d3f93.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6e46f61305b2ae1e.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a78eeed818959864.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b00f1b57dc53d62f.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/57d340033e8a0d90.mesh"></i></template><script type="application/json" id="model">{"title":"Club knight before and after (the after is the STL already shared)","question":"H2 is the STL already shared. Anything to add for H3? Say which part and what's wrong, like “the tail joins the robe oddly”.","view":{"centre":[0,2,35],"height":76},"edits":[{"name":"Hands","headline":"Two hands, each on its own arm","before":"One hand had no arm; both arms ended in the other.","view":{"at":[-17.5,-5,50],"width":15,"az":180,"el":15},"ring":{"at":[-15.2,-2.5,48],"radius":2.6}},{"name":"Ears","headline":"Thicker ears that should print","before":"Thin, hollow ears, 0.75 mm in most places.","view":{"at":[-5,-4,62],"width":12,"az":0,"el":5}},{"name":"Robe hem","headline":"Sturdier edges on the robe","before":"Two thin edges, about 1 mm, easy to chip.","view":{"at":[-20,2,15.5],"width":15,"az":240,"el":10}}],"faults":[{"name":"Right hand at an odd angle","text":"It comes off the wrist at an awkward angle.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":false,"view":{"at":[-15.2,-2.5,49],"width":14,"az":180,"el":15}},{"name":"Right arm has no guard","text":"Her left forearm has an armoured guard. The repair left her right one plain and thin.","matters":"some","sure":"checked","if_left":"Looks unfinished","fix":"Planned for the next version","already":false,"view":{"at":[-16.5,-2,47],"width":11,"az":180,"el":15}},{"name":"Cuff runs into the collar","text":"The trim of her collar runs down into her right cuff.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[-14.8,-2,49],"width":11,"az":180,"el":15}},{"name":"Club runs into her hair","text":"The club goes through and under her hair.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[-2.5,3,58],"width":20,"az":180,"el":20}},{"name":"Club end does not match","text":"The spikes at the end point every way and do not match the rest of the club.","matters":"some","sure":"checked","if_left":"Looks wrong","fix":"Planned for the next version","already":true,"view":{"at":[19,13,62.5],"width":20,"az":150,"el":10}},{"name":"One club spike may snap","text":"One spike at the far end of the club is under 1 mm thick and could break off.","matters":"some","sure":"measured","if_left":"Could snap","fix":"Fixable","already":true,"view":{"at":[18.78,13.15,63.71],"width":14,"az":150,"el":15}},{"name":"Closed sleeve is plain","text":"The cloth that closes the old sleeve opening is smoother than the rest.","matters":"small","sure":"opinion","if_left":"Looks only","fix":"Fixable","already":false,"view":{"at":[-20,-4,41],"width":20,"az":-25,"el":8}}],"warn":{"matters":"some","sure":"checked"},"body":"0","patches":[{"key":"hands","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"ears","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"hems","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]}],"bytes":{"0":2643597,"1":575840,"2":853595,"3":27370,"4":69955,"5":250524,"6":549445}}</script>
 <script>'use strict';
 // The 3D view inside a review card: one clay-coloured model, turned by touch or
 // mouse. Written directly on WebGL because that is all it does; the full-screen
@@ -399,6 +414,21 @@ function create(box, { centre, height, onView }) {
       const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
       return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
     },
+    // What is under a tap (page pixels), as the spot and view that fly() takes,
+    // or null. A fingertip is wide, so a near miss counts.
+    pick(px, py) {
+      const box = canvas.getBoundingClientRect();
+      const { right, up, towards } = axes(pose.az, pose.el);
+      const mm = height / pose.zoom / box.height;
+      const away = towards.map((v) => -v);
+      for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
+        const x = (px + dx - box.left - box.width / 2) * mm; const y = (box.top + box.height / 2 - py - dy) * mm;
+        const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
+        const hit = model ? firstHit(model, from, away) : Infinity;
+        if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(box.width, box.height) * mm };
+      }
+      return null;
+    },
     dispose() {
       disposed = true;
       download.abort();
@@ -473,7 +503,198 @@ function settings(box, start, changed) {
   }));
 }
 const tags = (f) => [f.if_left, f.fix, f.already ? 'There before' : '', SURE[f.sure]].filter(Boolean);
-return { level, upFront, settings, tags };
+// One fault in a list: tap it to go there, then say what you think of it.
+const ANSWERS = ['I see it', 'I don’t see it', 'Don’t mind'];
+function row(f, up, answer, show, answered) {
+  const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+  const li = make('li');
+  const go = make('button', '', { type: 'button', className: 'go', onclick: () => show(li) });
+  go.append(make('b', `${up ? '⚠ ' : ''}${f.name}`), f.text);
+  const told = make('div', '', { className: 'tags' }); told.append(...tags(f).map((t) => make('span', t)));
+  const marks = make('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
+  const paint = () => [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent)));
+  marks.append(...ANSWERS.map((a) => make('button', a, { type: 'button', onclick: () => { answer = answer === a ? undefined : a; paint(); answered(answer); } })));
+  paint(); li.append(go, told, marks);
+  return li;
+}
+// The one on screen now.
+function mark(li, on) {
+  li.classList.toggle('on', on);
+  li.firstElementChild.setAttribute('aria-current', String(on));
+}
+return { level, upFront, settings, tags, row, mark };
+})();
+</script><script>'use strict';
+// "Point at something": tap a spot on the 3D model, add a few words, and get a
+// link that opens the same page at that spot. Everything is in the link, after
+// the #, so nothing is stored and no server sees it:
+//   #point/<which model>/<x,y,z>/<az,el,width>/<model check>/<the words>
+// Millimetres and degrees, as in a fault's view. ANYONE CAN WRITE SUCH A LINK, so
+// read() refuses anything odd, and the words only ever reach the page as plain
+// text, labelled as a comment.
+window.Point = (() => {
+const START = '#point/';
+const MOST = 120; // characters; a link then fits in one Discord message in any alphabet
+const NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
+// One line of ordinary text: no control or invisible characters, none that reverse
+// the line, and no towers of accents. Two invisible ones stay, since emoji need them.
+function clean(text) {
+  const plain = String(text).replace(/\s+/gu, ' ').replace(/(?![\u200d\ufe0f])[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Default_Ignorable_Code_Point}]/gu, '').replace(/(\p{M}{3})\p{M}+/gu, '$1');
+  return [...plain].slice(0, MOST).join('').trim();
+}
+const is = (hash) => hash.startsWith(START);
+// A short check of which files a model came from, to notice a page that has changed.
+function check(of) {
+  let h = 2166136261;
+  for (const c of String(of)) h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  return (h >>> 0).toString(36);
+}
+const round = (v, by) => Math.round(v * by) / by + 0; // + 0 turns -0 into 0
+function write({ key, version, at, az, el, width, note }) {
+  const turn = ((Math.round(az) % 360) + 360) % 360;
+  // Chat apps drop punctuation from the end of a link, so all of it is encoded.
+  const words = encodeURIComponent(clean(note)).replace(/[.!~*'()]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`).replace(/%20/g, '+');
+  return `${START}${key}/${at.map((v) => round(v, 10))}/${[turn, Math.round(el), round(width, 10)]}/${version}/${words}`;
+}
+// The link's contents, or null if any part is not what write() could have made.
+function read(hash, { centre, height }) {
+  if (!is(hash) || hash.length > 3000) return null;
+  const [key, spot, view, version, ...rest] = hash.slice(START.length).split('/');
+  const numbers = (text) => { const all = (text || '').replace(/%2C/gi, ',').split(','); return all.length === 3 && all.every((t) => NUMBER.test(t)) ? all.map(Number) : null; };
+  const at = numbers(spot); const angle = numbers(view);
+  if (!/^[\w-]{1,40}$/.test(key) || !/^[0-9a-z]{1,8}$/.test(version || '') || !at || !angle || !rest.length) return null;
+  const [az, el, width] = angle;
+  if (at.some((v, i) => Math.abs(v - centre[i]) > 2 * height) || Math.abs(az) > 360 || Math.abs(el) > 89 || width < height / 100 || width > height * 3) return null;
+  try { return { key, version, at, az, el, width, note: clean(decodeURIComponent(rest.join('/').replace(/\+/g, ' '))) }; } catch { return null; }
+}
+
+// Which of a page's models ([{key, version}]) a link means. A letter can move to
+// another model when a page gains one, so the model itself counts for more.
+function find(models, { key, version }) {
+  return models.find((m) => m.key === key && m.version === version) || models.find((m) => m.version === version) || models.find((m) => m.key === key);
+}
+
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A line over the page for a link that cannot be followed.
+function notice(...lines) {
+  const box = make('div', '', { className: 'point-notice' }); box.setAttribute('role', 'alert');
+  box.append(...lines, button('Close', () => box.remove()));
+  document.body.append(box);
+}
+
+// box: where the panel goes. areas: the elements that hold a 3D view.
+// views(): the models on screen, [{key, label, version, box, stage}]; stage may be null.
+// go(comment): bring that model and angle on screen and return its key, or '' if it is gone.
+// ready(): optional; make sure there is a 3D view to tap.
+// changed(on): the panel has opened or closed.
+function create({ box, areas, title, centre, height, views, go, changed, ready = () => {} }) {
+  let mode = ''; // '', 'aim', 'write' or 'read'
+  let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
+  const ring = make('i', '', { className: 'point-ring', hidden: true });
+  const words = make('textarea', '', { rows: 2, maxLength: MOST, placeholder: 'For example: right cuff joins the collar', ariaLabel: 'What about this spot?' });
+  const where = make('p'); where.setAttribute('role', 'status');
+  const viewOf = (key) => views().find((v) => v.key === key);
+
+  let seen = 0; let later = 0;
+  // Call whenever the model moves. Looking behind the model is slow, so not every time.
+  function follow(moving) {
+    const v = spot && viewOf(spot.key);
+    if (!v || !v.stage) { ring.hidden = true; return; }
+    if (ring.parentNode !== v.box) v.box.append(ring);
+    const p = StlStage.project(spot.at, v.stage.pose(), height, v.box.clientWidth / v.box.clientHeight);
+    ring.style.left = `${p.x * 100}%`; ring.style.top = `${p.y * 100}%`;
+    clearTimeout(later);
+    if (moving && performance.now() - seen < 120) { later = setTimeout(follow, 140); return; }
+    ring.hidden = v.stage.locate(spot.at, 1).hidden; seen = performance.now();
+  }
+  function open(next, ...parts) {
+    const was = mode; mode = next;
+    box.replaceChildren(...parts); box.hidden = false;
+    areas.forEach((a) => a.classList.toggle('aiming', next !== 'read'));
+    if (!was) changed(true);
+  }
+  function stop() {
+    if (!mode) return;
+    mode = ''; spot = null; follow();
+    box.hidden = true; box.replaceChildren();
+    areas.forEach((a) => a.classList.remove('aiming'));
+    changed(false);
+  }
+  const row = (...parts) => { const r = make('div', '', { className: 'point-row' }); r.append(...parts); return r; };
+  function aim() {
+    ready();
+    spot = null; words.value = ''; follow();
+    where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
+    open('aim', where, row(button('Cancel', stop)));
+  }
+  function message() {
+    const v = viewOf(spot.key); const note = clean(words.value);
+    const link = location.href.split(/[?#]/)[0] + write({ ...spot, version: v.version, note });
+    return `${title}, ${v.label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}\n${link}`;
+  }
+  async function copy(b) {
+    const text = message();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch {
+      const all = make('textarea', '', { value: text, readOnly: true, rows: 4, ariaLabel: 'What to copy' });
+      box.querySelectorAll('.point-copy').forEach((n) => n.remove());
+      all.className = 'point-copy'; box.append(all); all.focus(); all.select(); b.textContent = 'Now copy the selected text';
+    }
+  }
+  async function share(b) {
+    try { await navigator.share({ text: message() }); } catch (error) { if (error.name !== 'AbortError') await copy(b); }
+  }
+  function compose() {
+    where.textContent = `On ${viewOf(spot.key).label}. Tap again to move the ring.`;
+    if (mode === 'write') return;
+    const copies = button('Copy link', () => copy(copies), { className: 'point-main' });
+    const shares = button('Share', () => share(shares));
+    words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
+    open('write', where, words, row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
+  }
+  function tapped(area, x, y) {
+    const v = views().find((one) => one.box === area);
+    if (!v || !v.stage) return;
+    const hit = v.stage.pick(x, y);
+    if (!hit) { where.textContent = 'That missed the model. Tap on the model itself.'; return; }
+    spot = { key: v.key, ...hit };
+    compose(); words.oninput(); follow();
+  }
+  // A tap is one finger that comes up where it went down; anything else turns the model.
+  let from = null; // shared, so a finger on each of two views is not a tap
+  areas.forEach((area) => {
+    area.addEventListener('pointerdown', (e) => {
+      from = e.isPrimary && !e.button && !e.shiftKey ? { x: e.clientX, y: e.clientY, time: e.timeStamp } : null;
+    });
+    area.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) from = null; });
+    area.addEventListener('pointercancel', () => { from = null; });
+    area.addEventListener('pointerup', (e) => {
+      const tap = from && e.timeStamp - from.time < 700; from = null;
+      if (tap && (mode === 'aim' || mode === 'write')) tapped(area, e.clientX, e.clientY);
+    });
+  });
+  // Show a link's spot. False if there is nothing to show; the reader is told why.
+  function show(hash) {
+    document.querySelectorAll('.point-notice').forEach((n) => n.remove());
+    const said = read(hash, { centre, height });
+    if (!said) { notice(make('p', 'This link is damaged, so its spot cannot be shown.')); return false; }
+    const key = go(said);
+    if (!key) {
+      notice(make('p', 'This link points at a model that is no longer on this page. The comment was:'), make('p', said.note || '(no words)', { className: 'point-words' }));
+      return false;
+    }
+    spot = { ...said, key };
+    const v = viewOf(key);
+    open('read', make('p', `Someone\u2019s comment on ${v.label}, from this link`, { className: 'point-who' }),
+      make('p', said.note || '(no words, just the spot)', { className: 'point-words' }),
+      ...(said.version === v.version ? [] : [make('p', 'The model has changed since this was written, so the spot may have moved.', { className: 'point-who' })]),
+      row(button('Add yours', aim), button('Close', stop)));
+    follow();
+    return true;
+  }
+  return { aim, show, stop, follow, on: () => Boolean(mode) };
+}
+return { is, check, write, read, find, create };
 })();
 </script><script>'use strict';
 const $ = (id) => document.getElementById(id);
@@ -502,7 +723,8 @@ function ring() {
   side.ring.style.left = `${p.x * 100}%`; side.ring.style.top = `${p.y * 100}%`;
   side.ring.style.width = side.ring.style.height = `${Math.max(30, (2 * reach / M.view.height) * side.box.clientHeight * side.stage.pose().zoom)}px`;
 }
-function moved(side, moving) {
+function moved(side, moving) { keepStep(side, moving); pointer.follow(moving); }
+function keepStep(side, moving) {
   if (side !== leader) { // redrawn after a resize, or by a second finger: stay in step
     if (leader.stage) side.stage.follow(leader.stage.pose());
     ring(); return;
@@ -552,7 +774,7 @@ async function load() {
       if (s.stage) s.stage.show(s.stage.hold(s.solid));
       await new Promise((go) => { setTimeout(go, 20); }); // let the first one appear
     }
-    say(); ring();
+    say(); ring(); pointer.follow();
   } catch {
     say(el('span', 'The 3D did not load. '), el('button', 'Try again', { type: 'button', onclick: load }));
   }
@@ -582,39 +804,52 @@ function drawOpen() {
   else box.append(el('b', M.faults.length ? 'Still not perfect' : 'No known faults'), el('small', more || 'What we checked'));
   $('more-name').textContent = M.faults.length ? 'Still not perfect' : 'No known faults';
 }
-const ANSWERS = ['I see it', 'I don’t see it', 'Don’t mind'];
 function drawFaults() {
   // Warnings first, then the rest, each in the panel file's order.
   const order = [...up, ...M.faults.filter((f) => !up.includes(f))];
-  $('faults').replaceChildren(...order.map((f) => {
-    const row = el('li');
-    const go = el('button', '', { type: 'button', className: 'go', onclick: () => showFault(f, row) });
-    go.append(el('b', `${up.includes(f) ? '⚠ ' : ''}${f.name}`), f.text);
-    const tags = el('div', '', { className: 'tags' }); tags.append(...Faults.tags(f).map((t) => el('span', t)));
-    const marks = el('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
-    const paint = () => [...marks.children].forEach((b) => b.setAttribute('aria-pressed', saved.marks[f.name] === b.textContent));
-    marks.append(...ANSWERS.map((a) => el('button', a, { type: 'button', onclick: () => { if (saved.marks[f.name] === a) delete saved.marks[f.name]; else saved.marks[f.name] = a; keep(); paint(); } })));
-    paint(); row.append(go, tags, marks);
-    return row;
-  }));
+  $('faults').replaceChildren(...order.map((f) => Faults.row(f, up.includes(f), saved.marks[f.name], (row) => showFault(f, row),
+    (answer) => { if (answer) saved.marks[f.name] = answer; else delete saved.marks[f.name]; keep(); })));
   if (order.length) showFault(order[0], $('faults').firstElementChild);
 }
 function showFault(f, row) {
-  [...$('faults').children].forEach((r) => r.classList.toggle('on', r === row));
+  [...$('faults').children].forEach((r) => Faults.mark(r, r === row));
   spot = { side: after, at: f.view.at, reach: f.view.width / 6 };
   ring(); fly(f.view);
 }
 function panel() { // the address decides, so the Back button closes the list
+  if (Point.is(location.hash)) {
+    const listed = !$('more').hidden;
+    $('more').hidden = true; $('before').hidden = false; drawOpen();
+    $('edit').hidden = pointer.on(); $('point-start').hidden = pointer.on(); // on: a second link, opened over the first
+    if (!pointer.show(location.hash)) { pointer.stop(); plain(); if (listed) showEdit(edit); }
+    return;
+  }
+  pointer.stop();
   const open = location.hash === '#faults';
   if (open === !$('more').hidden) return;
-  $('more').hidden = !open; $('edit').hidden = open; $('before').hidden = open;
+  $('more').hidden = !open; $('edit').hidden = open; $('before').hidden = open; $('point-start').hidden = open;
   if (open) { drawFaults(); $('close').focus({ preventScroll: true }); } else { drawOpen(); showEdit(edit); }
 }
 let opened = false; // by a tap here, so there is a step to go back to
 $('open').onclick = () => { opened = true; location.hash = 'faults'; };
-$('close').onclick = () => { if (opened) history.back(); else { history.replaceState(null, '', location.pathname + location.search); panel(); } opened = false; };
+$('close').onclick = () => { if (opened) history.back(); else { plain(); panel(); } opened = false; };
 addEventListener('hashchange', panel);
 Faults.settings($('settings'), M.warn, () => { drawOpen(); drawFaults(); });
+
+// ---- pointing at a spot ----
+const plain = () => history.replaceState(null, '', location.pathname + location.search);
+const pointer = Point.create({
+  box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height,
+  views: () => sides.map((s, i) => ({ key: ['before', 'after'][i], label: s.box.parentNode.querySelector('figcaption').textContent, version: Point.check(s.files.map((k) => M.bytes[k])), box: s.box, stage: s.solid && s.stage })),
+  go(said) { if (!['before', 'after'].includes(said.key)) return ''; fly(said); return said.key; },
+  changed(on) {
+    $('edit').hidden = on; $('point-start').hidden = on;
+    const e = M.edits[edit];
+    spot = !on && e && e.ring ? { side: before, at: e.ring.at, reach: e.ring.radius } : null; ring();
+    if (!on && Point.is(location.hash)) plain();
+  },
+});
+$('point-start').onclick = pointer.aim;
 
 // ---- the answer ----
 function reply() {
