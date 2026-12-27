@@ -28,7 +28,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
 .others .spotrow{padding-bottom:12px}
-.num{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#15232a;font:700 14px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #15232a}
+/* Opens a close-up. Not a number: numbers on a model are its known problems. */
+.zoom{position:relative;display:block;flex:none;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #15232a}
+.zoom::before,.zoom::after{content:"";position:absolute;box-sizing:border-box}
+.zoom::before{left:6px;top:6px;width:13px;height:13px;border:2.5px solid #15232a;border-radius:50%}
+.zoom::after{left:16px;top:18px;width:8px;height:3px;border-radius:2px;background:#15232a;transform:rotate(45deg)}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
 .card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
@@ -38,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
 .solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
 .spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
-.spot .num{position:absolute;right:4%;top:4%}
+.spot .zoom{position:absolute;right:4%;top:4%}
 @media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
 .pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
 .pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
@@ -102,11 +106,11 @@ dialog[open]{display:flex;flex-direction:column}
 .cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
 .tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
 .turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
-.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}.tile .pic .num{position:absolute;left:6px;top:6px}
-/* Problem areas: a square close-up with its number and what is wrong. */
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}
+/* Problem areas: a square close-up with a magnifier and what is wrong. */
 .grid.areas .tile{border-color:var(--dim)}
 .spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
-.spotrow.areas .num{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas .zoom{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
 .spotrow.areas button[aria-pressed=true] .note b{color:inherit}
 @media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
 .cmp-line{min-height:50px}
@@ -179,7 +183,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .g0{--group:#4b8df0}.g1{--group:#e0559b}.g2{--group:#1f9e7c}.g3{--group:#9a7cf2}
 .badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--group);color:#0a0d10;font:650 .8rem/1.35 system-ui,sans-serif;white-space:nowrap}.badge.only{background:#0a1216;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
 .badges{display:flex;flex-wrap:wrap;gap:5px}.badges:empty{display:none}.card header .badges{margin:4px 0}
-.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.tile .pic .badges .num{position:static}.slim .badge{font-size:.7rem;padding:1px 5px}
+.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.slim .badge{font-size:.7rem;padding:1px 5px}
 .grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
 .tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
 #cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
@@ -290,7 +294,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-ripped" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 539,828 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>5 mm³ at 50 mm tall</dd></div><div><dt>Same space, once his wrist is made stronger</dt><dd>6 mm³. That wrist is on the before and after page, not on this model</dd></div><div><dt>Thinnest torn edge</dt><dd>Under 0.44 mm at the tips of the two flaps, which lie on the coat, at 50 mm tall</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-cuff">
@@ -301,7 +305,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-cuff" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 534,202 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>3 mm³ at 50 mm tall</dd></div><div><dt>Same space, once his wrist is made stronger</dt><dd>3 mm³. That wrist is on the before and after page, not on this model</dd></div><div><dt>Thinnest torn edge</dt><dd>0.62 to 0.64 mm at one tip, at 50 mm tall</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-small">
@@ -312,7 +316,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-small" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 512,166 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>4 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>Nothing under 0.66 mm at 50 mm tall</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-shallow">
@@ -323,7 +327,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-shallow" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 507,568 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>4 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>Nothing under 0.66 mm at 50 mm tall</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-mix">
@@ -334,7 +338,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-mix" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 605,112 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>59 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>0.64 to 0.66 mm at 50 mm tall</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-cloth">
@@ -345,7 +349,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-cloth" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 516,748 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>95 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>Nothing under 0.66 mm, but 0.63 mm at the hole&#x27;s lip in a second check</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-seam">
@@ -356,7 +360,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-seam" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 626,800 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>59 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>0.44 to 0.50 mm, thin enough to chip</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-rip">
@@ -367,7 +371,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-rip" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 513,874 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>44 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>Nothing under 0.66 mm at 50 mm tall</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-r10-coat-b-softer">
@@ -378,7 +382,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-r10-coat-b-softer" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 514,942 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>6 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>Under 0.44 mm at one tiny tip, thin enough to chip</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="igor-released-50mm">
@@ -389,7 +393,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-igor-released-50mm" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Torn coat</button></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Torn coat</button></div>
 <div class="verdict"></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>The full model, 462,522 triangles. It loads when you open 3D.</dd></div><div><dt>Space more than 1 mm deep round the arm</dt><dd>4 mm³ at 50 mm tall</dd></div><div><dt>Thinnest torn edge</dt><dd>No torn edge</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article></div>
@@ -2122,7 +2126,7 @@ function setUpCard(el) {
   const marks = spots.map((s, i) => {
     const b = node('button', 'spot');
     b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
-    b.append(node('span', 'num', String(i + 1)));
+    b.append(node('span', 'zoom')); // no number: a number on a model is a known problem
     b.onclick = () => choose(i);
     if (s.more) b.hidden = true; else frame.append(b);
     return b;
@@ -2155,17 +2159,17 @@ function setUpCard(el) {
       spotOn = -1; showFly(); stage.fly({ az: near * 45 });
     } else { angle = wrap(angle + step, count); draw(); }
   }
-  // Numbers that would cover each other are moved apart, one below the other.
+  // Magnifiers that would cover each other are moved apart, one below the other.
   function spread() {
     const shown = marks.filter((b) => !b.hidden && b.isConnected).map((b) => ({
-      num: b.firstChild, x: b.offsetLeft + b.offsetWidth * 0.46, y: b.offsetTop - b.offsetHeight * 0.46, push: 0,
+      icon: b.firstChild, x: b.offsetLeft + b.offsetWidth * 0.46, y: b.offsetTop - b.offsetHeight * 0.46, push: 0,
     })).sort((a, b) => a.y - b.y);
     shown.forEach((low, i) => {
       shown.slice(0, i).forEach((high) => {
         const gap = low.y + low.push - high.y - high.push;
-        if (Math.abs(low.x - high.x) < 28 && Math.abs(gap) < 28) low.push += 28 - gap;
+        if (Math.abs(low.x - high.x) < 32 && Math.abs(gap) < 32) low.push += 32 - gap;
       });
-      low.num.style.transform = low.push ? `translateY(${low.push}px)` : '';
+      low.icon.style.transform = low.push ? `translateY(${low.push}px)` : '';
     });
   }
   // The known faults, in 3D. They keep off the close-up buttons, which would take their taps.
@@ -2299,7 +2303,7 @@ const tiles = outs.map((o, k) => {
   const tile = node('div', 'tile');
   const b = node('button', 'open'); b.type = 'button';
   const pic = node('span', 'pic'); const img = node('img'); img.loading = 'lazy'; img.decoding = 'async';
-  const row = node('span', 'badges'); row.append(node('span', 'num'), ...(o.group ? [badge(o.group)] : []));
+  const row = node('span', 'badges'); row.append(...(o.group ? [badge(o.group)] : []));
   pic.append(img, row); b.append(pic, node('span', 'cap'));
   b.onclick = () => look(o, cmp.spot, cmp.shot, chosen());
   let base = 0;
@@ -2322,7 +2326,7 @@ const tiles = outs.map((o, k) => {
 });
 const shotNames = (s) => (s < 0 ? M.angles : spots[s].shots.map((x) => x.name));
 const picture = (o, s, i) => pool[s < 0 ? turnKey(o, i) : shotKey(o, spots[s], i)];
-const spotNames = ['Whole figure', ...spots.map((s, i) => (s.more ? s.name : `${i + 1}  ${s.name}`))];
+const spotNames = ['Whole figure', ...spots.map((s) => s.name)];
 const toChip = (s) => s + 1;
 const toSpot = (c) => c - 1;
 const check = (s) => (s < 0 ? '' : `Look for: ${spots[s].check}`);
@@ -2356,8 +2360,6 @@ function drawCompare() {
   tiles.forEach((b, k) => {
     const o = outs[k]; const img = b.querySelector('img');
     b.parentNode.hidden = !cmp.on.has(o);
-    const key = whole || spots[cmp.spot].more ? '' : String(cmp.spot + 1);
-    b.querySelector('.num').hidden = !key; b.querySelector('.num').textContent = key;
     if (!cmp.on.has(o)) return;
     paintKnown(b.parentNode.querySelector('.known'), o, true);
     img.src = picture(o, cmp.spot, cmp.shot);
