@@ -28,7 +28,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
 .others .spotrow{padding-bottom:12px}
-.num{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#15232a;font:700 14px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #15232a}
+/* Opens a close-up. Not a number: numbers on a model are its known problems. */
+.zoom{position:relative;display:block;flex:none;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #15232a}
+.zoom::before,.zoom::after{content:"";position:absolute;box-sizing:border-box}
+.zoom::before{left:6px;top:6px;width:13px;height:13px;border:2.5px solid #15232a;border-radius:50%}
+.zoom::after{left:16px;top:18px;width:8px;height:3px;border-radius:2px;background:#15232a;transform:rotate(45deg)}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
 .card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
@@ -38,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
 .solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
 .spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
-.spot .num{position:absolute;right:4%;top:4%}
+.spot .zoom{position:absolute;right:4%;top:4%}
 @media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
 .pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
 .pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
@@ -102,11 +106,11 @@ dialog[open]{display:flex;flex-direction:column}
 .cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
 .tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
 .turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
-.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}.tile .pic .num{position:absolute;left:6px;top:6px}
-/* Problem areas: a square close-up with its number and what is wrong. */
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}
+/* Problem areas: a square close-up with a magnifier and what is wrong. */
 .grid.areas .tile{border-color:var(--dim)}
 .spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
-.spotrow.areas .num{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas .zoom{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
 .spotrow.areas button[aria-pressed=true] .note b{color:inherit}
 @media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
 .cmp-line{min-height:50px}
@@ -165,11 +169,12 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
 .wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
 .load progress{display:block;width:min(220px,60vw);height:8px;margin:8px auto 4px;accent-color:#fff}.load small{font-size:.85rem;font-variant-numeric:tabular-nums}
-/* Known faults. Orange only for what the page's levels put first. */
+/* Known faults. The marks' own colours say how bad. */
 :root{--fill:var(--soft)}
-.known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known.hot span{background:#ffb84d;color:#1d1300}
+.known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known .codes{display:flex;align-items:center;gap:3px;width:max-content;max-width:100%;padding:5px 9px}.known .codes>span{white-space:nowrap;padding:0 0 0 5px;background:none}
 .tile .known{width:100%;padding:0 6px 4px;font-size:.88rem;line-height:1.2}.slim .known{font-size:.74rem;padding:0 3px 3px}.slim .known span{padding:5px 6px}.grid:not(.roomy) .known span{white-space:nowrap}
 #look-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;border:3px solid #ffb84d;border-radius:50%;pointer-events:none}.zoomed~#look-ring{display:none}
+#look-codes{display:flex;flex-wrap:wrap;gap:4px;max-height:96px;overflow:auto;flex:none}#look-codes button{min-width:44px;height:44px;border-radius:12px;background:var(--soft)}#look-codes [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 #look-faults{max-height:36vh;max-height:36dvh;overflow:auto;overscroll-behavior:contain;min-width:0}#look-faults>ul li:first-child{border-top:0}#look-faults details ul{margin:0 0 10px;padding-left:20px}
 .levels label{display:block;margin:0 0 12px;color:var(--dim)}.levels select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .warned .tile .open{flex:none}
@@ -179,7 +184,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .g0{--group:#4b8df0}.g1{--group:#e0559b}.g2{--group:#1f9e7c}.g3{--group:#9a7cf2}
 .badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--group);color:#0a0d10;font:650 .8rem/1.35 system-ui,sans-serif;white-space:nowrap}.badge.only{background:#0a1216;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
 .badges{display:flex;flex-wrap:wrap;gap:5px}.badges:empty{display:none}.card header .badges{margin:4px 0}
-.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.tile .pic .badges .num{position:static}.slim .badge{font-size:.7rem;padding:1px 5px}
+.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.slim .badge{font-size:.7rem;padding:1px 5px}
 .grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
 .tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
 #cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
@@ -211,28 +216,42 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .side .light{position:absolute;right:8px;bottom:6px;color:#fff;font-size:.78rem}
 .side .load{width:88%;font-size:.8rem;padding:7px 10px}.side .load progress{width:100%}
 .under-side{display:flex;align-items:center;height:44px;padding-left:6px;gap:4px}
-.under-side .known{flex:1;min-width:0;font-size:.84rem;line-height:1.15}.under-side .known span{padding:5px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.brief .name{font-size:.82rem;padding:0 9px;min-height:36px;max-width:calc(100% - 46px)}.brief .away{width:44px}.brief .under-side .known{font-size:.76rem}.brief .under-side .known span{padding:4px 7px 0;border-bottom:4px solid transparent}
+.under-side .known{flex:1;min-width:0;font-size:.84rem;line-height:1.15}
+.brief .name{font-size:.82rem;padding:0 9px;min-height:36px;max-width:calc(100% - 46px)}.brief .away{width:44px}.brief .under-side .known{font-size:.76rem}.brief .under-side .codes{padding:4px 5px;gap:1px}
 .reference .under-side{padding-right:6px}
 .under-side .pick{flex:none;width:42px;font-size:1.3rem}.under-side .pick[aria-pressed=true]{color:var(--bad)}
 .side .badge{position:absolute;left:6px;bottom:6px;font-size:.74rem}
-#side-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}#side-tools>button{min-height:44px;padding:0 13px;border-radius:12px;background:var(--soft);font-weight:600}
+#side-linked,#side-stl{min-height:44px;padding:0 13px;border-radius:12px;background:var(--soft);font-weight:600}
 #side-linked[aria-pressed=true]::before{content:"\2713\00a0"}
 #side-linked[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
-#side-tools .seg button{min-height:38px;padding:0 12px}
-#rest{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}#rest summary{gap:4px 12px;flex-wrap:wrap}#rest summary small{font-weight:400;font-size:.9rem}
-#rest>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;padding:4px 0 14px}
+#rest>p{display:flex;flex-wrap:wrap;gap:0 12px;font-weight:600}#rest small{font-weight:400;font-size:.9rem}
+#rest>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding:10px 0 2px}
 .waiting{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px}.waiting .shot{height:112px;border-radius:10px;background:var(--stage);overflow:hidden}.waiting img{width:100%;height:100%;object-fit:contain}
 .waiting .known{display:block;width:100%;font-size:.88rem}.waiting .acts{margin:6px 0 0;gap:6px;flex-wrap:nowrap}.waiting .acts>*{padding:8px 11px;font-size:.92rem;font-weight:600;white-space:nowrap}
 #swap-list{display:grid;gap:8px}#swap-list button{min-height:50px;padding:0 14px;border-radius:12px;background:var(--soft);text-align:left;font-weight:600}
-/* A phone shows the views first, with everything that moves them underneath. */
-@media(max-width:559px),(max-height:520px){.wide .beside{gap:8px}.beside #sides,.beside #side-bar{order:1}.beside .cmp-line{order:2;flex-wrap:wrap}.wide .beside #cmp-spots{order:3;position:static;border:0}.beside #cmp-check{order:4}.beside #cmp-key{order:5}.beside #rest{order:6}
-.cmp-line .more{margin:0}#side-tools .seg{margin-left:auto}.beside #side-tools{order:-1;margin:0;width:100%}.cmp-line{flex-wrap:wrap}.cmp-line .lane{flex:1 0 100%}
-#side-tools{gap:6px}#side-tools>button{padding:0 9px;font-size:.86rem;white-space:nowrap}#side-tools .seg button{padding:0 9px}}
-@media(min-width:1760px){.wide #sides,.wide #rest{grid-column:1/-1}}
-@media(max-width:559px){#side-tools{flex-wrap:wrap;justify-content:space-between}#side-tools .seg{margin-left:0}}
-@media(max-width:430px){#side-tools{gap:5px}#side-tools>button{padding:0 7px;font-size:.8rem}#side-tools .seg button{padding:0 7px;font-size:.8rem}}
-@media(max-width:385px){#side-tools>button,#side-tools .seg button{padding:0 5px}#side-linked[aria-pressed=true]::before{content:none}}
+/* One screen that never scrolls: the views get all the height between the top line and the dock. */
+.one{overflow:hidden}
+.one main{display:flex;flex-direction:column;gap:6px;height:100vh;height:100dvh;padding:0 14px;max-width:none;align-items:stretch}
+.one .ask,.one .bar,.one #send{flex:none}.one .bar{position:static;margin:0 -14px;padding:4px 14px 6px;flex-wrap:nowrap}
+.one #compare{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.one #sides{flex:1;min-height:0;overflow:auto;align-content:start}.one #tiles{flex:1;min-height:0;overflow:auto;align-content:start;grid-auto-rows:max-content}
+.one #cmp-check{flex:none;min-height:0}
+.one #send{position:relative;padding-top:6px}
+#tools{display:flex;gap:6px;max-width:560px;margin:0 auto 6px}
+#tools>button{flex:1 1 auto;min-width:0;min-height:46px;padding:3px 8px;border-radius:12px;background:var(--soft);color:var(--ink);text-align:center;line-height:1.2}
+#tools b,#tools small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tools b{font-size:.92rem;font-weight:600}#tools small{font-size:.76rem;max-width:11em;margin:auto}
+#tools>[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+/* What a drag does now, in sight even with its buttons put away. */
+#open-move small::before{content:"Drag turns"}.v3-moves #open-move small::before{content:"Drag moves"}
+.pop{position:absolute;bottom:calc(100% + 6px);z-index:6;max-width:calc(100% - 16px);max-height:min(60vh,520px);overflow:auto;display:grid;gap:10px;justify-items:start;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 6px 24px #0005;text-align:left;font-size:1rem}
+#pop-move,#pop-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}#pop-rest{width:min(960px,calc(100% - 16px));justify-items:stretch}
+.pop #cmp-spots,.one .pop .lane,.one .pop .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;position:static;border:0;background:none}.pop .v3-bar{padding:0}
+/* Room to spare across: the question joins the tabs, and the dock is one line. */
+@media(min-width:900px){.one main{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;gap:6px 16px}.one .ask{grid-area:1/1;align-self:center}.one .bar{grid-area:1/2;margin:0;padding:6px 0;border:0}.one #compare{grid-area:2/1/3/3}.one #send{grid-area:3/1/4/3}}
+@media(min-width:700px){.one #send{display:flex;justify-content:center;align-items:center;gap:6px 18px}.one #tools,.one #steps{margin:0}.one #steps{flex:none}}
+@media(max-width:1099px) and (min-width:700px),(max-height:600px){.one #steps-hint{display:none}}
+@media(max-height:520px){.one .ask{padding:4px 0 0}.one .bar{padding:2px 14px 4px}}
+@media(max-width:400px){#tools{gap:5px}#tools>button{padding:3px 5px}#tools b{font-size:.86rem}}
 .faults{list-style:none;margin:0;padding:0}.faults li{border-top:1px solid var(--line)}.faults li:first-child{border-top:0}
 .faults .go{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:4px 0;background:none;border-radius:0;text-align:left;cursor:pointer}.faults .go>span{flex:1;min-width:0}.faults .go b,.faults .go small{display:block}.faults .go small{line-height:1.25}
 .faults .go::after{content:"";flex:none;width:8px;height:8px;margin:0 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.faults .on .go::after{transform:rotate(45deg)}
@@ -290,8 +309,8 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-shrine-golem-r3-picture-m1" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Weapons from behind</button><button type="button"><span class="num">2</span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
-<div class="verdict"><p><b>What works:</b> A strong walking stride, clawed feet, closed eyes, and the richest carved surface. Her size is close to the third of its height we asked for.</p></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Weapons from behind</button><button type="button"><span class="zoom"></span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
+<div class="verdict"><p><b>What works:</b> A strong walking stride, clawed feet, closed eyes, and the richest carved surface. At 38% of its height, she is closer to the third we asked for than C is.</p></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 500,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>With weapons</dt><dd>78 mm</dd></div><div><dt>Width</dt><dd>60 mm</dd></div><div><dt>Resin</dt><dd>40 ml solid, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="shrine-golem-r3-picture-m2">
 <header><h2>From picture 59, second try</h2><p>Made from picture 59</p><div class="tools"><button type="button" class="pick" data-pick="shrine-golem-r3-picture-m2"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
@@ -301,8 +320,8 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-shrine-golem-r3-picture-m2" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Weapons from behind</button><button type="button"><span class="num">2</span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
-<div class="verdict"><p><b>What works:</b> The same stride, claws and closed eyes as A, with shaggier shoulders. Her size is close to the third of its height we asked for.</p></div>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Weapons from behind</button><button type="button"><span class="zoom"></span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
+<div class="verdict"><p><b>What works:</b> The same stride, claws and closed eyes as A, with shaggier shoulders. At 38% of its height, she is closer to the third we asked for than C is.</p></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 500,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>With weapons</dt><dd>77 mm</dd></div><div><dt>Width</dt><dd>60 mm</dd></div><div><dt>Resin</dt><dd>41 ml solid, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="shrine-golem-r3-text-m1">
 <header><h2>From words, first try</h2><p>Made from words alone</p><div class="tools"><button type="button" class="pick" data-pick="shrine-golem-r3-text-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
@@ -312,7 +331,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-shrine-golem-r3-text-m1" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Weapons from behind</button><button type="button"><span class="num">2</span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Weapons from behind</button><button type="button"><span class="zoom"></span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
 <div class="verdict"><p><b>What works:</b> The clearest woman, tied on by ropes that go round them both. The swords and spear line up behind, with thick ropes on the arms and rough rock on the shoulders.</p></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 500,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>With weapons</dt><dd>79 mm</dd></div><div><dt>Width</dt><dd>70 mm</dd></div><div><dt>Resin</dt><dd>37 ml solid, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article><article class="card" data-output="shrine-golem-r3-text-m2">
@@ -323,17 +342,17 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="turn"><button type="button" class="pill" aria-label="Turn one way">&#8634;</button><span></span><button type="button" class="pill" aria-label="Turn the other way">&#8635;</button></div>
 </div>
 <div class="v3-bar" id="bar-shrine-golem-r3-text-m2" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="body"><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="acts"><button type="button" class="v3-get">Download STL</button></div><div class="fly" hidden><p></p><div class="chips small" role="group" aria-label="Angle"></div></div>
-<div class="spotrow areas" role="group" aria-label="Problem areas"><button type="button"><span class="num">1</span>Weapons from behind</button><button type="button"><span class="num">2</span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
+<div class="spotrow areas" role="group" aria-label="Close-ups"><button type="button"><span class="zoom"></span>Weapons from behind</button><button type="button"><span class="zoom"></span>Where the tail joins</button></div><details class="others"><summary>More views</summary><div class="spotrow"><button type="button">Fox face and ears</button><button type="button">Hand on the left</button><button type="button">Hand on the right</button></div></details>
 <div class="verdict"><p><b>What works:</b> She is robed from neck to feet with her hands to her face. Chunky cut-stone shoulders and tail tip, and thick ropes on the arms and neck.</p></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 500,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>65 mm to the ear tips</dd></div><div><dt>With weapons</dt><dd>82 mm</dd></div><div><dt>Width</dt><dd>72 mm</dd></div><div><dt>Resin</dt><dd>45 ml solid, before supports</dd></div><div><dt>Mesh</dt><dd>Closed, one piece</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article></div>
-<section id="compare" hidden aria-label="Compare"><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="cmp-line"><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><button type="button" class="more" id="choose-open"></button><div id="side-tools"><button type="button" id="side-linked" aria-pressed="true">Turn together</button><button type="button" id="side-stl">Download STL</button><div class="seg" id="side-kind" role="group" aria-label="Show as"><button type="button">3D</button><button type="button">Pictures</button></div></div></div><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div><div id="sides" hidden></div><div class="v3-bar" id="side-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><details id="rest" hidden><summary></summary><div></div></details></section>
-<section id="notes" hidden><div class="callout"><b>What each one does well.</b><br><b>A:</b> A strong walking stride, clawed feet, closed eyes, and the richest carved surface. Her size is close to the third of its height we asked for.<br><b>B:</b> The same stride, claws and closed eyes as A, with shaggier shoulders. Her size is close to the third of its height we asked for.<br><b>C:</b> The clearest woman, tied on by ropes that go round them both. The swords and spear line up behind, with thick ropes on the arms and rough rock on the shoulders.<br><b>D:</b> She is robed from neck to feet with her hands to her face. Chunky cut-stone shoulders and tail tip, and thick ropes on the arms and neck.<br><br>Picture 59 has no extra ropes, so A and B have none. Only the words asked for them.</div><div class="callout asks"><p class="boxhead">What we need from you</p><ol><li><span class="q">Which parts of each would you keep?</span><p class="d">Mix freely: a pose from one, weapons from another, ropes from a third. "None of these" is fine too.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Mix the parts people like</span><p class="d">Repair the listed faults in Blender. Her size and figure are the biggest job.</p></li><li><span class="t">Write the next plan</span><p class="d">If we need new models, the plan goes up here for comments before anything is made.</p></li><li><span class="t">Test print</span><p class="d">None of the four has been printed.</p></li></ol></div><footer>Not test printed. AI made these models. All four can be downloaded as lighter copies. <a href="../r3-runbook/">The plan for this round</a></footer></section>
-<nav id="send" aria-label="Steps"><div id="steps"><button type="button"><i>1</i><span></span></button><button type="button"><i>2</i><span></span></button><button type="button" class="finish"><i>3</i><span>Finish</span></button></div><p id="steps-hint" aria-live="polite"></p></nav>
+<section id="compare" hidden aria-label="Compare"><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div><div id="sides" hidden></div></section>
+<section id="notes" hidden><div class="callout"><b>What each one does well.</b><br><b>A:</b> A strong walking stride, clawed feet, closed eyes, and the richest carved surface. At 38% of its height, she is closer to the third we asked for than C is.<br><b>B:</b> The same stride, claws and closed eyes as A, with shaggier shoulders. At 38% of its height, she is closer to the third we asked for than C is.<br><b>C:</b> The clearest woman, tied on by ropes that go round them both. The swords and spear line up behind, with thick ropes on the arms and rough rock on the shoulders.<br><b>D:</b> She is robed from neck to feet with her hands to her face. Chunky cut-stone shoulders and tail tip, and thick ropes on the arms and neck.<br><br>Picture 59 has no extra ropes, so A and B have none. Only the words asked for them.</div><div class="callout asks"><p class="boxhead">What we need from you</p><ol><li><span class="q">Which parts of each would you keep?</span><p class="d">Mix freely: a pose from one, weapons from another, ropes from a third. "None of these" is fine too.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Mix the parts people like</span><p class="d">Repair the listed faults in Blender. Her size and figure are the biggest job.</p></li><li><span class="t">Write the next plan</span><p class="d">If we need new models, the plan goes up here for comments before anything is made.</p></li><li><span class="t">Test print</span><p class="d">None of the four has been printed.</p></li></ol></div><footer>Not test printed. AI made these models. All four can be downloaded as lighter copies. <a href="../r3-runbook/">The plan for this round</a></footer></section>
+<nav id="send" aria-label="Controls and steps"><div id="tools" role="group" aria-label="Controls"><button type="button" id="open-view" aria-expanded="false" aria-controls="pop-view"><b>View</b><small></small></button><button type="button" id="open-move" aria-expanded="false" aria-controls="pop-move"><b>Move &amp; zoom</b><small></small></button><button type="button" id="open-rest" aria-expanded="false" aria-controls="pop-rest"><b>Models</b><small></small></button><button type="button" class="more" id="choose-open"></button><button type="button" id="open-more" aria-expanded="false" aria-controls="pop-more"><b>More</b><small></small></button></div><div class="pop" id="pop-view" role="group" aria-label="View" hidden><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><p class="lead" id="view-check"></p></div><div class="pop" id="pop-move" role="group" aria-label="Move and zoom" hidden><div class="v3-bar" id="side-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><button type="button" id="side-linked" aria-pressed="true">Turn together</button></div><div class="pop" id="pop-rest" role="group" aria-label="Models" hidden><div id="rest"><p></p><div></div></div></div><div class="pop" id="pop-more" role="group" aria-label="More" hidden><div class="seg" id="side-kind" role="group" aria-label="Show as"><button type="button">3D</button><button type="button">Pictures</button></div><button type="button" id="side-stl">Download STL</button></div><div id="steps"><button type="button"><i>1</i><span></span></button><button type="button"><i>2</i><span></span></button><button type="button" class="finish"><i>3</i><span>Finish</span></button></div><p id="steps-hint" aria-live="polite"></p></nav>
 </main>
 <dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="v3-get" id="look-stl">Download STL</button><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
 <div class="view" id="look-view"><img id="look-img" alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
-<div class="under"><div class="moves"><div class="v3-bar" id="look-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div></div><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button><button type="button" class="finish" id="look-finish">Finish &#8250;</button><button type="button" id="look-next" hidden></button></div></div></dialog>
+<div class="under"><div class="moves"><div class="v3-bar" id="look-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div></div><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-codes" role="group" aria-label="Go to a problem" hidden></div><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button><button type="button" class="finish" id="look-finish">Finish &#8250;</button><button type="button" id="look-next" hidden></button></div></div></dialog>
 <dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Finish</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><label for="picks-why">Why? Anything to fix or add?</label><textarea id="picks-why" rows="2" placeholder="For example: right hand, bends too far back"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><ul id="picks-points" class="point-kept" aria-label="Spots you pointed at"></ul><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
 <dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
 <dialog id="swap" class="sheet" aria-labelledby="swap-title"><div class="top"><div><strong id="swap-title"></strong></div><button type="button" class="round" id="swap-close" aria-label="Close">&#215;</button></div><div class="sheet-body" id="swap-list"></div></dialog><dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
@@ -943,7 +962,7 @@ function layout(count, width, height) {
     const size = Math.min(w, h);
     if (!best || size > best.size) best = { cols, w, h, size };
   }
-  return { cols: best.cols, h: Math.round(Math.max(best.h, Math.min(best.w, 170))) };
+  return { cols: best.cols, h: Math.round(Math.max(best.h, 90)) };
 }
 // Given how long each frame took to come after it was asked for, says when most
 // of the last ten were slow. Not the time between frames: a slow finger asks for few.
@@ -1065,13 +1084,8 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     side.el.remove(); sides.delete(side.o);
   }
   function size() {
-    if (grid.hidden) return;
-    const top = grid.getBoundingClientRect().top + scrollY;
-    // What comes next must be in sight too, because a drag on a view turns it
-    // instead of scrolling: the buttons on a phone, the closed section elsewhere.
-    const tools = $('side-tools'); const under = tools.getBoundingClientRect().top + scrollY > top ? tools : rest.firstElementChild;
-    const below = under.offsetHeight + $('side-bar').offsetHeight + 18;
-    const cell = layout(shown.length, grid.clientWidth, innerHeight - top - below - 8);
+    if (grid.hidden || !grid.clientHeight) return;
+    const cell = layout(shown.length, grid.clientWidth, grid.clientHeight); // it has all the height the page has left
     grid.style.gridTemplateColumns = `repeat(${cell.cols}, minmax(0, 1fr))`;
     grid.classList.toggle('brief', grid.clientWidth / cell.cols < 260); // short names
     grid.style.setProperty('--tall', `${cell.h}px`);
@@ -1089,7 +1103,8 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
   }
   function draw() {
     resume();
-    grid.hidden = false; rest.hidden = shown.length === outs.length;
+    grid.hidden = false; $('open-rest').hidden = shown.length === outs.length;
+    $('open-rest').lastElementChild.textContent = `${shown.length} of ${outs.length}`;
     const before = views()[0];
     const fresh = shown.filter((o) => !sides.has(o)).map((o) => { const s = build(o); sides.set(o, s); return s; });
     const pose = before && copied(leader && leader.stage ? leader : before, before);
@@ -1100,7 +1115,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
       s.name.replaceChildren(nameOf(s.o)); s.name.setAttribute('aria-label', `Enlarge ${title(s.o)}`);
       s.box.setAttribute('aria-label', `${title(s.o)}, in 3D. Arrow keys turn it.`);
       s.away.setAttribute('aria-label', `Put ${title(s.o)} away`); s.away.hidden = shown.length < 2;
-      paintKnown(s.known, s.o, upFront(s.o).length > 0); s.img.src = picture(s.o);
+      paintKnown(s.known, s.o, true); s.img.src = picture(s.o);
       if (s.pins) s.pins.set(marksOf(s.o));
     });
     size();
@@ -1122,7 +1137,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
       const row = node('div', 'waiting'); const pic = node('button', 'shot'); pic.type = 'button'; pic.setAttribute('aria-label', `Enlarge ${title(o)}`);
       const img = node('img'); img.alt = ''; img.loading = 'lazy'; img.src = picture(o); pic.append(img); pic.onclick = () => look(o, others);
       const words = node('div'); const known = node('button', 'known'); known.type = 'button'; known.onclick = () => look(o, others, true);
-      paintKnown(known, o, upFront(o).length > 0); words.append(node('strong', '', title(o)), known);
+      paintKnown(known, o, true); words.append(node('strong', '', title(o)), known);
       const acts = node('div', 'acts'); const add = node('button', 'add', 'Compare'); add.type = 'button'; add.onclick = () => bring(o);
       const pick = node('button', 'pick'); pick.type = 'button'; pick.dataset.pick = o.id;
       acts.append(add, pick); words.append(acts); row.append(pic, words); return row;
@@ -1141,6 +1156,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
       }));
       openLayer(swap); return;
     }
+    popped(null);
     shown = instead ? shown.map((x) => (x === instead ? o : x)) : [...shown, o];
     draw(); changed(); scrollTo(0, 0); sides.get(o).name.focus({ preventScroll: true });
   }
@@ -1162,15 +1178,40 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     if (!linked) { leader.stage.fly(camera(leader.o)); return; } // only the outlined one
     straight(); aim(); changed();
   } };
-  View3d.bar($('side-bar'), move);
+  View3d.bar($('side-bar'), move); $('side-bar').hidden = false;
+
+  // The controls open above their buttons, one at a time. A tap elsewhere puts
+  // them away, except the ones for moving a view, which stay while it is moved.
+  const openers = ['view', 'move', 'rest', 'more'].map((key) => ({ key, button: $(`open-${key}`), box: $(`pop-${key}`) }));
+  function popped(key) {
+    openers.forEach((p) => {
+      const on = p.key === key && p.box.hidden;
+      p.box.hidden = !on; p.button.setAttribute('aria-expanded', String(on));
+      if (!on) return;
+      const dock = p.box.offsetParent; // level with its button, but never off the screen
+      p.box.style.left = `${Math.max(8, Math.min(p.button.offsetLeft, dock.clientWidth - p.box.offsetWidth - 8))}px`;
+    });
+  }
+  openers.forEach((p) => { p.button.onclick = () => popped(p.key); });
+  const opened = () => openers.find((p) => !p.box.hidden);
+  document.addEventListener('pointerdown', (e) => {
+    const p = opened();
+    if (p && !e.target.closest('.pop, #tools') && !(p.key === 'move' && e.target.closest('#sides'))) popped(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    const p = opened();
+    if (!p || e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    popped(null); p.button.focus();
+  });
   grid.addEventListener('keydown', (e) => {
     const side = [...sides.values()].find((s) => s.box === e.target);
     if (!side || !side.stage) return;
     View3d.key(e, move, () => lead(side));
   });
-  function stop() { paused = false; [...sides.values()].forEach(remove); leader = null; grid.hidden = true; rest.hidden = true; }
+  new ResizeObserver(size).observe(grid);
+  function stop() { paused = false; [...sides.values()].forEach(remove); leader = null; grid.hidden = true; $('open-rest').hidden = true; }
   return {
-    draw, size, aim, stop, pause, resume,
+    draw, size, aim, stop, pause, resume, popped,
     shown: () => [...shown],
     isUsual: () => shown.length === usual.length && shown.every((o, i) => o === usual[i]),
     set(list) { shown = list.length ? list.slice(0, MOST) : [...usual]; },
@@ -1871,16 +1912,22 @@ const upFront = (o) => (M.warn ? Faults.upFront(Faults.order(o.faults), Faults.l
 // Marked on a model before its list is open: more than two hide a small view.
 const worst = (o) => upFront(o).slice(0, 2);
 const faultsOf = (o) => (M.warn ? Faults.order(o.faults) : []);
-function paintKnown(b, o, brief) {
-  const up = upFront(o).length; const rest = M.warn ? o.faults.length - up : 0;
-  b.hidden = !M.warn || (brief && !up);
+// The marks alone, as on the model and in the list that a tap opens: the words are in the list.
+// small: a narrow label.
+function paintKnown(b, o, small = false) {
+  const all = faultsOf(o); const most = small ? 3 : 6;
+  b.hidden = !M.warn;
   if (b.hidden) return;
-  const things = `${rest} ${up ? 'other ' : ''}thing${rest > 1 ? 's' : ''} to know`;
-  const words = up ? `\u26a0 ${upFront(o)[0].name}${up > 1 ? ` +${up - 1}` : ''}${rest && !brief ? ` \u00b7 ${things}` : ''}`
-    : rest ? things : 'Our checks found no faults';
-  b.classList.toggle('hot', up > 0);
-  b.replaceChildren(node('span', '', words));
-  if (brief) b.setAttribute('aria-label', `${title(o)}: ${words}`);
+  const few = all.slice(0, all.length > most + 1 ? most : all.length); // never "+1": its mark takes no more room
+  const count = `${all.length} known problem${all.length === 1 ? '' : 's'}`;
+  const row = node('span', all.length ? 'codes' : '');
+  if (!all.length) row.textContent = small ? 'No known problems' : 'Our checks found no faults';
+  else {
+    row.append(...few.map((f) => Faults.icon(f, f.n, 24)), ...(all.length > few.length ? [node('b', '', `+${all.length - few.length}`)] : []));
+    if (!small) row.append(node('span', '', count));
+  }
+  b.replaceChildren(row);
+  b.setAttribute('aria-label', all.length ? `${title(o)}: ${count}. Worst: ${all[0].name}` : `${title(o)}: no known problems`);
 }
 const answered = () => (M.warn ? ordered().flatMap((o) => o.faults.map((f) => [o, f, Faults.settled((answers[o.id] || {})[f.name])])).filter(([, , a]) => a) : []);
 function setAnswer(o, f, answer) {
@@ -2056,7 +2103,7 @@ function setUpCard(el) {
   const marks = spots.map((s, i) => {
     const b = node('button', 'spot');
     b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
-    b.append(node('span', 'num', String(i + 1)));
+    b.append(node('span', 'zoom')); // no number: a number on a model is a known problem
     b.onclick = () => choose(i);
     if (s.more) b.hidden = true; else frame.append(b);
     return b;
@@ -2089,17 +2136,17 @@ function setUpCard(el) {
       spotOn = -1; showFly(); stage.fly({ az: near * 45 });
     } else { angle = wrap(angle + step, count); draw(); }
   }
-  // Numbers that would cover each other are moved apart, one below the other.
+  // Magnifiers that would cover each other are moved apart, one below the other.
   function spread() {
     const shown = marks.filter((b) => !b.hidden && b.isConnected).map((b) => ({
-      num: b.firstChild, x: b.offsetLeft + b.offsetWidth * 0.46, y: b.offsetTop - b.offsetHeight * 0.46, push: 0,
+      icon: b.firstChild, x: b.offsetLeft + b.offsetWidth * 0.46, y: b.offsetTop - b.offsetHeight * 0.46, push: 0,
     })).sort((a, b) => a.y - b.y);
     shown.forEach((low, i) => {
       shown.slice(0, i).forEach((high) => {
         const gap = low.y + low.push - high.y - high.push;
-        if (Math.abs(low.x - high.x) < 28 && Math.abs(gap) < 28) low.push += 28 - gap;
+        if (Math.abs(low.x - high.x) < 32 && Math.abs(gap) < 32) low.push += 32 - gap;
       });
-      low.num.style.transform = low.push ? `translateY(${low.push}px)` : '';
+      low.icon.style.transform = low.push ? `translateY(${low.push}px)` : '';
     });
   }
   // The known faults, in 3D. They keep off the close-up buttons, which would take their taps.
@@ -2233,7 +2280,7 @@ const tiles = outs.map((o, k) => {
   const tile = node('div', 'tile');
   const b = node('button', 'open'); b.type = 'button';
   const pic = node('span', 'pic'); const img = node('img'); img.loading = 'lazy'; img.decoding = 'async';
-  const row = node('span', 'badges'); row.append(node('span', 'num'), ...(o.group ? [badge(o.group)] : []));
+  const row = node('span', 'badges'); row.append(...(o.group ? [badge(o.group)] : []));
   pic.append(img, row); b.append(pic, node('span', 'cap'));
   b.onclick = () => look(o, cmp.spot, cmp.shot, chosen());
   let base = 0;
@@ -2256,7 +2303,7 @@ const tiles = outs.map((o, k) => {
 });
 const shotNames = (s) => (s < 0 ? M.angles : spots[s].shots.map((x) => x.name));
 const picture = (o, s, i) => pool[s < 0 ? turnKey(o, i) : shotKey(o, spots[s], i)];
-const spotNames = ['Whole figure', ...spots.map((s, i) => (s.more ? s.name : `${i + 1}  ${s.name}`))];
+const spotNames = ['Whole figure', ...spots.map((s) => s.name)];
 const toChip = (s) => s + 1;
 const toSpot = (c) => c - 1;
 const check = (s) => (s < 0 ? '' : `Look for: ${spots[s].check}`);
@@ -2268,30 +2315,28 @@ function drawCompare() {
   $('tiles').classList.toggle('areas', !whole);
   if (whole) fetchTurns(chosen());
   picker($('cmp-spots'), spotNames, toChip(cmp.spot), (c) => { cmp.spot = toSpot(c); cmp.shot = 0; drawCompare(); remember(); });
-  chips($('cmp-shots'), shotNames(cmp.spot), cmp.shot, (i) => { cmp.shot = i; drawCompare(); remember(); });
+  chips($('cmp-shots'), shotNames(cmp.spot), cmp.shot, (i) => { cmp.shot = i; drawCompare(); remember(); if (beside) beside.popped(null); });
   $('tiles').hidden = !cmp.flat; $('choose-open').hidden = !cmp.flat;
   if (beside) {
     $('compare').classList.toggle('beside', !cmp.flat);
     press([...$('side-kind').children], cmp.flat ? 1 : 0);
-    ['side-linked', 'side-stl', 'side-bar'].forEach((id) => { $(id).hidden = cmp.flat; });
+    ['open-move', 'side-stl'].forEach((id) => { $(id).hidden = cmp.flat; });
+    $('open-view').lastElementChild.textContent = spotNames[toChip(cmp.spot)];
+    $('open-more').lastElementChild.textContent = cmp.flat ? '3D' : 'Download';
+    $('view-check').textContent = check(cmp.spot); $('cmp-check').hidden = !cmp.flat;
     if (cmp.flat) beside.stop();
     else {
-      $('cmp-check').textContent = `${check(cmp.spot) ? `${check(cmp.spot)}. ` : ''}Tap a name to enlarge it.`;
       beside.draw(); beside.aim(); return;
     }
   }
   // This line is always there, so the grid below never shifts.
-  // Faults below the page's levels get no label, so a bare tile must not pass for a clean one.
-  const quiet = M.warn ? chosen().filter((o) => o.faults.length && !upFront(o).length) : [];
   const marked = !blind && !whole && chosen().some((o) => o.spots[spots[cmp.spot].key].note);
-  $('cmp-check').textContent = `${cmp.sorry}${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}${quiet.length ? ` More to know about ${quiet.map((o) => o.letter).join(', ')}: tap to see.` : ''}`;
+  $('cmp-check').textContent = `${cmp.sorry}${marked ? `\u2713 ! \u2715 ${M.by === 'AI' ? 'An AI' : M.by}'s view. ` : ''}${check(cmp.spot) || 'Drag any of them to turn them all.'}`;
   const all = cmp.on.size === outs.length;
   $('choose-open').textContent = all ? `Showing all ${outs.length}` : `Showing ${cmp.on.size} of ${outs.length}`;
   tiles.forEach((b, k) => {
     const o = outs[k]; const img = b.querySelector('img');
     b.parentNode.hidden = !cmp.on.has(o);
-    const key = whole || spots[cmp.spot].more ? '' : String(cmp.spot + 1);
-    b.querySelector('.num').hidden = !key; b.querySelector('.num').textContent = key;
     if (!cmp.on.has(o)) return;
     paintKnown(b.parentNode.querySelector('.known'), o, true);
     img.src = picture(o, cmp.spot, cmp.shot);
@@ -2335,9 +2380,10 @@ function fit() {
   const grid = $('tiles');
   if ($('compare').hidden) return;
   if (!cmp.flat) { beside.size(); return; }
-  const top = grid.getBoundingClientRect().top + scrollY;
-  const warned = chosen().some((o) => upFront(o).length); // a label then needs a row
-  const cell = layout(cmp.on.size, grid.clientWidth, innerHeight - top - 8 - $('send').offsetHeight, M.aspect, FOOT + (warned ? 44 : 0));
+  // Beside linked 3D the pictures scroll in a box of their own.
+  const room = beside ? grid.clientHeight : innerHeight - (grid.getBoundingClientRect().top + scrollY) - 8 - $('send').offsetHeight;
+  const warned = Boolean(M.warn); // its marks then need a row
+  const cell = layout(cmp.on.size, grid.clientWidth, room, M.aspect, FOOT + (warned ? 44 : 0));
   grid.classList.toggle('warned', warned);
   grid.style.gridTemplateColumns = `repeat(${cell.cols}, ${Math.floor(cell.w)}px)`;
   grid.style.setProperty('--pic', `${Math.floor(cell.h)}px`);
@@ -2365,7 +2411,7 @@ const beside = M.together ? Together.create({
 }) : null;
 if (beside) {
   $('side-stl').onclick = () => download(beside.shown());
-  [...$('side-kind').children].forEach((b, i) => { b.onclick = () => { cmp.flat = i === 1; cmp.sorry = ''; drawCompare(); remember(); }; });
+  [...$('side-kind').children].forEach((b, i) => { b.onclick = () => { cmp.flat = i === 1; cmp.sorry = ''; drawCompare(); remember(); beside.popped(null); }; });
 }
 
 /* ---- which outputs to compare ---- */
@@ -2484,7 +2530,7 @@ function ringSolid(moving) {
 let listed = null;
 function drawKnown(o) {
   dlg.classList.toggle('faulty', at.known);
-  $('look-faults').hidden = !at.known;
+  $('look-faults').hidden = !at.known; $('look-codes').hidden = !at.known || o.faults.length < 2;
   paintKnown($('look-known'), o);
   $('look-back').hidden = !at.known; drawNext(o);
   if (!at.known) return;
@@ -2492,14 +2538,20 @@ function drawKnown(o) {
   const box = $('look-faults').firstElementChild;
   if (listed !== o) {
     listed = o;
+    const go = (f) => { at.fault = f; drawLook(); toRow(); };
+    // Every problem in sight at once, by the mark it has on the model and in the list.
+    $('look-codes').replaceChildren(...faultsOf(o).map((f) => {
+      const b = node('button'); b.type = 'button'; b.append(Faults.icon(f, f.n)); b.setAttribute('aria-label', `${f.n}. ${f.name}`); b.onclick = () => go(f); return b;
+    }));
     box.replaceChildren(...faultsOf(o).map((f, i) => {
-      const row = Faults.row(f, i + 1, (answers[o.id] || {})[f.name], () => { at.fault = f; drawLook(); row.scrollIntoView({ block: 'nearest' }); row.firstElementChild.scrollIntoView({ block: 'nearest' }); }, (a) => { setAnswer(o, f, a); drawNext(o); }, (outdated[o.id] || {})[f.name]);
+      const row = Faults.row(f, i + 1, (answers[o.id] || {})[f.name], () => go(f), (a) => { setAnswer(o, f, a); drawNext(o); }, (outdated[o.id] || {})[f.name]);
       row.fault = f;
       return row;
     }));
     box.nextElementSibling.textContent = o.faults.length ? 'Your answers help decide what gets fixed. Skip any you are unsure about.' : 'Our checks found no faults on this one.';
   }
   [...box.children].forEach((row) => Faults.open(row, row.fault === at.fault));
+  press([...$('look-codes').children], faultsOf(o).indexOf(at.fault));
 }
 function toKnown(yes) {
   const o = at.list[at.k];
@@ -2665,6 +2717,7 @@ function visit() {
 function show(name, keep) {
   view = name;
   document.body.classList.toggle('wide', name === 'compare');
+  if (beside) { document.body.classList.toggle('one', name === 'compare'); $('tools').hidden = name !== 'compare'; beside.popped(null); }
   document.body.classList.toggle('terse', name !== 'notes'); // title and intro belong with the prose
   ['compare', 'cards', 'notes'].forEach((id) => { $(id).hidden = id !== name; });
   press(tabs, tabs.findIndex((b) => b.dataset.view === name));
