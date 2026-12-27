@@ -5,7 +5,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;-webkit-text-size-adjust:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden auto}
 button,select,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation;min-height:44px;padding:4px 14px;border-radius:11px;background:var(--card)}
-:focus-visible{outline:3px solid #2f8fff;outline-offset:2px}
+:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
 #views{flex:1 0 0;min-height:236px;display:flex;flex-direction:column}
 #pair{position:relative;flex:1 1 0;min-height:180px;display:flex;flex-direction:column;gap:3px}
 figure{position:relative;flex:1 1 0;margin:0;overflow:hidden;background:linear-gradient(152deg,#152e38,#165060);cursor:grab}
@@ -22,11 +22,11 @@ h1{font-size:1.12rem;line-height:1.25;margin:9px 0 1px}#was{margin:0 0 9px;color
 #foot{position:sticky;bottom:0;z-index:1;display:flex;gap:8px;background:var(--bg);padding:8px 0 max(10px,env(safe-area-inset-bottom))}#foot button{flex:1;margin:0;padding:4px 8px;font-weight:650}#foot button:disabled{background:var(--card);color:var(--dim);cursor:default}.top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 0}h2{font-size:1.12rem;margin:0}
 details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}details ul{padding-left:20px}
 label{display:block;margin:0 0 12px;color:var(--dim)}select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-dialog{width:min(560px,100vw);max-width:100vw;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}dialog div{display:flex;gap:8px;margin-top:12px}dialog div button{flex:1}#copy{background:var(--hot);color:#1d1300;font-weight:650}
+dialog{width:min(560px,100vw);max-width:100vw;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}dialog div{display:flex;gap:8px;margin-top:12px}dialog div button{flex:1}#copy{font-weight:650}
 @media(max-width:480px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
 @media(min-width:700px){#pair{flex-direction:row}#edit,#more,#point{width:min(760px,100%);margin:0 auto}#more{flex:1 1 0}}
 @media(orientation:landscape) and (max-height:500px){body{flex-direction:row}#views{flex:1.7 1 0;min-height:0}#pair{min-height:0;flex-direction:row}#edit,#more,#point{flex:1 1 0;overflow:auto;width:auto;margin:0}}
-.copy-all{width:100%;margin-top:6px;background:#7cc7ff;color:#06121b;font-weight:650}#unsent{margin:8px 0 2px;color:var(--dim);font-size:.95rem}#told{margin:10px 0 6px}
+#take,#copy{background:#7cc7ff;color:#06121b}#copy{flex:2;min-height:52px}#copy:disabled{background:var(--card);color:var(--dim)}#all{margin:12px 0 0;font-weight:600}#open,#ask{gap:12px}#open>span,#ask>span{flex:1}#ask{display:flex;align-items:center}#ask small{display:block;color:inherit;font-weight:500}#open>i,#ask>i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .95rem/1 system-ui,sans-serif}#ask>i{background:#1d1300;color:var(--hot)}#unsent{margin:8px 0 2px;color:var(--dim);font-size:.95rem}#told{margin:10px 0 6px}
 #pair .v3-get{position:absolute;right:8px;top:max(8px,env(safe-area-inset-top));z-index:1;background:rgba(10,18,22,.85);color:#fff}
 @media(orientation:landscape) and (max-height:500px){#pair .v3-get{top:48px}}
 /* On a phone the edits stay on one line that slides sideways, and the views keep half the
@@ -43,6 +43,8 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 #switches i{position:relative;flex:none;width:60px;height:28px;padding:0 8px;border-radius:14px;background:#6b675f;color:#fff;font:650 .85rem/28px system-ui,sans-serif;text-align:right}
 #switches i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
 #switches [aria-checked=true] i{background:#1b6e3c;text-align:left}#switches [aria-checked=true] i::after{left:35px}
+.copied{display:grid;gap:2px;margin:12px 0;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
+::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
 .faults{list-style:none;margin:0;padding:0}.faults li{border-top:1px solid var(--line)}.faults li:first-child{border-top:0}
 .faults .go{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:4px 0;background:none;border-radius:0;text-align:left;cursor:pointer}.faults .go>span{flex:1;min-width:0}.faults .go b,.faults .go small{display:block}.faults .go small{line-height:1.25}
 .faults .go::after{content:"";flex:none;width:8px;height:8px;margin:0 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.faults .on .go::after{transform:rotate(45deg)}
@@ -55,9 +57,9 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .fault-mark.serious{--c:#ff7a6b}.fault-mark.some{--c:#ffb84d}.fault-mark.small{--c:#dfe6e8}
 .fault-mark.unsure polygon,.fault-mark.unsure circle{fill:#0f1e24;stroke:var(--c);stroke-width:2.5;stroke-dasharray:4 2.5}.fault-mark.unsure text{fill:#fff}
 .pins{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
-.spot line{stroke:#fff;stroke-width:1.5}.spot .dot{fill:#fff;stroke:#0b1519;stroke-width:1.5}
-.spot .target{fill:none;stroke:#ffb84d;stroke-width:3}.spot .halo{fill:none;stroke:rgba(0,0,0,.8);stroke-width:7}
-.spot.behind{opacity:.5}.spot.behind .target{stroke-dasharray:6 5}.spot.now.behind{opacity:.9}
+.pin line{stroke:#fff;stroke-width:1.5}.pin .dot{fill:#fff;stroke:#0b1519;stroke-width:1.5}
+.pin .target{fill:none;stroke:#ffb84d;stroke-width:3}.pin .halo{fill:none;stroke:rgba(0,0,0,.8);stroke-width:7}
+.pin.behind{opacity:.5}.pin.behind .target{stroke-dasharray:6 5}.pin.now.behind{opacity:.9}
 /* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
 .point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
 .point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
@@ -92,11 +94,11 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 <main id="views"><div id="pair" role="group" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><figcaption>H2 · Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><figcaption>H4 · After</figcaption></figure><p id="load" role="status" hidden></p><button type="button" class="v3-get" id="stl">Download STL</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div><div class="v3-bar" id="bar" role="toolbar" aria-label="Move the 3D view" hidden></div></main>
 <section id="point" class="point" aria-label="Pointing at a spot" hidden></section>
 <section id="edit"><nav id="edits" aria-label="Edits"></nav><h1 id="headline"></h1><p id="was"></p>
-<button type="button" id="open"><span></span></button><p id="next"><b>What’s next:</b> H5 is ready: see “Club knight H4 to H5” in the list of review pages.</p><button type="button" id="ask">Is she ready for a test print? If not, what should change first?</button><button type="button" id="send" class="copy-all" hidden></button></section>
+<button type="button" id="open"><i>1</i><span></span></button><p id="next"><b>What’s next:</b> H5 is ready: see “Club knight H4 to H5” in the list of review pages.</p><button type="button" id="ask" class="finish"><i>2</i><span>Is she ready for a test print? If not, what should change first?<small>Answer, then copy it all</small></span></button></section>
 <section id="more" hidden aria-labelledby="more-name"><div class="top"><h2 id="more-name">Still not perfect</h2><button type="button" id="close">Close</button></div>
-<ul id="fault-list" class="faults"></ul><p id="unsent">Your answers help decide what gets fixed. Nothing is sent until you copy them and paste them into Discord.</p><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed</li><li>She is one piece</li><li>Her surface never passes through itself</li><li>No sealed hollows</li><li>No walls under 0.4 mm at 45 mm, apart from the ice</li><li>Four fingers and a thumb on each hand</li><li>Both feet are flat and level for gluing</li></ul></details><details><summary>About this page</summary><p>H4 starts again from H2, the STL already shared, and follows your feedback on H3. Shown at 65 mm; the print file is 45 mm to the ear tips. She is top-heavy, so glue her to a base. Not test printed yet.</p></details><div id="foot"><button type="button" id="add">+ Add a problem</button><button type="button" id="take" class="copy-all" disabled>Copy answers</button></div></section>
-<dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">Is she ready for a test print? If not, what should change first?</h2><textarea id="words" rows="3" placeholder="Which part, and what’s wrong? For example: right hand, bends too far back" aria-label="Your answer"></textarea>
-<p id="told"></p><textarea id="reply" rows="8" readonly aria-label="What will be copied"></textarea><ul id="points" class="point-kept" aria-label="Spots you pointed at"></ul><div><button type="button" id="copy">Copy for Discord</button><button type="button" id="done">Close</button></div></dialog>
+<ul id="fault-list" class="faults"></ul><p id="unsent">Your answers help decide what gets fixed. Skip any you are unsure about.</p><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed</li><li>She is one piece</li><li>Her surface never passes through itself</li><li>No sealed hollows</li><li>No walls under 0.4 mm at 45 mm, apart from the ice</li><li>Four fingers and a thumb on each hand</li><li>Both feet are flat and level for gluing</li></ul></details><details><summary>About this page</summary><p>H4 starts again from H2, the STL already shared, and follows your feedback on H3. Shown at 65 mm; the print file is 45 mm to the ear tips. She is top-heavy, so glue her to a base. Not test printed yet.</p></details><div id="foot"><button type="button" id="add">+ Add a problem</button><button type="button" id="take" class="finish">Finish &#8250;</button></div></section>
+<dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">Is she ready for a test print? If not, what should change first?</h2><div id="overall" class="marks" role="group" aria-label="Overall"></div><textarea id="words" rows="3" placeholder="Anything to add? (optional) For example: right hand, bends too far back" aria-label="Your comment"></textarea>
+<p id="all">Everything you answered:</p><textarea id="reply" rows="8" readonly aria-label="What will be copied"></textarea><ul id="points" class="point-kept" aria-label="Spots you pointed at"></ul><div><button type="button" id="copy">Copy to clipboard</button><button type="button" id="done">Close</button></div><section role="status"><p id="copied" hidden></p></section><p id="told"></p></dialog>
 <template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5d0c99a4a2ec6c17.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/75440db18e3ba604.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a10d7272b3eca311.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d64808072bac42e9.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1ddad4191653b71e.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e9e23a3ebf23991d.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fe69d2ee09e00210.mesh"></i><i data-key="7" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/954162cd7baaca75.mesh"></i><i data-key="8" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a38308703ee949bf.mesh"></i></template><script type="application/json" id="model">{"title":"Club knight H2 to H4: arm, shoulder, hair and icy club","question":"Is she ready for a test print? If not, what should change first?","view":{"centre":[0,4,36],"height":80},"edits":[{"name":"Icy club","headline":"Bare studs, then more and more ice","before":"Spikes pointing every way, with no build-up.","view":{"at":[3,14,60],"width":40,"az":-135,"el":12}},{"name":"Right sleeve","headline":"One wide sleeve and a bare wrist","before":"The sleeve closed around her forearm, with a cuff above it.","view":{"at":[-17,-3,46],"width":24,"az":-90,"el":8}},{"name":"Shoulder","headline":"Plain cloth, with the club resting on it","before":"Straps and a knot crowded the shoulder.","view":{"at":[-12,2,51],"width":20,"az":-140,"el":20}},{"name":"Hair","headline":"Whole hair, with the club resting beside it","before":"The club went into her hair.","view":{"at":[-1,4,54],"width":28,"az":180,"el":14}},{"name":"Hands","headline":"Both hands follow the new angle","before":"One hand met the arm at an odd angle.","view":{"at":[-17,-6,51],"width":20,"az":-40,"el":5}}],"full":{"before":{"file":"7","bytes":47932084,"tall":45.78,"scaled":66.96,"exact":true},"after":{"file":"8","bytes":48835084,"tall":49.18,"scaled":71.94,"exact":true}},"faults":[{"name":"Ice tips can snap","text":"The thinnest ice spikes and icicles are about 0.8 mm thick at 45 mm. Several small ice points and edges are under 0.4 mm.","matters":"some","sure":"measured","if_left":"Some may break when supports come off, and the finest points may not form","fix":"Fixable, with thicker ice","already":false,"view":{"at":[11,24,62],"width":18,"az":150,"el":5}},{"name":"Club can snap","text":"The whole iced end hangs from one spot about 2.2 mm thick at 45 mm, where the club leaves her shoulder.","matters":"some","sure":"measured","if_left":"Could break if dropped or squeezed","fix":"Fixable, with a thicker shaft","already":false,"view":{"at":[-8.6,4.7,56.3],"width":14,"az":180,"el":15}},{"name":"Plainer handle","text":"The new handle has no cord wrap, and its end is softer than before.","matters":"small","sure":"checked","if_left":"Looks only","fix":"Fixable","already":false,"view":{"at":[-22,-9,51],"width":14,"az":-60,"el":0}},{"name":"Shallow grooves","text":"Fine lines in her hair, armour and boots are under 0.25 mm wide at 45 mm.","matters":"small","sure":"measured","if_left":"Some will print nearly smooth","fix":"Hard to fix at this size","already":true,"view":{"at":[-2,8,38],"width":24,"az":180,"el":5}},{"name":"Narrow gaps may fill in","text":"Ten small gaps, in the folds and layers of her clothes and in the ice, are about 0.17 to 0.25 mm wide at 45 mm.","matters":"small","sure":"measured","if_left":"Resin may close some of them, which softens the detail","fix":"Hard to fix at this size","already":true,"view":{"at":[-11.7,-7,30],"width":22,"az":-30,"el":5}},{"name":"One thin hair tip","text":"One hair tip at the back is about 0.76 mm thick at 45 mm.","matters":"small","sure":"measured","if_left":"Could snap","fix":"Fixable","already":true,"view":{"at":[-9.2,8.7,34.4],"width":12,"az":200,"el":5}},{"name":"Thin robe edges","text":"Two robe edges are about 0.7 mm thick at 45 mm.","matters":"small","sure":"measured","if_left":"Could chip","fix":"Fixable","already":true,"view":{"at":[-20.8,2.1,16.2],"width":15,"az":240,"el":10}}],"warn":{"matters":"some","sure":"checked"},"labels":["H2","H4"],"switches":null,"body":"0","patches":[{"key":"arm","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"hair","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"club","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]}],"bytes":{"0":2448220,"1":902972,"2":1034387,"3":411245,"4":355405,"5":225241,"6":302738,"7":5921052,"8":6019673}}</script>
 <script>'use strict';
 // The 3D view inside a review card: one clay-coloured model, turned by touch or
@@ -215,7 +217,8 @@ function misses(runs, r, origin, ray) {
   }
   return near > far;
 }
-// The model as an ordinary STL file, for people who want to print it.
+// The model as an ordinary STL file, for people who want to print it. Each triangle's
+// normal is worked out from its corners; some viewers draw it black without one.
 function writeStl({ index, points }) {
   const sides = index.length / 3;
   const file = new DataView(new ArrayBuffer(84 + sides * 50));
@@ -223,6 +226,14 @@ function writeStl({ index, points }) {
   for (let i = 0; i < index.length; i += 1) {
     const at = 84 + Math.floor(i / 3) * 50 + 12 + (i % 3) * 12;
     for (let k = 0; k < 3; k += 1) file.setFloat32(at + k * 4, points[index[i] * 3 + k], true);
+  }
+  for (let i = 0; i < sides; i += 1) {
+    const [a, b, c] = [index[i * 3] * 3, index[i * 3 + 1] * 3, index[i * 3 + 2] * 3];
+    const [ux, uy, uz] = [points[b] - points[a], points[b + 1] - points[a + 1], points[b + 2] - points[a + 2]];
+    const [vx, vy, vz] = [points[c] - points[a], points[c + 1] - points[a + 1], points[c + 2] - points[a + 2]];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    const long = Math.hypot(...n) || 1; // no area: leave it at 0, 0, 0
+    n.forEach((v, k) => file.setFloat32(84 + i * 50 + k * 4, v / long, true));
   }
   return file.buffer;
 }
@@ -768,8 +779,18 @@ const ANSWERS = ['Fix this', 'Leave it', 'Not a problem'];
 // "Fix this", "Leave it" and "I don't see it". "Don't mind" means the same as "Leave it".
 // The other two never said what to do, so they stay as they were written, and the row asks.
 const EARLIER = ['I see it', 'I don’t see it'];
+// An answer that says what to do, or nothing. Only these are counted and copied.
+const settled = (answer) => (ANSWERS.includes(current(answer)) ? current(answer) : undefined);
 const current = (answer) => (answer === 'Don’t mind' ? 'Leave it' : answer);
-function row(f, number, saved, show, answered) {
+// The answers as lines to paste, one per kind: "Fix this: Thin wrist; Flat feet".
+// Names what was left out, so silence is not taken for "fine". get(fault) is its answer.
+function lines(faults, get) {
+  const left = faults.filter((f) => !settled(get(f))).length;
+  return [...ANSWERS.map((a) => [a, faults.filter((f) => settled(get(f)) === a).map((f) => f.name)]).filter(([, names]) => names.length)
+    .map(([a, names]) => `${a}: ${names.join('; ')}`), ...(left ? [`Not answered: ${left} problem${left > 1 ? 's' : ''}`] : [])];
+}
+// before: what was answered about an earlier version of the model, if anything.
+function row(f, number, saved, show, answered, before) {
   let answer = current(saved);
   const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
   const li = make('li');
@@ -779,13 +800,13 @@ function row(f, number, saved, show, answered) {
   go.append(icon(f, number), words, said);
   const body = make('div', '', { className: 'body' });
   const marks = make('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
-  const asks = make('p', `You answered “${answer}” before. Which of these fits best?`, { className: 'earlier' });
+  const asks = make('p', before ? `Your “${current(before)}” was about an earlier version of this model.` : `Your earlier answer, “${answer}”, is no longer a choice.`, { className: 'earlier' });
   const paint = () => {
-    asks.hidden = !EARLIER.includes(answer); said.textContent = answer || '';
+    asks.hidden = !(EARLIER.includes(answer) || (before && !answer)); said.textContent = settled(answer) || '';
     [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent)));
   };
   marks.append(...ANSWERS.map((a) => make('button', a, { type: 'button', onclick: () => { answer = answer === a ? undefined : a; paint(); answered(answer); } })));
-  body.append(make('p', f.text), make('small', [f.if_left, f.fix].filter(Boolean).join(' · ')), asks, marks);
+  body.append(make('p', f.text), make('small', [f.if_left, f.fix].filter(Boolean).join(' · ')), marks, asks);
   paint(); li.append(go, body);
   return li;
 }
@@ -794,7 +815,7 @@ function open(li, on) {
   li.classList.toggle('on', on);
   li.firstElementChild.setAttribute('aria-expanded', String(on));
 }
-return { level, upFront, settings, order, svg, mark, icon, row, open, current };
+return { level, upFront, settings, order, svg, mark, icon, row, open, current, settled, lines };
 })();
 </script><script>'use strict';
 // Numbered marks on the 3D model, matching the numbers in the list of known faults.
@@ -803,10 +824,18 @@ return { level, upFront, settings, order, svg, mark, icon, row, open, current };
 window.Pins = (() => {
 const svg = Faults.svg;
 const APART = 34; // pixels between marks
+const NARROW = 260; // a view narrower than this gets smaller marks
 // Moves marks off each other and off `solid`, the page's own buttons and labels over
-// the view: [{left, top, right, bottom}]. heads: [{hx, hy}], changed in place.
-function spread(heads, wide, tall, solid = []) {
+// the view: [{left, top, right, bottom}]. ring: {x, y, r} round the chosen spot, also kept
+// clear. heads: [{hx, hy}], changed in place.
+function spread(heads, wide, tall, solid = [], apart = APART, ring = null) {
   const inside = (h) => { h.hx = Math.min(Math.max(h.hx, 18), wide - 18); h.hy = Math.min(Math.max(h.hy, 20), tall - 18); };
+  const outside = (h) => {
+    if (!ring) return;
+    const dx = h.hx - ring.x; const dy = h.hy - ring.y; const long = Math.hypot(dx, dy); const need = ring.r + 16;
+    if (long >= need) return;
+    h.hx = ring.x + (long ? dx / long : 0) * need; h.hy = ring.y + (long ? dy / long : -1) * need;
+  };
   const clear = (h) => solid.forEach((s) => {
     if (h.hx < s.left - 18 || h.hx > s.right + 18 || h.hy < s.top - 18 || h.hy > s.bottom + 18) return;
     h.hy = (s.top + s.bottom) / 2 < tall / 2 ? s.bottom + 20 : s.top - 20;
@@ -814,12 +843,12 @@ function spread(heads, wide, tall, solid = []) {
   for (let k = 0; k < 30; k += 1) {
     heads.forEach((a, i) => heads.slice(i + 1).forEach((b) => {
       let dx = b.hx - a.hx; let dy = b.hy - a.hy;
-      if (Math.hypot(dx, dy) >= APART) return;
+      if (Math.hypot(dx, dy) >= apart) return;
       if (Math.hypot(dx, dy) < 0.5) { dx = 1; dy = 0.2; }
-      const long = Math.hypot(dx, dy); const push = (APART - Math.min(long, APART)) / 2 / long;
+      const long = Math.hypot(dx, dy); const push = (apart - Math.min(long, apart)) / 2 / long;
       a.hx -= dx * push; a.hy -= dy * push; b.hx += dx * push; b.hy += dy * push;
     }));
-    heads.forEach((h) => { inside(h); clear(h); });
+    heads.forEach((h) => { outside(h); inside(h); clear(h); });
   }
   return heads;
 }
@@ -842,23 +871,24 @@ function create(box, { stage, height, solid, tap }) {
     const wide = box.clientWidth; const tall = box.clientHeight; const pose = s.pose();
     if (moving) later = setTimeout(follow, 160);
     else behind = new Map(items.map((i) => [i, !facing(pose, i.view) && s.locate(i.view.at, i.view.width / 6).hidden]));
+    const scale = wide < NARROW ? 0.78 : 1;
     const near = now && pose.zoom > 2; // close in, the others would only cover it
     for (const item of near ? [now] : items) {
       const p = StlStage.project(item.view.at, pose, height, wide / tall); const x = p.x * wide; const y = p.y * tall;
       if (x < 0 || y < 0 || x > wide || y > tall) continue;
       const r = item === now ? Math.min(Math.max(17, (item.view.width / 6 / height) * tall * pose.zoom), tall * 0.42) : 0;
-      heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : 34) });
+      heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : APART * scale) });
     }
     const at = box.getBoundingClientRect();
     spread(heads, wide, tall, solid().map((e) => e.getBoundingClientRect()).filter((b) => b.width)
-      .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })));
+      .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })), APART * scale, heads.find((h) => h.r));
     for (const h of [...heads].sort((a, b) => (a.item === now) - (b.item === now))) {
-      const g = svg('g', { class: `spot${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
+      const g = svg('g', { class: `pin${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
       if (h.r) g.append(svg('circle', { class: 'halo', cx: h.x, cy: h.y, r: h.r }), svg('circle', { class: 'target', cx: h.x, cy: h.y, r: h.r }));
       else g.append(svg('circle', { class: 'dot', cx: h.x, cy: h.y, r: 3.5 }));
       const long = Math.hypot(h.hx - h.x, h.hy - h.y);
       if (long > h.r) { const k = h.r / long; g.append(svg('line', { x1: h.x + (h.hx - h.x) * k, y1: h.y + (h.hy - h.y) * k, x2: h.hx, y2: h.hy })); }
-      const mark = Faults.mark(h.item, h.item.n); mark.setAttribute('transform', `translate(${h.hx} ${h.hy})`);
+      const mark = Faults.mark(h.item, h.item.n); mark.setAttribute('transform', `translate(${h.hx} ${h.hy})${scale < 1 ? ` scale(${scale})` : ''}`);
       g.append(mark); top.append(g);
     }
   }
@@ -928,8 +958,8 @@ function find(models, { key, version }) {
 }
 
 // The spots a reader has pointed at, on this device until they copy them.
-// changed() runs after any change.
-function keeper(store, changed) {
+// changed() runs after any change. name(spot): what to call its model now.
+function keeper(store, changed, name = (p) => p.label) {
   let all = []; // [{hash, label, note}], hash being the part of the link that write() made
   try { all = JSON.parse(localStorage.getItem(store) || '[]').filter((p) => p && is(String(p.hash)) && [p.label, p.note].every((t) => typeof t === 'string')); } catch { /* storage may be blocked */ }
   const save = () => {
@@ -945,12 +975,13 @@ function keeper(store, changed) {
       save();
       return spot;
     },
-    clear() { all = []; save(); },
-    lines: () => all.map((p) => `${said(p.label, p.note)}\n${address()}${p.hash}`),
+    // Returns a function that puts them back.
+    clear() { const old = all; all = []; save(); return () => { all = old; save(); }; },
+    lines: () => all.map((p) => `${said(name(p), p.note)}\n${address()}${p.hash}`),
     // A list with a Remove button on each.
     draw(list) {
       list.replaceChildren(...all.map((p) => {
-        const li = make('li'); const what = said(p.label, p.note);
+        const li = make('li'); const what = said(name(p), p.note);
         li.append(make('span', what), button('Remove', () => { all = all.filter((one) => one !== p); save(); }, { ariaLabel: `Remove ${what}` }));
         return li;
       }));
@@ -1012,7 +1043,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
   const row = (...parts) => { const r = make('div', '', { className: 'point-row' }); r.append(...parts); return r; };
   function aim() {
     ready();
-    spot = null; mine = null; words.value = ''; follow();
+    spot = null; mine = null; follow(); // words left by the Back button are still here
     where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
     open('aim', where, row(button('Cancel', stop)));
   }
@@ -1027,9 +1058,9 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     return `${title}, ${said(p.label, p.note)}\n${address()}${p.hash}`;
   }
   function add() {
-    hold();
-    open('added', make('p', 'Added to your answers. Nothing is sent until you copy them and paste them into Discord.'),
-      row(button('Copy my answers for Discord', copyAll, { className: 'point-main' })), row(button('Point at another', aim), button('Close', stop)));
+    hold(); words.value = '';
+    open('added', make('p', 'Added to your answers. Copy them all at the end, with Finish.'),
+      row(button('Finish \u203a', copyAll, { className: 'point-main' })), row(button('Point at another', aim), button('Close', stop)));
     box.querySelector('.point-main').focus({ preventScroll: true });
   }
   async function copy(b) {
@@ -1049,7 +1080,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     const copies = button('Copy link', () => copy(copies));
     const shares = button('Share', () => share(shares));
     words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
-    open('write', where, words, row(button('Add to my answers', add, { className: 'point-main' })), row(copies, ...(navigator.share ? [shares] : []), button('Cancel', stop)));
+    open('write', where, words, row(button('Add to my answers', add, { className: 'point-main' })), row(copies, ...(navigator.share ? [shares] : []), button('Cancel', () => { words.value = ''; stop(); })));
   }
   function tapped(area, x, y) {
     const v = views().find((one) => one.box === area);
@@ -1112,6 +1143,11 @@ const keep = () => { try { localStorage.setItem(store, JSON.stringify(saved)); }
 // ---- the two views ----
 const sides = ['before', 'after'].map((id, i) => ({ box: $(id).querySelector('.solid'), ring: $(id).querySelector('.ring'), files: [M.body, ...M.patches.map((p) => p.states[i].file)], label: $(id).querySelector('figcaption').textContent, stage: null, solid: null, shown: null, held: null }));
 const [before, after] = sides;
+// Answers about an earlier version of the finished model are asked again, not kept as if about this one.
+const version = Point.check(after.files.map((k) => M.bytes[k]));
+let earlier = {};
+if (saved.of && saved.of !== version) { earlier = saved.marks; saved.marks = {}; saved.overall = ''; }
+saved.of = version;
 let leader = after; // the view being turned; the other copies it
 let spot = null; // {side, at, reach}: what the ring marks
 let seen = 0;
@@ -1315,16 +1351,18 @@ const pins = Pins.create(after.box, {
 function drawOpen() {
   const up = Faults.upFront(known, Faults.level(M.warn));
   const all = `${known.length} known problem${known.length > 1 ? 's' : ''}`;
-  const box = $('open').firstElementChild; box.replaceChildren();
+  const box = $('open').lastElementChild; box.replaceChildren();
   box.append(...up.slice(0, 2).map((f) => { const b = el('b'); b.append(Faults.icon(f, f.n, 24), ` ${f.name}`); return b; }));
   if (up.length) box.append(el('small', known.length > 1 ? `See all ${all}` : 'Tap to see it'));
   else box.append(el('b', known.length ? 'Still not perfect' : 'No known faults'), el('small', known.length ? `See ${all}` : 'What we checked'));
   $('more-name').textContent = known.length ? all : 'No known faults';
+  const said = known.filter((f) => Faults.settled(saved.marks[f.name])).length;
+  if (known.length) box.append(el('small', said ? `You answered ${said} of ${known.length}` : 'Optional: say what to do about them'));
   if (!listing) pins.set(off.size ? [] : up); // they are about the finished model
 }
 function drawFaults() {
   $('fault-list').replaceChildren(...known.map((f) => Faults.row(f, f.n, saved.marks[f.name], () => showFault(f === fault ? null : f),
-    (answer) => { if (answer) saved.marks[f.name] = answer; else delete saved.marks[f.name]; keep(); reply(); })));
+    (answer) => { if (answer) saved.marks[f.name] = answer; else delete saved.marks[f.name]; keep(); reply(); }, earlier[f.name])));
   showFault(fault);
 }
 // null: the whole model, with every fault on it.
@@ -1361,11 +1399,15 @@ Faults.settings($('settings'), M.warn, drawOpen);
 
 // ---- pointing at a spot ----
 const plain = () => history.replaceState(null, '', location.pathname + location.search);
+const layer = () => (history.state || {}).layer;
+if (layer()) history.replaceState(null, ''); // reloaded with something open
 const pointer = Point.create({
-  box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height, kept: points, copyAll,
+  box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height, kept: points, copyAll: finish,
   views: () => sides.map((s, i) => ({ key: ['before', keyNow()][i], label: s.box.parentNode.querySelector('figcaption').textContent, version: Point.check((i ? filesNow() : s.files).map((k) => M.bytes[k])), box: s.box, stage: s.solid && s.stage })),
   go(said) { if (!openKey(said.key)) return ''; fly(said); return said.key; },
   changed(on) {
+    // Pointing has its own step in the history, so Back ends it and nothing else.
+    if (on && !Point.is(location.hash)) history.pushState({ layer: 'point' }, ''); else if (layer() === 'point') history.back();
     if (listing) { // adding one from the list, then back to it
       $('more').hidden = on;
       if (on) { pins.set([]); if (after.stage) fly({ az: after.stage.pose().az }); } else showFault(fault);
@@ -1381,29 +1423,42 @@ $('point-start').onclick = pointer.aim; $('add').onclick = pointer.aim;
 
 // ---- the answer ----
 function reply() {
-  const marks = M.faults.filter((f) => saved.marks[f.name]).map((f) => `${f.name}: ${Faults.current(saved.marks[f.name])}`);
-  const words = saved.words.trim(); const count = marks.length + points.count() + (words ? 1 : 0) + (off.size ? 1 : 0);
+  const said = M.faults.filter((f) => Faults.settled(saved.marks[f.name])).length;
+  [...$('overall').children].forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === saved.overall)));
+  const words = saved.words.trim(); const count = said + points.count() + (words ? 1 : 0) + (saved.overall ? 1 : 0) + (off.size ? 1 : 0);
   const mix = !fixes.length ? [] : [!off.size ? 'Fixes on: all' : `Fixes on: ${fixes.filter((f) => !off.has(f.name)).map((f) => f.name).join(', ') || 'none'}. Off: ${[...off].join(', ')}`];
-  $('reply').value = [M.title, ...(words ? [M.question, words] : count ? [] : [M.question, '(no answer yet)']), ...marks, ...mix, ...points.lines(), ...(points.count() ? [] : [location.href.split('#')[0]])].join('\n');
-  $('copy').textContent = 'Copy for Discord';
-  $('told').textContent = `Nothing has been sent from this page. Copy this and paste it into Discord.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}`;
-  $('send').hidden = !count; $('send').textContent = `Copy my answers for Discord (${count})`;
-  $('take').disabled = !count; $('take').textContent = count ? `Copy answers (${count})` : 'Copy answers';
+  $('reply').value = [M.title, M.question, `Overall: ${saved.overall || 'no answer'}`, ...(words ? [`Comment: ${words}`] : []), ...(said ? Faults.lines(known, (f) => saved.marks[f.name]) : []), ...mix, ...points.lines(), ...(points.count() ? [] : [location.href.split('#')[0]])].join('\n');
+  $('copy').textContent = 'Copy to clipboard'; $('copied').hidden = true; $('told').hidden = false;
+  $('told').textContent = `Copy this, then paste it into Discord. This page sends nothing itself.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}`;
+  $('copy').disabled = !count; $('reply').hidden = $('all').hidden = !count;
+  if (!count) $('told').textContent = 'Nothing to copy yet. Answer above, or say what to do about the problems.';
   points.draw($('points'));
 }
+// Suits any question, and lets someone who is happy finish without typing.
+$('overall').append(...['Looks good', 'Nearly', 'Not yet'].map((a) => el('button', a, { type: 'button', onclick: () => { saved.overall = saved.overall === a ? '' : a; keep(); reply(); } })));
 $('words').value = saved.words;
 $('words').oninput = () => { saved.words = $('words').value; keep(); reply(); };
-$('ask').onclick = () => { reply(); sheet(true); };
-function sheet(asks) { // asks: with the page's question, or only what was copied
-  $('answer-name').textContent = asks ? M.question : 'Your answers'; $('words').hidden = !asks; $('answer').showModal();
+// The last step: everything answered so far, and the page's only Copy button for it.
+function finish() { reply(); if (!$('answer').open) { history.pushState({ layer: 'finish' }, ''); $('answer').showModal(); } }
+document.querySelectorAll('.finish').forEach((b) => { b.onclick = finish; });
+const leave = () => history.back(); // the Back button does the same
+$('done').onclick = leave;
+$('answer').addEventListener('click', (ev) => { if (ev.target === $('answer')) leave(); });
+$('answer').addEventListener('cancel', (ev) => { ev.preventDefault(); leave(); });
+$('answer').addEventListener('close', () => { if (layer() === 'finish') leave(); }); // closed by the browser itself
+addEventListener('popstate', () => {
+  if (layer() !== 'finish') $('answer').close();
+  if (!layer() && !Point.is(location.hash)) pointer.stop();
+});
+// What just happened, large and first.
+function copyDone(worked) {
+  $('copied').className = worked ? 'copied' : 'copied not';
+  $('copied').replaceChildren(el('strong', worked ? '\u2713 Copied' : 'Not copied yet'),
+    el('span', worked ? `Now open Discord and paste it.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}` : 'Your browser blocked it. The text above is selected: choose Copy.'));
+  $('copied').hidden = false; $('told').hidden = true; $('copied').scrollIntoView({ block: 'nearest' });
 }
-// Copies straight away, and shows what was copied.
-function copyAll() { reply(); sheet(Boolean(saved.words.trim())); $('copy').focus(); copyReply(); }
-document.querySelectorAll('.copy-all').forEach((b) => { b.onclick = copyAll; });
-$('done').onclick = () => $('answer').close();
-$('answer').addEventListener('click', (ev) => { if (ev.target === $('answer')) $('answer').close(); });
 async function copyReply() {
-  try { await navigator.clipboard.writeText($('reply').value); $('copy').textContent = 'Copied'; $('told').textContent = 'Copied. Nothing is sent until you paste it into Discord.'; } catch { $('reply').focus(); $('reply').select(); $('copy').textContent = 'Press Copy on the text'; }
+  try { await navigator.clipboard.writeText($('reply').value); copyDone(true); $('copy').textContent = 'Copy again'; } catch { $('reply').focus(); $('reply').select(); copyDone(false); }
 }
 $('copy').onclick = copyReply;
 
