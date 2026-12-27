@@ -57,9 +57,9 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .fault-mark.serious{--c:#ff7a6b}.fault-mark.some{--c:#ffb84d}.fault-mark.small{--c:#dfe6e8}
 .fault-mark.unsure polygon,.fault-mark.unsure circle{fill:#0f1e24;stroke:var(--c);stroke-width:2.5;stroke-dasharray:4 2.5}.fault-mark.unsure text{fill:#fff}
 .pins{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
-.spot line{stroke:#fff;stroke-width:1.5}.spot .dot{fill:#fff;stroke:#0b1519;stroke-width:1.5}
-.spot .target{fill:none;stroke:#ffb84d;stroke-width:3}.spot .halo{fill:none;stroke:rgba(0,0,0,.8);stroke-width:7}
-.spot.behind{opacity:.5}.spot.behind .target{stroke-dasharray:6 5}.spot.now.behind{opacity:.9}
+.pin line{stroke:#fff;stroke-width:1.5}.pin .dot{fill:#fff;stroke:#0b1519;stroke-width:1.5}
+.pin .target{fill:none;stroke:#ffb84d;stroke-width:3}.pin .halo{fill:none;stroke:rgba(0,0,0,.8);stroke-width:7}
+.pin.behind{opacity:.5}.pin.behind .target{stroke-dasharray:6 5}.pin.now.behind{opacity:.9}
 /* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
 .point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
 .point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
@@ -96,8 +96,8 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 <section id="edit"><nav id="edits" aria-label="Edits"></nav><h1 id="headline"></h1><p id="was"></p><div id="fixes" role="group" aria-labelledby="fixes-name"><p id="fixes-name">See it with and without each fix</p><p id="mix" role="status"></p><div id="presets"></div><div id="switches"></div></div>
 <button type="button" id="open"><i>1</i><span></span></button><p id="next"><b>What’s next:</b> Print the current Igor for now. If this page was awkward to use, please tell us that too.</p><button type="button" id="ask" class="finish"><i>2</i><span>Which of these changes would you keep?<small>Answer, then copy it all</small></span></button></section>
 <section id="more" hidden aria-labelledby="more-name"><div class="top"><h2 id="more-name">Still not perfect</h2><button type="button" id="close">Close</button></div>
-<ul id="fault-list" class="faults"></ul><p id="unsent">Your answers help decide what gets fixed. Copy them all at the end, with Finish.</p><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed and he is one piece</li><li>His surface never passes through itself, at 50 mm or 37 mm</li><li>No sealed hollows</li><li>Nothing moved outside the changed places</li><li>No more deep space round the arm than on the current Igor</li></ul></details><details><summary>Coat K or coat J?</summary><ul><li>Coat J is another try, on the earlier page, “Igor’s torn coat”. If you prefer J, please say so when you finish.</li></ul></details><details><summary>About this page</summary><p>A new torn coat, called K, and stronger parts, together on one copy of the current Igor. Turn each change on or off to compare. This is an experiment: the released Igor is still the one to print. How hard each part is to snap is a prediction from a computer check, and the feather’s number is the least certain. Nothing here has been test printed.</p></details><div id="foot"><button type="button" id="add">+ Add a problem</button><button type="button" id="take" class="finish">Finish &#8250;</button></div></section>
-<dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">Which of these changes would you keep?</h2><textarea id="words" rows="3" placeholder="Which part, and what’s wrong? For example: right hand, bends too far back" aria-label="Your answer"></textarea>
+<ul id="fault-list" class="faults"></ul><p id="unsent">Your answers help decide what gets fixed. Skip any you are unsure about.</p><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>The surface is closed and he is one piece</li><li>His surface never passes through itself, at 50 mm or 37 mm</li><li>No sealed hollows</li><li>Nothing moved outside the changed places</li><li>No more deep space round the arm than on the current Igor</li></ul></details><details><summary>Coat K or coat J?</summary><ul><li>Coat J is another try, on the earlier page, “Igor’s torn coat”. If you prefer J, please say so when you finish.</li></ul></details><details><summary>About this page</summary><p>A new torn coat, called K, and stronger parts, together on one copy of the current Igor. Turn each change on or off to compare. This is an experiment: the released Igor is still the one to print. How hard each part is to snap is a prediction from a computer check, and the feather’s number is the least certain. Nothing here has been test printed.</p></details><div id="foot"><button type="button" id="add">+ Add a problem</button><button type="button" id="take" class="finish">Finish &#8250;</button></div></section>
+<dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">Which of these changes would you keep?</h2><div id="overall" class="marks" role="group" aria-label="Overall"></div><textarea id="words" rows="3" placeholder="Anything to add? (optional) For example: right hand, bends too far back" aria-label="Your comment"></textarea>
 <p id="all">Everything you answered:</p><textarea id="reply" rows="8" readonly aria-label="What will be copied"></textarea><ul id="points" class="point-kept" aria-label="Spots you pointed at"></ul><div><button type="button" id="copy">Copy to clipboard</button><button type="button" id="done">Close</button></div><section role="status"><p id="copied" hidden></p></section><p id="told"></p></dialog>
 <template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fde9171472188b6a.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2706f658b87376ad.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a31b0c285abc101b.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/69cb446615d0a732.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9f1db210b35d3d88.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b10672808ddb5ce8.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0eb6588d3960ba8e.mesh"></i><i data-key="7" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cbfa79fc7241c480.mesh"></i><i data-key="8" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d75811c2c63ca403.mesh"></i><i data-key="9" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6ff7e848d8128f88.mesh"></i><i data-key="10" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/04f1db0ca2252474.mesh"></i><i data-key="11" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6ab55e779df265e2.mesh"></i><i data-key="12" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/223ebfefead3f10a.mesh"></i><i data-key="13" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7a22a7fafccf7b21.mesh"></i><i data-key="14" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/31160bc9e677f871.mesh"></i></template><script type="application/json" id="model">{"title":"Igor with a new torn coat and stronger parts","question":"Which of these changes would you keep?","view":{"centre":[0,0,25],"height":62},"edits":[{"name":"Coat K","headline":"Torn all the way round the arm","before":"A plain line, with no tear. Now it is torn, with ragged points lying on the arm.","view":{"at":[-6,1,28],"width":17,"az":-80,"el":5}},{"name":"Feather","headline":"The tip leans on the hand","before":"The tip stood free, and could snap at about 25 g on a 37 mm Igor. Leaning, we predict roughly 250 g, but that is our least certain number.","view":{"at":[-7.2,-2.7,20.6],"width":10,"az":40,"el":5}},{"name":"Plunger","headline":"A thicker rod, with no collar","before":"1.1 mm thick on a 50 mm Igor. Now 1.9 mm. It is still the weakest part we found, at about 98 g on a 37 mm Igor.","view":{"at":[-8.9,-5.1,20.5],"width":15,"az":20,"el":5}},{"name":"Disc","headline":"A clean round disc","before":"A melted-looking tongue hung off the back of it.","view":{"at":[-8.9,-4.6,17.5],"width":12,"az":-140,"el":22}},{"name":"Needle","headline":"Thicker at the top, still pointed","before":"Thin all the way down. Now thicker only near the top, so the point stays fine.","view":{"at":[-8.9,-3.8,3.2],"width":11,"az":0,"el":5}},{"name":"Wrist","headline":"A fuller wrist","before":"It narrowed on the side facing the coat. Filled in there, it should take about half as much again.","view":{"at":[-8.6,-0.5,22],"width":10,"az":-20,"el":60}},{"name":"Toes","headline":"Filled-in frog toes","before":"Hollow underneath, behind each round tip. Filled in below, they should take nearly half as much again.","view":{"at":[7.5,-0.5,1],"width":10,"az":45,"el":15}},{"name":"Hand","headline":"Four fingers and a thumb","before":"The hand on the jar had only three fingers.","view":{"at":[-6.5,-6.5,43.5],"width":15,"az":-75,"el":5}}],"full":{"before":{"file":"13","bytes":23126184,"tall":50.0,"scaled":null,"exact":true},"after":{"file":"14","bytes":27189784,"tall":50.0,"scaled":null,"exact":true}},"faults":[{"name":"Plunger can still snap","text":"Thicker now, but it is the weakest part we found: about 98 g of push on a 37 mm Igor, or 185 g at 50 mm. These are predictions.","matters":"some","sure":"measured","if_left":"Needs care when removing supports","fix":"Fixable","already":true,"view":{"at":[-8.9,-4.9,18.5],"width":14,"az":0,"el":8}},{"name":"Feather strength is a guess","text":"The tip now touches the hand. The 250 g only holds if the tip really fuses there when printed. If it does not, it is about as weak as before.","matters":"some","sure":"opinion","if_left":"It could still snap","view":{"at":[-7.4,-2.7,21.3],"width":9,"az":40,"el":5}},{"name":"Feather looks jammed","text":"Up close, the bent tip looks a bit pushed into the hand. Turn the feather off to see the old one.","matters":"small","sure":"opinion","if_left":"Only visible up close","fix":"Fixable","view":{"at":[-7.4,-2.7,21.3],"width":9,"az":40,"el":5}},{"name":"Rounded end on the front flap","text":"The torn flap in front of the arm has a thick, round end. From behind it looks like a small knob.","matters":"small","sure":"checked","if_left":"Only visible up close","fix":"Hard to thin without it getting fragile","view":{"at":[-7.3,1.2,26.3],"width":7,"az":-140,"el":10}},{"name":"Lump at the top of the slit","text":"A small round lump sits where the slit meets the top edge.","matters":"small","sure":"opinion","if_left":"Only visible up close","fix":"Fixable","view":{"at":[-7,4.3,28.8],"width":8,"az":-100,"el":12}},{"name":"Thick cloth from below","text":"Seen from below, the folds under the top edge look thick, a bit like a frill.","matters":"small","sure":"opinion","if_left":"Hard to see on a table","fix":"Fixable","view":{"at":[-7.5,2.4,28],"width":10,"az":-90,"el":-45}},{"name":"One thin tip","text":"The point behind the arm is just under 0.6 mm thick on a 50 mm Igor, and thinner on a smaller one. It lies against the arm.","matters":"small","sure":"measured","if_left":"The tip could chip","fix":"Fixable","view":{"at":[-8.2,4.4,25.7],"width":7,"az":-110,"el":10}},{"name":"Hardly shows from the front","text":"From the front of the whole figure, the tear is hard to see.","matters":"small","sure":"checked","if_left":"Easy to miss","view":{"at":[0,0,25],"width":65,"az":0,"el":5}},{"name":"Fist did not open up","text":"The grip was not widened for the thicker rod, so the rod covers a little of the smallest fingertip.","matters":"small","sure":"checked","if_left":"Only visible up close","fix":"Fixable","view":{"at":[-8.9,-5.1,20.5],"width":9,"az":60,"el":-15}},{"name":"Thick under the toes","text":"The filling makes a small ridge under the middle toe, and the outer toe looks thick.","matters":"small","sure":"opinion","if_left":"Only visible up close","fix":"Fixable","view":{"at":[7.5,-0.5,1],"width":9,"az":45,"el":15}},{"name":"Smooth new finger","text":"The new finger is slightly smoother than its neighbours.","matters":"small","sure":"opinion","if_left":"Only visible up close","fix":"Fixable","view":{"at":[-6.5,-7.5,42],"width":9,"az":-75,"el":5}}],"warn":{"matters":"some","sure":"opinion"},"labels":["Current","Changed"],"switches":[{"name":"Coat K and wrist","patches":["coat"],"edits":["Coat K","Wrist"]},{"name":"Feather","patches":["feather"],"edits":["Feather"]},{"name":"Plunger","patches":["plunger"],"edits":["Plunger","Disc"]},{"name":"Needle","patches":["needle"],"edits":["Needle"]},{"name":"Toes","patches":["toes"],"edits":["Toes"]},{"name":"Hand","patches":["finger"],"edits":["Hand"]}],"body":"0","patches":[{"key":"coat","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"feather","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"plunger","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]},{"key":"needle","states":[{"when":[],"file":"7"},{"when":["after"],"file":"8"}]},{"key":"toes","states":[{"when":[],"file":"9"},{"when":["after"],"file":"10"}]},{"key":"finger","states":[{"when":[],"file":"11"},{"when":["after"],"file":"12"}]}],"bytes":{"0":1776034,"1":59692,"2":327893,"3":16782,"4":16526,"5":27934,"6":28957,"7":11490,"8":11548,"9":17178,"10":17143,"11":25092,"12":58544,"13":3958932,"14":3365002}}</script>
 <script>'use strict';
@@ -782,6 +782,13 @@ const EARLIER = ['I see it', 'I don’t see it'];
 // An answer that says what to do, or nothing. Only these are counted and copied.
 const settled = (answer) => (ANSWERS.includes(current(answer)) ? current(answer) : undefined);
 const current = (answer) => (answer === 'Don’t mind' ? 'Leave it' : answer);
+// The answers as lines to paste, one per kind: "Fix this: Thin wrist; Flat feet".
+// Names what was left out, so silence is not taken for "fine". get(fault) is its answer.
+function lines(faults, get) {
+  const left = faults.filter((f) => !settled(get(f))).length;
+  return [...ANSWERS.map((a) => [a, faults.filter((f) => settled(get(f)) === a).map((f) => f.name)]).filter(([, names]) => names.length)
+    .map(([a, names]) => `${a}: ${names.join('; ')}`), ...(left ? [`Not answered: ${left} problem${left > 1 ? 's' : ''}`] : [])];
+}
 // before: what was answered about an earlier version of the model, if anything.
 function row(f, number, saved, show, answered, before) {
   let answer = current(saved);
@@ -793,13 +800,13 @@ function row(f, number, saved, show, answered, before) {
   go.append(icon(f, number), words, said);
   const body = make('div', '', { className: 'body' });
   const marks = make('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
-  const asks = make('p', before ? `You answered “${current(before)}” about an earlier version of this model. What about now?` : `You answered “${answer}” before. Which of these fits best?`, { className: 'earlier' });
+  const asks = make('p', before ? `Your “${current(before)}” was about an earlier version of this model.` : `Your earlier answer, “${answer}”, is no longer a choice.`, { className: 'earlier' });
   const paint = () => {
-    asks.hidden = !(EARLIER.includes(answer) || (before && !answer)); said.textContent = answer || '';
+    asks.hidden = !(EARLIER.includes(answer) || (before && !answer)); said.textContent = settled(answer) || '';
     [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent)));
   };
   marks.append(...ANSWERS.map((a) => make('button', a, { type: 'button', onclick: () => { answer = answer === a ? undefined : a; paint(); answered(answer); } })));
-  body.append(make('p', f.text), make('small', [f.if_left, f.fix].filter(Boolean).join(' · ')), asks, marks);
+  body.append(make('p', f.text), make('small', [f.if_left, f.fix].filter(Boolean).join(' · ')), marks, asks);
   paint(); li.append(go, body);
   return li;
 }
@@ -808,7 +815,7 @@ function open(li, on) {
   li.classList.toggle('on', on);
   li.firstElementChild.setAttribute('aria-expanded', String(on));
 }
-return { level, upFront, settings, order, svg, mark, icon, row, open, current, settled };
+return { level, upFront, settings, order, svg, mark, icon, row, open, current, settled, lines };
 })();
 </script><script>'use strict';
 // Numbered marks on the 3D model, matching the numbers in the list of known faults.
@@ -817,10 +824,18 @@ return { level, upFront, settings, order, svg, mark, icon, row, open, current, s
 window.Pins = (() => {
 const svg = Faults.svg;
 const APART = 34; // pixels between marks
+const NARROW = 260; // a view narrower than this gets smaller marks
 // Moves marks off each other and off `solid`, the page's own buttons and labels over
-// the view: [{left, top, right, bottom}]. heads: [{hx, hy}], changed in place.
-function spread(heads, wide, tall, solid = []) {
+// the view: [{left, top, right, bottom}]. ring: {x, y, r} round the chosen spot, also kept
+// clear. heads: [{hx, hy}], changed in place.
+function spread(heads, wide, tall, solid = [], apart = APART, ring = null) {
   const inside = (h) => { h.hx = Math.min(Math.max(h.hx, 18), wide - 18); h.hy = Math.min(Math.max(h.hy, 20), tall - 18); };
+  const outside = (h) => {
+    if (!ring) return;
+    const dx = h.hx - ring.x; const dy = h.hy - ring.y; const long = Math.hypot(dx, dy); const need = ring.r + 16;
+    if (long >= need) return;
+    h.hx = ring.x + (long ? dx / long : 0) * need; h.hy = ring.y + (long ? dy / long : -1) * need;
+  };
   const clear = (h) => solid.forEach((s) => {
     if (h.hx < s.left - 18 || h.hx > s.right + 18 || h.hy < s.top - 18 || h.hy > s.bottom + 18) return;
     h.hy = (s.top + s.bottom) / 2 < tall / 2 ? s.bottom + 20 : s.top - 20;
@@ -828,12 +843,12 @@ function spread(heads, wide, tall, solid = []) {
   for (let k = 0; k < 30; k += 1) {
     heads.forEach((a, i) => heads.slice(i + 1).forEach((b) => {
       let dx = b.hx - a.hx; let dy = b.hy - a.hy;
-      if (Math.hypot(dx, dy) >= APART) return;
+      if (Math.hypot(dx, dy) >= apart) return;
       if (Math.hypot(dx, dy) < 0.5) { dx = 1; dy = 0.2; }
-      const long = Math.hypot(dx, dy); const push = (APART - Math.min(long, APART)) / 2 / long;
+      const long = Math.hypot(dx, dy); const push = (apart - Math.min(long, apart)) / 2 / long;
       a.hx -= dx * push; a.hy -= dy * push; b.hx += dx * push; b.hy += dy * push;
     }));
-    heads.forEach((h) => { inside(h); clear(h); });
+    heads.forEach((h) => { outside(h); inside(h); clear(h); });
   }
   return heads;
 }
@@ -856,23 +871,24 @@ function create(box, { stage, height, solid, tap }) {
     const wide = box.clientWidth; const tall = box.clientHeight; const pose = s.pose();
     if (moving) later = setTimeout(follow, 160);
     else behind = new Map(items.map((i) => [i, !facing(pose, i.view) && s.locate(i.view.at, i.view.width / 6).hidden]));
+    const scale = wide < NARROW ? 0.78 : 1;
     const near = now && pose.zoom > 2; // close in, the others would only cover it
     for (const item of near ? [now] : items) {
       const p = StlStage.project(item.view.at, pose, height, wide / tall); const x = p.x * wide; const y = p.y * tall;
       if (x < 0 || y < 0 || x > wide || y > tall) continue;
       const r = item === now ? Math.min(Math.max(17, (item.view.width / 6 / height) * tall * pose.zoom), tall * 0.42) : 0;
-      heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : 34) });
+      heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : APART * scale) });
     }
     const at = box.getBoundingClientRect();
     spread(heads, wide, tall, solid().map((e) => e.getBoundingClientRect()).filter((b) => b.width)
-      .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })));
+      .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })), APART * scale, heads.find((h) => h.r));
     for (const h of [...heads].sort((a, b) => (a.item === now) - (b.item === now))) {
-      const g = svg('g', { class: `spot${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
+      const g = svg('g', { class: `pin${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
       if (h.r) g.append(svg('circle', { class: 'halo', cx: h.x, cy: h.y, r: h.r }), svg('circle', { class: 'target', cx: h.x, cy: h.y, r: h.r }));
       else g.append(svg('circle', { class: 'dot', cx: h.x, cy: h.y, r: 3.5 }));
       const long = Math.hypot(h.hx - h.x, h.hy - h.y);
       if (long > h.r) { const k = h.r / long; g.append(svg('line', { x1: h.x + (h.hx - h.x) * k, y1: h.y + (h.hy - h.y) * k, x2: h.hx, y2: h.hy })); }
-      const mark = Faults.mark(h.item, h.item.n); mark.setAttribute('transform', `translate(${h.hx} ${h.hy})`);
+      const mark = Faults.mark(h.item, h.item.n); mark.setAttribute('transform', `translate(${h.hx} ${h.hy})${scale < 1 ? ` scale(${scale})` : ''}`);
       g.append(mark); top.append(g);
     }
   }
@@ -959,7 +975,8 @@ function keeper(store, changed, name = (p) => p.label) {
       save();
       return spot;
     },
-    clear() { all = []; save(); },
+    // Returns a function that puts them back.
+    clear() { const old = all; all = []; save(); return () => { all = old; save(); }; },
     lines: () => all.map((p) => `${said(name(p), p.note)}\n${address()}${p.hash}`),
     // A list with a Remove button on each.
     draw(list) {
@@ -1129,7 +1146,7 @@ const [before, after] = sides;
 // Answers about an earlier version of the finished model are asked again, not kept as if about this one.
 const version = Point.check(after.files.map((k) => M.bytes[k]));
 let earlier = {};
-if (saved.of && saved.of !== version) { earlier = saved.marks; saved.marks = {}; }
+if (saved.of && saved.of !== version) { earlier = saved.marks; saved.marks = {}; saved.overall = ''; }
 saved.of = version;
 let leader = after; // the view being turned; the other copies it
 let spot = null; // {side, at, reach}: what the ring marks
@@ -1340,7 +1357,7 @@ function drawOpen() {
   else box.append(el('b', known.length ? 'Still not perfect' : 'No known faults'), el('small', known.length ? `See ${all}` : 'What we checked'));
   $('more-name').textContent = known.length ? all : 'No known faults';
   const said = known.filter((f) => Faults.settled(saved.marks[f.name])).length;
-  if (known.length) box.append(el('small', said ? `You answered ${said} of ${known.length}` : 'Say what to do about each'));
+  if (known.length) box.append(el('small', said ? `You answered ${said} of ${known.length}` : 'Optional: say what to do about them'));
   if (!listing) pins.set(off.size ? [] : up); // they are about the finished model
 }
 function drawFaults() {
@@ -1406,16 +1423,19 @@ $('point-start').onclick = pointer.aim; $('add').onclick = pointer.aim;
 
 // ---- the answer ----
 function reply() {
-  const marks = M.faults.filter((f) => Faults.settled(saved.marks[f.name])).map((f) => `${f.name}: ${Faults.current(saved.marks[f.name])}`);
-  const words = saved.words.trim(); const count = marks.length + points.count() + (words ? 1 : 0) + (off.size ? 1 : 0);
+  const said = M.faults.filter((f) => Faults.settled(saved.marks[f.name])).length;
+  [...$('overall').children].forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === saved.overall)));
+  const words = saved.words.trim(); const count = said + points.count() + (words ? 1 : 0) + (saved.overall ? 1 : 0) + (off.size ? 1 : 0);
   const mix = !fixes.length ? [] : [!off.size ? 'Fixes on: all' : `Fixes on: ${fixes.filter((f) => !off.has(f.name)).map((f) => f.name).join(', ') || 'none'}. Off: ${[...off].join(', ')}`];
-  $('reply').value = [M.title, ...(words ? [M.question, words] : count ? [] : [M.question, '(no answer yet)']), ...marks, ...mix, ...points.lines(), ...(points.count() ? [] : [location.href.split('#')[0]])].join('\n');
+  $('reply').value = [M.title, M.question, `Overall: ${saved.overall || 'no answer'}`, ...(words ? [`Comment: ${words}`] : []), ...(said ? Faults.lines(known, (f) => saved.marks[f.name]) : []), ...mix, ...points.lines(), ...(points.count() ? [] : [location.href.split('#')[0]])].join('\n');
   $('copy').textContent = 'Copy to clipboard'; $('copied').hidden = true; $('told').hidden = false;
   $('told').textContent = `Copy this, then paste it into Discord. This page sends nothing itself.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}`;
   $('copy').disabled = !count; $('reply').hidden = $('all').hidden = !count;
   if (!count) $('told').textContent = 'Nothing to copy yet. Answer above, or say what to do about the problems.';
   points.draw($('points'));
 }
+// Suits any question, and lets someone who is happy finish without typing.
+$('overall').append(...['Looks good', 'Nearly', 'Not yet'].map((a) => el('button', a, { type: 'button', onclick: () => { saved.overall = saved.overall === a ? '' : a; keep(); reply(); } })));
 $('words').value = saved.words;
 $('words').oninput = () => { saved.words = $('words').value; keep(); reply(); };
 // The last step: everything answered so far, and the page's only Copy button for it.
