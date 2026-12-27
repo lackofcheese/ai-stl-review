@@ -11,6 +11,7 @@
  "_unlisted": [
   "ai-findings",
   "count-chocula",
+  "fox-sorcerer",
   "treeman-windmill"
  ],
  "ai-findings/seven": {
@@ -577,6 +578,11 @@
   "published": "2026-12-27T12:23:09.294511+00:00",
   "title": "Shrine golem \u2014 5: A better woman, in pictures first",
   "updated": "2026-12-27T13:00:26.792000+00:00"
+ },
+ "shrine-golem/r6-runbook": {
+  "published": "2026-12-27T13:29:19.115926+00:00",
+  "title": "Shrine golem \u2014 6: Correcting picture 63",
+  "updated": "2026-12-27T13:29:19.115926+00:00"
  },
  "treeman-windmill/treeman/r15-panel": {
   "published": "2026-08-03T09:02:20.667574+00:00",
