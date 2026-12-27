@@ -9,9 +9,15 @@
   "team-brief": "cyber-amazons/team-brief"
  },
  "_unlisted": [
+  "ai-findings",
   "count-chocula",
   "treeman-windmill"
  ],
+ "ai-findings/seven": {
+  "published": "2026-12-27T09:48:43.909981+00:00",
+  "title": "Seven things the AI reviewers raised",
+  "updated": "2026-12-27T09:48:43.909981+00:00"
+ },
  "bluemneme/scythe-valkyrie/concept-brief": {
   "published": "2026-08-03T11:21:50.447803+00:00",
   "title": "Scythe Valkyrie \u2014 Design Direction",
