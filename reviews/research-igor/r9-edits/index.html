@@ -95,20 +95,23 @@ function project(point, pose, height, aspect) {
 }
 
 // Undo tools/mesh_pack.py, which describes the layout: every triangle of the
-// full model, with corners shared so that light rolls over the surface.
+// full model, with corners shared so that light rolls over the surface. MSH1 is
+// rounded, for looking at; MSH2 is a file to print, exact to the last bit.
 function readMesh(buffer) {
   const head = new DataView(buffer);
-  if (buffer.byteLength < 28 || head.getUint32(0, true) !== 0x3148534d) throw new Error('not a packed model');
+  const kind = buffer.byteLength < 28 ? 0 : head.getUint32(0, true);
+  if (kind !== 0x3148534d && kind !== 0x3248534d) throw new Error('not a packed model');
+  const exact = kind === 0x3248534d; const from = exact ? 12 : 28; const wide = exact ? 4 : 3;
   const corners = head.getUint32(4, true); const sides = head.getUint32(8, true);
-  if (buffer.byteLength !== 28 + 9 * (corners + sides)) throw new Error('packed model is incomplete');
-  const low = [12, 16, 20].map((at) => head.getFloat32(at, true));
-  const step = head.getFloat32(24, true);
-  const column = (from, count, k) => {
-    const at = from + 3 * count * k;
-    return [0, 1, 2].map((p) => new Uint8Array(buffer, at + p * count, count));
+  if (buffer.byteLength !== from + 9 * sides + 3 * wide * corners) throw new Error('packed model is incomplete');
+  const low = exact ? [] : [12, 16, 20].map((at) => head.getFloat32(at, true));
+  const step = exact ? 0 : head.getFloat32(24, true);
+  const column = (start, count, k, size = 3) => {
+    const at = start + size * count * k;
+    return [0, 1, 2, 3].slice(0, size).map((p) => new Uint8Array(buffer, at + p * count, count));
   };
   const index = new Uint32Array(sides * 3);
-  const turns = [0, 1, 2].map((k) => column(28, sides, k));
+  const turns = [0, 1, 2].map((k) => column(from, sides, k));
   let seen = 0;
   for (let i = 0; i < sides; i += 1) {
     for (let k = 0; k < 3; k += 1) {
@@ -118,10 +121,14 @@ function readMesh(buffer) {
       index[i * 3 + k] = at;
     }
   }
-  const points = new Float32Array(corners * 3);
+  const points = new Float32Array(corners * 3); const bits = new Int32Array(points.buffer);
   for (let k = 0; k < 3; k += 1) {
-    const [a, b, c] = column(28 + 9 * sides, corners, k);
+    const [a, b, c, d] = column(from + 9 * sides, corners, k, wide);
     for (let i = 0, v = 0; i < corners; i += 1) {
+      if (exact) {
+        const z = a[i] | (b[i] << 8) | (c[i] << 16) | (d[i] << 24);
+        v = (v + ((z >>> 1) ^ -(z & 1))) | 0; bits[i * 3 + k] = v; continue;
+      }
       const z = a[i] | (b[i] << 8) | (c[i] << 16);
       v += z & 1 ? -(z + 1) / 2 : z / 2;
       points[i * 3 + k] = low[k] + v * step;
@@ -175,7 +182,8 @@ function misses(runs, r, origin, ray) {
   }
   return near > far;
 }
-// The model as an ordinary STL file, for people who want to print it.
+// The model as an ordinary STL file, for people who want to print it. Each triangle's
+// normal is worked out from its corners; some viewers draw it black without one.
 function writeStl({ index, points }) {
   const sides = index.length / 3;
   const file = new DataView(new ArrayBuffer(84 + sides * 50));
@@ -183,6 +191,14 @@ function writeStl({ index, points }) {
   for (let i = 0; i < index.length; i += 1) {
     const at = 84 + Math.floor(i / 3) * 50 + 12 + (i % 3) * 12;
     for (let k = 0; k < 3; k += 1) file.setFloat32(at + k * 4, points[index[i] * 3 + k], true);
+  }
+  for (let i = 0; i < sides; i += 1) {
+    const [a, b, c] = [index[i * 3] * 3, index[i * 3 + 1] * 3, index[i * 3 + 2] * 3];
+    const [ux, uy, uz] = [points[b] - points[a], points[b + 1] - points[a + 1], points[b + 2] - points[a + 2]];
+    const [vx, vy, vz] = [points[c] - points[a], points[c + 1] - points[a + 1], points[c + 2] - points[a + 2]];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    const long = Math.hypot(...n) || 1; // no area: leave it at 0, 0, 0
+    n.forEach((v, k) => file.setFloat32(84 + i * 50 + k * 4, v / long, true));
   }
   return file.buffer;
 }
@@ -256,32 +272,41 @@ void main() {
   facing = vec3(dot(normal, right), dot(normal, up), dot(normal, towards));
 }`;
 // The lamps ride with the camera, like the studio light in the pictures.
-const FRAGMENT = `
-precision mediump float;
-varying vec3 facing;
-void main() {
-  vec3 n = normalize(facing);
+const CLAY = `
+vec4 clay(vec3 n) {
   if (n.z < 0.0) n = -n;
   float key = max(dot(n, normalize(vec3(-3.0, 5.0, 5.0))), 0.0);
   float fill = max(dot(n, normalize(vec3(5.0, -1.0, 3.0))), 0.0);
   float light = 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
-  gl_FragColor = vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
+  return vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
 }`;
-
-// What dragging with one finger or the plain mouse does, in every view: turn, or move.
-let sliding = false;
-
-function create(box, { centre, height, onView }) {
-  const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
-  if (!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('no WebGL');
+const FRAGMENT = `
+precision mediump float;
+varying vec3 facing;
+${CLAY}
+void main() { gl_FragColor = clay(normalize(facing)); }`;
+function link(gl, vertex, fragment) {
   const program = gl.createProgram();
-  for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+  for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
     const shader = gl.createShader(kind);
     gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'shader failed');
+  return program;
+}
+
+// What dragging with one finger or the plain mouse does, in every view: turn, or move.
+let sliding = false;
+
+// painter: optional, for a page that draws its models its own way. painter(gl) gives
+// {hold(read), draw(model, camera), drop(on)}: hold returns what drop takes back.
+function create(box, { centre, height, onView, painter }) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
+  if (!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('no WebGL');
+  const own = painter && painter(gl);
+  const program = own ? null : link(gl, VERTEX, FRAGMENT);
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
   canvas.style.touchAction = 'none';
@@ -304,16 +329,19 @@ function create(box, { centre, height, onView }) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!model) return;
+    const tall = (2 * pose.zoom) / height;
+    const scale = [(tall * canvas.height) / canvas.width, tall];
+    if (own) { own.draw(model, { at: pose.at, right, up, towards, scale }); return; }
     for (const [name, value] of Object.entries({ at: pose.at, right, up, towards })) {
       gl.uniform3fv(gl.getUniformLocation(program, name), value);
     }
-    const tall = (2 * pose.zoom) / height;
-    gl.uniform2f(gl.getUniformLocation(program, 'scale'), (tall * canvas.height) / canvas.width, tall);
+    gl.uniform2fv(gl.getUniformLocation(program, 'scale'), scale);
     const rough = moving && model.rough;
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, rough ? model.rough.slot : model.on.index);
     gl.drawElements(gl.TRIANGLES, rough ? model.rough.count : model.index.length, gl.UNSIGNED_INT, 0);
   }
   function hold(read) {
+    if (own) return { ...read, read, on: own.hold(read) };
     const fill = (target, data) => {
       const slot = gl.createBuffer();
       gl.bindBuffer(target, slot);
@@ -333,7 +361,7 @@ function create(box, { centre, height, onView }) {
   }
   function show(held) { // null clears the view
     model = held; roughen();
-    if (!held) { wake(); return; }
+    if (!held || own) { wake(); return; }
     for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
       const slot = gl.getAttribLocation(program, name);
       gl.bindBuffer(gl.ARRAY_BUFFER, held.on[name]);
@@ -345,6 +373,7 @@ function create(box, { centre, height, onView }) {
   }
   function drop(held) {
     if (held === model) model = null;
+    if (own) { own.drop(held.on); return; }
     Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
     if (held.rough) gl.deleteBuffer(held.rough.slot);
   }
@@ -518,7 +547,7 @@ function create(box, { centre, height, onView }) {
     },
   };
 }
-return { create, moves: () => sliding, setMoves(on) { sliding = on; }, project, fetchMesh, readMesh, writeStl, firstHit, boxes, lighter };
+return { create, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; }, project, fetchMesh, readMesh, writeStl, firstHit, boxes, lighter };
 })();
 </script><script>'use strict';
 // What goes with a page's 3D views: a bar of buttons, the same moves on the
@@ -594,8 +623,9 @@ function save(solid, name) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-// files: [{label, name, bytes, tall, simplified, pieces, scaled, read}]: read(onProgress) gives
+// files: [{label, name, bytes, tall, simplified, pieces, exact, scaled, read}]: read(onProgress) gives
 // the loaded model, and pieces means it was joined from parts, so is not a print file;
+// exact means every triangle is the finished file's own, not a rounded copy's.
 // scaled is the height the page shows it at, if that is not the file's. more: extra lines, such as the printed height. faults: whether any are known.
 function download(files, { faults = false, more = [] } = {}) {
   const told = make('p'); told.setAttribute('role', 'status');
@@ -613,13 +643,14 @@ function download(files, { faults = false, more = [] } = {}) {
     }, { ariaLabel: `Download ${f.label}` });
     row.append(words, get); return row;
   });
-  const whole = files.filter((f) => !f.simplified && !f.pieces); const some = whole.length < files.length;
+  const line = (some, text) => (some.length ? [`${some.length < files.length ? `${some.map((f) => f.label).join(', ')}: ` : ''}${text}`] : []);
   const about = [
-    ...(whole.length ? [`${some ? `${whole.map((f) => f.label).join(', ')}: the` : 'The'} full model, with corners rounded by less than 0.01 mm. Triangles too small to survive that are left out.`] : []),
-  ];
+    ...line(files.filter((f) => f.exact), 'the full model, with every triangle exact.'),
+    ...line(files.filter((f) => !f.exact), 'for viewing, not a print file. Corners are rounded by less than 0.01 mm, so a mesh check may find small faults.'),
+  ].map((t) => t[0].toUpperCase() + t.slice(1));
   sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
 }
-return { bar, key, download, measure };
+return { bar, key, download, measure, save, sheet, size };
 })();
 </script><script>'use strict';
 // Every file sits on one grid, so corners on a cut are equal to the last bit.
