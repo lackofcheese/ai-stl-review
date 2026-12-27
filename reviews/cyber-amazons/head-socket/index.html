@@ -4,45 +4,60 @@
 <meta name="robots" content="noindex">
 <title>Head Socket</title>
 <style>
- body{font-family:system-ui,sans-serif;max-width:52rem;margin:3rem auto;
-      padding:0 1rem;color:#1a1a1a;background:#fff}
- h1{font-size:1.5em}
- h2{margin:1.8em 0 .2em;font-size:1.15em;border-bottom:1px solid #ddd;
-    padding-bottom:.25em}
- h2 a{color:inherit;text-decoration:none} h2 a:hover{text-decoration:underline}
- h3{margin:1.3em 0 .1em;font-size:1em;color:#333}
- h3 a{color:inherit;text-decoration:none} h3 a:hover{text-decoration:underline}
- .d{color:#888;font-size:.85em;margin-left:.5em}
- .up{margin:0 0 1.5em;font-size:.9em}
- .up a{color:#666;text-decoration:none} .up a:hover{text-decoration:underline}
- .unlisted{margin:-.4em 0 1.4em;font-size:.85em;color:#8a6d00;
-   background:#fdf6e3;border:1px solid #eadfba;border-radius:4px;padding:.5em .7em}
- .reflink{margin:.2em 0 .6em;font-size:.9em}
- .tablewrap{overflow-x:auto;margin:.2em 0 1.1em}
- table{border-collapse:collapse;width:100%;font-size:.92em}
- th,td{text-align:left;padding:.5em .7em;border-bottom:1px solid #e6e6e6;
-   vertical-align:top}
- th{font-size:.7em;letter-spacing:.07em;text-transform:uppercase;color:#888;
-   font-weight:600}
- td.rnd{white-space:nowrap;font-weight:600} td.lnk{white-space:nowrap}
- .na{color:#bbb}
- .row{display:flex;gap:.7em;align-items:baseline;margin:0;padding:.55em 0;border-top:1px solid #eee}
- .row.first{border-top:1px solid #bbb} h2+.row{border-top:0}
- .row b{flex:0 0 6em;white-space:nowrap;font-size:.9em} .row a{flex:1}
- .row .d{margin:0;white-space:nowrap}
- details{border-bottom:1px solid #ddd} summary{cursor:pointer;padding:.9em 0}
- summary h2{display:inline;border:0;margin:0}
- @media (prefers-color-scheme: dark){body{color:#e8e8e8;background:#16161a}
-  a{color:#8ab4ff} h2{border-color:#333} h3{color:#ccc}
-  .up a{color:#999} th,td,.row{border-color:#2c2c33} .row.first{border-color:#555} th{color:#999} .na{color:#666}
-  details{border-color:#333}
-  .unlisted{color:#e0c060;background:#2a2413;border-color:#4a3f1d}}
+ :root{color-scheme:light dark;--bg:#f6f6f4;--ink:#1b1b1b;--card:#fff;--line:#dcdcd8;--dim:#5f5f5f;
+  --blue:#1f4e8c;--chip:#e4e4e0;--new:#b3400b}
+ @media (prefers-color-scheme:dark){:root{--bg:#16161a;--ink:#e8e8e8;--card:#202026;--line:#3a3a42;
+  --dim:#a5a5ad;--blue:#2f63a8;--chip:#3a3a42}}
+ *{box-sizing:border-box} [hidden]{display:none!important}
+ body{font:16px/1.35 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:14px 14px 40px;
+  background:var(--bg);color:var(--ink)}
+ a{color:inherit;text-decoration:none} a:hover .t{text-decoration:underline}
+ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+ h1{font-size:22px;margin:4px 0 14px} h2{font-size:19px;margin:24px 0 8px} h3{font-size:17px;margin:16px 0 8px}
+ p{margin:12px 0} .s{color:var(--dim);font-size:14px}
+ .b{display:inline-block;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600;
+  white-space:nowrap;background:var(--blue);color:#fff}
+ .b.g{background:var(--chip);color:var(--ink);min-width:2.9em;text-align:center} .b.n{background:var(--new)}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 10px}
+ .top{display:flex} .top img{width:104px;min-height:104px;object-fit:cover}
+ .top div{padding:9px 11px;flex:1} .top strong{display:block;margin:3px 0;font-size:17px}
+ .top span.s,.row .s{display:block}
+ .row{display:flex;gap:10px;align-items:center;padding:11px 12px;border-top:1px solid var(--line)}
+ .row:first-child{border-top:0} .row .t{flex:1;min-width:0;overflow-wrap:anywhere}
+ .row time{color:var(--dim);font-size:14px;white-space:nowrap}
+ .head{padding:11px 12px;font-weight:600;display:block} .head a{text-decoration:underline}
+ details{border-top:1px solid var(--line)} details.card{border-top:1px solid var(--line)}
+ summary{cursor:pointer;padding:12px;font-size:15px}
+ .sw{display:flex;border:1px solid var(--blue);border-radius:10px;overflow:hidden}
+ .sw button{flex:1;min-height:44px;border:0;background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif}
+ .sw button[aria-pressed=true]{background:var(--blue);color:#fff}
+ .unlisted{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 11px}
 </style></head><body>
-<p class="up"><a href="../../cyber-amazons/">&larr; Cyber-Amazons — Firewall FC (Blood Bowl team)</a></p><h1>Head Socket</h1>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 3</td><td>parallel authored candidates</td><td class="lnk"><a href="r3-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="r3-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 2</td><td>seating / profile study (review)</td><td class="lnk"><a href="r2-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="r2-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 1</td><td>Round 1 (design selection)</td><td class="lnk"><a href="r1-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
+<p class="s"><a href="../">&larr; Cyber-Amazons</a></p>
+<h1>Head Socket</h1>
+<div class="card"><a class="row" href="../../cyber-amazons/head-socket/r3-panel/"><span class="b g">R3</span><span class="t">Parallel authored candidates <span class="b n" data-at="2026-07-13T23:09:36.491087+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="../../cyber-amazons/head-socket/r3-runbook/"><span class="b g">R3</span><span class="t">Round 3 runbook <span class="b n" data-at="2026-07-13T03:20:01.183235+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="../../cyber-amazons/head-socket/r2-panel/"><span class="b g">R2</span><span class="t">Seating / profile study (review) <span class="b n" data-at="2026-07-12T17:39:19.259694+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="../../cyber-amazons/head-socket/r2-runbook/"><span class="b g">R2</span><span class="t">Seating / profile study (plan) <span class="b n" data-at="2026-07-12T15:10:27.150225+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="../../cyber-amazons/head-socket/r1-panel/"><span class="b g">R1</span><span class="t">Round 1 (design selection) <span class="b n" data-at="2026-07-12T13:24:19.636999+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="../../cyber-amazons/head-socket/r1-runbook/"><span class="b g">R1</span><span class="t">Round 1 runbook <span class="b n" data-at="2026-07-12T08:56:17.772878+00:00" hidden>New</span></span><time>12 Jul</time></a>
+</div>
+
+<script>(()=>{
+const now=Date.now();let any=false;
+for(const m of document.querySelectorAll('[data-at]'))
+ if(now-Date.parse(m.dataset.at)<3*864e5){m.hidden=false;any=true}
+const note=document.getElementById('new-note');if(note)note.hidden=!any;
+const sw=document.querySelector('.sw');if(!sw)return;
+const buttons=[...sw.children];
+const show=(v,save)=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.v===v);
+ for(const b of buttons)document.getElementById(b.dataset.v).hidden=b.dataset.v!==v;
+ if(save)try{localStorage.setItem('review-index-order',v)}catch{}};
+let saved;try{saved=localStorage.getItem('review-index-order')}catch{}
+sw.hidden=false;
+show(saved==='by-project'||location.hash.startsWith('#m-')?'by-project':'newest');
+for(const b of buttons)b.onclick=()=>show(b.dataset.v,true);
+for(const a of document.querySelectorAll('a[href^="#m-"]'))a.onclick=()=>show('by-project');
+})()</script>
 </body></html>

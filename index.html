@@ -2,177 +2,226 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mini reviews</title>
+<title>Miniature reviews</title>
 <style>
- body{font-family:system-ui,sans-serif;max-width:52rem;margin:3rem auto;
-      padding:0 1rem;color:#1a1a1a;background:#fff}
- h1{font-size:1.5em}
- h2{margin:1.8em 0 .2em;font-size:1.15em;border-bottom:1px solid #ddd;
-    padding-bottom:.25em}
- h2 a{color:inherit;text-decoration:none} h2 a:hover{text-decoration:underline}
- h3{margin:1.3em 0 .1em;font-size:1em;color:#333}
- h3 a{color:inherit;text-decoration:none} h3 a:hover{text-decoration:underline}
- .d{color:#888;font-size:.85em;margin-left:.5em}
- .up{margin:0 0 1.5em;font-size:.9em}
- .up a{color:#666;text-decoration:none} .up a:hover{text-decoration:underline}
- .unlisted{margin:-.4em 0 1.4em;font-size:.85em;color:#8a6d00;
-   background:#fdf6e3;border:1px solid #eadfba;border-radius:4px;padding:.5em .7em}
- .reflink{margin:.2em 0 .6em;font-size:.9em}
- .tablewrap{overflow-x:auto;margin:.2em 0 1.1em}
- table{border-collapse:collapse;width:100%;font-size:.92em}
- th,td{text-align:left;padding:.5em .7em;border-bottom:1px solid #e6e6e6;
-   vertical-align:top}
- th{font-size:.7em;letter-spacing:.07em;text-transform:uppercase;color:#888;
-   font-weight:600}
- td.rnd{white-space:nowrap;font-weight:600} td.lnk{white-space:nowrap}
- .na{color:#bbb}
- .row{display:flex;gap:.7em;align-items:baseline;margin:0;padding:.55em 0;border-top:1px solid #eee}
- .row.first{border-top:1px solid #bbb} h2+.row{border-top:0}
- .row b{flex:0 0 6em;white-space:nowrap;font-size:.9em} .row a{flex:1}
- .row .d{margin:0;white-space:nowrap}
- details{border-bottom:1px solid #ddd} summary{cursor:pointer;padding:.9em 0}
- summary h2{display:inline;border:0;margin:0}
- @media (prefers-color-scheme: dark){body{color:#e8e8e8;background:#16161a}
-  a{color:#8ab4ff} h2{border-color:#333} h3{color:#ccc}
-  .up a{color:#999} th,td,.row{border-color:#2c2c33} .row.first{border-color:#555} th{color:#999} .na{color:#666}
-  details{border-color:#333}
-  .unlisted{color:#e0c060;background:#2a2413;border-color:#4a3f1d}}
+ :root{color-scheme:light dark;--bg:#f6f6f4;--ink:#1b1b1b;--card:#fff;--line:#dcdcd8;--dim:#5f5f5f;
+  --blue:#1f4e8c;--chip:#e4e4e0;--new:#b3400b}
+ @media (prefers-color-scheme:dark){:root{--bg:#16161a;--ink:#e8e8e8;--card:#202026;--line:#3a3a42;
+  --dim:#a5a5ad;--blue:#2f63a8;--chip:#3a3a42}}
+ *{box-sizing:border-box} [hidden]{display:none!important}
+ body{font:16px/1.35 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:14px 14px 40px;
+  background:var(--bg);color:var(--ink)}
+ a{color:inherit;text-decoration:none} a:hover .t{text-decoration:underline}
+ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+ h1{font-size:22px;margin:4px 0 14px} h2{font-size:19px;margin:24px 0 8px} h3{font-size:17px;margin:16px 0 8px}
+ p{margin:12px 0} .s{color:var(--dim);font-size:14px}
+ .b{display:inline-block;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600;
+  white-space:nowrap;background:var(--blue);color:#fff}
+ .b.g{background:var(--chip);color:var(--ink);min-width:2.9em;text-align:center} .b.n{background:var(--new)}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 10px}
+ .top{display:flex} .top img{width:104px;min-height:104px;object-fit:cover}
+ .top div{padding:9px 11px;flex:1} .top strong{display:block;margin:3px 0;font-size:17px}
+ .top span.s,.row .s{display:block}
+ .row{display:flex;gap:10px;align-items:center;padding:11px 12px;border-top:1px solid var(--line)}
+ .row:first-child{border-top:0} .row .t{flex:1;min-width:0;overflow-wrap:anywhere}
+ .row time{color:var(--dim);font-size:14px;white-space:nowrap}
+ .head{padding:11px 12px;font-weight:600;display:block} .head a{text-decoration:underline}
+ details{border-top:1px solid var(--line)} details.card{border-top:1px solid var(--line)}
+ summary{cursor:pointer;padding:12px;font-size:15px}
+ .sw{display:flex;border:1px solid var(--blue);border-radius:10px;overflow:hidden}
+ .sw button{flex:1;min-height:44px;border:0;background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif}
+ .sw button[aria-pressed=true]{background:var(--blue);color:#fff}
+ .unlisted{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 11px}
 </style></head><body>
-<h1>Mini reviews</h1>
- <section>
- <h2><a href="reviews/research-igor/">Research Igor</a></h2>
- <p class="row first"><b>Round 10</b><a href="reviews/research-igor/r10-together/">New coat, stronger parts</a><span class="d">27 Dec</span></p>
- <p class="row"><b></b><a href="reviews/research-igor/r10-light/">Igor with fewer triangles</a><span class="d">26 Dec</span></p>
- <p class="row"><b></b><a href="reviews/research-igor/r10-before-after/">Before and after</a><span class="d">26 Dec</span></p>
- <p class="row"><b></b><a href="reviews/research-igor/r10-coats/">Torn coats</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 9</b><a href="reviews/research-igor/r9-edits/">Small changes, on or off</a><span class="d">25 Dec</span></p>
- <p class="row first"><b>Round 8</b><a href="reviews/research-igor/r8-panel/">Pick three to print</a><span class="d">25 Dec</span></p>
- <p class="row first"><b>Round 7</b><a href="reviews/research-igor/r7-panel/">New versions compared</a><span class="d">25 Dec</span></p>
+<h1>Miniature reviews</h1>
+<div class="sw" role="group" aria-label="Order" hidden><button type="button" data-v="newest" aria-pressed="true">Newest</button><button type="button" data-v="by-project" aria-pressed="false">By project</button></div>
+<p class="s" id="new-note" hidden>New means the last 3 days.</p>
+<div id="newest">
+<div class="card"><a class="top" href="reviews/research-igor/r10-together/"><img src="assets/8839cb0ec47677ba.jpg" alt=""><div><span class="s">Igor · 27 Dec <span class="b n" data-at="2026-12-27T04:30:20.621628+00:00" hidden>New</span></span><strong><span class="b">Round 10</span> <span class="t">New coat, stronger parts</span></strong><span class="s">Which changes would you keep?</span></div></a><a class="row" href="#m-research-igor"><span class="t">+3 more in this round</span><span aria-hidden="true">&darr;</span></a></div>
+<div class="card"><a class="top" href="reviews/shrine-golem/r2-panel/"><img src="assets/9727c13616d5a481.jpg" alt=""><div><span class="s">Fox army › Stone golem · 27 Dec <span class="b n" data-at="2026-12-27T01:56:00.835760+00:00" hidden>New</span></span><strong><span class="b">Round 2</span> <span class="t">Golem pictures, second set</span></strong><span class="s">Which designs, or parts, do you like?</span></div></a></div>
+<div class="card"><a class="top" href="reviews/fox-knight/print-test/"><img src="assets/31712647cfa99867.jpg" alt=""><div><span class="s">Fox army › Fox knights · 26 Dec <span class="b n" data-at="2026-12-26T23:40:00.467348+00:00" hidden>New</span></span><strong><span class="b">Extra</span> <span class="t">All three knights: will they print?</span></strong><span class="s">Does anything look too thin, or hard to support or clean up?</span></div></a></div>
+<h2>Everything else, newest first</h2>
+<div class="card"><a class="row" href="reviews/shrine-golem/r3-runbook/"><span class="b g">R3</span><span class="t">Shrine golem — 3: First 3D versions <span class="b n" data-at="2026-12-27T05:12:17.084382+00:00" hidden>New</span><span class="s">Stone golem</span></span><time>27 Dec</time></a>
+<a class="row" href="reviews/shrine-golem/r1-panel/"><span class="b g">R1</span><span class="t">Golem pictures, first set <span class="b n" data-at="2026-12-26T19:00:28.762010+00:00" hidden>New</span><span class="s">Stone golem</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r9-repair/"><span class="b g">R9</span><span class="t">Club knight H5: cuff and hair <span class="b n" data-at="2026-12-26T15:33:16.353094+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/research-igor/r10-light/"><span class="b g">R10</span><span class="t">Igor with fewer triangles <span class="b n" data-at="2026-12-26T13:57:02.121662+00:00" hidden>New</span><span class="s">Igor</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r8-repair/"><span class="b g">R8</span><span class="t">Club knight H4: arm and icy club <span class="b n" data-at="2026-12-26T11:08:24.598402+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/research-igor/r10-before-after/"><span class="b g">R10</span><span class="t">Before and after <span class="b n" data-at="2026-12-26T10:13:37.736832+00:00" hidden>New</span><span class="s">Igor</span></span><time>26 Dec</time></a>
+<details><summary>14 earlier pages</summary>
+<a class="row" href="reviews/fox-knight/r5-naginata/"><span class="b g">R5</span><span class="t">Naginata knight fixes <span class="b n" data-at="2026-12-26T08:22:47.463594+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r5-rifle/"><span class="b g">R5</span><span class="t">Rifle knight fixes <span class="b n" data-at="2026-12-26T08:20:52.300935+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r3c-repair/"><span class="b g">R3c</span><span class="t">Club knight H3: arm and club end <span class="b n" data-at="2026-12-26T06:15:02.015707+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/research-igor/r10-coats/"><span class="b g">R10</span><span class="t">Torn coats <span class="b n" data-at="2026-12-26T06:01:04.142053+00:00" hidden>New</span><span class="s">Igor</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r4-panel/"><span class="b g">R4</span><span class="t">Rifle and naginata: eight in 3D <span class="b n" data-at="2026-12-26T05:38:50.341429+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r3b-repair/"><span class="b g">R3b</span><span class="t">Club knight H2: hands and ears <span class="b n" data-at="2026-12-26T05:21:53.459714+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r4-proposal/"><span class="b g">R4</span><span class="t">Rifle and naginata: the idea <span class="b n" data-at="2026-12-26T02:42:42.750353+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r4-runbook/"><span class="b g">R4</span><span class="t">Rifle and naginata: the plan <span class="b n" data-at="2026-12-26T02:41:22.177160+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/research-igor/r9-edits/"><span class="b g">R9</span><span class="t">Small changes, on or off <span class="b n" data-at="2026-12-25T15:16:36.297264+00:00" hidden>New</span><span class="s">Igor</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r2b-panel/"><span class="b g">R2b</span><span class="t">Club knight: eight in 3D <span class="b n" data-at="2026-12-25T12:35:47.770243+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r2a-panel/"><span class="b g">R2a</span><span class="t">Club knight: pictures <span class="b n" data-at="2026-12-25T12:32:49.668291+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/research-igor/r8-panel/"><span class="b g">R8</span><span class="t">Pick three to print <span class="b n" data-at="2026-12-25T08:13:11.707169+00:00" hidden>New</span><span class="s">Igor</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r1-panel/"><span class="b g">R1</span><span class="t">Club knight: first four <span class="b n" data-at="2026-12-25T02:47:09.583986+00:00" hidden>New</span><span class="s">Fox knights</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/research-igor/r7-panel/"><span class="b g">R7</span><span class="t">New versions compared <span class="b n" data-at="2026-12-25T02:45:33.006883+00:00" hidden>New</span><span class="s">Igor</span></span><time>25 Dec</time></a>
+</details></div>
+</div>
+<div id="by-project">
+<div class="card" id="m-research-igor"><span class="head"><a href="reviews/research-igor/">Igor</a></span>
+<a class="row" href="reviews/research-igor/r10-together/"><span class="b g">R10</span><span class="t">New coat, stronger parts <span class="b n" data-at="2026-12-27T04:30:20.621628+00:00" hidden>New</span><span class="s">Which changes would you keep?</span></span><time>27 Dec</time></a>
+<a class="row" href="reviews/research-igor/r10-light/"><span class="b g">R10</span><span class="t">Igor with fewer triangles <span class="b n" data-at="2026-12-26T13:57:02.121662+00:00" hidden>New</span><span class="s">Which is the lightest that still looks right?</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/research-igor/r10-before-after/"><span class="b g">R10</span><span class="t">Before and after <span class="b n" data-at="2026-12-26T10:13:37.736832+00:00" hidden>New</span><span class="s">Is there one you would undo?</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/research-igor/r10-coats/"><span class="b g">R10</span><span class="t">Torn coats <span class="b n" data-at="2026-12-26T06:01:04.142053+00:00" hidden>New</span><span class="s">Which torn coat would you print, and why?</span></span><time>26 Dec</time></a>
+<details><summary>Earlier rounds (3 pages)</summary>
+<a class="row" href="reviews/research-igor/r9-edits/"><span class="b g">R9</span><span class="t">Small changes, on or off <span class="b n" data-at="2026-12-25T15:16:36.297264+00:00" hidden>New</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/research-igor/r8-panel/"><span class="b g">R8</span><span class="t">Pick three to print <span class="b n" data-at="2026-12-25T08:13:11.707169+00:00" hidden>New</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/research-igor/r7-panel/"><span class="b g">R7</span><span class="t">New versions compared <span class="b n" data-at="2026-12-25T02:45:33.006883+00:00" hidden>New</span></span><time>25 Dec</time></a>
+</details>
+</div>
+<h3>Fox army</h3>
+<div class="card" id="m-fox-knight"><span class="head"><a href="reviews/fox-knight/">Fox knights</a></span>
+<a class="row" href="reviews/fox-knight/print-test/"><span class="b g">Extra</span><span class="t">All three knights: will they print? <span class="b n" data-at="2026-12-26T23:40:00.467348+00:00" hidden>New</span><span class="s">Does anything look too thin, or hard to support or clean up?</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r9-repair/"><span class="b g">R9</span><span class="t">Club knight H5: cuff and hair <span class="b n" data-at="2026-12-26T15:33:16.353094+00:00" hidden>New</span><span class="s">Is she ready for a test print?</span></span><time>26 Dec</time></a>
+<details><summary>Earlier rounds (11 pages)</summary>
+<a class="row" href="reviews/fox-knight/r8-repair/"><span class="b g">R8</span><span class="t">Club knight H4: arm and icy club <span class="b n" data-at="2026-12-26T11:08:24.598402+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r5-naginata/"><span class="b g">R5</span><span class="t">Naginata knight fixes <span class="b n" data-at="2026-12-26T08:22:47.463594+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r5-rifle/"><span class="b g">R5</span><span class="t">Rifle knight fixes <span class="b n" data-at="2026-12-26T08:20:52.300935+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r4-panel/"><span class="b g">R4</span><span class="t">Rifle and naginata: eight in 3D <span class="b n" data-at="2026-12-26T05:38:50.341429+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r4-proposal/"><span class="b g">R4</span><span class="t">Rifle and naginata: the idea <span class="b n" data-at="2026-12-26T02:42:42.750353+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r4-runbook/"><span class="b g">R4</span><span class="t">Rifle and naginata: the plan <span class="b n" data-at="2026-12-26T02:41:22.177160+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r3c-repair/"><span class="b g">R3c</span><span class="t">Club knight H3: arm and club end <span class="b n" data-at="2026-12-26T06:15:02.015707+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r3b-repair/"><span class="b g">R3b</span><span class="t">Club knight H2: hands and ears <span class="b n" data-at="2026-12-26T05:21:53.459714+00:00" hidden>New</span></span><time>26 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r2b-panel/"><span class="b g">R2b</span><span class="t">Club knight: eight in 3D <span class="b n" data-at="2026-12-25T12:35:47.770243+00:00" hidden>New</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r2a-panel/"><span class="b g">R2a</span><span class="t">Club knight: pictures <span class="b n" data-at="2026-12-25T12:32:49.668291+00:00" hidden>New</span></span><time>25 Dec</time></a>
+<a class="row" href="reviews/fox-knight/r1-panel/"><span class="b g">R1</span><span class="t">Club knight: first four <span class="b n" data-at="2026-12-25T02:47:09.583986+00:00" hidden>New</span></span><time>25 Dec</time></a>
+</details>
+</div>
+<div class="card" id="m-shrine-golem"><span class="head"><a href="reviews/shrine-golem/">Stone golem</a></span>
+<a class="row" href="reviews/shrine-golem/r3-runbook/"><span class="b g">R3</span><span class="t">Shrine golem — 3: First 3D versions <span class="b n" data-at="2026-12-27T05:12:17.084382+00:00" hidden>New</span></span><time>27 Dec</time></a>
+<a class="row" href="reviews/shrine-golem/r2-panel/"><span class="b g">R2</span><span class="t">Golem pictures, second set <span class="b n" data-at="2026-12-27T01:56:00.835760+00:00" hidden>New</span><span class="s">Which designs, or parts, do you like?</span></span><time>27 Dec</time></a>
+<details><summary>Earlier rounds (1 page)</summary>
+<a class="row" href="reviews/shrine-golem/r1-panel/"><span class="b g">R1</span><span class="t">Golem pictures, first set <span class="b n" data-at="2026-12-26T19:00:28.762010+00:00" hidden>New</span></span><time>26 Dec</time></a>
+</details>
+</div>
+</div>
+<h2>Older projects</h2>
+<details class="card"><summary><b>Martial Frogs</b> <span class="s">13 pages, last Oct 2026</span></summary>
+<span class="head"><a href="reviews/martial-frogs/daimyo/">Daimyo</a></span>
+<a class="row" href="reviews/martial-frogs/daimyo/r1-panel/"><span class="b g">R1</span><span class="t">Helmet and head construction <span class="b n" data-at="2026-10-07T11:03:50.844276+00:00" hidden>New</span></span><time>7 Oct</time></a>
+<a class="row" href="reviews/martial-frogs/daimyo/r1-runbook/"><span class="b g">R1</span><span class="t">Round 1 runbook <span class="b n" data-at="2026-08-31T14:27:45.413292+00:00" hidden>New</span></span><time>31 Aug</time></a>
+<span class="head"><a href="reviews/martial-frogs/tiger/">Tiger</a></span>
+<a class="row" href="reviews/martial-frogs/tiger/r4-panel/"><span class="b g">R4</span><span class="t">Exact 30 mm finishing review <span class="b n" data-at="2026-08-14T10:35:39.611173+00:00" hidden>New</span></span><time>14 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r4-runbook/"><span class="b g">R4</span><span class="t">Round 4 runbook <span class="b n" data-at="2026-08-14T05:16:26.797851+00:00" hidden>New</span></span><time>14 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r3x-panel/"><span class="b g">R3x</span><span class="t">Single-image Meshy survey <span class="b n" data-at="2026-08-07T15:20:26.671726+00:00" hidden>New</span></span><time>7 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r3x-runbook/"><span class="b g">R3x</span><span class="t">Round 3x runbook <span class="b n" data-at="2026-08-07T09:22:06.021559+00:00" hidden>New</span></span><time>7 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r3-panel/"><span class="b g">R3</span><span class="t">Clay turnaround sweep <span class="b n" data-at="2026-08-07T15:17:52.843576+00:00" hidden>New</span></span><time>7 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r3-runbook/"><span class="b g">R3</span><span class="t">Round 3 runbook <span class="b n" data-at="2026-08-07T09:20:36.576098+00:00" hidden>New</span></span><time>7 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r2-panel/"><span class="b g">R2</span><span class="t">Resolved-design concept sweep <span class="b n" data-at="2026-08-06T14:58:33.179998+00:00" hidden>New</span></span><time>6 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r2-runbook/"><span class="b g">R2</span><span class="t">Round 2 runbook <span class="b n" data-at="2026-08-05T04:19:10.056220+00:00" hidden>New</span></span><time>5 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r1-panel/"><span class="b g">R1</span><span class="t">Frog body-plan sweep <span class="b n" data-at="2026-08-03T17:03:17.185108+00:00" hidden>New</span></span><time>3 Aug</time></a>
+<a class="row" href="reviews/martial-frogs/tiger/r1-runbook/"><span class="b g">R1</span><span class="t">Round 1 runbook <span class="b n" data-at="2026-08-03T08:11:39.022020+00:00" hidden>New</span></span><time>3 Aug</time></a>
+<span class="head"><a href="reviews/martial-frogs/">About the project</a></span>
+<a class="row" href="reviews/martial-frogs/team-brief/"><span class="b g">Extra</span><span class="t">Team brief <span class="b n" data-at="2026-08-02T12:01:17.975409+00:00" hidden>New</span></span><time>2 Aug</time></a>
+</details>
+<details class="card"><summary><b>BlueMneme</b> <span class="s">14 pages, last Aug 2026</span></summary>
+<a class="row" href="reviews/bluemneme/"><span class="t">All of BlueMneme on one page</span></a>
+<span class="head"><a href="reviews/bluemneme/scythe-valkyrie/">Scythe Valkyrie</a></span>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r6-panel/"><span class="b g">R6</span><span class="t">Removing W2&#x27;s lower-hand dagger <span class="b n" data-at="2026-08-22T16:45:50.051668+00:00" hidden>New</span></span><time>22 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r6-runbook/"><span class="b g">R6</span><span class="t">Round 6 runbook <span class="b n" data-at="2026-08-21T16:21:53.807896+00:00" hidden>New</span></span><time>21 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r5-panel/"><span class="b g">R5</span><span class="t">Profile-B scythe fixes on both wallpaper golds <span class="b n" data-at="2026-08-17T00:12:04.226764+00:00" hidden>New</span></span><time>17 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r5-runbook/"><span class="b g">R5</span><span class="t">Round 5 runbook <span class="b n" data-at="2026-08-15T19:03:03.158322+00:00" hidden>New</span></span><time>15 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r4-panel/"><span class="b g">R4</span><span class="t">W1 repair mechanism bake-off <span class="b n" data-at="2026-08-14T10:59:40.396317+00:00" hidden>New</span></span><time>14 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r4-runbook/"><span class="b g">R4</span><span class="t">Round 4 runbook <span class="b n" data-at="2026-08-13T05:26:47.169923+00:00" hidden>New</span></span><time>13 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r3-panel/"><span class="b g">R3</span><span class="t">Targeted edit mechanisms <span class="b n" data-at="2026-08-10T18:32:29.958823+00:00" hidden>New</span></span><time>10 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r3-runbook/"><span class="b g">R3</span><span class="t">Round 3 runbook <span class="b n" data-at="2026-08-07T14:37:25.295998+00:00" hidden>New</span></span><time>7 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r2-panel/"><span class="b g">R2</span><span class="t">Phone-wallpaper mood sweep <span class="b n" data-at="2026-08-07T06:11:01.451903+00:00" hidden>New</span></span><time>7 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r2-runbook/"><span class="b g">R2</span><span class="t">Round 2 runbook <span class="b n" data-at="2026-08-06T11:55:35.609627+00:00" hidden>New</span></span><time>6 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r1-panel/"><span class="b g">R1</span><span class="t">Hood, halo &amp; mounting sweep <span class="b n" data-at="2026-08-05T15:19:31.411781+00:00" hidden>New</span></span><time>5 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/r1-runbook/"><span class="b g">R1</span><span class="t">Round 1 runbook <span class="b n" data-at="2026-08-04T06:36:44.374329+00:00" hidden>New</span></span><time>4 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/spec/"><span class="b g">Extra</span><span class="t">Character spec: SCYTHE VALKYRIE (DRAFT v0.2, 2026-08-03) <span class="b n" data-at="2026-08-03T16:42:56.362626+00:00" hidden>New</span></span><time>3 Aug</time></a>
+<a class="row" href="reviews/bluemneme/scythe-valkyrie/concept-brief/"><span class="b g">Extra</span><span class="t">Design Direction <span class="b n" data-at="2026-08-03T11:21:50.447803+00:00" hidden>New</span></span><time>3 Aug</time></a>
+</details>
+<details class="card"><summary><b>Herpeton Eradication Society</b> <span class="s">22 pages, last Aug 2026</span></summary>
+<a class="row" href="reviews/herpeton-eradication-society/"><span class="t">All of Herpeton Eradication Society on one page</span></a>
+<span class="head"><a href="reviews/herpeton-eradication-society/trumbert/">Trumbert</a></span>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r11-runbook/"><span class="b g">R11</span><span class="t">Round 11 runbook <span class="b n" data-at="2026-08-15T04:41:18.521153+00:00" hidden>New</span></span><time>15 Aug</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r10-panel/"><span class="b g">R10</span><span class="t">Round 10 finished keeper (CLOSED: baseline only) <span class="b n" data-at="2026-08-15T15:43:47.084346+00:00" hidden>New</span></span><time>15 Aug</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r10-runbook/"><span class="b g">R10</span><span class="t">Round 10 runbook <span class="b n" data-at="2026-08-15T04:40:02.598823+00:00" hidden>New</span></span><time>15 Aug</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r9-panel/"><span class="b g">R9</span><span class="t">Round 9 raw Meshy comparison (closed) <span class="b n" data-at="2026-08-07T12:13:48.941606+00:00" hidden>New</span></span><time>7 Aug</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r9-runbook/"><span class="b g">R9</span><span class="t">Round 9 runbook <span class="b n" data-at="2026-07-18T05:16:19.249573+00:00" hidden>New</span></span><time>18 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r8-feedback/"><span class="b g">R8</span><span class="t">Structured human feedback (all dimensions) <span class="b n" data-at="2026-07-18T03:49:16.006759+00:00" hidden>New</span></span><time>18 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r8-panel/"><span class="b g">R8</span><span class="t">Round 8 (layout-conditioning diagnostic) <span class="b n" data-at="2026-07-17T01:43:02.925504+00:00" hidden>New</span></span><time>17 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r8-runbook/"><span class="b g">R8</span><span class="t">Round 8 runbook <span class="b n" data-at="2026-07-16T15:16:51.276648+00:00" hidden>New</span></span><time>16 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r7-panel/"><span class="b g">R7</span><span class="t">Round 7 (turnaround ghosting investigation) <span class="b n" data-at="2026-07-16T14:34:18.568487+00:00" hidden>New</span></span><time>16 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r7-runbook/"><span class="b g">R7</span><span class="t">Round 7 ghosting investigation runbook <span class="b n" data-at="2026-07-16T00:30:42.614810+00:00" hidden>New</span></span><time>16 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r6-panel/"><span class="b g">R6</span><span class="t">Round 6 review <span class="b n" data-at="2026-07-15T07:06:18.420311+00:00" hidden>New</span></span><time>15 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r6-runbook/"><span class="b g">R6</span><span class="t">Round 6 runbook <span class="b n" data-at="2026-07-15T05:42:44.068119+00:00" hidden>New</span></span><time>15 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r5-panel/"><span class="b g">R5</span><span class="t">Round 5 review (curved-blade + grip, 3x3 sweep) <span class="b n" data-at="2026-07-15T03:07:02.511440+00:00" hidden>New</span></span><time>15 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r5-runbook/"><span class="b g">R5</span><span class="t">Round 5 runbook (3x3 img2img sweep) <span class="b n" data-at="2026-07-15T01:51:37.360685+00:00" hidden>New</span></span><time>15 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r4-panel/"><span class="b g">R4</span><span class="t">Round 4 (design-to-survive thickening) <span class="b n" data-at="2026-07-15T00:28:19.725958+00:00" hidden>New</span></span><time>15 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r4-runbook/"><span class="b g">R4</span><span class="t">Round 4 runbook <span class="b n" data-at="2026-07-14T23:34:38.443915+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r3-panel/"><span class="b g">R3</span><span class="t">Round 3 (pose lock) <span class="b n" data-at="2026-07-14T22:36:03.977880+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r3-runbook/"><span class="b g">R3</span><span class="t">Round 3 runbook (pose lock) <span class="b n" data-at="2026-07-14T21:59:39.069954+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r2-runbook/"><span class="b g">R2</span><span class="t">Round 2 runbook <span class="b n" data-at="2026-07-14T21:59:19.418793+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r2-panel/"><span class="b g">R2</span><span class="t">Round 2 (fey redesign) <span class="b n" data-at="2026-07-14T21:53:25.288955+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r1-panel/"><span class="b g">R1</span><span class="t">Round 1 review <span class="b n" data-at="2026-07-14T18:22:27.909562+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/herpeton-eradication-society/trumbert/r1-runbook/"><span class="b g">R1</span><span class="t">Round 1 runbook <span class="b n" data-at="2026-07-14T14:28:22.509495+00:00" hidden>New</span></span><time>14 Jul</time></a>
+</details>
+<details class="card"><summary><b>Cyber-Amazons</b> <span class="s">33 pages, last Aug 2026</span></summary>
+<span class="head"><a href="reviews/cyber-amazons/gorgon-v2/">Gorgon V2</a></span>
+<a class="row" href="reviews/cyber-amazons/gorgon-v2/r2-panel/"><span class="b g">R2</span><span class="t">Complete review · human verdict pending <span class="b n" data-at="2026-08-03T17:16:35.541764+00:00" hidden>New</span></span><time>3 Aug</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon-v2/r2-runbook/"><span class="b g">R2</span><span class="t">Round 2 runbook <span class="b n" data-at="2026-08-03T09:55:03.258995+00:00" hidden>New</span></span><time>3 Aug</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon-v2/r1-panel/"><span class="b g">R1</span><span class="t">Heroic-proportion selection <span class="b n" data-at="2026-08-03T07:39:34.116804+00:00" hidden>New</span></span><time>3 Aug</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon-v2/r1-runbook/"><span class="b g">R1</span><span class="t">Runbook <span class="b n" data-at="2026-08-01T16:46:03.502730+00:00" hidden>New</span></span><time>1 Aug</time></a>
+<span class="head"><a href="reviews/cyber-amazons/mace/">Mace</a></span>
+<a class="row" href="reviews/cyber-amazons/mace/r9-panel/"><span class="b g">R9</span><span class="t">Clean-temple parallel attempts <span class="b n" data-at="2026-07-14T06:35:47.561938+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/mace/r9-runbook/"><span class="b g">R9</span><span class="t">Round 9 runbook <span class="b n" data-at="2026-07-13T07:27:37.172111+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<span class="head"><a href="reviews/cyber-amazons/head-socket/">Head Socket</a></span>
+<a class="row" href="reviews/cyber-amazons/head-socket/r3-panel/"><span class="b g">R3</span><span class="t">Parallel authored candidates <span class="b n" data-at="2026-07-13T23:09:36.491087+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/head-socket/r3-runbook/"><span class="b g">R3</span><span class="t">Round 3 runbook <span class="b n" data-at="2026-07-13T03:20:01.183235+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/head-socket/r2-panel/"><span class="b g">R2</span><span class="t">Seating / profile study (review) <span class="b n" data-at="2026-07-12T17:39:19.259694+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/head-socket/r2-runbook/"><span class="b g">R2</span><span class="t">Seating / profile study (plan) <span class="b n" data-at="2026-07-12T15:10:27.150225+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/head-socket/r1-panel/"><span class="b g">R1</span><span class="t">Round 1 (design selection) <span class="b n" data-at="2026-07-12T13:24:19.636999+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/head-socket/r1-runbook/"><span class="b g">R1</span><span class="t">Round 1 runbook <span class="b n" data-at="2026-07-12T08:56:17.772878+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<span class="head"><a href="reviews/cyber-amazons/gorgon/">Gorgon</a></span>
+<a class="row" href="reviews/cyber-amazons/gorgon/r12-panel/"><span class="b g">R12</span><span class="t">Round 12 (--no-remesh re-run) <span class="b n" data-at="2026-07-14T02:09:20.544290+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r12-runbook/"><span class="b g">R12</span><span class="t">Round 12 runbook <span class="b n" data-at="2026-07-14T01:16:33.046803+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r11-panel/"><span class="b g">R11</span><span class="t">Round 11 (clay vs non-clay Meshy) <span class="b n" data-at="2026-07-14T01:22:50.672801+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r11-runbook/"><span class="b g">R11</span><span class="t">Round 11 runbook <span class="b n" data-at="2026-07-13T23:17:34.688292+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r10-panel/"><span class="b g">R10</span><span class="t">Round 10 (Meshy run) <span class="b n" data-at="2026-07-14T01:22:22.128460+00:00" hidden>New</span></span><time>14 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r10-runbook/"><span class="b g">R10</span><span class="t">Round 10 runbook <span class="b n" data-at="2026-07-13T12:36:27.922669+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r9-panel/"><span class="b g">R9</span><span class="t">Round 9 (clay conversion) <span class="b n" data-at="2026-07-13T11:46:10.816161+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r9-runbook/"><span class="b g">R9</span><span class="t">Round 9 runbook (clay conversion) <span class="b n" data-at="2026-07-13T08:38:36.579054+00:00" hidden>New</span></span><time>13 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r8-runbook/"><span class="b g">R8</span><span class="t">Round 8 runbook <span class="b n" data-at="2026-07-12T00:14:17.958344+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r8-panel/"><span class="b g">R8</span><span class="t">Round 8 <span class="b n" data-at="2026-07-11T16:29:03.353959+00:00" hidden>New</span></span><time>11 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r7-runbook/"><span class="b g">R7</span><span class="t">Round 7 runbook <span class="b n" data-at="2026-07-12T09:20:17.999620+00:00" hidden>New</span></span><time>12 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r7-panel/"><span class="b g">R7</span><span class="t">Turnaround sheets + 2×2 aspect experiment <span class="b n" data-at="2026-07-11T08:04:50.014220+00:00" hidden>New</span></span><time>11 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r6-panel/"><span class="b g">R6</span><span class="t">Hair-movement pass (self-edit img2img wins) <span class="b n" data-at="2026-07-11T04:14:09.655657+00:00" hidden>New</span></span><time>11 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r5-panel/"><span class="b g">R5</span><span class="t">Mirrored-frame sweep + t2 turnarounds <span class="b n" data-at="2026-07-11T01:25:04.104628+00:00" hidden>New</span></span><time>11 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r4-panel/"><span class="b g">R4</span><span class="t">Planted-foot re-sweep + t1 photoreal turnarounds <span class="b n" data-at="2026-07-10T21:37:27.069249+00:00" hidden>New</span></span><time>10 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r3x-panel/"><span class="b g">R3x</span><span class="t">Mirror/leg-binding experiment grid <span class="b n" data-at="2026-07-10T18:25:03.458708+00:00" hidden>New</span></span><time>10 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r3-panel/"><span class="b g">R3</span><span class="t">Side-view stride, text-only 10-model sweep <span class="b n" data-at="2026-07-10T15:12:53.873568+00:00" hidden>New</span></span><time>10 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r2-panel/"><span class="b g">R2</span><span class="t">Punk + 3/4 panel <span class="b n" data-at="2026-07-10T10:42:44.139956+00:00" hidden>New</span></span><time>10 Jul</time></a>
+<a class="row" href="reviews/cyber-amazons/gorgon/r1-panel/"><span class="b g">R1</span><span class="t">Concept panel <span class="b n" data-at="2026-07-10T08:28:09.218407+00:00" hidden>New</span></span><time>10 Jul</time></a>
+<span class="head"><a href="reviews/cyber-amazons/wraith/">Wraith</a></span>
+<a class="row" href="reviews/cyber-amazons/wraith/r1-panel/"><span class="b g">R1</span><span class="t">Demon half-mask concept panel <span class="b n" data-at="2026-07-11T01:27:16.686562+00:00" hidden>New</span></span><time>11 Jul</time></a>
+<span class="head"><a href="reviews/cyber-amazons/">About the project</a></span>
+<a class="row" href="reviews/cyber-amazons/team-brief/"><span class="b g">Extra</span><span class="t">Team brief <span class="b n" data-at="2026-07-10T06:30:40.873322+00:00" hidden>New</span></span><time>10 Jul</time></a>
+</details>
 
- </section>
- <section>
- <h2><a href="reviews/fox-knight/">Fox Knight</a></h2>
- <p class="row first"><b>Extra</b><a href="reviews/fox-knight/print-test/">All three knights: will they print?</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 9</b><a href="reviews/fox-knight/r9-repair/">Club knight H5: cuff and hair</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 8</b><a href="reviews/fox-knight/r8-repair/">Club knight H4: arm and icy club</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 5</b><a href="reviews/fox-knight/r5-naginata/">Naginata knight fixes</a><span class="d">26 Dec</span></p>
- <p class="row"><b></b><a href="reviews/fox-knight/r5-rifle/">Rifle knight fixes</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 4</b><a href="reviews/fox-knight/r4-panel/">Rifle and naginata: eight in 3D</a><span class="d">26 Dec</span></p>
- <p class="row"><b></b><a href="reviews/fox-knight/r4-proposal/">Rifle and naginata: the idea</a><span class="d">26 Dec</span></p>
- <p class="row"><b></b><a href="reviews/fox-knight/r4-runbook/">Rifle and naginata: the plan</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 3c</b><a href="reviews/fox-knight/r3c-repair/">Club knight H3: arm and club end</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 3b</b><a href="reviews/fox-knight/r3b-repair/">Club knight H2: hands and ears</a><span class="d">26 Dec</span></p>
- <p class="row first"><b>Round 2b</b><a href="reviews/fox-knight/r2b-panel/">Club knight: eight in 3D</a><span class="d">25 Dec</span></p>
- <p class="row first"><b>Round 2a</b><a href="reviews/fox-knight/r2a-panel/">Club knight: pictures</a><span class="d">25 Dec</span></p>
- <p class="row first"><b>Round 1</b><a href="reviews/fox-knight/r1-panel/">Club knight: first four</a><span class="d">25 Dec</span></p>
-
- </section>
- <section>
- <h2><a href="reviews/shrine-golem/">Shrine Golem</a></h2>
- <p class="row first"><b>Round 3</b><a href="reviews/shrine-golem/r3-runbook/">Shrine golem — 3: First 3D versions</a><span class="d">27 Dec</span></p>
- <p class="row first"><b>Round 2</b><a href="reviews/shrine-golem/r2-panel/">Golem pictures, second set</a><span class="d">27 Dec</span></p>
- <p class="row first"><b>Round 1</b><a href="reviews/shrine-golem/r1-panel/">Golem pictures, first set</a><span class="d">26 Dec</span></p>
-
- </section>
- <details>
- <summary><h2>Martial Frogs</h2><span class="d">13 pages, last updated 2026-10-07</span></summary>
- <p class="reflink"><a href="reviews/martial-frogs/">Open its own page</a></p>
- <p class="row first"><b>Extra</b><a href="reviews/martial-frogs/team-brief/">Team brief</a><span class="d">2 Aug</span></p>
-
- <h3><a href="reviews/martial-frogs/daimyo/">Daimyo</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 1</td><td>Helmet and head construction</td><td class="lnk"><a href="reviews/martial-frogs/daimyo/r1-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/martial-frogs/daimyo/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- <h3><a href="reviews/martial-frogs/tiger/">Tiger</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 4</td><td>exact 30 mm finishing review</td><td class="lnk"><a href="reviews/martial-frogs/tiger/r4-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/martial-frogs/tiger/r4-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 3x</td><td>single-image Meshy survey</td><td class="lnk"><a href="reviews/martial-frogs/tiger/r3x-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/martial-frogs/tiger/r3x-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 3</td><td>clay turnaround sweep</td><td class="lnk"><a href="reviews/martial-frogs/tiger/r3-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/martial-frogs/tiger/r3-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 2</td><td>resolved-design concept sweep</td><td class="lnk"><a href="reviews/martial-frogs/tiger/r2-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/martial-frogs/tiger/r2-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 1</td><td>frog body-plan sweep</td><td class="lnk"><a href="reviews/martial-frogs/tiger/r1-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/martial-frogs/tiger/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- </details>
- <details>
- <summary><h2>BlueMneme</h2><span class="d">14 pages, last updated 2026-08-22</span></summary>
- <p class="reflink"><a href="reviews/bluemneme/">Open its own page</a></p>
-
- <h3><a href="reviews/bluemneme/scythe-valkyrie/">Scythe Valkyrie</a></h3>
-<p class="reflink">&#128220; <a href="reviews/bluemneme/scythe-valkyrie/concept-brief/">Scythe Valkyrie — Design Direction</a></p><p class="reflink">&#128220; <a href="reviews/bluemneme/scythe-valkyrie/spec/">Character spec</a></p>  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 6</td><td>removing W2&#x27;s lower-hand dagger</td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r6-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r6-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 5</td><td>profile-B scythe fixes on both wallpaper golds</td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r5-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r5-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 4</td><td>W1 repair mechanism bake-off</td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r4-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r4-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 3</td><td>targeted edit mechanisms</td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r3-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r3-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 2</td><td>phone-wallpaper mood sweep</td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r2-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r2-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 1</td><td>hood, halo &amp; mounting sweep</td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r1-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/bluemneme/scythe-valkyrie/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- </details>
- <details>
- <summary><h2>Herpeton Eradication Society</h2><span class="d">22 pages, last updated 2026-08-15</span></summary>
- <p class="reflink"><a href="reviews/herpeton-eradication-society/">Open its own page</a></p>
-
- <h3><a href="reviews/herpeton-eradication-society/trumbert/">Trumbert</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 11</td><td>Round 11 runbook</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r11-runbook/">Runbook &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 10</td><td>Round 10 finished keeper (CLOSED: baseline only)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r10-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r10-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 9</td><td>Round 9 raw Meshy comparison (closed)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r9-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r9-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 8</td><td>Round 8 (layout-conditioning diagnostic)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r8-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r8-panel/">Review &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r8-feedback/">Feedback &rarr;</a></td></tr>
-   <tr><td class="rnd">Round 7</td><td>Round 7 (turnaround ghosting investigation)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r7-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r7-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 6</td><td>Round 6 review</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r6-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r6-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 5</td><td>Round 5 review (curved-blade + grip, 3x3 sweep)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r5-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r5-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 4</td><td>Round 4 (design-to-survive thickening)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r4-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r4-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 3</td><td>Round 3 (pose lock)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r3-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r3-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 2</td><td>Round 2 (fey redesign)</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r2-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r2-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 1</td><td>Round 1 review</td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r1-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/herpeton-eradication-society/trumbert/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- </details>
- <details>
- <summary><h2>Cyber-Amazons — Firewall FC (Blood Bowl team)</h2><span class="d">33 pages, last updated 2026-08-04</span></summary>
- <p class="reflink"><a href="reviews/cyber-amazons/">Open its own page</a></p>
- <p class="row first"><b>Extra</b><a href="reviews/cyber-amazons/team-brief/">Team brief</a><span class="d">10 Jul</span></p>
-
- <h3><a href="reviews/cyber-amazons/gorgon-v2/">Gorgon V2</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 2</td><td>complete review · human verdict pending</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon-v2/r2-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon-v2/r2-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 1</td><td>heroic-proportion selection</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon-v2/r1-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon-v2/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- <h3><a href="reviews/cyber-amazons/mace/">Mace</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 9</td><td>clean-temple parallel attempts</td><td class="lnk"><a href="reviews/cyber-amazons/mace/r9-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/mace/r9-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- <h3><a href="reviews/cyber-amazons/head-socket/">Head Socket</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 3</td><td>parallel authored candidates</td><td class="lnk"><a href="reviews/cyber-amazons/head-socket/r3-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/head-socket/r3-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 2</td><td>seating / profile study (review)</td><td class="lnk"><a href="reviews/cyber-amazons/head-socket/r2-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/head-socket/r2-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 1</td><td>Round 1 (design selection)</td><td class="lnk"><a href="reviews/cyber-amazons/head-socket/r1-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/head-socket/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- <h3><a href="reviews/cyber-amazons/gorgon/">Gorgon</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 12</td><td>Round 12 (--no-remesh re-run)</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r12-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r12-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 11</td><td>Round 11 (clay vs non-clay Meshy)</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r11-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r11-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 10</td><td>Round 10 (Meshy run)</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r10-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r10-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 9</td><td>Round 9 (clay conversion)</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r9-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r9-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 8</td><td>Round 8</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r8-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r8-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 7</td><td>turnaround sheets + 2×2 aspect experiment</td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r7-runbook/">Runbook &rarr;</a></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r7-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 6</td><td>hair-movement pass (self-edit img2img wins)</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r6-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 5</td><td>mirrored-frame sweep + t2 turnarounds</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r5-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 4</td><td>planted-foot re-sweep + t1 photoreal turnarounds</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r4-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 3x</td><td>mirror/leg-binding experiment grid</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r3x-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 3</td><td>side-view stride, text-only 10-model sweep</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r3-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 2</td><td>punk + 3/4 panel</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r2-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-   <tr><td class="rnd">Round 1</td><td>concept panel</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/gorgon/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- <h3><a href="reviews/cyber-amazons/wraith/">Wraith</a></h3>
-  <div class="tablewrap"><table><thead><tr><th>Round</th><th>Description</th><th>Runbook</th><th>Review</th><th>Feedback</th></tr></thead>
-  <tbody>
-   <tr><td class="rnd">Round 1</td><td>demon half-mask concept panel</td><td class="lnk"><span class="na">&mdash;</span></td><td class="lnk"><a href="reviews/cyber-amazons/wraith/r1-panel/">Review &rarr;</a></td><td class="lnk"><span class="na">&mdash;</span></td></tr>
-  </tbody></table></div>
- </details>
+<script>(()=>{
+const now=Date.now();let any=false;
+for(const m of document.querySelectorAll('[data-at]'))
+ if(now-Date.parse(m.dataset.at)<3*864e5){m.hidden=false;any=true}
+const note=document.getElementById('new-note');if(note)note.hidden=!any;
+const sw=document.querySelector('.sw');if(!sw)return;
+const buttons=[...sw.children];
+const show=(v,save)=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.v===v);
+ for(const b of buttons)document.getElementById(b.dataset.v).hidden=b.dataset.v!==v;
+ if(save)try{localStorage.setItem('review-index-order',v)}catch{}};
+let saved;try{saved=localStorage.getItem('review-index-order')}catch{}
+sw.hidden=false;
+show(saved==='by-project'||location.hash.startsWith('#m-')?'by-project':'newest');
+for(const b of buttons)b.onclick=()=>show(b.dataset.v,true);
+for(const a of document.querySelectorAll('a[href^="#m-"]'))a.onclick=()=>show('by-project');
+})()</script>
 </body></html>
