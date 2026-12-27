@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Stone fox golem, second set: which designs, or parts, do you like?</title><meta property="og:type" content="website"><meta property="og:title" content="Stone fox golem, second set: which designs, or parts, do you like?"><meta property="og:description" content="Which designs, or parts, do you like?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/9727c13616d5a481.jpg" data-full="../../../assets/9727c13616d5a481.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f4f3f1;--card:#fff;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#eceae6;--good:#1d6b3f;--bad:#a52a2f;--warn:#80550a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}
+/* One backdrop for pictures and 3D. The page theme never changes it. */
+:root{--stage:linear-gradient(152deg,#152e38,#165060)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:auto;padding:16px 14px 72px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .3rem}h2{font-size:1.2rem;margin:0}p{margin:0}
+.lead{color:var(--dim)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;margin:12px -14px 14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{min-height:42px;padding:0 16px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.spotrow button{min-height:44px;padding:4px 14px;border-radius:12px;background:var(--soft);text-align:left}
+.chips button[aria-pressed=true],.spotrow button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips.small button{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.chips.small button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* A lane is one row that scrolls sideways when it does not fit. */
+.lane{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;margin:0 -14px;padding:3px 14px;scrollbar-width:none;min-width:0}
+.lane .chips{flex-wrap:nowrap;flex:none}.lane button{flex:none}
+.more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
+.others .spotrow{padding-bottom:12px}
+.num{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#15232a;font:700 14px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #15232a}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
+.card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
+.stage{position:relative;width:100%;aspect-ratio:7/9;max-height:62vh;max-height:62svh;background:var(--stage);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.stage:focus-visible{outline-offset:-4px}
+.frame{pointer-events:none;position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:7/9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
+.solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
+.spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
+.spot .num{position:absolute;right:4%;top:4%}
+@media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
+.pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
+.pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
+.kind{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:3px;border-radius:25px;background:rgba(10,18,22,.78)}
+.kind .pill{min-height:40px;background:none}.kind .pill[aria-pressed=true]{background:#fff}
+.turn{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.turn>*{pointer-events:auto}.turn button{width:46px;height:46px;padding:0;font-size:1.5rem;line-height:1}
+.turn span{pointer-events:none;padding:4px 12px;border-radius:14px;background:rgba(10,18,22,.78);color:#fff;font-size:.92rem}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:20px;background:rgba(10,18,22,.85);color:#fff;text-align:center;max-width:86%}
+.body{padding:12px 14px 14px;display:grid;gap:12px}
+.spotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spotrow button{display:flex;align-items:center;gap:10px;line-height:1.2;min-height:50px;padding:6px 10px}
+.fly{display:grid;gap:8px;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.verdict{display:grid;gap:6px}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+details dl{margin:0;display:grid;gap:8px}dt{color:var(--dim);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts>*{min-height:44px;padding:9px 14px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+
+#compare{display:grid;gap:6px;min-width:0}
+.terse main{padding-top:0}.terse .bar{margin-top:0;padding:6px 14px}
+.wide main{max-width:none;padding-bottom:8px}.terse h1,.terse main>.lead,.stepper:not([hidden])~.card h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wide .bar{margin-bottom:4px}
+#cmp-check{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.grid{display:grid;justify-content:center;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.tile .pic{display:block;height:var(--pic);background:var(--stage)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tile .open{display:block;width:100%;text-align:left;flex:1}
+.how{min-height:44px;font-weight:600;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;text-align:left}.card header{padding-bottom:4px}
+.foot{display:flex;align-items:center;height:44px;overflow:hidden}
+.foot .cap{flex:1;min-width:0;padding-left:8px;font-size:.88rem;line-height:1.2}
+.foot .cap strong,.foot .cap .source,.foot .cap .note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deep,.tile .pick{position:absolute;top:calc(var(--pic) - 46px);width:46px;height:44px;display:grid;place-items:center}.deep{left:0}.tile .pick{right:0}.deep span{padding:4px 7px;border-radius:9px;background:rgba(10,18,22,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif}
+.info{flex:none;width:44px;height:44px;display:grid;place-items:center;font:italic 700 1rem/1 Georgia,serif;position:relative}
+.info::before{content:"";position:absolute;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%}
+/* Small tiles keep the mark; the words are on the enlarged picture. */
+.foot .source{color:var(--dim)}.slim .foot .cap{font-size:.76rem;line-height:1.1;padding-left:5px}.slim .foot .cap .source{display:none}.slim .info{display:none}.slim .foot .cap strong{white-space:normal}.slim .foot .cap .note{display:inline}
+.slim .foot .note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{display:block}.note b{font-weight:700}.note.good b{color:var(--good)}.note.bad b{color:var(--bad)}.note.warn b{color:var(--warn)}
+
+#look{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0}
+dialog{padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}.top div{flex:1;min-width:0}.top small{display:block;color:var(--dim);font-size:.9rem}
+.round{flex:none;width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:1.5rem;line-height:1}
+.view{position:relative;flex:1;min-height:0;background:var(--stage);touch-action:pan-y;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view>.pill{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1}
+#prev{left:8px}#next{right:8px}
+.under{display:grid;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/1.2fr 1fr}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start}}
+
+/* The popup: a sheet from the bottom on a phone, a centred box elsewhere. */
+.sheet{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:hidden}
+@media(min-width:620px){.sheet{margin:auto;border-radius:18px}}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+.sheet-body{overflow:auto;min-height:0;padding:4px 16px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#how-body h3{font-size:1rem;margin:16px 0 8px}#how-body dl{margin:0;display:grid;gap:8px}
+#how-body blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.given{display:grid;grid-template-columns:1fr 1fr;gap:10px}.given figure{margin:0}.given img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}.given figcaption{padding:4px 2px;color:var(--dim);font-size:.92rem}
+@media(max-width:480px){.seg button{padding:0 10px;font-size:.95rem}.lane .chips button{padding:4px 11px}}
+.cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
+.tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+.turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}.tile .pic .num{position:absolute;left:6px;top:6px}
+/* Problem areas: a square close-up with its number and what is wrong. */
+.grid.areas .tile{border-color:var(--dim)}
+.spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
+.spotrow.areas .num{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas button[aria-pressed=true] .note b{color:inherit}
+@media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
+.cmp-line{min-height:50px}
+/* On a wide screen all the controls share one line, leaving the height to pictures. */
+@media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.wide #compare{display:contents}.wide #cmp-check,.wide #cmp-key,.wide #tiles,.wide #send{grid-column:1/-1}
+.wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
+.tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
+.brief .via{display:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 6px}.tools .kind{position:static}
+.grid.areas.fill img,.view.fill img{object-fit:cover}
+/* In a tiny cell the mark sits on the picture, leaving the caption to the name. */
+.slim .foot .cap .note{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:.85rem;white-space:pre}
+.slim .foot .cap{font-size:.74rem;letter-spacing:-.01em}
+.callout{max-width:620px;margin:0 auto 16px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.callout .boxhead{font-weight:700;margin-bottom:8px}.callout ol,.callout ul{margin:0;padding-left:1.3em}.callout li{margin:0 0 8px}.callout .q,.callout .t{font-weight:600}.callout .who,.callout .when{margin-left:8px;color:var(--dim);font-size:.9rem}.callout .d{color:var(--dim)}
+footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
+@media(min-width:900px){.callout,footer{max-width:none;width:100%;margin:0}
+.card{display:grid;grid-template:auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none;margin:0}.card .stage{grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:auto;height:calc(100vh - 150px);min-height:360px;max-height:none}.card header,.card .body{grid-column:2}.card .body{align-content:start}
+.card .spotrow.areas{grid-template-columns:1fr 1fr}.card .spotrow.areas img{aspect-ratio:3/2;object-fit:cover}#notes{display:grid;gap:16px;max-width:720px}}
+.proxy{display:none;position:absolute;left:8px;top:8px;max-width:58%;padding:5px 10px;border-radius:10px;background:rgba(10,18,22,.78);color:#fff;font-size:.82rem;line-height:1.3;pointer-events:none}.solid.ready~.proxy{display:block}
+.card .proxy{position:static;max-width:none;padding:0;background:none;color:var(--dim);font-size:.92rem}.card:has(.solid.ready) .proxy{display:block}
+.stepper{display:flex;align-items:center;gap:8px;max-width:620px;margin:0 auto 12px}.stepper select{flex:1;min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 1rem system-ui,sans-serif}
+@media(min-width:900px){.stepper{margin-left:0}}
+#blind{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 4px;font-size:.95rem}
+#blind::before{content:"";width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 50%,#fff 7.5px,transparent 8.5px) var(--dim)}
+#blind[aria-pressed=true]::before{background:radial-gradient(circle at 27px 50%,#fff 7.5px,transparent 8.5px) var(--good)}
+.blind .card header p,.blind .how,.blind .verdict,.blind .card .body>details:not(.others),.blind .info,.blind .note,.blind #look-how{display:none}
+@media(max-width:480px){.bar{gap:6px;flex-wrap:nowrap}.seg button{padding:0 7px;font-size:.86rem}#blind{flex-direction:column;gap:2px;padding:0;font-size:.7rem;line-height:1;white-space:nowrap}#blind::before{width:34px;height:20px}#blind[aria-pressed=true]::before{background:radial-gradient(circle at 23px 50%,#fff 7.5px,transparent 8.5px) var(--good)}}
+@media(min-width:1760px){.wide #blind{margin-left:12px}}
+/* The question comes first, and stays with names hidden. */
+.ask{display:none;align-items:center;gap:12px;padding:8px 0 2px}.terse .ask{display:flex}.ask p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+@media(min-width:1760px){.wide .ask{grid-column:1/-1}}
+.pick{min-height:44px;font-weight:600;white-space:nowrap}.tools .pick{font-size:.94rem}.tile .pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,22,.78);color:#fff;font-size:1.15rem;line-height:1}
+.tile .pick[aria-pressed=true] span{background:#fff;color:#c2263a}.tools .pick[aria-pressed=true],.acts .pick[aria-pressed=true]{color:var(--bad)}
+#picks textarea{display:block;width:100%;min-height:9.5em;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;font-size:.95rem;resize:vertical}#picks textarea[hidden]{display:none}
+.short{display:none}.brief .short{display:inline}.brief .full{display:none}
+.slim .foot .cap strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media(max-width:480px){.under .acts{flex-wrap:nowrap;gap:6px}.under .acts>*{padding:9px;font-size:.86rem;white-space:nowrap}}
+.by{color:var(--dim);font-size:.9rem}.blind .by{display:none}
+@media(max-width:480px){.chips.lane button{padding:4px 10px}.chips.lane{gap:6px}.cmp-line{gap:8px}}
+#look-note .note{display:inline}
+/* The menu is too narrow for a long name on a phone, so the card says it whole.
+   relabel() in page.js puts the letter here instead while names are hidden. */
+@media(max-width:480px){.stepper:not([hidden])~.card h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:1.05rem}}
+.zoomed .spot{visibility:hidden}
+.pointing .under>:not(#point,.moves),.pointing #look-turn,.pointing .view>.pill,.pointing .view>.kind{display:none!important}.view>.point-start{top:auto;left:auto;margin:0;width:auto;height:auto;border-radius:22px;padding:0 14px;font-size:1rem}
+/* If a picture fails, its description shows instead of an empty panel. */
+.pic img,.view img,.frame img{color:#fff;font-size:.85rem;-webkit-user-drag:none}
+/* On a phone the pictures are big and the page scrolls; the spot picker stays in reach. */
+.roomy .tile .open{flex:none}.roomy .foot{flex:1;height:auto;min-height:44px;align-items:flex-start;overflow:visible}
+.roomy .foot .cap{padding:8px 0 9px 9px;font-size:.92rem;line-height:1.25}.roomy .foot .cap strong{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* Two lines for the rest, always, so cards stay put between views; the enlarged picture has it whole. */
+.roomy .foot .cap .source,.roomy .foot .cap .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.5em;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:559px){.tile button{scroll-margin-top:68px}.wide .bar{position:static}.wide #compare{display:flex;flex-direction:column}.wide #compare[hidden]{display:none}
+.wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
+.load progress{display:block;width:min(220px,60vw);height:8px;margin:8px auto 4px;accent-color:#fff}.load small{font-size:.85rem;font-variant-numeric:tabular-nums}
+/* Known faults. Orange only for what the page's levels put first. */
+:root{--fill:var(--soft)}
+.known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known.hot span{background:#ffb84d;color:#1d1300}
+.tile .known{width:100%;padding:0 6px 4px;font-size:.88rem;line-height:1.2}.slim .known{font-size:.74rem;padding:0 3px 3px}.slim .known span{padding:5px 6px}.grid:not(.roomy) .known span{white-space:nowrap}
+#look-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;border:3px solid #ffb84d;border-radius:50%;pointer-events:none}.zoomed~#look-ring{display:none}
+#look-faults{max-height:36vh;max-height:36dvh;overflow:auto;overscroll-behavior:contain;min-width:0}#look-faults>ul li:first-child{border-top:0}#look-faults details ul{margin:0 0 10px;padding-left:20px}
+.levels label{display:block;margin:0 0 12px;color:var(--dim)}.levels select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.warned .tile .open{flex:none}
+@media(min-width:900px){#look.faulty[open]{display:grid;grid-template:auto 1fr/1.7fr minmax(340px,1fr)}.faulty .view{grid-row:1/3;grid-column:1}#look.faulty .top,.faulty .under{grid-column:2}.faulty .under{overflow:auto;align-content:start}.faulty #look-faults{max-height:none}}
+.faulty #look-note,.faulty #look-check,.faulty #look-shots,.faulty #look-spots,.faulty #look-all{display:none}
+/* Groups. Middling colours: 3:1 against both themes' cards, and dark words on them pass 4.5:1. */
+.g0{--group:#4b8df0}.g1{--group:#e0559b}.g2{--group:#1f9e7c}.g3{--group:#9a7cf2}
+.badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--group);color:#0a0d10;font:650 .8rem/1.35 system-ui,sans-serif;white-space:nowrap}.badge.only{background:#0a1216;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
+.badges{display:flex;flex-wrap:wrap;gap:5px}.badges:empty{display:none}.card header .badges{margin:4px 0}
+.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.tile .pic .badges .num{position:static}.slim .badge{font-size:.7rem;padding:1px 5px}
+.grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
+.tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
+#cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
+/* Answers leave the page only when someone copies them, so that button stays in reach once there are any. */
+#send{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);margin:0 -14px;padding:8px 14px max(6px,env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:.9rem}
+.finish{min-height:48px;padding:8px 16px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650}
+#look:not(.faulty) #look-finish,.faulty #look-how{display:none}.faulty .acts>.finish{flex:1;max-width:300px;font-size:1rem;min-height:48px}
+#steps{display:flex;gap:6px;max-width:560px;margin:0 auto 4px}#steps button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:4px 8px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:.95rem;font-weight:600;white-space:nowrap}
+#steps i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .85rem/1 system-ui,sans-serif}
+#steps .done i{background:#1d6b3f;color:#fff;font-size:0}#steps .done i::before{content:"\2713";font-size:.95rem}
+#steps .ready{background:#7cc7ff;color:#06121b}#steps .ready i{background:#06121b;color:#7cc7ff}
+#picks label{font-weight:600}#picks #picks-why{min-height:4.6em;margin-top:6px}#picks-label{margin-top:14px;font-weight:600}#picks .acts{margin:12px 0}
+#picks-copy{flex:1;background:#7cc7ff;color:#06121b;font-weight:650;min-height:52px}#picks-copy:disabled{background:var(--soft);color:var(--dim)}
+@media(max-width:480px){#steps{gap:5px}#steps button{gap:5px;padding:4px 5px;font-size:.86rem}#steps i{width:20px;height:20px;font-size:.78rem}}
+.v3-get{background:#7cc7ff;color:#06121b}.under .v3-bar{padding:0}.moves{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}.card>.v3-bar{padding:8px 8px 0}
+@media(min-width:900px){.card{grid-template-rows:auto auto 1fr}.card .stage{grid-row:1/4}.card>.v3-bar{grid-column:2}}
+.copied{display:grid;gap:2px;margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
+::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
+/* Added to review_cards/page.css, whose colours, buttons and dialogs this page shares. */
+.bar{justify-content:space-between;flex-wrap:nowrap}.bar p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+section{margin:0 0 26px}section h2{margin:0 0 2px}section .lead{margin:0 0 10px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));justify-content:stretch;gap:10px}
+@media(max-width:559px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+.tile{scroll-margin-top:80px}
+.tile .open{position:relative;flex:none}.tile .open img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff}
+.n{position:absolute;left:8px;top:8px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#15232a;font-weight:700;box-shadow:0 0 0 2px #15232a}
+.tile .foot{height:auto;min-height:52px;overflow:visible}.tile .foot .cap{padding:6px 0 6px 10px;font-size:.94rem;overflow-wrap:anywhere}
+.tile .foot .pick{position:static;flex:none;width:50px;height:52px}
+.view{display:block;background:#fff;touch-action:auto}.view.big{overflow:auto}.view.big .pill{display:none}.view.big img{position:static;width:240%;max-width:none;height:auto}
+#picks fieldset{border:0;margin:12px 0 0;padding:0}#picks legend{padding:0;font-weight:600}
+#picks label{display:flex;align-items:center;gap:12px;min-height:44px}#picks input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
+#picks-open{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650;font-size:.95rem}
+#picks fieldset{margin:0 0 12px}#picks fieldset label{font-weight:400}
+#picks-done.cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}#picks-done.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
+</style></head><body><main>
+<h1>Stone fox golem, second set: which designs, or parts, do you like?</h1><p class="lead">15 new pictures for a printed miniature, 65 mm tall: a stone fox golem carrying a small weeping woman. AI image models drew them from a written description only. The numbers follow on from the first set and never change; some are missing because those pictures are left out. <br><br>Every picture had the same checks. The faults listed are <b>AI’s opinion</b>. Her size is measured from the picture, give or take 2%: we want her at about a third (33%) of the golem’s height, and most are too tall. Left in, thin ice and loose cloth could snap off a print, and a fourth finger would show (each hand should have three and a thumb). We mean to fix all of these, so pick on the design.</p>
+<div class="bar"><p>Which designs, or parts, do you like?</p><button type="button" id="picks-open">Finish</button></div>
+<section><h2>Picture 3, from the first set</h2><p class="lead">The starting point for these. <br><b>Known faults:</b><br>3: she is about 41%, fine icicles, some fingers hidden</p><div class="grid"><div class="tile" id="p3"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/80a5b3f8cbec4077.png" aria-label="Picture 3, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/5b8b47883146e8dd.jpg" alt="" loading="lazy"><span class="n">3</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="3" aria-label="Pick picture 3"><span></span></button></div></div></div></section><section><h2>Close to picture 3</h2><p class="lead">The same heavy, hunched walk as picture 3 from the first set. <br><b>Known faults:</b><br>38: looks like a bear, stands upright, about seven weapons, thin torn cloth, only thin frost, she is about 48%<br>39: a few thin ice drips, she is about 36%<br>40: she is about 44%, one hand may have a fourth finger<br>41: she is about 40%<br>42: she is about 49%, thin torn cloth behind her legs, ice in flat sheets with short drips</p><div class="grid"><div class="tile" id="p38"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/28c17aeb67c604da.png" aria-label="Picture 38, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/5e908bb30b629830.jpg" alt="" loading="lazy"><span class="n">38</span></button><div class="foot"><div class="cap">Qwen Image 2.1 Pro</div><button type="button" class="pick" data-pick="38" aria-label="Pick picture 38"><span></span></button></div></div><div class="tile" id="p39"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b13a81419676b0b7.png" aria-label="Picture 39, Seedream 5.5: see it large"><img src="../../../assets/472c3fe9489d64d9.jpg" alt="" loading="lazy"><span class="n">39</span></button><div class="foot"><div class="cap">Seedream 5.5</div><button type="button" class="pick" data-pick="39" aria-label="Pick picture 39"><span></span></button></div></div><div class="tile" id="p40"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ee196b862261cfa9.webp" aria-label="Picture 40, Muse Image 2: see it large"><img src="../../../assets/21a123772e0c520d.jpg" alt="" loading="lazy"><span class="n">40</span></button><div class="foot"><div class="cap">Muse Image 2</div><button type="button" class="pick" data-pick="40" aria-label="Pick picture 40"><span></span></button></div></div><div class="tile" id="p41"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6b54de8ee5fbb2ef.png" aria-label="Picture 41, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/e3f503de460e3a16.jpg" alt="" loading="lazy"><span class="n">41</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="41" aria-label="Pick picture 41"><span></span></button></div></div><div class="tile" id="p42"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/57f03006c45a9da6.jpg" aria-label="Picture 42, Nano Banana 3: see it large"><img src="../../../assets/29e6791588abda14.jpg" alt="" loading="lazy"><span class="n">42</span></button><div class="foot"><div class="cap">Nano Banana 3</div><button type="button" class="pick" data-pick="42" aria-label="Pick picture 42"><span></span></button></div></div></div></section><section><h2>A looser version</h2><p class="lead">The same idea, with more left to the AI. The weapons vary more. <br><b>Known faults:</b><br>44: she is about 47%, looks more like a bear, weapons are only a bundle on the chest, no rope seen round the golem, hardly any ice, low tail<br>45: four fingers, thin ropes, an extra sword handle, a few thin ice drips, she is about 30%<br>47: she is about 46%, four fingers on one hand, ropes go only part of the way round, short ice drips</p><div class="grid"><div class="tile" id="p44"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d32ea19fe2ea4753.png" aria-label="Picture 44, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/fcc2e75d8d75d278.jpg" alt="" loading="lazy"><span class="n">44</span></button><div class="foot"><div class="cap">Qwen Image 2.1 Pro</div><button type="button" class="pick" data-pick="44" aria-label="Pick picture 44"><span></span></button></div></div><div class="tile" id="p45"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a1e6ebdfe1c02c16.png" aria-label="Picture 45, Seedream 5.5: see it large"><img src="../../../assets/0fd4ab0f4c85b87d.jpg" alt="" loading="lazy"><span class="n">45</span></button><div class="foot"><div class="cap">Seedream 5.5</div><button type="button" class="pick" data-pick="45" aria-label="Pick picture 45"><span></span></button></div></div><div class="tile" id="p47"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cbf5cfb711b0c4df.png" aria-label="Picture 47, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/9266b0520c274513.jpg" alt="" loading="lazy"><span class="n">47</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="47" aria-label="Pick picture 47"><span></span></button></div></div></div></section><section><h2>Thicker ice</h2><p class="lead">Heavy ice, built up in layers. <br><b>Known faults:</b><br>52: she is about 42%, an extra thin stick beside the weapons<br>53: she is about 40%<br>54: she is about 44%, some thin ice drips</p><div class="grid"><div class="tile" id="p52"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/213c0d8a9ba4418a.webp" aria-label="Picture 52, Muse Image 2: see it large"><img src="../../../assets/f6fa5f8822b8d960.jpg" alt="" loading="lazy"><span class="n">52</span></button><div class="foot"><div class="cap">Muse Image 2</div><button type="button" class="pick" data-pick="52" aria-label="Pick picture 52"><span></span></button></div></div><div class="tile" id="p53"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/4b0ba35be3452ce8.png" aria-label="Picture 53, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/6aa7104485911df7.jpg" alt="" loading="lazy"><span class="n">53</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="53" aria-label="Pick picture 53"><span></span></button></div></div><div class="tile" id="p54"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a9540647dd57c1a2.jpg" aria-label="Picture 54, Nano Banana 3: see it large"><img src="../../../assets/6732ec1cd01d42e1.jpg" alt="" loading="lazy"><span class="n">54</span></button><div class="foot"><div class="cap">Nano Banana 3</div><button type="button" class="pick" data-pick="54" aria-label="Pick picture 54"><span></span></button></div></div></div></section><section><h2>Bigger weapons</h2><p class="lead">A bolder outline, with blades showing low behind. <br><b>Known faults:</b><br>56: stands upright with its head up, she is about 44%, thin metal weapons, hardly any ice<br>58: she is about 50%, one hand partly hidden<br>59: she is about 38%, the lower blade tips stick out and could snap<br>60: she is about 42%, a few thin ice drips</p><div class="grid"><div class="tile" id="p56"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3db11d1ff1fa510e.png" aria-label="Picture 56, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/f679eb85af8dfbda.jpg" alt="" loading="lazy"><span class="n">56</span></button><div class="foot"><div class="cap">Qwen Image 2.1 Pro</div><button type="button" class="pick" data-pick="56" aria-label="Pick picture 56"><span></span></button></div></div><div class="tile" id="p58"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8c4eb650c1f43a7d.webp" aria-label="Picture 58, Muse Image 2: see it large"><img src="../../../assets/d66631e5a119996d.jpg" alt="" loading="lazy"><span class="n">58</span></button><div class="foot"><div class="cap">Muse Image 2</div><button type="button" class="pick" data-pick="58" aria-label="Pick picture 58"><span></span></button></div></div><div class="tile" id="p59"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9087f6fbeb2fb10d.png" aria-label="Picture 59, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/4bf12245c2f9b68d.jpg" alt="" loading="lazy"><span class="n">59</span></button><div class="foot"><div class="cap">GPT Image 2.6 Sunburst</div><button type="button" class="pick" data-pick="59" aria-label="Pick picture 59"><span></span></button></div></div><div class="tile" id="p60"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/888ef90d6a17aeb1.jpg" aria-label="Picture 60, Nano Banana 3: see it large"><img src="../../../assets/df65115d0dfe1dab.jpg" alt="" loading="lazy"><span class="n">60</span></button><div class="foot"><div class="cap">Nano Banana 3</div><button type="button" class="pick" data-pick="60" aria-label="Pick picture 60"><span></span></button></div></div></div></section>
+<div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which pictures, or which parts of them, do you like?</span><p class="d">Tap the hearts, then “Finish” to add a comment and copy your list. Parts count too, such as the weapons from one and the ice from another. “Stay with picture 3” is a perfectly good answer.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">One description from the favourites</span><span class="when">after the picks</span><p class="d">With the faults fixed, and her at a third of its height.</p></li><li><span class="t">Turn it into a 3D model</span><span class="when">after that</span><p class="d">Then we check that it will print well.</p></li></ol></div>
+</main>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-row"></small></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div>
+<div class="view" id="look-view"><img id="look-img" alt=""><button type="button" class="pill" id="prev" aria-label="Previous picture">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next picture">&#8250;</button></div>
+<div class="under"><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick" data-pick="0"><span></span><b id="look-word"></b></button></div><p class="lead">Tap the picture to zoom.</p></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Finish</strong></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div><div class="sheet-body"><label for="picks-why">Why? Anything to change or add?</label><textarea id="picks-why" rows="2" placeholder="For example: 3 has the best face, but the club is too big"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
+<script type="application/json" id="model">{"title": "Stone fox golem, second set: which designs, or parts, do you like?", "choice": null, "pictures": [{"number": 3, "name": "GPT Image 2.6 Sunburst", "row": "Picture 3, from the first set"}, {"number": 38, "name": "Qwen Image 2.1 Pro", "row": "Close to picture 3"}, {"number": 39, "name": "Seedream 5.5", "row": "Close to picture 3"}, {"number": 40, "name": "Muse Image 2", "row": "Close to picture 3"}, {"number": 41, "name": "GPT Image 2.6 Sunburst", "row": "Close to picture 3"}, {"number": 42, "name": "Nano Banana 3", "row": "Close to picture 3"}, {"number": 44, "name": "Qwen Image 2.1 Pro", "row": "A looser version"}, {"number": 45, "name": "Seedream 5.5", "row": "A looser version"}, {"number": 47, "name": "GPT Image 2.6 Sunburst", "row": "A looser version"}, {"number": 52, "name": "Muse Image 2", "row": "Thicker ice"}, {"number": 53, "name": "GPT Image 2.6 Sunburst", "row": "Thicker ice"}, {"number": 54, "name": "Nano Banana 3", "row": "Thicker ice"}, {"number": 56, "name": "Qwen Image 2.1 Pro", "row": "Bigger weapons"}, {"number": 58, "name": "Muse Image 2", "row": "Bigger weapons"}, {"number": 59, "name": "GPT Image 2.6 Sunburst", "row": "Bigger weapons"}, {"number": 60, "name": "Nano Banana 3", "row": "Bigger weapons"}]}</script>
+<script>'use strict';
+const $ = (id) => document.getElementById(id);
+const M = JSON.parse($('model').textContent);
+const tiles = [...document.querySelectorAll('.tile')];
+const store = `picks:${location.pathname}`;
+let picks = [], answer = '', why = '', at = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem(store) || '{}');
+  picks = (saved.picks || []).filter((n) => M.pictures.some((p) => p.number === n));
+  if (M.choice && M.choice.options.includes(saved.answer)) answer = saved.answer;
+  if (typeof saved.why === 'string') why = saved.why;
+} catch { /* storage may be blocked; picks then last until the page closes */ }
+
+$('picks-why').value = why;
+
+function draw() {
+  try { localStorage.setItem(store, JSON.stringify({ picks, answer, why })); } catch { /* as above */ }
+  document.querySelectorAll('.pick').forEach((b) => {
+    const on = picks.includes(Number(b.dataset.pick));
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('span').textContent = on ? '\u2665\uFE0E' : '\u2661\uFE0E';
+  });
+  $('look-word').textContent = picks.includes(M.pictures[at].number) ? ' Picked' : ' Pick';
+  $('picks-open').textContent = picks.length ? `Finish (${picks.length} picked)` : 'Finish';
+  document.querySelectorAll('#picks input').forEach((i) => { i.checked = i.value === answer; });
+  const lines = !picks.length ? ['None of them'] : picks.map((n) => `Picture ${n}: ${M.pictures.find((p) => p.number === n).name}`);
+  if (answer) lines.push(`${M.choice.label}: ${answer}`);
+  if (why.trim()) lines.push(`Comment: ${why.trim()}`);
+  $('picks-text').value = [`My picks for ${M.title}`, ...lines, location.href.split('#')[0]].join('\n');
+  $('picks-clear').hidden = !picks.length && !answer && !why;
+  $('picks-copy').textContent = 'Copy to clipboard'; $('picks-done').hidden = true;
+  $('picks-hint').textContent = picks.length
+    ? 'Copy it all, then paste it into Discord. This page sends nothing itself.'
+    : 'Tap the heart on the ones you like. If you like none of them, say why above, then copy this and paste it into Discord.';
+}
+function look(i) {
+  at = (i + tiles.length) % tiles.length;
+  const p = M.pictures[at];
+  $('look-name').textContent = `${p.number}. ${p.name}`;
+  $('look-row').textContent = p.row;
+  $('look-view').classList.remove('big');
+  $('look-img').alt = `Picture ${p.number}`;
+  $('look-img').src = tiles[at].querySelector('img').src;  // shows at once, then sharpens
+  const full = new Image();
+  full.onload = () => { if (M.pictures[at] === p) $('look-img').src = full.src; };
+  full.src = tiles[at].querySelector('.open').dataset.full;
+  $('look-pick').dataset.pick = p.number;
+  draw();
+}
+// An open sheet has its own step in the history, so the phone's Back closes it and nothing else.
+const sheets = [$('look'), $('picks')];
+if (history.state) history.replaceState(null, ''); // reloaded with one open
+function open(sheet) { history.pushState({ open: true }, ''); sheet.showModal(); }
+addEventListener('popstate', () => { if (!history.state) sheets.forEach((d) => d.close()); });
+sheets.forEach((d) => {
+  d.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  d.addEventListener('close', () => { if (history.state) history.back(); }); // closed by the browser itself
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pick');
+  if (!b) return;
+  const n = Number(b.dataset.pick);
+  picks = picks.includes(n) ? picks.filter((x) => x !== n) : [...picks, n];
+  draw();
+});
+tiles.forEach((t, i) => { t.querySelector('.open').onclick = () => { look(i); open($('look')); }; });
+$('prev').onclick = () => look(at - 1);
+$('next').onclick = () => look(at + 1);
+$('look').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') look(at - 1);
+  if (e.key === 'ArrowRight') look(at + 1);
+});
+$('look-img').onclick = (e) => {
+  const view = $('look-view'), x = e.offsetX / e.target.clientWidth, y = e.offsetY / e.target.clientHeight;
+  if (!view.classList.toggle('big')) return;  // zoom to where the finger was
+  view.scrollTo(x * view.scrollWidth - view.clientWidth / 2, y * view.scrollHeight - view.clientHeight / 2);
+};
+$('look').addEventListener('close', () => tiles[at].scrollIntoView({ block: 'nearest' }));
+$('picks-open').onclick = () => { draw(); open($('picks')); };
+document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => history.back(); });
+$('picks').addEventListener('change', (e) => { if (e.target.name === 'choice') { answer = e.target.value; draw(); } });
+function set(to) { ({ picks, answer, why } = to); $('picks-why').value = why; draw(); }
+$('picks-why').oninput = () => { why = $('picks-why').value; draw(); };
+function tell(kind, ...what) {
+  const box = $('picks-done');
+  box.className = kind; box.replaceChildren(...what); box.hidden = false; box.scrollIntoView({ block: 'nearest' });
+}
+const part = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+$('picks-clear').onclick = () => {
+  const old = { picks, answer, why };
+  set({ picks: [], answer: '', why: '' });
+  const undo = Object.assign(part('button', 'Undo'), { type: 'button', onclick: () => { set(old); $('picks-copy').focus(); } });
+  tell('cleared', 'Cleared.', undo); undo.focus();
+};
+$('picks-copy').onclick = async () => {
+  const text = $('picks-text');
+  try {
+    await navigator.clipboard.writeText(text.value);
+    const long = text.value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : '';
+    tell('copied', part('strong', '\u2713 Copied'), part('span', `Now open Discord and paste it.${long}`)); $('picks-copy').textContent = 'Copy again';
+  } catch {
+    text.focus(); text.select();
+    tell('copied not', part('strong', 'Not copied yet'), part('span', 'Your browser blocked it. The text above is selected: choose Copy.'));
+  }
+};
+draw();
+</script></body></html>
