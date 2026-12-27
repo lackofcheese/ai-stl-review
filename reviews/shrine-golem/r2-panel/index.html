@@ -88,7 +88,7 @@ dialog[open]{display:flex;flex-direction:column}
 .view>.pill{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1}
 #prev{left:8px}#next{right:8px}
 .under{display:grid;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
-@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/1.2fr 1fr}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start}}
+@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/minmax(0,1.2fr) minmax(0,1fr)}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start;grid-template-columns:minmax(0,1fr)}#look #look-faults{max-height:none}#look-count{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look .top>div{min-width:0}.under .v3-bar{gap:4px}.under .v3-bar button{padding:0 6px;min-width:38px}.under>.acts{position:sticky;bottom:0;background:var(--bg);padding:6px 0;z-index:1}}
 
 /* The popup: a sheet from the bottom on a phone, a centred box elsewhere. */
 .sheet{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:hidden}
@@ -196,6 +196,8 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 @media(max-width:480px){#steps{gap:5px}#steps button{gap:5px;padding:4px 5px;font-size:.86rem}#steps i{width:20px;height:20px;font-size:.78rem}}
 .v3-get{background:#7cc7ff;color:#06121b}.under .v3-bar{padding:0}.moves{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}.card>.v3-bar{padding:8px 8px 0}
 @media(min-width:900px){.card{grid-template-rows:auto auto 1fr}.card .stage{grid-row:1/4}.card>.v3-bar{grid-column:2}}
+#look-next{flex:1;min-height:48px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650}#look .finish:has(+#look-next:not([hidden])){flex:0 1 auto;background:var(--soft);color:var(--ink)}
+.cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
 .copied{display:grid;gap:2px;margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
 ::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
 /* Added to review_cards/page.css, whose colours, buttons and dialogs this page shares. */
@@ -231,6 +233,7 @@ const M = JSON.parse($('model').textContent);
 const tiles = [...document.querySelectorAll('.tile')];
 const store = `picks:${location.pathname}`;
 let picks = [], answer = '', why = '', at = 0;
+let cleared = null; // the way back from Clear all, until there is something new to copy
 try {
   const saved = JSON.parse(localStorage.getItem(store) || '{}');
   picks = (saved.picks || []).filter((n) => M.pictures.some((p) => p.number === n));
@@ -255,7 +258,10 @@ function draw() {
   if (why.trim()) lines.push(`Comment: ${why.trim()}`);
   $('picks-text').value = [`My picks for ${M.title}`, ...lines, location.href.split('#')[0]].join('\n');
   $('picks-clear').hidden = !picks.length && !answer && !why;
-  $('picks-copy').textContent = 'Copy to clipboard'; $('picks-done').hidden = true;
+  $('picks-copy').textContent = 'Copy to clipboard';
+  if (picks.length || answer || why) cleared = null;
+  $('picks-done').hidden = !cleared;
+  if (cleared) tell('cleared', 'Cleared.', cleared);
   $('picks-hint').textContent = picks.length
     ? 'Copy it all, then paste it into Discord. This page sends nothing itself.'
     : 'Tap the heart on the ones you like. If you like none of them, say why above, then copy this and paste it into Discord.';
@@ -317,7 +323,7 @@ $('picks-clear').onclick = () => {
   const old = { picks, answer, why };
   set({ picks: [], answer: '', why: '' });
   const undo = Object.assign(part('button', 'Undo'), { type: 'button', onclick: () => { set(old); $('picks-copy').focus(); } });
-  tell('cleared', 'Cleared.', undo); undo.focus();
+  cleared = undo; draw(); undo.focus();
 };
 $('picks-copy').onclick = async () => {
   const text = $('picks-text');
