@@ -12,7 +12,6 @@
   "ai-findings",
   "count-chocula",
   "fox-sorcerer",
-  "railway-rats",
   "treeman-windmill"
  ],
  "ai-findings/seven": {
@@ -520,10 +519,15 @@
   "title": "Tiger \u2014 Round 4 runbook",
   "updated": "2026-08-14T10:35:39.611173+00:00"
  },
+ "railway-rats/r1-panel": {
+  "published": "2026-12-28T11:58:24.264355+00:00",
+  "title": "Railway rats: first pictures",
+  "updated": "2026-12-28T11:58:24.264355+00:00"
+ },
  "railway-rats/r1-runbook": {
   "published": "2026-12-28T10:28:50.640338+00:00",
   "title": "Railway rats \u2014 1: First pictures",
-  "updated": "2026-12-28T10:28:50.640338+00:00"
+  "updated": "2026-12-28T11:58:24.264355+00:00"
  },
  "research-igor/r10-before-after": {
   "published": "2026-12-26T10:13:37.736832+00:00",
