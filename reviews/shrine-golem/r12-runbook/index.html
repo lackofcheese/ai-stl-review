@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="ai-stl-plan-digest" content="64727556332fbcef7db655cf51119a2bbeddceab5ed5616bfe4f8ce8ba267e0a">
+<meta name="ai-stl-plan-digest" content="dda59b9179a6f0cea08a9addd99c75a416eddb3280612027638ea9fe4f727e14">
 <title>Shrine golem — 12: Part files for every split</title>
 <style>
 :root{color-scheme:dark light;--accent:#d5338f;--bg:#101014;--card:#17171c;--line:#26262e;--ink:#e8e6ea;--dim:#98939f;--ok:#3fa46a;--bad:#d4484f;--warn:#c98a2d;--pre:#0d0d11;--well:#0a0a0c}
@@ -232,7 +232,6 @@ h1 { font-size:1.55rem; margin:.25rem 0 0; letter-spacing:-.01em }
 .statusrow { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .55rem;
   margin:.7rem 0 0 }
 .statusrow.sub { margin:.4rem 0 0 }
-.statusnote { color:var(--dim); font-size:.82rem; margin:.5rem 0 0; max-width:70ch }
 .pill { display:inline-flex; align-items:center; gap:.35rem; font-size:.74rem;
   font-weight:700; border:1px solid; border-radius:99px; padding:.16rem .6rem;
   white-space:nowrap }
@@ -281,15 +280,20 @@ a.jump { font-size:.8rem; font-weight:600; text-decoration:none; white-space:now
 .legend i.r { opacity:.45 }
 .legend i.o { background:var(--well); border:1px solid var(--line) }
 
-/* --- section nav + sections --------------------------------------------- */
-.snav { position:sticky; top:0; z-index:5; margin:1.4rem -16px 0; padding:.5rem 16px;
-  background:var(--bg); border-bottom:1px solid var(--line);
-  display:flex; gap:.35rem; overflow-x:auto; scrollbar-width:none }
-.snav::-webkit-scrollbar { display:none }
-.snav a { font-size:.72rem; font-weight:600; color:var(--dim); text-decoration:none;
-  border:1px solid var(--line); border-radius:99px; padding:.18rem .6rem; white-space:nowrap }
-.snav a:hover { color:var(--ink); border-color:var(--dim) }
-section.s { margin:2.1rem 0 0; scroll-margin-top:3.2rem }
+/* --- sections: one line shows, the rest opens with a tap --------------------------------------------- */
+section.s { margin:1.5rem 0 0; scroll-margin-top:1rem }
+.fold > summary { display:flex; align-items:baseline; gap:.5rem; cursor:pointer; list-style:none;
+  padding:.45rem 0; min-height:2.4rem }
+.fold > summary::-webkit-details-marker { display:none }
+.fold > summary > span { flex:1; max-width:68ch } .line { padding:.45rem 0; max-width:68ch }
+.fold > summary > .chev { color:var(--accent); transition:transform .15s; align-self:center }
+.fold[open] > summary > .chev { transform:rotate(90deg) }
+.fold > .inner { padding:0 0 .6rem }
+.fold h2 { display:inline-flex; align-items:center; gap:.5rem; font-size:1.02rem; margin:0 }
+.fold h2 .ico { color:var(--accent) }
+.fold.whole { border-top:1px solid var(--line); margin:.6rem 0 0; scroll-margin-top:1rem }
+.fold.whole > summary { align-items:center; min-height:2.9rem }
+.choice .fold > summary { font-size:.78rem; color:var(--dim) }
 section.s > h2 { display:flex; align-items:center; gap:.5rem; font-size:1.02rem;
   margin:0 0 .3rem }
 section.s > h2 .ico { color:var(--accent); width:1.05em; height:1.05em }
@@ -405,7 +409,6 @@ details.tech .md p, details.tech .md ul, details.tech .md ol { font-size:.87rem 
 .md table { min-width:30rem }
 
 /* --- inputs: one block per case, images grouped by artifact -------------- */
-.rb-inputs { margin:2.1rem 0 0; scroll-margin-top:3.2rem }
 .rb-inputs > h2 { display:flex; align-items:center; gap:.5rem; font-size:1.02rem;
   margin:0 0 .3rem }
 .rb-inputs > h2 .ico { color:var(--accent); width:1.05em; height:1.05em }
@@ -462,20 +465,17 @@ details.rb-prompt pre { white-space:pre-wrap; overflow-wrap:anywhere; background
 <main>
 <div class="eyebrow">Round 12 · Mesh surgery</div>
 <h1>Shrine golem — 12: Part files for every split</h1>
-<div class="statusrow"><span class="pill s-run"><span class="dot"></span>In progress</span><span class="fact">Opened <b>2026-12-28</b></span></div>
-<p class="statusnote">2026-12-28</p>
-<div class="statusrow sub"><span class="fact inert" title="Published at round close">&#128203; Review panel &mdash; at round close</span></div>
-<div class="ask"><p class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>What we need from you</p><p>Nothing yet. <a class="jump" href="#ask">Read the full ask &darr;</a></p></div>
-<div class="glance"><div class="tile"><span class="k"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Planned</span><span class="v">0 credits</span><span class="s"></span></div></div>
-<nav class="snav"><a href="#goal">Goal</a><a href="#what-we-do">What we do</a><a href="#ask">The ask</a><a href="#facts">Round facts</a></nav>
-<section class="s" id="goal"><h2><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Goal</h2><div class="md"><p>Files for all five splits, so whoever prints him can choose.</p></div><div class="strips"><div class="stage"><span class="lbl">Default path</span><span class="st">Concept</span><span class="arw">&rsaquo;</span><span class="st">Turnaround</span><span class="arw">&rsaquo;</span><span class="st">Meshy</span><span class="arw">&rsaquo;</span><span class="st now">Mesh check</span><span class="arw">&rsaquo;</span><span class="st">Test print</span></div></div></section>
-<section class="s" id="what-we-do"><h2><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>What we do</h2><div class="md"><ol>
+<div class="statusrow"><span class="pill s-done"><span class="dot"></span>Executed</span><span class="fact">Opened <b>2026-12-28</b></span></div>
+<div class="statusrow sub"><a class="fact link" href="../r12-print/">&#128203; Review panel &rarr;</a></div>
+<section class="ask" id="ask"><p class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>What we need from you</p><div class="md"><p>Nothing yet.</p></div></section>
+<section class="s" id="goal"><h2><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Goal</h2><details class="fold"><summary><span>Files for the whole golem and all five splits, so whoever prints him can choose.</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="strips"><div class="stage"><span class="lbl">Default path</span><span class="st">Concept</span><span class="arw">&rsaquo;</span><span class="st">Turnaround</span><span class="arw">&rsaquo;</span><span class="st">Meshy</span><span class="arw">&rsaquo;</span><span class="st now">Mesh check</span><span class="arw">&rsaquo;</span><span class="st">Test print</span></div></div></div></details></section>
+<details class="fold whole" id="what-we-do"><summary><span><h2><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>What we do</h2></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="md"><ol>
 <li>Cut the full-detail golem five ways, as in the <a href="../r11-panel/">mockups</a>.</li>
 <li>Tidy the joins: thicker edges, neat pegs, and a better head cut.</li>
-<li>Check that every part is closed, that nothing is likely to snap, and that each split goes together.</li>
-</ol></div></section>
-<section class="s" id="ask"><h2><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>What we need from you</h2><div class="md cta"><p>Nothing yet.</p></div></section>
-<section class="s" id="facts"><h2><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Round facts</h2><dl class="facts"><dt>Round type</dt><dd>Mesh surgery</dd><dt>Owner</dt><dd>Claude (local)</dd><dt>Date opened</dt><dd>2026-12-28</dd><dt>Inputs</dt><dd><code>shrine-golem-r10d</code>, full detail</dd><dt>Produces</dt><dd>STL files for five splits</dd><dt>Evaluation lanes</dt><dd>quick checks, then print checks</dd><dt>Prior round</dt><dd>11</dd><dt>Spend</dt><dd>Meshy 0 credits</dd></dl></section>
+<li>Check that every file is closed, look for anything likely to snap, and check that each split goes together.</li>
+</ol></div></div></details>
+<details class="fold whole" id="numbers"><summary><span><h2>Numbers</h2></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="glance"><div class="tile"><span class="k"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Planned</span><span class="v">0 credits</span><span class="s"></span></div></div></div></details>
+<details class="fold whole" id="facts"><summary><span><h2><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Round facts</h2></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><dl class="facts"><dt>Status</dt><dd>2026-12-28</dd><dt>Round type</dt><dd>Mesh surgery</dd><dt>Owner</dt><dd>Claude (local)</dd><dt>Date opened</dt><dd>2026-12-28</dd><dt>Inputs</dt><dd><code>shrine-golem-r10d</code>, full detail</dd><dt>Produces</dt><dd>STL files for the whole golem and five splits</dd><dt>Evaluation lanes</dt><dd>quick checks, then print checks</dd><dt>Prior round</dt><dd>11</dd><dt>Spend</dt><dd>Meshy 0 credits</dd></dl></div></details>
 </main>
 <div id="lb" hidden><button class="lb-nav lb-prev" data-nav="-1" aria-label="Previous image">&#8249;</button><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div><span class="lb-count" id="lb-count"></span><button class="lb-nav lb-next" data-nav="1" aria-label="Next image">&#8250;</button></div>
 <div id="ilb" hidden><div class="panel">
@@ -727,6 +727,14 @@ lbImg.addEventListener('pointerup',pointerEnd);
 lbImg.addEventListener('pointercancel',pointerEnd);
 lbImg.addEventListener('dragstart',function(e){e.preventDefault();});
 
+// A link to something folded away opens every fold around it.
+function reveal() {
+  var at = null;
+  try { at = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* not a link of ours */ }
+  for (var e = at; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true;
+  if (at) at.scrollIntoView();
+}
+addEventListener('hashchange', reveal); reveal();
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-copy]');
   if (!b) return;
