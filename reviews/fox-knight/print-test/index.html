@@ -28,6 +28,12 @@ details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;al
 .v3-mode{display:flex;border-radius:12px;background:var(--fill,var(--soft))}.v3-mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .v3-get{min-height:44px;padding:0 14px;border:0;border-radius:22px;font:600 .95rem/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .v3-moves .solid canvas,.v3-moves #solid canvas{cursor:move}.aiming canvas{cursor:crosshair!important}
+/* The fragility maps' switches and key: a line of their own under the other buttons. */
+.v3-bar{flex-wrap:wrap}.v3-maps{flex:1 0 100%;display:grid;justify-items:center;gap:4px;min-width:0;color:var(--ink)}.v3-maps[hidden],.v3-key[hidden]{display:none}
+.v3-map{display:flex;gap:6px}.v3-map button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.v3-map button[aria-pressed=true]::before{content:"\2713\00a0"}
+.v3-key{max-width:44ch;text-align:center;font:.82rem/1.3 system-ui,sans-serif}.v3-key p{margin:0}.v3-key p:first-child{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.v3-key i{width:110px;height:12px;border-radius:6px;background:linear-gradient(90deg,#9c9891,#a676af,#b125cc)}
+[data-map=none]::after{content:"No map for this one";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:4px 10px;border-radius:12px;background:#000a;color:#fff;font:.82rem/1.3 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
 /* A mouse click also hands the keys to a view, so it shows the ring too; a touch does not. */
 .v3-keys:focus-visible{outline:3px solid #7cc7ff;outline-offset:-3px}
 @media(hover:hover){.v3-keys:focus{outline:3px solid #7cc7ff;outline-offset:-3px}}
@@ -56,9 +62,9 @@ details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;al
 <div class="words"><h2>Naginata knight</h2><p class="size"><b>45 mm from soles to ear tips</b>. No supports.<br><small>Whole model 30.1 × 15.8 × 50.4 mm (wide, deep, tall)</small></p>
 <button type="button" class="get">Download STL <span>120 MB</span></button><p class="told" role="status"></p>
 <button type="button" class="turn">Turn it in 3D <span>15 MB</span></button>
-<h3>May go wrong</h3><ul><li><b>Pole can snap.</b> It is her weakest part: long, and 1.6 to 1.7 mm thick. By our estimate a push of about 135 g on either end could break it. Gluing its end to the base will help. <small>Needs care when removing supports.</small> <button type="button" class="spot" data-i="0" aria-label="Show me: Pole can snap">Show me</button></li><li><b>Upper wrist can snap.</b> The wrist of her upper hand is about 1.5 mm thick and holds the pole away from her body. By our estimate a push of about 185 g on the blade tip could break it. <small>Could break if knocked.</small> <button type="button" class="spot" data-i="1" aria-label="Show me: Upper wrist can snap">Show me</button></li></ul><details><summary>5 smaller things</summary><ul><li><b>Thin armour and cloth.</b> The fringe, chest cloth, armour skirts and coat hem are 0.6 to 0.7 mm thick. <small>Could chip or warp.</small> <button type="button" class="spot" data-i="2" aria-label="Show me: Thin armour and cloth">Show me</button></li><li><b>Thin ears.</b> Her ears are about 0.55 to 0.65 mm thick. <small>Could chip.</small> <button type="button" class="spot" data-i="3" aria-label="Show me: Thin ears">Show me</button></li><li><b>Thin tassel cord.</b> The cord is 0.7 mm at its thinnest. <small>Could snap.</small> <button type="button" class="spot" data-i="4" aria-label="Show me: Thin tassel cord">Show me</button></li><li><b>Narrow gaps.</b> Some gaps between her hair, arms and clothes are about 0.25 mm wide. <small>Resin may close them.</small> <button type="button" class="spot" data-i="5" aria-label="Show me: Narrow gaps">Show me</button></li><li><b>Shallow grooves.</b> Fine lines in her hair and clothes are under 0.25 mm wide. <small>Some may print nearly smooth.</small> <button type="button" class="spot" data-i="6" aria-label="Show me: Shallow grooves">Show me</button></li></ul></details></div></article></div>
-<section id="after"><h2>If you print one</h2><ul><li>What failed to print?</li><li>What broke while removing supports, washing or curing?</li><li>What broke later, and how: normal handling or a drop?</li><li>What did you check that held up fine?</li><li>If it’s easy, please add the resin, layer height, print angle and supports you used.</li></ul></section><details><summary>What we checked</summary><ul><li>Each file is closed, in one piece, and has no crossing or repeated triangles.</li><li>No hollow big enough to trap resin was found.</li><li>Thicknesses are measured on the files. Strengths are rough estimates, not tests.</li></ul></details></main>
-<template><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7ea7f811324c215e.mesh"></i><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/08aa4d6ed9f3aa1a.mesh"></i><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8751484c40ba0c2b.mesh"></i></template><script type="application/json" id="model">{"title":"Three knights at 45 mm: would these print well?","models":[{"name":"Club knight","at":[0,0,25.2],"span":54,"save":"fox-knight-club-45mm-sturdier.stl","fetch":6193997,"faults":[{"at":[7.5,16.5,43],"width":13,"az":150,"el":5},{"at":[-11.6,-0.7,32.1],"width":9,"az":240,"el":25},{"at":[-14.2,1.3,11.1],"width":10,"az":240,"el":10},{"at":[-7.2,-5.3,19.7],"width":15,"az":-30,"el":5},{"at":[-1.4,5.5,26.3],"width":17,"az":180,"el":5}]},{"name":"Rifle knight","at":[0,0,25.2],"span":54,"save":"fox-knight-rifle-45mm-sturdier.stl","fetch":13273756,"faults":[{"at":[11,-8,38.8],"width":16,"az":0,"el":5},{"at":[-1.5,-3,43],"width":10,"az":20,"el":10},{"at":[-0.5,-7,15.7],"width":12,"az":10,"el":5},{"at":[-4.2,-0.5,41.7],"width":8,"az":290,"el":10},{"at":[1.8,-3.9,26.9],"width":16,"az":0,"el":5},{"at":[0,5,27],"width":20,"az":180,"el":5}]},{"name":"Naginata knight","at":[0,0,25.2],"span":54,"save":"fox-knight-naginata-45mm-sturdier.stl","fetch":14535991,"faults":[{"at":[-6.5,-4.6,24],"width":40,"az":-20,"el":5},{"at":[-9.3,-3,33.3],"width":8,"az":-60,"el":-10},{"at":[-7.4,2.2,34.8],"width":12,"az":230,"el":5},{"at":[-2.5,-2,43.5],"width":10,"az":0,"el":5},{"at":[-1.3,-4.1,33],"width":8,"az":-10,"el":5},{"at":[-5.2,-0.3,27.2],"width":16,"az":-60,"el":5},{"at":[-1,5,30],"width":20,"az":180,"el":5}]}]}</script>
+<h3>May go wrong</h3><ul><li><b>Pole can snap.</b> It is her weakest part: long, and 1.6 to 1.7 mm thick. By our estimate a push of about 135 g on either end could break it. Gluing its end to the base will help. <small>Needs care when removing supports.</small> <button type="button" class="spot" data-i="0" aria-label="Show me: Pole can snap">Show me</button></li><li><b>Upper wrist can snap.</b> The wrist of her upper hand is about 1.5 mm thick and holds the pole away from her body. By our estimate a push of about 185 g on the blade tip could break it. The colours in 3D miss this one, because both her hands hold the pole. <small>Could break if knocked.</small> <button type="button" class="spot" data-i="1" aria-label="Show me: Upper wrist can snap">Show me</button></li></ul><details><summary>5 smaller things</summary><ul><li><b>Thin armour and cloth.</b> The fringe, chest cloth, armour skirts and coat hem are 0.6 to 0.7 mm thick. <small>Could chip or warp.</small> <button type="button" class="spot" data-i="2" aria-label="Show me: Thin armour and cloth">Show me</button></li><li><b>Thin ears.</b> Her ears are about 0.55 to 0.65 mm thick. <small>Could chip.</small> <button type="button" class="spot" data-i="3" aria-label="Show me: Thin ears">Show me</button></li><li><b>Thin tassel cord.</b> The cord is 0.7 mm at its thinnest. <small>Could snap.</small> <button type="button" class="spot" data-i="4" aria-label="Show me: Thin tassel cord">Show me</button></li><li><b>Narrow gaps.</b> Some gaps between her hair, arms and clothes are about 0.25 mm wide. <small>Resin may close them.</small> <button type="button" class="spot" data-i="5" aria-label="Show me: Narrow gaps">Show me</button></li><li><b>Shallow grooves.</b> Fine lines in her hair and clothes are under 0.25 mm wide. <small>Some may print nearly smooth.</small> <button type="button" class="spot" data-i="6" aria-label="Show me: Shallow grooves">Show me</button></li></ul></details></div></article></div>
+<section id="after"><h2>If you print one</h2><ul><li>What failed to print?</li><li>What broke while removing supports, washing or curing?</li><li>What broke later, and how: normal handling or a drop?</li><li>What did you check that held up fine?</li><li>If it’s easy, please add the resin, layer height, print angle and supports you used.</li></ul></section><details><summary>What we checked</summary><ul><li>Each file is closed, in one piece, and has no crossing or repeated triangles.</li><li>No hollow big enough to trap resin was found.</li><li>Thicknesses are measured on the files. Strengths are rough estimates, not tests.</li></ul></details><details><summary>The colours in 3D</summary><ul><li>Turn a knight in 3D to switch on “Risky to push” or “Likely to break”. Both are estimates from the shape, not test results.</li><li>They do not cover everything. Thin edges, narrow gaps and the naginata knight’s upper wrist can stay plain, so read each knight’s list as well.</li></ul></details></main>
+<template><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/024046c767aa4a05.mesh"></i><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7f472b35543b13b3.mesh"></i><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8b0953a37f34ac36.mesh"></i></template><script type="application/json" id="model">{"title":"Three knights at 45 mm: would these print well?","models":[{"name":"Club knight","at":[0,0,25.2],"span":54,"save":"fox-knight-club-45mm-sturdier.stl","fetch":6237150,"faults":[{"at":[7.5,16.5,43],"width":13,"az":150,"el":5},{"at":[-11.6,-0.7,32.1],"width":9,"az":240,"el":25},{"at":[-14.2,1.3,11.1],"width":10,"az":240,"el":10},{"at":[-7.2,-5.3,19.7],"width":15,"az":-30,"el":5},{"at":[-1.4,5.5,26.3],"width":17,"az":180,"el":5}]},{"name":"Rifle knight","at":[0,0,25.2],"span":54,"save":"fox-knight-rifle-45mm-sturdier.stl","fetch":13281849,"faults":[{"at":[11,-8,38.8],"width":16,"az":0,"el":5},{"at":[-1.5,-3,43],"width":10,"az":20,"el":10},{"at":[-0.5,-7,15.7],"width":12,"az":10,"el":5},{"at":[-4.2,-0.5,41.7],"width":8,"az":290,"el":10},{"at":[1.8,-3.9,26.9],"width":16,"az":0,"el":5},{"at":[0,5,27],"width":20,"az":180,"el":5}]},{"name":"Naginata knight","at":[0,0,25.2],"span":54,"save":"fox-knight-naginata-45mm-sturdier.stl","fetch":14549415,"faults":[{"at":[-6.5,-4.6,24],"width":40,"az":-20,"el":5},{"at":[-9.3,-3,33.3],"width":8,"az":-60,"el":-10},{"at":[-7.4,2.2,34.8],"width":12,"az":230,"el":5},{"at":[-2.5,-2,43.5],"width":10,"az":0,"el":5},{"at":[-1.3,-4.1,33],"width":8,"az":-10,"el":5},{"at":[-5.2,-0.3,27.2],"width":16,"az":-60,"el":5},{"at":[-1,5,30],"width":20,"az":180,"el":5}]}]}</script>
 <script>'use strict';
 // The 3D view inside a review card: one clay-coloured model, turned by touch or
 // mouse. Written directly on WebGL because that is all it does; the full-screen
@@ -88,16 +94,96 @@ function project(point, pose, height, aspect) {
   };
 }
 
+// The end of a packed model that has fragility maps: tools/mesh_fragility.py describes it.
+function readMaps(view) {
+  const count = view.byteLength < 64 || view.getUint32(0, true) !== 0x314b5352 ? -1 : view.getUint32(60, true);
+  if (view.byteLength !== 64 + 5 * count) throw new Error('packed model is incomplete');
+  const plane = (k) => new Uint8Array(view.buffer, view.byteOffset + 64 + k * count, count);
+  const [a, b, c, push, snap] = [0, 1, 2, 3, 4].map(plane);
+  const at = new Map();
+  for (let i = 0, n = 0; i < count; i += 1) { n += a[i] | (b[i] << 8) | (c[i] << 16); at.set(n, i); }
+  return { low: [36, 40, 44].map((k) => view.getFloat32(k, true)), cell: view.getFloat32(48, true), size: [52, 54].map((k) => view.getUint16(k + 2, true)), at, push, snap };
+}
+// Both maps at each point, mixed from the cells around it: push, break and two spare bytes.
+function readings({ low, cell, size, at, push, snap }, points) {
+  const out = new Uint8Array((points.length / 3) * 4);
+  for (let i = 0, o = 0; i < points.length; i += 3, o += 4) {
+    const x = (points[i] - low[0]) / cell; const y = (points[i + 1] - low[1]) / cell; const z = (points[i + 2] - low[2]) / cell;
+    const x0 = Math.floor(x); const y0 = Math.floor(y); const z0 = Math.floor(z);
+    let sum = 0; let p = 0; let s = 0;
+    for (let k = 0; k < 8; k += 1) {
+      const cx = x0 + (k & 1); const cy = y0 + ((k >> 1) & 1); const cz = z0 + (k >> 2);
+      if (cx < 0 || cy < 0 || cz < 0 || cy >= size[0] || cz >= size[1]) continue;
+      const n = at.get((cx * size[0] + cy) * size[1] + cz);
+      if (n === undefined) continue;
+      const w = (1 - Math.abs(x - cx)) * (1 - Math.abs(y - cy)) * (1 - Math.abs(z - cz));
+      sum += w; p += w * push[n]; s += w * snap[n];
+    }
+    if (sum > 0.1) { out[o] = p / sum; out[o + 1] = s / sum; }
+  }
+  return out;
+}
+// The same surface with long edges split until none is over `most`, so that a map shows on
+// big flat triangles too. Both sides of an edge split alike, so no gaps open. The points
+// begin with the model's own, in order. Triangles without a long edge are only copied.
+function finer(index, points, normals, most) {
+  const own = points.length / 3; const p = []; const n = []; // p, n: the added points
+  const at = (v, k) => (v < own ? points[v * 3 + k] : p[(v - own) * 3 + k]);
+  const lean = (v, k) => (v < own ? normals[v * 4 + k] : n[(v - own) * 4 + k]);
+  const long = (a, b) => (at(a, 0) - at(b, 0)) ** 2 + (at(a, 1) - at(b, 1)) ** 2 + (at(a, 2) - at(b, 2)) ** 2 > most * most;
+  const done = new Uint32Array(index.length); let kept = 0; const small = [];
+  let sides = index;
+  for (let pass = 0; sides.length; pass += 1) {
+    const middles = new Map(); const next = [];
+    const stop = pass > 11 || sides.length + small.length > 6e6; // far past any real model
+    const split = (a, b) => {
+      if (stop || !long(a, b)) return -1;
+      const key = Math.min(a, b) * 67108864 + Math.max(a, b); let m = middles.get(key);
+      if (m === undefined) {
+        m = own + p.length / 3; middles.set(key, m);
+        for (let k = 0; k < 3; k += 1) { p.push((at(a, k) + at(b, k)) / 2); n.push((lean(a, k) + lean(b, k)) / 2); }
+        n.push(0);
+      }
+      return m;
+    };
+    for (let i = 0; i < sides.length; i += 3) {
+      let [a, b, c] = [sides[i], sides[i + 1], sides[i + 2]];
+      let [x, y, z] = [split(a, b), split(b, c), split(c, a)];
+      const cuts = (x >= 0) + (y >= 0) + (z >= 0);
+      if (!cuts) { if (pass) small.push(a, b, c); else { done[kept] = a; done[kept + 1] = b; done[kept + 2] = c; kept += 3; } continue; }
+      if (cuts === 3) { next.push(a, x, z, x, b, y, z, y, c, x, y, z); continue; }
+      while (x < 0 || (cuts === 2 && y < 0)) { [a, b, c] = [b, c, a]; [x, y, z] = [y, z, x]; }
+      if (cuts === 1) next.push(a, x, c, x, b, c);
+      else next.push(x, b, y, a, x, y, a, y, c);
+    }
+    sides = next;
+  }
+  const join = (Kind, one, two) => { const all = new Kind(one.length + two.length); all.set(one); all.set(two, one.length); return all; };
+  return { index: join(Uint32Array, done.subarray(0, kept), small), points: join(Float32Array, points, p), normals: join(Int16Array, normals, n) };
+}
+const longest = ({ index, points }) => {
+  let most = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    for (let k = 0; k < 3; k += 1) {
+      const a = index[i + k] * 3; const b = index[i + ((k + 1) % 3)] * 3;
+      most = Math.max(most, (points[a] - points[b]) ** 2 + (points[a + 1] - points[b + 1]) ** 2 + (points[a + 2] - points[b + 2]) ** 2);
+    }
+  }
+  return Math.sqrt(most);
+};
+
 // Undo tools/mesh_pack.py, which describes the layout: every triangle of the
 // full model, with corners shared so that light rolls over the surface. MSH1 is
 // rounded, for looking at; MSH2 is a file to print, exact to the last bit.
 function readMesh(buffer) {
   const head = new DataView(buffer);
+  let maps = 0; // where the fragility maps start, if it has them
   const kind = buffer.byteLength < 28 ? 0 : head.getUint32(0, true);
   if (kind !== 0x3148534d && kind !== 0x3248534d) throw new Error('not a packed model');
   const exact = kind === 0x3248534d; const from = exact ? 12 : 28; const wide = exact ? 4 : 3;
   const corners = head.getUint32(4, true); const sides = head.getUint32(8, true);
-  if (buffer.byteLength !== from + 9 * sides + 3 * wide * corners) throw new Error('packed model is incomplete');
+  const ends = from + 9 * sides + 3 * wide * corners;
+  if (buffer.byteLength !== ends) maps = readMaps(new DataView(buffer, Math.min(ends, buffer.byteLength)));
   const low = exact ? [] : [12, 16, 20].map((at) => head.getFloat32(at, true));
   const step = exact ? 0 : head.getFloat32(24, true);
   const column = (start, count, k, size = 3) => {
@@ -128,7 +214,7 @@ function readMesh(buffer) {
       points[i * 3 + k] = low[k] + v * step;
     }
   }
-  return { index, points, runs: boxes(index, points) };
+  return { index, points, runs: boxes(index, points), ...(maps && { maps }) };
 }
 function normalsOf({ index, points }) {
   const sum = new Float32Array(points.length);
@@ -257,28 +343,36 @@ function firstHit({ index, points, runs }, origin, ray) {
 }
 
 const VERTEX = `
-attribute vec3 point, normal;
+attribute vec3 point, normal; attribute float risk;
 uniform vec3 at, right, up, towards; uniform vec2 scale;
-varying vec3 facing;
+varying vec3 facing; varying float hot;
 void main() {
-  vec3 p = point - at;
+  hot = risk; vec3 p = point - at;
   gl_Position = vec4(dot(p, right) * scale.x, dot(p, up) * scale.y, -dot(p, towards) / 400.0, 1.0);
   facing = vec3(dot(normal, right), dot(normal, up), dot(normal, towards));
 }`;
 // The lamps ride with the camera, like the studio light in the pictures.
 const CLAY = `
-vec4 clay(vec3 n) {
+float lamps(vec3 n) {
   if (n.z < 0.0) n = -n;
   float key = max(dot(n, normalize(vec3(-3.0, 5.0, 5.0))), 0.0);
   float fill = max(dot(n, normalize(vec3(5.0, -1.0, 3.0))), 0.0);
-  float light = 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
-  return vec4(pow(vec3(0.565, 0.533, 0.479) * light, vec3(1.0 / 2.2)), 1.0);
-}`;
+  return 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
+}
+vec4 clay(vec3 n) { return vec4(pow(vec3(0.565, 0.533, 0.479) * lamps(n), vec3(1.0 / 2.2)), 1.0); }`;
+// A fragility map: clay where nothing was found, then one colour, stronger as the push gets
+// lighter. It keeps the clay's shading, lifted a little so that the colour still tells in shadow.
+// Purple: of eight hues tried, the one whose nearest clay shade was farthest away (OKLab) in the
+// worst case of normal sight and simulated deuteranopia, protanopia and tritanopia. Pink nearly vanished.
+const HOT = '0.62, 0.02, 0.85';
 const FRAGMENT = `
 precision mediump float;
-varying vec3 facing;
+varying vec3 facing; varying float hot;
 ${CLAY}
-void main() { gl_FragColor = clay(normalize(facing)); }`;
+void main() {
+  vec3 n = normalize(facing);
+  gl_FragColor = hot > 0.0 ? vec4(pow(mix(vec3(0.565, 0.533, 0.479), vec3(${HOT}), hot) * (lamps(n) + 0.12 * hot), vec3(1.0 / 2.2)), 1.0) : clay(n);
+}`;
 function link(gl, vertex, fragment) {
   const program = gl.createProgram();
   for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
@@ -292,6 +386,10 @@ function link(gl, vertex, fragment) {
 
 // What dragging with one finger or the plain mouse does, in every view: turn, or move.
 let sliding = false;
+// Which fragility map every view shows: '', 'push' or 'break'.
+let map = '';
+const stages = new Set(); const heard = [];
+const tell = () => setTimeout(() => heard.forEach((f) => f()), 0); // once the page has taken the change in
 
 // painter: optional, for a page that draws its models its own way. painter(gl) gives
 // {hold(read), draw(model, camera), drop(on)}: hold returns what drop takes back.
@@ -331,17 +429,31 @@ function create(box, { centre, height, onView, painter }) {
     }
     gl.uniform2fv(gl.getUniformLocation(program, 'scale'), scale);
     const rough = moving && model.rough;
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, rough ? model.rough.slot : model.on.index);
-    gl.drawElements(gl.TRIANGLES, rough ? model.rough.count : model.index.length, gl.UNSIGNED_INT, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, rough ? model.rough.slot : slots(model).index);
+    gl.drawElements(gl.TRIANGLES, rough ? model.rough.count : slots(model).count, gl.UNSIGNED_INT, 0);
+  }
+  function fill(target, data) {
+    const slot = gl.createBuffer();
+    gl.bindBuffer(target, slot);
+    gl.bufferData(target, data, gl.STATIC_DRAW);
+    return slot;
+  }
+  // The buffers to draw: with a map on, possibly those of the finer surface.
+  const slots = (held) => ({ ...held.on, count: held.index.length, ...(map && held.painted) });
+  function paint(held) { // made the first time a map is switched on
+    if (!map || own || !held.read.maps || held.painted) return;
+    const { read } = held; const { maps } = read;
+    if (!read.shown) {
+      const big = longest(read) > maps.cell * 4;
+      const surface = big ? finer(read.index, read.points, normalsOf(read), maps.cell * 4) : null;
+      read.shown = { surface, both: readings(maps, (surface || read).points) }; // kept with the model, for the next view of it
+    }
+    const { surface, both } = read.shown;
+    held.painted = { risk: fill(gl.ARRAY_BUFFER, both), ...(surface && { count: surface.index.length,
+      point: fill(gl.ARRAY_BUFFER, surface.points), normal: fill(gl.ARRAY_BUFFER, surface.normals), index: fill(gl.ELEMENT_ARRAY_BUFFER, surface.index) }) };
   }
   function hold(read) {
     if (own) return { ...read, read, on: own.hold(read) };
-    const fill = (target, data) => {
-      const slot = gl.createBuffer();
-      gl.bindBuffer(target, slot);
-      gl.bufferData(target, data, gl.STATIC_DRAW);
-      return slot;
-    };
     return { ...read, read, on: {
       point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
   }
@@ -354,15 +466,21 @@ function create(box, { centre, height, onView, painter }) {
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, read.lighter, gl.STATIC_DRAW);
   }
   function show(held) { // null clears the view
-    model = held; roughen();
+    model = held; roughen(); tell();
     if (!held || own) { wake(); return; }
+    paint(held); const from = slots(held);
+    box.dataset.map = map && !held.read.maps ? 'none' : '';
     for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
       const slot = gl.getAttribLocation(program, name);
-      gl.bindBuffer(gl.ARRAY_BUFFER, held.on[name]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, from[name]);
       gl.enableVertexAttribArray(slot);
       gl.vertexAttribPointer(slot, size, type, type === gl.SHORT, stride, 0);
     }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, held.on.index);
+    const risk = gl.getAttribLocation(program, 'risk');
+    if (map && from.risk) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, from.risk); gl.enableVertexAttribArray(risk);
+      gl.vertexAttribPointer(risk, 1, gl.UNSIGNED_BYTE, true, 4, map === 'push' ? 0 : 1);
+    } else { gl.disableVertexAttribArray(risk); gl.vertexAttrib1f(risk, 0); }
     wake();
   }
   function drop(held) {
@@ -370,6 +488,7 @@ function create(box, { centre, height, onView, painter }) {
     if (own) { own.drop(held.on); return; }
     Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
     if (held.rough) gl.deleteBuffer(held.rough.slot);
+    if (held.painted) ['risk', 'point', 'normal', 'index'].forEach((k) => held.painted[k] && gl.deleteBuffer(held.painted[k]));
   }
   // Frames are drawn only while something moves, so an idle card costs nothing.
   function tick(now) {
@@ -500,7 +619,7 @@ function create(box, { centre, height, onView, painter }) {
   watcher.observe(box);
   resize();
 
-  return {
+  const stage = {
     async load(url, onProgress, expected) {
       const read = await fetchMesh(url, onProgress, expected, download.signal);
       if (!disposed) show(hold(read));
@@ -531,7 +650,7 @@ function create(box, { centre, height, onView, painter }) {
     },
     pick,
     dispose() {
-      disposed = true; clearTimeout(nudged);
+      disposed = true; clearTimeout(nudged); stages.delete(stage); delete box.dataset.map; tell();
       download.abort();
       cancelAnimationFrame(frame);
       watcher.disconnect();
@@ -539,9 +658,16 @@ function create(box, { centre, height, onView, painter }) {
       if (lose) lose.loseContext();
       canvas.remove();
     },
+    mapped: () => !!(model && model.read.maps),
+    remap() { if (model) show(model); },
   };
+  stages.add(stage);
+  return stage;
 }
-return { create, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; }, project, fetchMesh, readMesh, writeStl, firstHit, boxes, lighter };
+return { create, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
+  // Fragility maps: whether any view has one, which is on, and who to tell when either changes.
+  mapped: () => [...stages].some((s) => s.mapped()), map: () => map, onMap(f) { heard.push(f); }, setMap(to) { map = to; stages.forEach((s) => s.remap()); tell(); },
+  project, fetchMesh, readMesh, readings, finer, writeStl, firstHit, boxes, lighter };
 })();
 </script><script>'use strict';
 // What goes with a page's 3D views: a bar of buttons, the same moves on the
@@ -577,6 +703,25 @@ function setMoves(on) {
   document.body.classList.toggle('v3-moves', on);
   document.querySelectorAll('.v3-mode button').forEach((b, i) => b.setAttribute('aria-pressed', String(on === (i % 2 === 1))));
 }
+// The two fragility maps (tools/mesh_fragility.py). They show only where some model on
+// screen has them, are off to begin with, and are on or off for the whole page at once.
+const MAPS = { push: ['Risky to push', 'Pushing the coloured parts could snap something.'], break: ['Likely to break', 'It could give way at the coloured places.'] };
+function maps() {
+  const box = make('div', '', { className: 'v3-maps', hidden: true });
+  const row = make('div', '', { className: 'v3-map' }); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Fragile places');
+  const all = Object.entries(MAPS).map(([key, [name]]) => [key, button(name, () => StlStage.setMap(StlStage.map() === key ? '' : key))]);
+  row.append(...all.map(([, b]) => b));
+  const key = make('div', '', { className: 'v3-key' }); const scale = make('p');
+  scale.append(make('span', 'Hard push'), make('i'), make('span', 'Light push')); const words = make('p');
+  key.append(scale, words); box.append(row, key);
+  const draw = () => {
+    const on = StlStage.map(); box.hidden = !StlStage.mapped(); key.hidden = !on;
+    all.forEach(([k, b]) => b.setAttribute('aria-pressed', String(k === on)));
+    if (on) words.textContent = `${MAPS[on][1]} Plain parts: nothing found. An estimate from the shape, not a test.`;
+  };
+  StlStage.onMap(draw); draw();
+  return box;
+}
 // stage(): the view to act on, or null. home(): back to the starting view.
 function bar(box, { stage, home }) {
   const mode = make('div', '', { className: 'v3-mode' });
@@ -585,7 +730,7 @@ function bar(box, { stage, home }) {
   [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
   const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
   box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
-    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls' }));
+    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls' }), maps());
 }
 // Acts on a key pressed while a view has the focus. False if the key is not one of ours.
 // lead(): optional; makes that view the one stage() gives, before one of our keys acts.
