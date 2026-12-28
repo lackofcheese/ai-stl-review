@@ -717,7 +717,7 @@ function maps() {
   const draw = () => {
     const on = StlStage.map(); box.hidden = !StlStage.mapped(); key.hidden = !on;
     all.forEach(([k, b]) => b.setAttribute('aria-pressed', String(k === on)));
-    if (on) words.textContent = `${MAPS[on][1]} Plain parts: nothing found. An estimate from the shape, not a test.`;
+    if (on) words.textContent = `${MAPS[on][1]} Plain: nothing found, but not proof it's safe. It can miss a thin part held at both ends, like a wrist when both hands grip one pole. An estimate from the shape, not a test.`;
   };
   StlStage.onMap(draw); draw();
   return box;
