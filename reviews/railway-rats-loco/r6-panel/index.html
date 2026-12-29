@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>The Locomotive: lower, with a longer snout</title><meta property="og:type" content="website"><meta property="og:title" content="The Locomotive: lower, with a longer snout"><meta property="og:description" content="Which all-in-one picture and which plain body should we draw from every side?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/e8b42c60200fdcd5.jpg" data-full="../../../assets/e8b42c60200fdcd5.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f4f3f1;--card:#fff;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#eceae6;--good:#1d6b3f;--bad:#a52a2f;--warn:#80550a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}
+/* One backdrop for pictures and 3D. The page theme never changes it. */
+:root{--stage:linear-gradient(152deg,#152e38,#165060)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:auto;padding:16px 14px 72px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .3rem}h2{font-size:1.2rem;margin:0}p{margin:0}
+.lead{color:var(--dim)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;margin:12px -14px 14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{min-height:42px;padding:0 16px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.spotrow button{min-height:44px;padding:4px 14px;border-radius:12px;background:var(--soft);text-align:left}
+.chips button[aria-pressed=true],.spotrow button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips.small button{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.chips.small button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* A lane is one row that scrolls sideways when it does not fit. */
+.lane{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;margin:0 -14px;padding:3px 14px;scrollbar-width:none;min-width:0}
+.lane .chips{flex-wrap:nowrap;flex:none}.lane button{flex:none}
+.more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
+.others .spotrow{padding-bottom:12px}
+/* Opens a close-up. Not a number: numbers on a model are its known problems. */
+.zoom{position:relative;display:block;flex:none;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #15232a}
+.zoom::before,.zoom::after{content:"";position:absolute;box-sizing:border-box}
+.zoom::before{left:6px;top:6px;width:13px;height:13px;border:2.5px solid #15232a;border-radius:50%}
+.zoom::after{left:16px;top:18px;width:8px;height:3px;border-radius:2px;background:#15232a;transform:rotate(45deg)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
+.card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
+.stage{position:relative;width:100%;aspect-ratio:7/9;max-height:62vh;max-height:62svh;background:var(--stage);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.stage:focus-visible{outline-offset:-4px}
+.frame{pointer-events:none;position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:7/9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
+.solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
+.spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
+.spot .zoom{position:absolute;right:4%;top:4%}
+@media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
+.pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
+.pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
+.kind{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:3px;border-radius:25px;background:rgba(10,18,22,.78)}
+.kind .pill{min-height:40px;background:none}.kind .pill[aria-pressed=true]{background:#fff}
+.turn{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.turn>*{pointer-events:auto}.turn button{width:46px;height:46px;padding:0;font-size:1.5rem;line-height:1}
+.turn span{pointer-events:none;padding:4px 12px;border-radius:14px;background:rgba(10,18,22,.78);color:#fff;font-size:.92rem}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:20px;background:rgba(10,18,22,.85);color:#fff;text-align:center;max-width:86%}
+.body{padding:12px 14px 14px;display:grid;gap:12px}
+.spotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spotrow button{display:flex;align-items:center;gap:10px;line-height:1.2;min-height:50px;padding:6px 10px}
+.fly{display:grid;gap:8px;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.verdict{display:grid;gap:6px}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+details dl{margin:0;display:grid;gap:8px}dt{color:var(--dim);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts>*{min-height:44px;padding:9px 14px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+
+#compare{display:grid;gap:6px;min-width:0}
+.terse main{padding-top:0}.terse .bar{margin-top:0;padding:6px 14px}
+.wide main{max-width:none;padding-bottom:8px}.terse h1,.terse main>.lead,.stepper:not([hidden])~.card h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wide .bar{margin-bottom:4px}
+#cmp-check{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.grid{display:grid;justify-content:center;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.tile .pic{display:block;height:var(--pic);background:var(--stage)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tile .open{display:block;width:100%;text-align:left;flex:1}
+.how{min-height:44px;font-weight:600;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;text-align:left}.card header{padding-bottom:4px}
+.foot{display:flex;align-items:center;height:44px;overflow:hidden}
+.foot .cap{flex:1;min-width:0;padding-left:8px;font-size:.88rem;line-height:1.2}
+.foot .cap strong,.foot .cap .source,.foot .cap .note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deep,.tile .pick{position:absolute;top:calc(var(--pic) - 46px);width:46px;height:44px;display:grid;place-items:center}.deep{left:0}.tile .pick{right:0}.deep span{padding:4px 7px;border-radius:9px;background:rgba(10,18,22,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif}
+.info{flex:none;width:44px;height:44px;display:grid;place-items:center;font:italic 700 1rem/1 Georgia,serif;position:relative}
+.info::before{content:"";position:absolute;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%}
+/* Small tiles keep the mark; the words are on the enlarged picture. */
+.foot .source{color:var(--dim)}.slim .foot .cap{font-size:.76rem;line-height:1.1;padding-left:5px}.slim .foot .cap .source{display:none}.slim .info{display:none}.slim .foot .cap strong{white-space:normal}.slim .foot .cap .note{display:inline}
+.slim .foot .note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{display:block}.note b{font-weight:700}.note.good b{color:var(--good)}.note.bad b{color:var(--bad)}.note.warn b{color:var(--warn)}
+
+#look{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0}
+dialog{padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}.top div{flex:1;min-width:0}.top small{display:block;color:var(--dim);font-size:.9rem}
+.round{flex:none;width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:1.5rem;line-height:1}
+.view{position:relative;flex:1;min-height:0;background:var(--stage);touch-action:pan-y;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view>.pill{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1}
+#prev{left:8px}#next{right:8px}
+.under{display:grid;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/minmax(0,1.2fr) minmax(0,1fr)}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start;grid-template-columns:minmax(0,1fr)}#look #look-faults{max-height:none}#look-count{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look .top>div{min-width:0}.under .v3-bar{gap:4px}.under .v3-bar button{padding:0 6px;min-width:38px}.under>.acts{position:sticky;bottom:0;background:var(--bg);padding:6px 0;z-index:1}}
+
+/* The popup: a sheet from the bottom on a phone, a centred box elsewhere. */
+.sheet{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:hidden}
+@media(min-width:620px){.sheet{margin:auto;border-radius:18px}}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+.sheet-body{overflow:auto;min-height:0;padding:4px 16px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#how-body h3{font-size:1rem;margin:16px 0 8px}#how-body dl{margin:0;display:grid;gap:8px}
+#how-body blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.given{display:grid;grid-template-columns:1fr 1fr;gap:10px}.given figure{margin:0}.given img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}.given figcaption{padding:4px 2px;color:var(--dim);font-size:.92rem}
+@media(max-width:480px){.seg button{padding:0 10px;font-size:.95rem}.lane .chips button{padding:4px 11px}}
+.cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
+.tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+.turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}
+/* Problem areas: a square close-up with a magnifier and what is wrong. */
+.grid.areas .tile{border-color:var(--dim)}
+.spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
+.spotrow.areas .zoom{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas button[aria-pressed=true] .note b{color:inherit}
+@media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
+.cmp-line{min-height:50px}
+/* On a wide screen all the controls share one line, leaving the height to pictures. */
+@media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.wide #compare{display:contents}.wide #cmp-check,.wide #cmp-key,.wide #tiles,.wide #send{grid-column:1/-1}
+.wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
+.tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
+.brief .via{display:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 6px}.tools .kind{position:static}
+.grid.areas.fill img,.view.fill img{object-fit:cover}
+/* In a tiny cell the mark sits on the picture, leaving the caption to the name. */
+.slim .foot .cap .note{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:.85rem;white-space:pre}
+.slim .foot .cap{font-size:.74rem;letter-spacing:-.01em}
+.callout{max-width:620px;margin:0 auto 16px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.callout .boxhead{font-weight:700;margin-bottom:8px}.callout ol,.callout ul{margin:0;padding-left:1.3em}.callout li{margin:0 0 8px}.callout .q,.callout .t{font-weight:600}.callout .who,.callout .when{margin-left:8px;color:var(--dim);font-size:.9rem}.callout .d{color:var(--dim)}
+footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
+@media(min-width:900px){.callout,footer{max-width:none;width:100%;margin:0}
+.card{display:grid;grid-template:auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none;margin:0}.card .stage{grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:auto;height:calc(100vh - 150px);min-height:360px;max-height:none}.card header,.card .body{grid-column:2}.card .body{align-content:start}
+.card .spotrow.areas{grid-template-columns:1fr 1fr}.card .spotrow.areas img{aspect-ratio:3/2;object-fit:cover}#notes{display:grid;gap:16px;max-width:720px}}
+.proxy{display:none;position:absolute;left:8px;top:8px;max-width:58%;padding:5px 10px;border-radius:10px;background:rgba(10,18,22,.78);color:#fff;font-size:.82rem;line-height:1.3;pointer-events:none}.solid.ready~.proxy{display:block}
+.card .proxy{position:static;max-width:none;padding:0;background:none;color:var(--dim);font-size:.92rem}.card:has(.solid.ready) .proxy{display:block}
+.stepper{display:flex;align-items:center;gap:8px;max-width:620px;margin:0 auto 12px}.stepper select{flex:1;min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 1rem system-ui,sans-serif}
+@media(min-width:900px){.stepper{margin-left:0}}
+#blind{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 4px;font-size:.95rem}
+#blind::before{content:"";width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 50%,#fff 7.5px,transparent 8.5px) var(--dim)}
+#blind[aria-pressed=true]::before{background:radial-gradient(circle at 27px 50%,#fff 7.5px,transparent 8.5px) var(--good)}
+.blind .card header p,.blind .how,.blind .verdict,.blind .card .body>details:not(.others),.blind .info,.blind .note,.blind #look-how{display:none}
+@media(max-width:480px){.bar{gap:6px;flex-wrap:nowrap}.seg button{padding:0 7px;font-size:.86rem}#blind{flex-direction:column;gap:2px;padding:0;font-size:.7rem;line-height:1;white-space:nowrap}#blind::before{width:34px;height:20px}#blind[aria-pressed=true]::before{background:radial-gradient(circle at 23px 50%,#fff 7.5px,transparent 8.5px) var(--good)}}
+@media(min-width:1760px){.wide #blind{margin-left:12px}}
+/* The question comes first, and stays with names hidden. */
+.ask{display:none;align-items:center;gap:12px;padding:8px 0 2px}.terse .ask{display:flex}.ask p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+@media(min-width:1760px){.wide .ask{grid-column:1/-1}}
+.pick{min-height:44px;font-weight:600;white-space:nowrap}.tools .pick{font-size:.94rem}.tile .pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,22,.78);color:#fff;font-size:1.15rem;line-height:1}
+.tile .pick[aria-pressed=true] span{background:#fff;color:#c2263a}.tools .pick[aria-pressed=true],.acts .pick[aria-pressed=true]{color:var(--bad)}
+#picks textarea{display:block;width:100%;min-height:9.5em;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;font-size:.95rem;resize:vertical}#picks textarea[hidden]{display:none}
+.short{display:none}.brief .short{display:inline}.brief .full{display:none}
+.slim .foot .cap strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media(max-width:480px){.under .acts{flex-wrap:nowrap;gap:6px}.under .acts>*{padding:9px;font-size:.86rem;white-space:nowrap}}
+.by{color:var(--dim);font-size:.9rem}.blind .by{display:none}
+@media(max-width:480px){.chips.lane button{padding:4px 10px}.chips.lane{gap:6px}.cmp-line{gap:8px}}
+#look-note .note{display:inline}
+/* The menu is too narrow for a long name on a phone, so the card says it whole.
+   relabel() in page.js puts the letter here instead while names are hidden. */
+@media(max-width:480px){.stepper:not([hidden])~.card h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:1.05rem}}
+.zoomed .spot{visibility:hidden}
+.pointing .under>:not(#point,.moves),.pointing #look-turn,.pointing .view>.pill,.pointing .view>.kind{display:none!important}.view>.point-start{top:auto;left:auto;margin:0;width:auto;height:auto;border-radius:22px;padding:0 14px;font-size:1rem}
+/* If a picture fails, its description shows instead of an empty panel. */
+.pic img,.view img,.frame img{color:#fff;font-size:.85rem;-webkit-user-drag:none}
+/* On a phone the pictures are big and the page scrolls; the spot picker stays in reach. */
+.roomy .tile .open{flex:none}.roomy .foot{flex:1;height:auto;min-height:44px;align-items:flex-start;overflow:visible}
+.roomy .foot .cap{padding:8px 0 9px 9px;font-size:.92rem;line-height:1.25}.roomy .foot .cap strong{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* Two lines for the rest, always, so cards stay put between views; the enlarged picture has it whole. */
+.roomy .foot .cap .source,.roomy .foot .cap .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.5em;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:559px){.tile button{scroll-margin-top:68px}.wide .bar{position:static}.wide #compare{display:flex;flex-direction:column}.wide #compare[hidden]{display:none}
+.wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
+.load progress{display:block;width:min(220px,60vw);height:8px;margin:8px auto 4px;accent-color:#fff}.load small{font-size:.85rem;font-variant-numeric:tabular-nums}
+/* Known faults. The marks' own colours say how bad. */
+:root{--fill:var(--soft)}
+.known .few{display:none} /* the short count, for a phone: together.css */
+.known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known .codes{display:flex;align-items:center;gap:3px;width:max-content;max-width:100%;padding:5px 9px}.known .codes>span{white-space:nowrap;padding:0 0 0 5px;background:none}
+.tile .known{width:100%;padding:0 6px 4px;font-size:.88rem;line-height:1.2}.slim .known{font-size:.74rem;padding:0 3px 3px}.slim .known span{padding:5px 6px}.grid:not(.roomy) .known span{white-space:nowrap}
+#look-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;border:3px solid #ffb84d;border-radius:50%;pointer-events:none}.zoomed~#look-ring{display:none}
+#look-codes{display:flex;flex-wrap:wrap;gap:4px;max-height:96px;overflow:auto;flex:none}#look-codes button{min-width:44px;height:44px;border-radius:12px;background:var(--soft)}#look-codes [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#look-faults{max-height:36vh;max-height:36dvh;overflow:auto;overscroll-behavior:contain;min-width:0}#look-faults>ul li:first-child{border-top:0}#look-faults details ul{margin:0 0 10px;padding-left:20px}
+.levels label{display:block;margin:0 0 12px;color:var(--dim)}.levels select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.warned .tile .open{flex:none}
+@media(min-width:900px){#look.faulty[open]{display:grid;grid-template:auto 1fr/1.7fr minmax(340px,1fr)}.faulty .view{grid-row:1/3;grid-column:1}#look.faulty .top,.faulty .under{grid-column:2}.faulty .under{overflow:auto;align-content:start}.faulty #look-faults{max-height:none}}
+.faulty #look-note,.faulty #look-check,.faulty #look-shots,.faulty #look-spots,.faulty #look-all{display:none}
+/* Groups. Middling colours: 3:1 against both themes' cards, and dark words on them pass 4.5:1. */
+.g0{--group:#4b8df0}.g1{--group:#e0559b}.g2{--group:#1f9e7c}.g3{--group:#9a7cf2}
+.badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--group);color:#0a0d10;font:650 .8rem/1.35 system-ui,sans-serif;white-space:nowrap}.badge.only{background:#0a1216;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
+.badges{display:flex;flex-wrap:wrap;gap:5px}.badges:empty{display:none}.card header .badges{margin:4px 0}
+.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.slim .badge{font-size:.7rem;padding:1px 5px}
+.grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
+.tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
+#cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
+/* Answers leave the page only when someone copies them, so that button stays in reach once there are any. */
+#send{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);margin:0 -14px;padding:8px 14px max(6px,env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:.9rem}
+.finish{min-height:48px;padding:8px 16px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650}
+#look:not(.faulty) #look-finish,.faulty #look-how{display:none}.faulty .acts>.finish{flex:1;max-width:300px;font-size:1rem;min-height:48px}
+#steps{display:flex;gap:6px;max-width:560px;margin:0 auto 4px}#steps button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:4px 8px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:.95rem;font-weight:600;white-space:nowrap}
+#steps i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .85rem/1 system-ui,sans-serif}
+#steps .done i{background:#1d6b3f;color:#fff;font-size:0}#steps .done i::before{content:"\2713";font-size:.95rem}
+#steps .ready{background:#7cc7ff;color:#06121b}#steps .ready i{background:#06121b;color:#7cc7ff}
+#picks label{font-weight:600}#picks #picks-why{min-height:4.6em;margin-top:6px}#picks-label{margin-top:14px;font-weight:600}#picks .acts{margin:12px 0}
+#picks-copy{flex:1;background:#7cc7ff;color:#06121b;font-weight:650;min-height:52px}#picks-copy:disabled{background:var(--soft);color:var(--dim)}
+@media(max-width:480px){#steps{gap:5px}#steps button{gap:5px;padding:4px 5px;font-size:.86rem}#steps i{width:20px;height:20px;font-size:.78rem}}
+.v3-get{background:#7cc7ff;color:#06121b}.under .v3-bar{padding:0}.moves{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}.card>.v3-bar{padding:8px 8px 0}
+@media(min-width:900px){.card{grid-template-rows:auto auto 1fr}.card .stage{grid-row:1/4}.card>.v3-bar{grid-column:2}}
+#look-next{flex:1;min-height:48px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650}#look .finish:has(+#look-next:not([hidden])){flex:0 1 auto;background:var(--soft);color:var(--ink)}
+.cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
+.copied{display:grid;gap:2px;margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
+::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
+/* One by one on a phone: a big button for each model, and nothing between them and the picture. */
+#which-letters,#which-count{display:none}
+@media(max-width:699px),(max-height:520px){#which-count{display:block;flex:none}.few>.round,.few>select{display:none}.few #which-letters{display:flex;flex:1;flex-wrap:wrap;gap:6px;min-width:0}
+#which-letters button{flex:1 1 52px;min-width:0;min-height:52px;padding:4px;border-radius:12px;background:var(--soft);line-height:1.15}#which-letters b{display:block;font-size:1.25rem}#which-letters small{display:block;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#which-letters [aria-pressed=true]{background:var(--ink);color:var(--bg)}}
+@media(max-width:699px) and (orientation:portrait){.terse .bar{margin-bottom:8px}.stepper{margin-bottom:8px}
+.stepper:not([hidden])~.card{position:relative;display:flex;flex-wrap:wrap;align-items:center;margin-bottom:12px}.stepper:not([hidden])~.card[hidden]{display:none}
+.stepper~.card>header,.stepper~.card>.body,.stepper~.card>header>.tools{display:contents}
+.stepper~.card>*,.stepper~.card>header>*,.stepper~.card .tools>*,.stepper~.card>.body>*{order:5;flex:0 0 100%;min-width:0}
+.stepper~.card>header>*,.stepper~.card>.body>*{flex-basis:calc(100% - 28px);margin:0 14px 10px}
+.stepper~.card>.stage{order:1;aspect-ratio:auto;height:max(230px,calc(100svh - var(--used,360px) - 62px));max-height:calc((100vw - 30px)*9/7)}
+.stepper~.card .tools>.kind{position:absolute;right:8px;top:8px;z-index:1}
+.stepper~.card>.body>.known{order:2;flex:1 1 0;margin:8px 0 8px 14px}.stepper~.card .known .codes>span{display:none}.stepper~.card .tools>.pick{order:3;flex:0 0 auto;margin:8px 14px 8px auto;min-width:92px;padding:0 14px;border-radius:12px;background:var(--soft)}
+.stepper~.card>.v3-bar{order:4}.stepper~.card .tools>.how{margin:0 14px}}
+/* Held sideways: the picture on the left at the full height, the rest beside it. */
+@media(orientation:landscape) and (max-height:520px){.terse:not(.wide) .bar{position:static}.stepper{max-width:none}#steps-hint{display:none}
+.stepper:not([hidden])~.card{display:grid;grid-template:auto auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none}.stepper~.card[hidden]{display:none}.stepper~.card>.stage{grid-column:1;grid-row:1/4;align-self:start;aspect-ratio:auto;height:calc(100svh - 76px);min-height:200px;max-height:none}.stepper~.card>:not(.stage){grid-column:2}.card>header>.tools{flex-wrap:wrap}}
+@media(max-width:380px){.seg button{padding:0 5px;white-space:nowrap}}
+/* The (i) that holds an explanation, and the bubble it opens. */
+.info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
+.info-mark::after{content:"";position:absolute;inset:-12px}
+.info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* Added to review_cards/page.css, whose colours, buttons and dialogs this page shares. */
+.bar{justify-content:space-between;flex-wrap:nowrap}.bar p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+section{margin:0 0 26px}section h2{margin:0 0 8px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));justify-content:stretch;gap:10px}
+@media(max-width:559px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+.tile{scroll-margin-top:80px}
+.tile .open{position:relative;flex:none}.tile .open img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff}
+.n{position:absolute;left:8px;top:8px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#15232a;font-weight:700;box-shadow:0 0 0 2px #15232a}
+.tile .foot{height:auto;min-height:52px;overflow:visible}.tile .foot .cap{padding:6px 0 6px 10px;font-size:.94rem;overflow-wrap:anywhere}
+.tile .foot .pick{position:static;flex:none;width:50px;height:52px}
+.view{display:block;background:#fff;touch-action:auto}.view.big{overflow:auto}.view.big .pill{display:none}.view.big img{position:static;width:240%;max-width:none;height:auto}
+#picks fieldset{border:0;margin:12px 0 0;padding:0}#picks legend{padding:0;font-weight:600}
+#picks label{display:flex;align-items:center;gap:12px;min-height:44px}#picks input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
+#picks-open{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650;font-size:.95rem}
+#picks fieldset{margin:0 0 12px}#picks fieldset label{font-weight:400}
+#picks-done.cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}#picks-done.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
+main{max-width:1500px}h1,section h2{display:flex;align-items:center;gap:9px}.cap small{color:var(--dim);white-space:nowrap}.note{margin:0 0 12px;color:var(--dim)}
+.tile>.info-mark{position:absolute;right:10px;top:10px;width:28px;height:28px;background:#fff;color:#15232a;border:0;box-shadow:0 0 0 2px #15232a}
+#look-fault{margin:0;font-weight:600}#look-more{margin:0}#look-more:empty{display:none}
+.after{margin:0 0 20px}.after summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.view:not(.big){touch-action:pinch-zoom}
+#ideas{display:flex;align-items:center;gap:4px;padding:0;margin-left:auto;font-weight:600}#ideas[hidden]{display:none}#ideas button{width:46px;height:44px;border-radius:12px;font-size:1.25rem}
+.under p{margin:0}#look-about,#look-map{display:none}
+@media(min-width:900px) and (min-height:521px){#look[open]{display:grid;grid-template:auto 1fr/1.5fr minmax(380px,1fr)}#look .view{grid-row:1/3;grid-column:1}#look .top,#look .under{grid-column:2}#look .under{overflow:auto;align-content:start}
+#look-about:not(:empty),#look-map{display:block}#look-map{margin-top:8px}#look-map p{margin:10px 0 4px;font-size:.92rem;font-weight:600}#look-map div{display:grid;gap:5px;max-width:min(520px,54vh)}
+#look-map button{position:relative;padding:0;border-radius:8px;overflow:hidden;background:#fff}#look-map img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}#look-map span{position:absolute;left:3px;top:3px;padding:0 5px;border-radius:9px;background:#fff;color:#15232a;font-size:.75rem;font-weight:700}
+#look-map .picked span{background:#c2263a;color:#fff}#look-map [aria-current=true]{outline:3px solid #2f8fff;outline-offset:1px}}
+</style></head><body><main>
+<h1>The Locomotive: lower, with a longer snout<span data-info="About these pictures" hidden>Round 6 of the biggest rat on a team who run a railway. He is dressed as a steam engine and thinks he is one. We tried to join round 5’s bare muscles with the long snout and low charge from round 3. Half show him in costume, half show only his body. Seedream 5.5 drew them all.</span></h1>
+<div class="bar"><p>Which all-in-one picture and which plain body should we draw from every side?</p><button type="button" id="picks-open">Finish</button></div>
+<p class="note">Faults are AI’s opinion, not measured.</p>
+<section><h2>All in one<span data-info="About this idea" hidden>Body and costume drawn together.</span></h2><div class="grid"><div class="tile" id="p1"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/48e5b6512a2dc151.png" aria-label="Picture 1, Seedream 5.5, from the old picture: see it large"><img src="../../../assets/de855585373b90fd.jpg" alt="" loading="lazy"><span class="n">1</span></button><span data-info="About picture 1" hidden>The boiler door’s hinges are on opposite sides, so it could not open. A belt buckle runs into the cowcatcher’s bar. The cowcatcher has a sharp front corner. His stride is a tight fit for the base. Made by Seedream 5.5, from the old picture, 4.3¢ a picture.</span><div class="foot"><div class="cap">Near wheel has five uneven spokes <small>+ more</small></div><button type="button" class="pick" data-pick="1" aria-label="Pick picture 1"><span></span></button></div></div><div class="tile" id="p2"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cf6889e0953385a4.png" aria-label="Picture 2, Seedream 5.5, from old and new pictures: see it large"><img src="../../../assets/4da39f890b01b18a.jpg" alt="" loading="lazy"><span class="n">2</span></button><span data-info="About picture 2" hidden>His head is not as low as we asked. The near wheel has eight thin spokes. Both wheels have gaps between the spokes, and the far wheel stands away from his shoulder. The cowcatcher has gaps and a sharp front corner. The whiskers are too thin to print. He has furry forearms, and his hat has a small brim. The third leg makes his stride too long for the base. Made by Seedream 5.5, from old and new pictures, 5.1¢ a picture.</span><div class="foot"><div class="cap">He has three legs <small>+ more</small></div><button type="button" class="pick" data-pick="2" aria-label="Pick picture 2"><span></span></button></div></div><div class="tile" id="p3"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2bd1eff4c01d5cb0.png" aria-label="Picture 3, Seedream 5.5, from words alone: see it large"><img src="../../../assets/1b392bd7eb91ccbf.jpg" alt="" loading="lazy"><span class="n">3</span></button><span data-info="About picture 3" hidden>The near wheel has eight thin spokes. Both wheels have gaps between the spokes, and the cowcatcher has a sharp front corner. The tip of his tail is thin. His hat has a small brim, and there is some fur on his forearms. His stride should fit the base. Made by Seedream 5.5, from words alone, 3.5¢ a picture.</span><div class="foot"><div class="cap">Head is not as low as we asked <small>+ more</small></div><button type="button" class="pick" data-pick="3" aria-label="Pick picture 3"><span></span></button></div></div></div></section><section><h2>Plain body<span data-info="About this idea" hidden>No gear. We build that ourselves and add it in 3D.</span></h2><div class="grid"><div class="tile" id="p4"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a91548fbcd86d9c6.png" aria-label="Picture 4, Seedream 5.5, from the old picture: see it large"><img src="../../../assets/cd814e87a7b3c277.jpg" alt="" loading="lazy"><span class="n">4</span></button><span data-info="About picture 4" hidden>His stride is too long for the base. Made by Seedream 5.5, from the old picture, 4.3¢ a picture.</span><div class="foot"><div class="cap">Back foot is misshapen, with a second heel <small>+ more</small></div><button type="button" class="pick" data-pick="4" aria-label="Pick picture 4"><span></span></button></div></div><div class="tile" id="p5"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1cc8c6b2b3b69488.png" aria-label="Picture 5, Seedream 5.5, from old and new pictures: see it large"><img src="../../../assets/831ccc968d8594de.jpg" alt="" loading="lazy"><span class="n">5</span></button><span data-info="About picture 5" hidden>He has furry forearms, and his snout is shorter than 4’s. His stride is a tight fit for the base. Made by Seedream 5.5, from old and new pictures, 5.1¢ a picture.</span><div class="foot"><div class="cap">Tail touches the ground and his back foot <small>+ more</small></div><button type="button" class="pick" data-pick="5" aria-label="Pick picture 5"><span></span></button></div></div><div class="tile" id="p6"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3ee7918940bbe5a0.png" aria-label="Picture 6, Seedream 5.5, from words alone: see it large"><img src="../../../assets/e494375ff44d547f.jpg" alt="" loading="lazy"><span class="n">6</span></button><span data-info="About picture 6" hidden>He has furry forearms. He is turned more towards us, so his pose is harder to judge. His stride should fit the base. Made by Seedream 5.5, from words alone, 3.5¢ a picture.</span><div class="foot"><div class="cap">Thick fur where the wheels should go <small>+ more</small></div><button type="button" class="pick" data-pick="6" aria-label="Pick picture 6"><span></span></button></div></div></div></section>
+<details class="after"><summary>How to answer, and what happens next</summary><div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which all-in-one picture and which plain body should we draw from every side?</span><p class="d">Tap the hearts, then “Finish” to add a comment and copy your list. Parts count too, such as the head from one and the feet from another. “None of them” is a perfectly good answer.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Draw both favourites from the back and sides</span><span class="when">after the picks</span><p class="d">We fix the faults at the same time.</p></li><li><span class="t">Make both in 3D</span><span class="when">after that</span><p class="d">The plain one then gets wheels, a boiler door, belts, a hat and a cowcatcher that we build ourselves. Then we compare the two.</p></li></ol></div></details><footer>AI made these pictures. <a href="../r6-runbook/">The plan for this round</a></footer>
+</main>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-row"></small></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div>
+<div class="view" id="look-view"><img id="look-img" alt=""><button type="button" class="pill" id="prev" aria-label="Previous picture">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next picture">&#8250;</button></div>
+<div class="under"><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick" data-pick="0"><span></span><b id="look-word"></b></button><span id="ideas"><button type="button" id="up" aria-label="Previous idea, same maker">&#8593;</button>Idea<button type="button" id="down" aria-label="Next idea, same maker">&#8595;</button></span></div><p id="look-fault"></p><p class="lead" id="look-more"></p><p class="lead" id="look-made"></p><p class="lead" id="look-about"></p><div id="look-map"></div></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Finish</strong></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div><div class="sheet-body"><label for="picks-why">Why? Anything to change or add?</label><textarea id="picks-why" rows="2" placeholder="For example: 3 has the best face, but the club is too big"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
+<script type="application/json" id="model">{"title": "The Locomotive: lower, with a longer snout", "choice": null, "pictures": [{"number": 1, "name": "Seedream 5.5, from the old picture", "row": "All in one", "fault": "Near wheel has five uneven spokes", "more": "The boiler door’s hinges are on opposite sides, so it could not open. A belt buckle runs into the cowcatcher’s bar. The cowcatcher has a sharp front corner. His stride is a tight fit for the base.", "cost": "4.3¢", "about": "Body and costume drawn together."}, {"number": 2, "name": "Seedream 5.5, from old and new pictures", "row": "All in one", "fault": "He has three legs", "more": "His head is not as low as we asked. The near wheel has eight thin spokes. Both wheels have gaps between the spokes, and the far wheel stands away from his shoulder. The cowcatcher has gaps and a sharp front corner. The whiskers are too thin to print. He has furry forearms, and his hat has a small brim. The third leg makes his stride too long for the base.", "cost": "5.1¢", "about": "Body and costume drawn together."}, {"number": 3, "name": "Seedream 5.5, from words alone", "row": "All in one", "fault": "Head is not as low as we asked", "more": "The near wheel has eight thin spokes. Both wheels have gaps between the spokes, and the cowcatcher has a sharp front corner. The tip of his tail is thin. His hat has a small brim, and there is some fur on his forearms. His stride should fit the base.", "cost": "3.5¢", "about": "Body and costume drawn together."}, {"number": 4, "name": "Seedream 5.5, from the old picture", "row": "Plain body", "fault": "Back foot is misshapen, with a second heel", "more": "His stride is too long for the base.", "cost": "4.3¢", "about": "No gear. We build that ourselves and add it in 3D."}, {"number": 5, "name": "Seedream 5.5, from old and new pictures", "row": "Plain body", "fault": "Tail touches the ground and his back foot", "more": "He has furry forearms, and his snout is shorter than 4’s. His stride is a tight fit for the base.", "cost": "5.1¢", "about": "No gear. We build that ourselves and add it in 3D."}, {"number": 6, "name": "Seedream 5.5, from words alone", "row": "Plain body", "fault": "Thick fur where the wheels should go", "more": "He has furry forearms. He is turned more towards us, so his pose is harder to judge. His stride should fit the base.", "cost": "3.5¢", "about": "No gear. We build that ourselves and add it in 3D."}]}</script>
+<script>'use strict';
+window.Info = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+// Info.mark(name, text) gives a small (i) button to put anywhere. What text() returns shows on
+// hover, on keyboard focus and on a tap, so a page can keep explanations out of sight. One
+// bubble for the whole page, kept inside the window. name: what a screen reader calls the button.
+let told = null; // {button, bubble, held}: held means tapped, so it stays until the next tap
+function hush() {
+  if (!told) return;
+  told.button.setAttribute('aria-expanded', 'false'); told.button.removeAttribute('aria-describedby'); told.bubble.remove(); told = null;
+}
+function mark(name, text) {
+  const button = make('button', 'i', { type: 'button', className: 'info-mark', ariaLabel: name }); button.setAttribute('aria-expanded', 'false');
+  const tell = (held) => {
+    hush();
+    const bubble = make('div', text(), { className: 'info-bubble', id: 'info-bubble' }); bubble.setAttribute('role', 'tooltip');
+    (button.closest('dialog') || document.body).append(bubble);
+    const at = button.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = bubble;
+    bubble.style.left = `${Math.max(8, Math.min(at.left + at.width / 2 - w / 2, innerWidth - w - 8))}px`;
+    bubble.style.top = `${Math.max(8, at.bottom + h + 8 > innerHeight ? at.top - h - 4 : at.bottom + 4)}px`;
+    button.setAttribute('aria-expanded', 'true'); button.setAttribute('aria-describedby', 'info-bubble');
+    told = { button, bubble, held };
+  };
+  const mine = () => told && told.button === button;
+  button.onclick = () => { if (mine() && told.held) hush(); else tell(true); };
+  button.onpointerenter = (e) => { if (e.pointerType === 'mouse' && !mine()) tell(false); };
+  button.onpointerleave = (e) => { if (e.pointerType === 'mouse' && mine() && !told.held) hush(); };
+  button.onfocus = () => { if (button.matches(':focus-visible') && !mine()) tell(false); };
+  button.onblur = () => { if (mine()) hush(); };
+  return button;
+}
+addEventListener('pointerdown', (e) => { if (told && !told.button.contains(e.target) && !told.bubble.contains(e.target)) hush(); }, true);
+addEventListener('keydown', (e) => { if (told && e.key === 'Escape') { hush(); e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener('scroll', hush, true); addEventListener('resize', hush); addEventListener('popstate', hush);
+// An (i) written by review_info.mark() in Python becomes a button as soon as the script runs,
+// so load it after the page's own HTML.
+document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textContent; e.replaceWith(mark(e.dataset.info, () => text)); });
+return { mark };
+})();
+</script>
+<script>'use strict';
+const $ = (id) => document.getElementById(id);
+const M = JSON.parse($('model').textContent);
+const tiles = [...document.querySelectorAll('.tile')];
+const store = `picks:${location.pathname}`;
+// Every picture's place: a row for each idea, a column for each maker. A maker's second
+// picture for one idea has a column of its own. Rows may have gaps.
+const rows = [...new Set(M.pictures.map((p) => p.row))], cols = [];
+const spot = M.pictures.map((p, i) => {
+  const same = M.pictures.slice(0, i).filter((q) => q.row === p.row && q.name === p.name).length;
+  const key = JSON.stringify([p.name, same]);
+  if (!cols.includes(key)) cols.push(key);
+  return { row: rows.indexOf(p.row), col: cols.indexOf(key) };
+});
+let picks = [], answer = '', why = '', at = 0;
+let cleared = null; // the way back from Clear all, until there is something new to copy
+try {
+  const saved = JSON.parse(localStorage.getItem(store) || '{}');
+  picks = (saved.picks || []).filter((n) => M.pictures.some((p) => p.number === n));
+  if (M.choice && M.choice.options.includes(saved.answer)) answer = saved.answer;
+  if (typeof saved.why === 'string') why = saved.why;
+} catch { /* storage may be blocked; picks then last until the page closes */ }
+
+$('picks-why').value = why;
+
+const part = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+// All the pictures, small, beside the large one on a computer. In place, so a gap is a gap.
+const map = M.pictures.map((p, i) => {
+  const b = part('button', ''), img = part('img', '');
+  img.src = tiles[i].querySelector('img').getAttribute('src'); img.alt = ''; img.loading = 'lazy';
+  b.type = 'button'; b.append(img, part('span', p.number)); b.onclick = () => look(i);
+  return b;
+});
+
+function draw() {
+  try { localStorage.setItem(store, JSON.stringify({ picks, answer, why })); } catch { /* as above */ }
+  document.querySelectorAll('.pick').forEach((b) => {
+    const on = picks.includes(Number(b.dataset.pick));
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('span').textContent = on ? '\u2665\uFE0E' : '\u2661\uFE0E';
+  });
+  map.forEach((b, i) => {
+    const on = picks.includes(M.pictures[i].number);
+    b.setAttribute('aria-current', i === at); b.classList.toggle('picked', on);
+    b.setAttribute('aria-label', `Picture ${M.pictures[i].number}, ${M.pictures[i].name}${on ? ', picked' : ''}`);
+  });
+  $('look-word').textContent = picks.includes(M.pictures[at].number) ? ' Picked' : ' Pick';
+  $('picks-open').textContent = picks.length ? `Finish (${picks.length} picked)` : 'Finish';
+  document.querySelectorAll('#picks input').forEach((i) => { i.checked = i.value === answer; });
+  const lines = !picks.length ? ['None of them'] : picks.map((n) => `Picture ${n}: ${M.pictures.find((p) => p.number === n).name}`);
+  if (answer) lines.push(`${M.choice.label}: ${answer}`);
+  if (why.trim()) lines.push(`Comment: ${why.trim()}`);
+  $('picks-text').value = [`My picks for ${M.title}`, ...lines, location.href.split('#')[0]].join('\n');
+  $('picks-clear').hidden = !picks.length && !answer && !why;
+  $('picks-copy').textContent = 'Copy to clipboard';
+  if (picks.length || answer || why) cleared = null;
+  $('picks-done').hidden = !cleared;
+  if (cleared) tell('cleared', 'Cleared.', cleared);
+  $('picks-hint').textContent = picks.length
+    ? 'Copy it all, then paste it into Discord. This page sends nothing itself.'
+    : 'Tap the heart on the ones you like. If you like none of them, say why above, then copy this and paste it into Discord.';
+}
+// The same idea's next picture, round and round.
+function across(step) {
+  const row = spot.map((s, i) => i).filter((i) => spot[i].row === spot[at].row).sort((a, b) => spot[a].col - spot[b].col);
+  look(row[(row.indexOf(at) + step + row.length) % row.length]);
+}
+// The next idea by the same maker. If this maker drew no other, the nearest picture of the next idea.
+function down(step) {
+  const { row, col } = spot[at], turn = (n) => (((row + step * n) % rows.length) + rows.length) % rows.length;
+  for (let n = 1; n < rows.length; n += 1) {
+    const i = spot.findIndex((s) => s.row === turn(n) && s.col === col);
+    if (i >= 0) { look(i); return; }
+  }
+  const next = spot.map((s, i) => i).filter((i) => spot[i].row === turn(1));
+  look(next.reduce((a, b) => (Math.abs(spot[b].col - col) < Math.abs(spot[a].col - col) ? b : a)));
+}
+function look(i) {
+  at = i;
+  const p = M.pictures[at];
+  $('look-name').textContent = `${p.number}. ${p.name}`;
+  $('look-row').textContent = p.row;
+  $('look-fault').textContent = p.fault;
+  $('look-more').textContent = p.more;
+  $('look-made').textContent = `Made by ${p.name}${p.cost ? `, ${p.cost} a picture` : ''}.`;
+  $('look-about').textContent = p.about;
+  $('look-view').classList.remove('big');
+  $('look-img').alt = `Picture ${p.number}`;
+  $('look-img').src = tiles[at].querySelector('img').src;  // shows at once, then sharpens
+  const full = new Image();
+  full.onload = () => { if (M.pictures[at] === p) $('look-img').src = full.src; };
+  full.src = tiles[at].querySelector('.open').dataset.full;
+  $('look-pick').dataset.pick = p.number;
+  draw();
+}
+// An open sheet has its own step in the history, so the phone's Back closes it and nothing else.
+const sheets = [$('look'), $('picks')];
+if (history.state) history.replaceState(null, ''); // reloaded with one open
+function open(sheet) { history.pushState({ open: true }, ''); sheet.showModal(); }
+addEventListener('popstate', () => { if (!history.state) sheets.forEach((d) => d.close()); });
+sheets.forEach((d) => {
+  d.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  d.addEventListener('close', () => { if (history.state) history.back(); }); // closed by the browser itself
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pick');
+  if (!b) return;
+  const n = Number(b.dataset.pick);
+  picks = picks.includes(n) ? picks.filter((x) => x !== n) : [...picks, n];
+  draw();
+});
+rows.forEach((name, r) => {
+  const line = part('div', ''); line.style.gridTemplateColumns = `repeat(${cols.length},minmax(0,1fr))`;
+  spot.forEach((s, i) => { if (s.row === r) { map[i].style.gridColumn = s.col + 1; line.append(map[i]); } });
+  $('look-map').append(part('p', name), line);
+});
+tiles.forEach((t, i) => { t.querySelector('.open').onclick = () => { look(i); open($('look')); }; });
+$('prev').onclick = () => across(-1);
+$('next').onclick = () => across(1);
+$('up').onclick = () => down(-1);
+$('down').onclick = () => down(1);
+$('ideas').hidden = rows.length < 2;
+$('look').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') across(-1);
+  if (e.key === 'ArrowRight') across(1);
+  if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && rows.length > 1 && !$('look-view').classList.contains('big')) {
+    e.preventDefault(); down(e.key === 'ArrowUp' ? -1 : 1);
+  }
+});
+// A swipe does the same. Not while the picture is enlarged, when a finger moves it about.
+let from = null;
+$('look-view').addEventListener('touchstart', (e) => {
+  const still = !$('look-view').classList.contains('big') && (!window.visualViewport || visualViewport.scale < 1.05);
+  from = e.touches.length === 1 && still ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+$('look-view').addEventListener('touchend', (e) => {
+  if (!from) return;
+  const x = e.changedTouches[0].clientX - from.x, y = e.changedTouches[0].clientY - from.y;
+  from = null;
+  if (Math.max(Math.abs(x), Math.abs(y)) < 45) return;
+  if (Math.abs(x) > Math.abs(y)) across(x < 0 ? 1 : -1); else if (rows.length > 1) down(y < 0 ? 1 : -1);
+}, { passive: true });
+$('look-img').onclick = (e) => {
+  const view = $('look-view'), x = e.offsetX / e.target.clientWidth, y = e.offsetY / e.target.clientHeight;
+  if (!view.classList.toggle('big')) return;  // zoom to where the finger was
+  view.scrollTo(x * view.scrollWidth - view.clientWidth / 2, y * view.scrollHeight - view.clientHeight / 2);
+};
+$('look').addEventListener('close', () => tiles[at].scrollIntoView({ block: 'nearest' }));
+$('picks-open').onclick = () => { draw(); open($('picks')); };
+document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => history.back(); });
+$('picks').addEventListener('change', (e) => { if (e.target.name === 'choice') { answer = e.target.value; draw(); } });
+function set(to) { ({ picks, answer, why } = to); $('picks-why').value = why; draw(); }
+$('picks-why').oninput = () => { why = $('picks-why').value; draw(); };
+function tell(kind, ...what) {
+  const box = $('picks-done');
+  box.className = kind; box.replaceChildren(...what); box.hidden = false; box.scrollIntoView({ block: 'nearest' });
+}
+$('picks-clear').onclick = () => {
+  const old = { picks, answer, why };
+  set({ picks: [], answer: '', why: '' });
+  const undo = Object.assign(part('button', 'Undo'), { type: 'button', onclick: () => { set(old); $('picks-copy').focus(); } });
+  cleared = undo; draw(); undo.focus();
+};
+$('picks-copy').onclick = async () => {
+  const text = $('picks-text');
+  try {
+    await navigator.clipboard.writeText(text.value);
+    const long = text.value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : '';
+    tell('copied', part('strong', '\u2713 Copied'), part('span', `Now open Discord and paste it.${long}`)); $('picks-copy').textContent = 'Copy again';
+  } catch {
+    text.focus(); text.select();
+    tell('copied not', part('strong', 'Not copied yet'), part('span', 'Your browser blocked it. The text above is selected: choose Copy.'));
+  }
+};
+draw();
+</script></body></html>
