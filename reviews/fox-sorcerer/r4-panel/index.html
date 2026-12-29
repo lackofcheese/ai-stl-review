@@ -205,6 +205,24 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
 .copied{display:grid;gap:2px;margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
 ::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
+/* One by one on a phone: a big button for each model, and nothing between them and the picture. */
+#which-letters,#which-count{display:none}
+@media(max-width:699px),(max-height:520px){#which-count{display:block;flex:none}.few>.round,.few>select{display:none}.few #which-letters{display:flex;flex:1;flex-wrap:wrap;gap:6px;min-width:0}
+#which-letters button{flex:1 1 52px;min-width:0;min-height:52px;padding:4px;border-radius:12px;background:var(--soft);line-height:1.15}#which-letters b{display:block;font-size:1.25rem}#which-letters small{display:block;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#which-letters [aria-pressed=true]{background:var(--ink);color:var(--bg)}}
+@media(max-width:699px) and (orientation:portrait){.terse .bar{margin-bottom:8px}.stepper{margin-bottom:8px}
+.stepper:not([hidden])~.card{position:relative;display:flex;flex-wrap:wrap;align-items:center;margin-bottom:12px}.stepper:not([hidden])~.card[hidden]{display:none}
+.stepper~.card>header,.stepper~.card>.body,.stepper~.card>header>.tools{display:contents}
+.stepper~.card>*,.stepper~.card>header>*,.stepper~.card .tools>*,.stepper~.card>.body>*{order:5;flex:0 0 100%;min-width:0}
+.stepper~.card>header>*,.stepper~.card>.body>*{flex-basis:calc(100% - 28px);margin:0 14px 10px}
+.stepper~.card>.stage{order:1;aspect-ratio:auto;height:max(230px,calc(100svh - var(--used,360px) - 62px));max-height:calc((100vw - 30px)*9/7)}
+.stepper~.card .tools>.kind{position:absolute;right:8px;top:8px;z-index:1}
+.stepper~.card>.body>.known{order:2;flex:1 1 0;margin:8px 0 8px 14px}.stepper~.card .known .codes>span{display:none}.stepper~.card .tools>.pick{order:3;flex:0 0 auto;margin:8px 14px 8px auto;min-width:92px;padding:0 14px;border-radius:12px;background:var(--soft)}
+.stepper~.card>.v3-bar{order:4}.stepper~.card .tools>.how{margin:0 14px}}
+/* Held sideways: the picture on the left at the full height, the rest beside it. */
+@media(orientation:landscape) and (max-height:520px){.terse:not(.wide) .bar{position:static}.stepper{max-width:none}#steps-hint{display:none}
+.stepper:not([hidden])~.card{display:grid;grid-template:auto auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none}.stepper~.card[hidden]{display:none}.stepper~.card>.stage{grid-column:1;grid-row:1/4;align-self:start;aspect-ratio:auto;height:calc(100svh - 76px);min-height:200px;max-height:none}.stepper~.card>:not(.stage){grid-column:2}.card>header>.tools{flex-wrap:wrap}}
+@media(max-width:380px){.seg button{padding:0 5px;white-space:nowrap}}
 /* Compare in linked 3D (together.js). */
 #sides{display:grid;gap:6px;min-width:0}
 .side{min-width:0;background:var(--card);border:1px solid var(--dim);border-radius:14px;overflow:hidden}.side.reference{border-style:dashed}.side.grouped{border-color:var(--group)}.side.leads{box-shadow:0 0 0 2px #7cc7ff}
@@ -254,6 +272,11 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 @media(max-width:400px){#tools{gap:5px}#tools>button{padding:3px 5px}#tools b{font-size:.86rem}}
 /* The heatmap buttons and key, in view on a page that opens with a heatmap on. */
 #side-maps{flex:none}@media(min-width:900px){#side-maps .v3-maps{display:flex;justify-content:center;align-items:center;gap:16px}#side-maps .v3-maps[hidden]{display:none}}
+/* Models that did not fit, on a phone: a computer has room for three and a Models button. */
+#unseen{display:none}
+@media(max-width:699px),(max-height:520px){#unseen{display:flex;align-items:center;gap:8px;flex:none;font-weight:600}#unseen button{min-width:52px;min-height:44px;padding:0 14px;border:2px dashed var(--dim);border-radius:12px;background:var(--card);font-weight:650}}
+@media(max-height:380px){.one #cmp-key{display:none}}
+@media(max-width:380px){#tools>button{padding:3px 2px}#tools b{font-size:.8rem}#tools small{font-size:.7rem}}
 .faults{list-style:none;margin:0;padding:0}.faults li{border-top:1px solid var(--line)}.faults li:first-child{border-top:0}
 .faults .go{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:4px 0;background:none;border-radius:0;text-align:left;cursor:pointer}.faults .go>span{flex:1;min-width:0}.faults .go b,.faults .go small{display:block}.faults .go small{line-height:1.25}
 .faults .go::after{content:"";flex:none;width:8px;height:8px;margin:0 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.faults .on .go::after{transform:rotate(45deg)}
@@ -313,7 +336,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <h1>Fox sorcerer: three first 3D versions</h1><p class="lead">Two tries from picture 42 and one from words alone, all at the same scale: 55 mm from the ground to the ear tips.</p>
 <div class="ask"><p><b aria-hidden="true">Fox sorcerer: three first 3D versions</b> Which one should we build on?</p></div>
 <div class="bar"><div class="seg" id="tabs" role="group" aria-label="Layout"><button type="button" data-view="compare">Compare</button><button type="button" data-view="cards">One by one</button><button type="button" data-view="notes">Questions</button></div><button type="button" id="blind" aria-pressed="false"><span>Hide names</span></button></div>
-<div id="cards" hidden><div class="stepper" id="which" role="group" aria-label="Choose one"><button type="button" class="round" aria-label="Previous one">&#8249;</button><select aria-label="Which one"><option>From picture 42, first try</option><option>From picture 42, second try</option><option>From words</option></select><button type="button" class="round" aria-label="Next one">&#8250;</button></div><article class="card" data-output="fox-sorcerer-r4-picture-m1">
+<div id="cards" hidden><div class="stepper" id="which" role="group" aria-label="Choose one"><button type="button" class="round" aria-label="Previous one">&#8249;</button><select aria-label="Which one"><option>From picture 42, first try</option><option>From picture 42, second try</option><option>From words</option></select><button type="button" class="round" aria-label="Next one">&#8250;</button><strong id="which-count" aria-live="polite"></strong><div id="which-letters"></div></div><article class="card" data-output="fox-sorcerer-r4-picture-m1">
 <header><h2>From picture 42, first try</h2><p>Made from picture 42</p><div class="tools"><button type="button" class="pick" data-pick="fox-sorcerer-r4-picture-m1"></button><button type="button" class="how">How it was made</button><div class="kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Pictures</button><button type="button" class="pill" aria-pressed="false">3D</button></div></div></header>
 <div class="stage" tabindex="0" role="group" aria-label="From picture 42, first try. Left and right arrow keys turn it.">
 <div class="solid" hidden></div><div class="frame"></div>
@@ -347,7 +370,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <div class="verdict"><p><b>What works:</b> A crisp skull with deep, empty eye sockets, clawed hands, a folded robe behind, and eight thick tails.</p></div>
 <details><summary>Details</summary><dl><div><dt>3D view</dt><dd>Simplified to 500,000 triangles so it loads quickly. The pictures show the full detail.</dd></div><div><dt>Height</dt><dd>55 mm to the ear tips</dd></div><div><dt>Width</dt><dd>62 mm</dd></div><div><dt>Resin</dt><dd>32 ml solid, before supports</dd></div><div><dt>Full model</dt><dd>Closed, one piece</dd></div><div><dt>Download</dt><dd>Lighter copy, for viewing</dd></div><div><dt>Test print</dt><dd>None yet</dd></div></dl><div class="acts"><button type="button" data-copy="link">Copy link</button><button type="button" data-copy="id">Copy ID</button></div></details>
 </div></article></div>
-<section id="compare" hidden aria-label="Compare"><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div><div id="sides" hidden></div></section>
+<section id="compare" hidden aria-label="Compare"><p class="lead" id="cmp-check"></p><div id="cmp-key" hidden></div><div class="grid" id="tiles"></div><div id="unseen" role="group" aria-label="Models not shown" hidden></div><div id="sides" hidden></div></section>
 <section id="notes" hidden><div class="callout"><b>A and B</b> are picture 42 in 3D, with five tails. <b>C</b> came from words alone, so it is a different fox, with eight.<br><br>All three need work by hand, listed under each. Parts can be mixed.</div><div class="callout asks"><p class="boxhead">What we need from you</p><ol><li><span class="q">A, B, C, or a mix?</span><p class="d">For example, the body and pot from one with the skull from another. Every choice gets nine tails.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Fix the chosen one by hand</span><p class="d">Add the missing tails, strengthen the chain, and deepen the eyes if needed. No credits.</p></li><li><span class="t">Check it at 55 mm</span><p class="d">Then a test print.</p></li></ol></div><footer>Not test printed. AI made these models. The downloads are lighter copies for viewing, not for printing. <a href="../r4-runbook/">The plan for this round</a></footer></section>
 <nav id="send" aria-label="Controls and steps"><div id="tools" role="group" aria-label="Controls"><button type="button" id="open-view" aria-expanded="false" aria-controls="pop-view"><b>View</b><small></small></button><button type="button" id="open-move" aria-expanded="false" aria-controls="pop-move"><b>Move &amp; zoom</b><small></small></button><button type="button" id="open-rest" aria-expanded="false" aria-controls="pop-rest"><b>Models</b><small></small></button><button type="button" class="more" id="choose-open"></button><button type="button" id="open-more" aria-expanded="false" aria-controls="pop-more"><b>More</b><small></small></button></div><div class="pop" id="pop-view" role="group" aria-label="View" hidden><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><p class="lead" id="view-check"></p></div><div class="pop" id="pop-move" role="group" aria-label="Move and zoom" hidden><div class="v3-bar" id="side-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><button type="button" id="side-linked" aria-pressed="true">Turn together</button></div><div class="pop" id="pop-rest" role="group" aria-label="Models" hidden><div id="rest"><p></p><div></div></div></div><div class="pop" id="pop-more" role="group" aria-label="More" hidden><div class="seg" id="side-kind" role="group" aria-label="Show as"><button type="button">3D</button><button type="button">Pictures</button></div><button type="button" id="side-stl">Download STL</button></div><div id="steps"><button type="button"><i>1</i><span></span></button><button type="button"><i>2</i><span></span></button><button type="button" class="finish"><i>3</i><span>Finish</span></button></div><p id="steps-hint" aria-live="polite"></p></nav>
 </main>
@@ -1143,7 +1166,7 @@ const GAP = 6;
 const SHAPE = 0.75; // a standing mini's width against its height
 // How many to show at once. A third standing mini costs no height on a computer, but on an
 // upright phone it makes each one a third smaller. A page may open with four on a computer.
-const room = (width, asked) => (width < 700 ? 2 : Math.max(3, asked));
+const room = (width, asked, height = Infinity) => (width < 700 && height >= width ? 2 : Math.max(3, asked));
 // Columns that show a standing mini largest, and the height left to each view.
 function layout(count, width, height) {
   let best = null;
@@ -1173,7 +1196,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
   const $ = (id) => document.getElementById(id);
   const grid = $('sides'); const rest = $('rest'); const swap = $('swap');
   const byId = (id) => outs.find((o) => o.id === id);
-  const fits = () => room(window.innerWidth, first.length);
+  const fits = () => room(window.innerWidth, first.length, window.innerHeight);
   const usual = first.slice(0, fits()).map(byId);
   let shown = [...usual];
   const sides = new Map(); // output -> its view
@@ -1181,6 +1204,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
   let linked = true;
   let slow = false;
   let eased = false; // whether the lighter models have been made
+  let turn = 0; // counts the views as they are added
   let paused = false; // an enlarged view is open, and has the 3D memory to itself
   const late = pacer();
   const views = () => shown.map((o) => sides.get(o)).filter((s) => s && s.stage);
@@ -1299,7 +1323,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     grid.hidden = false; $('open-rest').hidden = shown.length === outs.length;
     $('open-rest').lastElementChild.textContent = `${shown.length} of ${outs.length}`;
     const before = views()[0];
-    const fresh = shown.filter((o) => !sides.has(o)).map((o) => { const s = build(o); sides.set(o, s); return s; });
+    const fresh = shown.filter((o) => !sides.has(o)).map((o) => { const s = build(o); s.since = turn; turn += 1; sides.set(o, s); return s; });
     const pose = before && copied(leader && leader.stage ? leader : before, before);
     [...sides.values()].filter((s) => !shown.includes(s.o)).forEach(remove);
     const inOrder = shown.map((o) => sides.get(o));
@@ -1321,8 +1345,27 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     fresh.forEach(load);
     drawRest(); drawPicks(); size();
   }
+  // Where there is little room, the models left out are named above the views, one tap away.
+  function drawUnseen(others) {
+    const box = $('unseen'); box.hidden = !others.length;
+    const full = shown.length >= fits();
+    if (others.length > 4) { // too many for a row of buttons: the Models list has them
+      const b = node('button', '', `${others.length} models, tap to see`); b.type = 'button'; b.onclick = () => popped('rest');
+      box.replaceChildren(node('span', '', 'Not shown:'), b); return;
+    }
+    box.replaceChildren(node('span', '', 'Not shown:'), ...others.map((o) => {
+      const b = node('button', '', others.length > 1 ? o.letter : `${o.letter}, tap to ${full ? 'swap' : 'add'}`);
+      b.type = 'button'; b.setAttribute('aria-label', `${title(o)} is not shown. ${full ? 'Swap it in' : 'Add it'}`);
+      // It takes the place of the one on screen longest, so tapping on goes through every pair.
+      // They stand in the page's order, so a model never changes sides with another.
+      b.onclick = () => bring(o, full ? longest() : undefined, true);
+      return b;
+    }));
+  }
+  const longest = () => shown.reduce((a, b) => (sides.get(b).since < sides.get(a).since ? b : a));
   function drawRest() {
     const others = ordered().filter((o) => !shown.includes(o));
+    drawUnseen(others);
     const warned = others.filter((o) => upFront(o).length).map((o) => o.letter);
     rest.firstElementChild.replaceChildren(node('span', '', `${M.together.more} (${others.length})`),
       ...(warned.length ? [node('small', '', `\u26a0 Known faults on ${warned.join(', ')}`)] : []));
@@ -1340,7 +1383,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     shown = shown.filter((x) => x !== o); draw(); changed();
     const next = sides.get(shown[0]); if (next) next.name.focus({ preventScroll: true });
   }
-  function bring(o, instead) {
+  function bring(o, instead, inOrder = false) {
     if (shown.length >= fits() && !instead) { // swap one out
       $('swap-title').textContent = `Show ${title(o)} instead of`;
       $('swap-list').replaceChildren(...shown.map((x) => {
@@ -1351,6 +1394,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     }
     popped(null);
     shown = instead ? shown.map((x) => (x === instead ? o : x)) : [...shown, o];
+    if (inOrder) shown = ordered().filter((x) => shown.includes(x));
     draw(); changed(); scrollTo(0, 0); sides.get(o).name.focus({ preventScroll: true });
   }
   layer(swap);
@@ -1402,7 +1446,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     View3d.key(e, move, () => lead(side));
   });
   new ResizeObserver(size).observe(grid);
-  function stop() { paused = false; [...sides.values()].forEach(remove); leader = null; grid.hidden = true; $('open-rest').hidden = true; }
+  function stop() { paused = false; [...sides.values()].forEach(remove); leader = null; grid.hidden = true; $('open-rest').hidden = true; $('unseen').hidden = true; }
   return {
     draw, size, aim, stop, pause, resume, popped,
     shown: () => [...shown],
@@ -2211,7 +2255,7 @@ layer(sheet);
 // The last step: everything answered so far, and the page's only Copy button for it.
 function finish() { drawPicks(); if (!sheet.open) openLayer(sheet); }
 document.querySelectorAll('.finish').forEach((b) => { b.onclick = finish; });
-$('steps').children[0].onclick = () => { show('compare', true); visit(); scrollTo(0, 0); };
+$('steps').children[0].onclick = () => { show(front(), true); visit(); scrollTo(0, 0); };
 // The first model with a problem nobody has answered yet, or simply the first with one.
 // Picked models first, then the others on screen, then the rest.
 const byInterest = () => [...new Set([...picks, ...(cmp.flat ? chosen() : beside.shown()), ...ordered()])];
@@ -2862,17 +2906,43 @@ let one = 0; // which output "One by one" shows, counted in the order on screen
 const cards = [...document.querySelectorAll('.card')];
 const [before, after] = $('which').querySelectorAll('button');
 const menu = $('which').querySelector('select');
+// On a phone the menu gives way to one big button each, so nobody misses a model.
+const few = outs.length > 1 && outs.length <= 8;
+$('which').classList.toggle('few', few);
+const letters = few ? outs.map((_, k) => {
+  const b = node('button'); b.type = 'button'; b.onclick = () => { showOne(k); visit(); };
+  $('which-letters').append(b); return b;
+}) : [];
+// An upright phone has room for two side by side. With more to see it opens on One by one,
+// unless the page opens on a spot or a heatmap, which only Compare can show at once.
+const upright = () => innerWidth < 700 && innerHeight >= innerWidth;
+const front = () => (beside && outs.length > 2 && M.open === 'all' && !M.open_with && upright() ? 'cards' : 'compare');
 function showOne(k) {
   one = wrap(k, outs.length);
   if (live) live();
   menu.selectedIndex = one;
+  $('which-count').textContent = `${one + 1} of ${outs.length}`;
+  press(letters, one);
   cards.forEach((c) => { c.unzoom(); c.hidden = c.dataset.output !== ordered()[one].id; });
 }
+// What the rest of a phone's screen takes, so the model gets all that is left (page.css).
+function fitCard() {
+  const card = cards.find((c) => !c.hidden);
+  if ($('cards').hidden || !card) return;
+  const above = card.getBoundingClientRect().top + scrollY;
+  document.body.style.setProperty('--used', `${Math.round(above + $('send').offsetHeight)}px`);
+}
+addEventListener('resize', fitCard);
 function relabel() {
   document.body.classList.toggle('blind', blind);
   $('blind').setAttribute('aria-pressed', String(blind));
   $('tabs').querySelectorAll('[data-view=notes]').forEach((b) => { b.hidden = blind; }); // the prose names methods
   menu.replaceChildren(...ordered().map((o) => node('option', '', title(o))));
+  letters.forEach((b, k) => {
+    const o = ordered()[k];
+    b.replaceChildren(node('b', '', o.letter), ...(!blind && o.short && outs.length < 5 ? [node('small', '', o.short)] : []));
+    b.setAttribute('aria-label', title(o));
+  });
   cards.forEach((c) => c.relabel());
   ordered().forEach((o) => {
     const k = outs.indexOf(o);
@@ -2916,6 +2986,7 @@ function show(name, keep) {
   press(tabs, tabs.findIndex((b) => b.dataset.view === name));
   if (name !== 'cards' && live) live();
   if (name === 'compare') drawCompare(); else if (beside) beside.stop();
+  if (name === 'cards') fitCard();
   if (!keep) remember();
 }
 tabs[0].hidden = outs.length < 2;
@@ -2930,7 +3001,7 @@ function route() {
   if (Point.is(location.hash)) {
     pointer.stop();
     setBlind(outs.length > 1 && M.blind);
-    if (outs.length > 1) show('compare', true); else { showOne(0); show('cards', true); }
+    if (outs.length > 1) show(front(), true); else { showOne(0); show('cards', true); }
     if (!pointer.show(location.hash)) remember();
     return;
   }
@@ -2943,6 +3014,7 @@ function route() {
   if (name === 'notes' && !blind && tabs.some((b) => b.dataset.view === name)) { show(name, true); return; }
   const named = ordered().findIndex((o) => tag(o) === name);
   if (named >= 0 || outs.length < 2) { showOne(Math.max(named, 0)); show('cards', true); scrollTo(0, 0); return; }
+  if (!name && front() === 'cards') { showOne(0); show('cards', true); remember(); return; }
   cmp.spot = spotAt(key || M.open);
   cmp.shot = Math.min(Math.max(parseInt(shot, 10) || 0, 0), shotNames(cmp.spot).length - 1);
   const some = outs.filter((o) => (ids || '').split('+').includes(tag(o)));
