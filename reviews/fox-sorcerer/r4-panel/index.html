@@ -279,8 +279,8 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 @media(max-height:380px){.one #cmp-key{display:none}}
 @media(max-width:380px){#tools>button{padding:3px 2px}#tools b{font-size:.8rem}#tools small{font-size:.7rem}}
 /* A phone: at most 12 controls in view (docs/agents/review-page-design.md). body.lean is set by page.js. */
-#menu-open{display:none}
-.lean #menu-open{display:grid;place-items:center;flex:none;width:48px;height:44px;margin-left:auto;border-radius:12px;background:var(--soft);font-size:1.5rem;line-height:1}
+#menu-open,#look-menu,#look-step{display:none}
+.lean #menu-open,.lean #look-menu{display:grid;place-items:center;flex:none;width:48px;height:44px;margin-left:auto;border-radius:12px;background:var(--soft);font-size:1.5rem;line-height:1}
 .lean #blind,.lean #tabs [data-view=notes],.lean #tabs [aria-pressed=true]{display:none}.lean #tabs button{min-width:112px;font-weight:600}.lean #tabs [data-view=compare]::before{content:"\25EB\00a0"}.lean #tabs [data-view=cards]::before{content:"\25AD\00a0"}
 .lean #steps button:not(.finish),.lean #steps i,.lean #tools>button:not(#open-view),.lean .side .away{display:none}.lean .side .name{pointer-events:none;max-width:calc(100% - 10px)}
 .lean.one #send{display:flex;flex-wrap:wrap;gap:6px}.lean.one #tools{flex:0 1 150px;margin:0}.lean.one #steps{flex:1;margin:0;max-width:none}.lean.one #steps-hint{flex:0 0 100%}
@@ -289,6 +289,17 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .lean .card .known .codes>span,.lean .card .known .codes>b,.lean .card .known svg:nth-of-type(n+4){display:none}.lean .card .known .codes>.few{display:inline}
 @media(max-width:380px){.lean .card .known svg:nth-of-type(n+3){display:none}}
 .fold{scroll-margin-top:70px;max-width:620px;margin:0 auto 16px;border:0}.fold>summary{padding:0 4px}
+/* Enlarged on a phone: the model first, and one problem at a time. */
+.lean #look-stl,.lean #look-codes,.lean #look-back,.lean #look-how,.lean #look-all,.lean #look:not(.closeups) :is(#look-spots,#look-shots),.lean:not(.movebar) #look-bar,.lean #look-faults details,.lean .faulty :is(#prev,#next,#point-start),.lean .faults li:not(.on),.lean #look-faults:has(li)>.lead{display:none}
+.lean #look .top{padding:4px 6px 4px 14px;gap:6px}.lean #look-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lean .faulty #look-count{display:none}
+.lean .under{display:flex;flex-direction:column;gap:6px;padding-top:6px;min-height:0}.lean .under>*{flex:none}.lean .under>[hidden]{display:none}
+.lean #look .kind>[aria-pressed=true]{display:none}.lean #look .kind{padding:0}.lean #look .kind>.pill{min-height:44px;padding:0 18px;color:#fff;font-weight:600}
+.lean #point-start{position:static;background:var(--soft);color:var(--ink);border-radius:12px;min-height:48px}.lean #look-pick{min-height:48px}
+.lean #look-step:not([hidden]){display:flex;align-items:center;justify-content:space-between}.lean #look-step .round{height:44px;width:64px;border-radius:12px}
+.lean #look-faults{max-height:34dvh}.lean .faults .go{min-height:44px;pointer-events:none}.lean .faults .go::after,.lean .faults .said{display:none}.lean .faults .body{padding:0}.lean .faults .body>small{display:block;line-height:1.3}
+.lean #look-known .codes>span,.lean #look-known .codes>b,.lean #look-known svg:nth-of-type(n+5){display:none}.lean #look-known .codes>.few{display:inline}.lean #look-pick{min-width:92px}
+.lean .marks{position:sticky;bottom:0;flex-wrap:nowrap;margin:0;padding:6px 0 2px;background:var(--bg);box-shadow:0 -8px 8px var(--bg)}
+@media(orientation:landscape) and (max-height:520px){.lean .under{overflow:hidden}.lean #look .under>.acts{flex-wrap:nowrap}.lean #look .acts>*{padding:9px;font-size:.88rem;white-space:nowrap}.lean #look-step .round{width:48px}.lean .marks{gap:4px}.lean .marks button{padding:4px;font-size:.84rem;white-space:nowrap}.lean .faults .go small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lean #look #look-faults{flex:1 1 0;min-height:0}.lean .under>.acts{margin-top:auto!important}}
 .faults{list-style:none;margin:0;padding:0}.faults li{border-top:1px solid var(--line)}.faults li:first-child{border-top:0}
 .faults .go{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:4px 0;background:none;border-radius:0;text-align:left;cursor:pointer}.faults .go>span{flex:1;min-width:0}.faults .go b,.faults .go small{display:block}.faults .go small{line-height:1.25}
 .faults .go::after{content:"";flex:none;width:8px;height:8px;margin:0 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.faults .on .go::after{transform:rotate(45deg)}
@@ -386,9 +397,9 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 <section id="notes" hidden><div class="callout"><b>A and B</b> are picture 42 in 3D, with five tails. <b>C</b> came from words alone, so it is a different fox, with eight.<br><br>All three need work by hand, listed under each. Parts can be mixed.</div><div class="callout asks"><p class="boxhead">What we need from you</p><ol><li><span class="q">A, B, C, or a mix?</span><p class="d">For example, the body and pot from one with the skull from another. Every choice gets nine tails.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Fix the chosen one by hand</span><p class="d">Add the missing tails, strengthen the chain, and deepen the eyes if needed. No credits.</p></li><li><span class="t">Check it at 55 mm</span><p class="d">Then a test print.</p></li></ol></div><footer>Not test printed. AI made these models. The downloads are lighter copies for viewing, not for printing. <a href="../r4-runbook/">The plan for this round</a></footer></section>
 <nav id="send" aria-label="Controls and steps"><div id="tools" role="group" aria-label="Controls"><button type="button" id="open-view" aria-expanded="false" aria-controls="pop-view"><b>View</b><small></small></button><button type="button" id="open-move" aria-expanded="false" aria-controls="pop-move"><b>Move &amp; zoom</b><small></small></button><button type="button" id="open-rest" aria-expanded="false" aria-controls="pop-rest"><b>Models</b><small></small></button><button type="button" class="more" id="choose-open"></button><button type="button" id="open-more" aria-expanded="false" aria-controls="pop-more"><b>More</b><small></small></button></div><div class="pop" id="pop-view" role="group" aria-label="View" hidden><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><p class="lead" id="view-check"></p></div><div class="pop" id="pop-move" role="group" aria-label="Move and zoom" hidden><div class="v3-bar" id="side-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><button type="button" id="side-linked" aria-pressed="true">Turn together</button></div><div class="pop" id="pop-rest" role="group" aria-label="Models" hidden><div id="rest"><p></p><div></div></div></div><div class="pop" id="pop-more" role="group" aria-label="More" hidden><div class="seg" id="side-kind" role="group" aria-label="Show as"><button type="button">3D</button><button type="button">Pictures</button></div><button type="button" id="side-stl">Download STL</button></div><div id="steps"><button type="button"><i>1</i><span></span></button><button type="button"><i>2</i><span></span></button><button type="button" class="finish"><i>3</i><span>Finish</span></button></div><p id="steps-hint" aria-live="polite"></p></nav>
 </main>
-<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="v3-get" id="look-stl">Download STL</button><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="v3-get" id="look-stl">Download STL</button><button type="button" id="look-menu" aria-label="More">&#8943;</button><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
 <div class="view" id="look-view"><img id="look-img" alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
-<div class="under"><div class="moves"><div class="v3-bar" id="look-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div></div><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-codes" role="group" aria-label="Go to a problem" hidden></div><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button><button type="button" class="finish" id="look-finish">Finish &#8250;</button><button type="button" id="look-next" hidden></button></div></div></dialog>
+<div class="under"><div class="moves"><div class="v3-bar" id="look-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div></div><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-step" role="group" aria-label="Known problems" hidden><button type="button" class="round" aria-label="Previous problem">&#8249;</button><strong aria-live="polite"></strong><button type="button" class="round" aria-label="Next problem">&#8250;</button></div><div id="look-codes" role="group" aria-label="Go to a problem" hidden></div><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button><button type="button" class="finish" id="look-finish">Finish &#8250;</button><button type="button" id="look-next" hidden></button></div></div></dialog>
 <dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Finish</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><label for="picks-why">Why? Anything to fix or add?</label><textarea id="picks-why" rows="2" placeholder="For example: right hand, bends too far back"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><ul id="picks-points" class="point-kept" aria-label="Spots you pointed at"></ul><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
 <dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
 <dialog id="swap" class="sheet" aria-labelledby="swap-title"><div class="top"><div><strong id="swap-title"></strong></div><button type="button" class="round" id="swap-close" aria-label="Close">&#215;</button></div><div class="sheet-body" id="swap-list"></div></dialog><dialog id="menu" class="sheet" aria-labelledby="menu-title"><div class="top"><div><strong id="menu-title">More</strong></div><button type="button" class="round" id="menu-close" aria-label="Close">&#215;</button></div><div class="sheet-body" id="menu-list"></div></dialog><dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
@@ -2287,7 +2298,7 @@ function drawNext(o) {
   if (!next) return;
   $('look-next').textContent = `${blind || lettering(next) ? `Next: ${next.letter}` : 'Next one'} \u203a`;
   $('look-next').setAttribute('aria-label', `Next: ${title(next)}`);
-  $('look-next').onclick = () => { Object.assign(at, { list, k: list.indexOf(next) }); toKnown(true); drawLook(); $('look-faults').querySelector('.go').focus({ preventScroll: true }); };
+  $('look-next').onclick = () => { Object.assign(at, { list, k: list.indexOf(next) }); toKnown(true); drawLook(); (lean() ? $('look-pick') : $('look-faults').querySelector('.go')).focus({ preventScroll: true }); };
 }
 $('picks-close').onclick = () => history.back();
 $('picks-clear').onclick = () => {
@@ -2776,7 +2787,7 @@ function ringSolid(moving) {
   const now = [o, at.known, at.fault];
   if (now.every((x, i) => x === pinned[i])) { lookPins.follow(moving); return; }
   pinned = now;
-  lookPins.set(!o ? [] : at.known ? faultsOf(o) : worst(o), at.fault);
+  lookPins.set(!o ? [] : !at.known ? marked(o) : lean() ? faultsOf(o).filter((f) => f === at.fault) : faultsOf(o), at.fault);
 }
 // Known faults, listed under the picture. The list is rebuilt only for another
 // output or other levels, so a tap in it keeps its place.
@@ -2786,6 +2797,7 @@ function drawKnown(o) {
   $('look-faults').hidden = !at.known; $('look-codes').hidden = !at.known || o.faults.length < 2;
   paintKnown($('look-known'), o);
   $('look-back').hidden = !at.known; drawNext(o);
+  if (stepper) stepper.hidden = !at.known || o.faults.length < 2;
   if (!at.known) return;
   $('look-known').hidden = true;
   const box = $('look-faults').firstElementChild;
@@ -2805,7 +2817,16 @@ function drawKnown(o) {
   }
   [...box.children].forEach((row) => Faults.open(row, row.fault === at.fault));
   press([...$('look-codes').children], faultsOf(o).indexOf(at.fault));
+  if (stepper) { stepper.children[1].textContent = `Problem ${faultsOf(o).indexOf(at.fault) + 1} of ${o.faults.length}`; }
 }
+// On a phone one problem is on screen at a time, so the model stays big.
+const stepper = $('look-step'); // only on a page with linked 3D
+function stepFault(d) {
+  const all = faultsOf(at.list[at.k]);
+  if (all.length < 2) return;
+  at.fault = all[wrap(all.indexOf(at.fault) + d, all.length)]; drawLook(); $('look-faults').scrollTop = 0;
+}
+if (stepper) turner(stepper, stepFault);
 function toKnown(yes) {
   const o = at.list[at.k];
   Object.assign(at, { known: yes, fault: yes ? faultsOf(o)[0] || null : null, spot: -1, shot: 0 });
@@ -2813,8 +2834,9 @@ function toKnown(yes) {
   $('look-faults').scrollTop = 0; $('look-faults').parentNode.scrollTop = 0;
 }
 if (M.warn) {
-  $('look-known').onclick = () => { toKnown(true); drawLook(); $('look-back').focus({ preventScroll: true }); };
-  $('look-back').onclick = () => { toKnown(false); drawLook(); $('look-known').focus({ preventScroll: true }); };
+  let left = null; // on a phone, the problem someone left to see the whole model
+  $('look-known').onclick = () => { toKnown(true); if (lean() && at.list[at.k].faults.includes(left)) at.fault = left; drawLook(); $('look-back').focus({ preventScroll: true }); };
+  $('look-back').onclick = () => { left = at.fault; toKnown(false); drawLook(); $('look-known').focus({ preventScroll: true }); };
   const [checked, levels] = $('look-faults').querySelectorAll('details');
   checked.lastElementChild.append(...M.checked.map((t) => node('li', '', t)));
   Faults.settings(levels.lastElementChild, M.warn, () => { listed = null; drawKnown(at.list[at.k]); drawCompare(); cards.forEach((c) => c.known()); });
@@ -2850,7 +2872,7 @@ function drawLook() {
   drawKnown(o);
   $('look-name').textContent = title(o);
   $('look-count').textContent = `${blind ? '' : `${o.source} · `}${at.k + 1} of ${at.list.length}`;
-  $('look-badges').replaceChildren(...badges(o));
+  $('look-badges').replaceChildren(...(lean() ? [] : badges(o))); // the page behind has them
   const img = $('look-img');
   lookZoom.reset();
   img.src = at.fault ? pool[at.fault.picture] : picture(o, at.spot, at.shot);
@@ -2870,7 +2892,7 @@ function drawLook() {
   $('look-shots').hidden = at.spot < 0 || shotNames(at.spot).length < 2;
   $('look-turn').hidden = at.spot >= 0 || Boolean(at.fault);
   $('look-turn').children[1].textContent = M.angles[at.spot < 0 ? at.shot : 0];
-  if (at.spot < 0) fetchTurns([o]);
+  if (at.spot < 0) fetchTurns([o]); else dlg.classList.add('closeups');
   picker($('look-spots'), spotNames, toChip(at.spot), (c) => { at.spot = toSpot(c); at.shot = 0; drawLook(); });
   fitLook();
   [1, -1].forEach((d) => { new Image().src = picture(at.list[wrap(at.k + d, at.list.length)], at.spot, at.shot); });
@@ -2885,7 +2907,7 @@ function look(o, spot, shot, list, solid = false, known = false, said = null, fa
 const shut = () => history.back();
 layer(dlg, () => {
   pointer.stop();
-  at.solid = false; dropModel();
+  at.solid = false; dropModel(); dlg.classList.remove('closeups');
   if (beside) beside.resume();
   if (view === 'compare') (cmp.flat ? tiles[outs.indexOf(at.list[at.k])] : beside).focus(cmp.flat ? { preventScroll: true } : at.list[at.k]);
 });
@@ -2898,7 +2920,7 @@ const lookZoom = zoomable($('look-view'), $('look-img'), () => !at.solid);
 swipe($('look-view'), {
   start() { lookBase = at.shot; return !at.solid && !lookZoom.active(); },
   move(dx) { const next = turned(lookBase, dx); if (at.spot < 0 && !at.fault && next !== at.shot) { at.shot = next; drawLook(); } },
-  end(dx) { if ((at.spot >= 0 || at.fault) && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); },
+  end(dx) { if ((at.spot >= 0 || at.fault) && Math.abs(dx) > 40) (at.fault && lean() ? stepFault : step)(dx < 0 ? 1 : -1); },
 });
 turner($('look-turn'), (d) => { at.shot = wrap(at.shot + d, M.angles.length); drawLook(); });
 turner($('cmp-turn'), (d) => { cmp.shot = wrap(cmp.shot + d, M.angles.length); drawCompare(); remember(); });
@@ -2907,7 +2929,7 @@ dlg.addEventListener('keydown', (e) => {
   // With the 3D view focused, the keys move it; anywhere else, left and right change the model.
   if (e.target === $('look-solid') && View3d.key(e, lookMove)) return;
   const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-  if (d) { e.preventDefault(); step(d); }
+  if (d) { e.preventDefault(); (at.fault && lean() ? stepFault : step)(d); }
 });
 $('look-all').onclick = () => {
   Object.assign(cmp, { spot: at.spot, shot: at.shot });
@@ -2998,6 +3020,7 @@ const notes = $('notes'); const fold = node('details', 'fold');
 fold.append(node('summary', '', ($('tabs').querySelector('[data-view=notes]') || {}).textContent || ''));
 function arrange() {
   document.body.classList.toggle('lean', lean());
+  if (lean()) $('look-pick').after($('point-start')); else $('look-view').append($('point-start')); // off the model
   if (!notes.childElementCount) return;
   if (lean()) { fold.append(notes); $('cards').append(fold); } else if (fold.parentNode) { $('compare').after(notes); fold.remove(); }
 }
@@ -3020,15 +3043,30 @@ function show(name, keep) {
 // ---- the phone's menu ----
 const menuBox = $('menu'); // only on a page with linked 3D
 // What it offers now: [words, what a tap does]. Each one uses the control it stands in for.
+const click = (b) => () => b.click();
+const moves = () => [`${document.body.classList.contains('movebar') ? 'Hide' : 'Show'} move and zoom buttons`, () => document.body.classList.toggle('movebar')];
+const names = () => (blind ? 'Show names' : 'Hide names');
+// The same for the enlarged view and its problems.
+function lookOffers() {
+  const o = at.list[at.k]; const next = at.list[wrap(at.k + 1, at.list.length)];
+  return [...(at.known ? [['See the whole model', click($('look-back'))], ['Point at something', pointer.aim],
+    ...(next === o ? [] : [[`Problems on ${next.letter}`, () => step(1)]]),
+    ['What we checked', () => {
+      $('how-name').textContent = 'What we checked on every one'; $('how-source').textContent = '';
+      const list = node('ul'); list.append(...M.checked.map((t) => node('li', '', t))); $('how-body').replaceChildren(list); openLayer($('how'));
+    }]] : [...(spots.length ? [['Close-ups', () => dlg.classList.add('closeups')]] : []), ['See this on all', click($('look-all'))]]),
+  ...(model && model.ready ? [moves()] : []), ['Download STL', click($('look-stl'))],
+  ...(blind ? [] : [['How it was made', () => explain(o)]]),
+  [names(), () => { click($('blind'))(); Object.assign(at, { list: ordered(), k: 0 }); if (at.known) toKnown(true); drawLook(); }]]; // to the first, as setBlind does
+}
 function offers() {
-  const click = (b) => () => b.click();
-  const swap = [blind ? 'Show names' : 'Hide names', click($('blind'))];
+  if (dlg.open) return lookOffers();
+  const swap = [names(), click($('blind'))];
   const words = notes.childElementCount && !blind ? [[fold.firstChild.textContent, () => { show('notes', true); visit(); }]] : [];
   if (view === 'cards') {
     const card = cards.find((c) => !c.hidden); const o = ordered()[one]; const bar = card.querySelector('.v3-bar');
-    const open = () => document.body.classList.toggle('movebar');
     return [['Enlarge', () => look(o, -1, 0, ordered(), !bar.hidden)],
-      ...(bar.hidden ? [] : [[`${document.body.classList.contains('movebar') ? 'Hide' : 'Show'} move and zoom buttons`, open]]),
+      ...(bar.hidden ? [] : [moves()]),
       ['Download STL', () => download([o])], ...(blind ? [] : [['How it was made', () => explain(o)]]), swap, ...words];
   }
   const [solid, flat] = $('side-kind').children; // with Download, all that the computer's More button opens
@@ -3041,7 +3079,7 @@ function offers() {
 if (menuBox) {
   layer(menuBox);
   $('menu-close').onclick = () => history.back();
-  $('menu-open').onclick = () => {
+  $('menu-open').onclick = $('look-menu').onclick = () => {
     $('menu-list').replaceChildren(...offers().map(([text, act]) => {
       const b = node('button', '', text); b.type = 'button';
       b.onclick = () => { addEventListener('popstate', act, { once: true }); history.back(); };
@@ -3049,7 +3087,7 @@ if (menuBox) {
     }));
     openLayer(menuBox);
   };
-  phone.addEventListener('change', () => { arrange(); cards.forEach((c) => c.known()); show(view === 'notes' && lean() ? 'cards' : view, true); });
+  phone.addEventListener('change', () => { arrange(); cards.forEach((c) => c.known()); show(view === 'notes' && lean() ? 'cards' : view, true); if (dlg.open) drawLook(); });
 }
 tabs[0].hidden = outs.length < 2;
 $('tabs').hidden = tabs.filter((b) => !b.hidden).length < 2;
