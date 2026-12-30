@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="ai-stl-plan-digest" content="d74414294f8f48f06147ed133c6c709cc8cdf3075d58343ed206f85dbb87924c">
+<meta name="ai-stl-plan-digest" content="922ec8438eb9ff3e3f780386cd92b40320daa68dc0154273706f17e667acc2dc">
 <title>The Driver — 5: The Driver and a Stationmaster</title>
 <style>
 :root{color-scheme:dark light;--accent:#d5338f;--bg:#101014;--card:#17171c;--line:#26262e;--ink:#e8e6ea;--dim:#98939f;--ok:#3fa46a;--bad:#d4484f;--warn:#c98a2d;--pre:#0d0d11;--well:#0a0a0c}
@@ -707,7 +707,6 @@ Wide picture, about 3 wide by 2 high, showing the same character twice at the sa
 <section class="rb-case" id="case-all-four-again-in-plain-grey">
 <h3 class="rb-case-h">All four again, in plain grey<span class="rb-case-count">1 prompt</span></h3>
 <p class="rb-case-note">Uses the four painted pictures from step 1.</p>
-<p class="rb-none">Text-only — no image inputs; the prompt below is the whole input.</p>
 <details class="rb-prompt"><summary><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>Prompt — r5-grey.txt<span class="rb-size">1 kB · 138 words</span></summary><div class="phead"><p class="path">projects/railway-rats-driver/prompts/r5-grey.txt</p><button class="copy" data-copy>Copy prompt</button></div><pre>Edit the attached picture. It shows one fantasy rat-man twice, from the front and from behind. Turn it into a picture of the same figure as an unpainted sculpture, in one plain, even, matt mid-grey clay all over.
 
 Change only the surface. Take away all colour, paint, rust, dirt, shine and printed-looking texture: single hairs, the weave of the cloth, the grain of the leather, fine scratches and pitting. Where there is fine fur or cloth, leave only its big clumps and folds.
@@ -737,7 +736,7 @@ Keep every shape exactly as it is: the pose, face, expression, hands, clothes, p
 </ul></div></details>
 <details class="tech"><summary><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg><span>Commands</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner md"><pre class="code"><code>python3 tools/render_runbook.py --runbook projects/railway-rats-driver/runbooks/r5-runbook.md --cases projects/railway-rats-driver/runbooks/r5-cases.json --lineage projects/railway-rats-driver/lineage.json --review-pending --inline r5-runbook.html
 PYTHONPATH=/opt/spending-approvals/app /opt/spending-approvals/venv/bin/python -m spending request --character railway-rats-driver --project railway-rats --name &quot;The Driver&quot; --title &quot;Round 5: eight pictures&quot; --goal &quot;See the Driver and a Stationmaster, painted and in plain grey&quot; --round r5 --openrouter 0.80 --page r5-runbook.html
-# After Dimitri approves it on the spending page:
+# After the yes on the spending page:
 export AI_STL_BUDGET=projects/railway-rats-driver AI_STL_ROUND=r5
 python3 tools/spend_preflight.py budget &quot;$AI_STL_BUDGET&quot;
 python3 tools/gen_round.py --manifest projects/railway-rats-driver/runbooks/r5-generation-paint.json --max-workers 1
