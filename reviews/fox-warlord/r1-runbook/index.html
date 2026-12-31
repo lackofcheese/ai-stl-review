@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="ai-stl-plan-digest" content="941097b3fc5b205d71e4c2c11bf02065b4b00686ae8f411e6cd3b1ebc8dd93a8">
+<title>Fox warlord — 1: Three ideas, in pictures</title>
+<style>
+:root{color-scheme:dark light;--accent:#d5338f;--bg:#101014;--card:#17171c;--line:#26262e;--ink:#e8e6ea;--dim:#98939f;--ok:#3fa46a;--bad:#d4484f;--warn:#c98a2d;--pre:#0d0d11;--well:#0a0a0c}
+@media (prefers-color-scheme: light){:root{--bg:#f6f5f7;--card:#ffffff;--line:#e2dfe6;--ink:#221f26;--dim:#6d6876;--ok:#237a48;--bad:#b13238;--warn:#96650f;--pre:#f2f1f4;--well:#eceaef}}
+:root[data-theme=light]{--bg:#f6f5f7;--card:#ffffff;--line:#e2dfe6;--ink:#221f26;--dim:#6d6876;--ok:#237a48;--bad:#b13238;--warn:#96650f;--pre:#f2f1f4;--well:#eceaef}
+:root[data-theme=dark]{--bg:#101014;--card:#17171c;--line:#26262e;--ink:#e8e6ea;--dim:#98939f;--ok:#3fa46a;--bad:#d4484f;--warn:#c98a2d;--pre:#0d0d11;--well:#0a0a0c}
+
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:20px 16px 64px; }
+h1 { font-size:1.5rem; margin:.2rem 0 0; text-wrap:balance }
+h2 { font-size:1.15rem; margin:2.4rem 0 .3rem; }
+.eyebrow { color:var(--accent); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; font-weight:600 }
+.crosslink { display:inline-flex; align-items:center; gap:.35rem; margin:.6rem 0 0;
+  font-size:.8rem; font-weight:600; color:var(--accent); text-decoration:none;
+  border:1px solid var(--accent); border-radius:99px; padding:.2rem .7rem }
+.crosslink:hover { background:var(--accent); color:#fff }
+.reviewtools { display:flex; justify-content:flex-end; margin:.35rem 0 0 }
+.devmode { display:inline-flex; align-items:center; gap:.5rem; color:var(--dim);
+  font-size:.76rem; font-weight:650; cursor:pointer; user-select:none }
+.devmode input { appearance:none; position:relative; width:2.15rem; height:1.18rem;
+  margin:0; border:1px solid var(--dim); border-radius:99px;
+  background:var(--line); cursor:pointer; transition:background .15s,border-color .15s }
+.devmode input::after { content:""; position:absolute; width:.78rem; height:.78rem;
+  left:.14rem; top:.13rem; border-radius:50%; background:var(--ink);
+  transition:transform .15s }
+.devmode input:checked { background:var(--accent); border-color:var(--accent) }
+.devmode input:checked::after { transform:translateX(.95rem); background:#fff }
+.devmode input:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.developer-only[hidden] { display:none !important }
+.developer-section { margin:2.4rem 0 0; padding:1rem;
+  border:1px dashed var(--line); border-radius:8px }
+.developer-section > h2:first-child { margin-top:0 }
+.breadcrumb { font-size:.8rem; color:var(--dim); margin:0 0 1rem }
+.breadcrumb a { color:var(--dim); text-decoration:none }
+.breadcrumb a:hover { color:var(--accent) }
+.breadcrumb .sep { opacity:.5; margin:0 .15rem }
+.sub { color:var(--dim); margin:.35rem 0 0; max-width:70ch }
+.blurb { color:var(--dim); margin:.2rem 0 1rem; max-width:75ch; font-size:.92rem }
+.callout { border:1px solid var(--line); border-left:3px solid var(--accent);
+  background:var(--card); padding:.8rem 1rem; border-radius:6px;
+  margin:1.2rem 0; max-width:75ch }
+.grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  overflow:hidden; display:flex; flex-direction:column; scroll-margin-top:1rem }
+.card:target { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) }
+.imgwrap { background:var(--well); display:flex; justify-content:center; cursor:zoom-in }
+.imgwrap img { max-width:100%; height:auto; max-height:440px; object-fit:contain }
+.coreinputs { margin:1.2rem 0 .4rem }
+.coreinputs h2 { margin:0 0 .5rem }
+.coreinputs .hint { color:var(--dim); font-weight:400; font-size:.85rem }
+.inputrow { display:flex; flex-wrap:wrap; gap:12px }
+.coreinput { margin:0; width:210px; max-width:100%;
+  background:var(--card); border:1px solid var(--line); border-radius:8px;
+  overflow:hidden; display:flex; flex-direction:column }
+.coreinput .imgwrap { border-bottom:1px solid var(--line) }
+.coreinput .imgwrap img { max-height:230px }
+.coreinput figcaption { color:var(--dim); font-size:.7rem; padding:.35rem .5rem;
+  word-break:break-all; font-family:ui-monospace,SFMono-Regular,Menlo,monospace }
+.meta { padding:.7rem .9rem 1rem; display:flex; flex-direction:column; gap:.55rem }
+.meta header { display:flex; align-items:baseline; gap:.6rem }
+.meta h3 { margin:0; font-size:.98rem; font-family:ui-monospace,Menlo,Consolas,monospace }
+.cost { color:var(--dim); font-size:.8rem; font-variant-numeric:tabular-nums }
+.call { margin-left:auto; font-size:.7rem; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase }
+.call.keeper { color:var(--ok) } .call.fixable { color:var(--warn) }
+.call.reject { color:var(--bad) } .call.other { color:var(--dim) }
+.call.pick { color:var(--accent) }
+.call { cursor:help }
+.recommendation { color:var(--ink) !important; font-size:.88rem !important;
+  padding:.55rem .65rem; border-left:3px solid var(--accent);
+  background:color-mix(in srgb,var(--accent) 8%,transparent); border-radius:4px }
+.recommendation strong { color:var(--accent); font-size:.7rem;
+  letter-spacing:.06em; text-transform:uppercase; margin-right:.3rem }
+.cardref { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem;
+  margin:-.15rem 0 .05rem }
+.refid { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.72rem;
+  font-weight:600; color:var(--accent); text-decoration:none;
+  border:1px solid var(--line); border-radius:99px; padding:.08rem .5rem;
+  overflow-wrap:anywhere }
+.refid:hover { border-color:var(--accent) }
+.refbtn { font:inherit; font-size:.66rem; font-weight:600; color:var(--dim);
+  background:transparent; border:1px solid var(--line); border-radius:99px;
+  padding:.08rem .5rem; cursor:pointer; white-space:nowrap }
+.refbtn:hover { color:var(--ink); border-color:var(--dim) }
+.refbtn.ok { color:var(--ok); border-color:var(--ok) }
+table { border-collapse:collapse; width:100%; font-size:.86rem }
+.tablewrap { overflow-x:auto }
+th,td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line);
+  vertical-align:top }
+th { color:var(--dim); font-weight:600; font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase }
+td:first-child, td:nth-child(2) { white-space:nowrap }
+td:nth-child(2) { font-family:ui-monospace,Menlo,Consolas,monospace }
+footer { color:var(--dim); font-size:.8rem; margin-top:3rem;
+  border-top:1px solid var(--line); padding-top:1rem }
+.statrow { display:flex; flex-wrap:wrap; gap:.15rem .5rem; margin:0 0 .1rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.72rem;
+  color:var(--dim) }
+.statrow span { white-space:nowrap }
+.chips { display:flex; flex-wrap:wrap; gap:5px }
+.chip { font-size:.68rem; font-weight:600; padding:.14rem .5rem; border-radius:99px;
+  border:1px solid; letter-spacing:.02em; cursor:default }
+.chip.ok { color:var(--ok); border-color:var(--ok) }
+.chip.bad { color:var(--bad); border-color:var(--bad) }
+.chip.warn { color:var(--warn); border-color:var(--warn) }
+.chip.unclear { color:var(--dim); border-color:var(--dim) }
+.detector-details { display:flex; flex-direction:column; gap:.45rem }
+.chip-group-label { margin:0; color:var(--dim); font-size:.68rem;
+  font-weight:600; letter-spacing:.06em; text-transform:uppercase }
+.meta p { margin:0; color:var(--dim); font-size:.86rem }
+details.more { margin:0 }
+details.more > summary { list-style:none; cursor:pointer; color:var(--dim);
+  font-size:.72rem; font-weight:600; display:inline-block;
+  border:1px dashed var(--line); border-radius:99px; padding:.14rem .55rem }
+details.more > summary::-webkit-details-marker { display:none }
+details.more > summary:hover { color:var(--ink); border-color:var(--dim) }
+details.more[open] > summary { margin-bottom:.45rem }
+details.more .chips { margin-top:.1rem }
+details.more .chipnote { margin:.25rem 0 0; font-size:.78rem }
+.asks ol, .steps ol { margin:.5rem 0 0; padding-left:1.3rem;
+  display:flex; flex-direction:column; gap:.7rem }
+.asks li, .steps li { padding-left:.2rem }
+.asks li::marker, .steps li::marker { color:var(--accent); font-weight:700 }
+.asks .q, .steps .t { font-weight:700 }
+.who { font-size:.66rem; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--accent); border:1px solid var(--accent);
+  border-radius:99px; padding:.05rem .45rem; margin-left:.45rem;
+  vertical-align:middle; white-space:nowrap }
+.when { font-size:.72rem; font-weight:600; color:var(--dim);
+  margin-left:.45rem; font-style:italic }
+.asks .d, .steps .d { color:var(--dim); font-size:.88rem; margin:.15rem 0 0 }
+.asks ul, .steps ul { margin:.3rem 0 0; padding-left:1.1rem; color:var(--dim);
+  font-size:.86rem; display:flex; flex-direction:column; gap:.25rem }
+.boxhead { font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+  font-weight:700; color:var(--accent); margin:0 }
+.intro { color:var(--dim); font-size:.9rem; margin:.3rem 0 0 }
+.ibtn { align-self:flex-start; font:inherit; font-size:.72rem; font-weight:600;
+  letter-spacing:.02em; color:var(--dim); background:transparent;
+  border:1px solid var(--line); border-radius:99px; padding:.18rem .65rem;
+  cursor:pointer }
+.ibtn:hover { color:var(--ink); border-color:var(--dim) }
+#lb, #ilb { position:fixed; inset:0; background:rgba(5,5,8,.93); display:flex;
+  justify-content:center; align-items:center; z-index:9; padding:12px }
+#lb { z-index:19; cursor:zoom-out; flex-direction:column; gap:.5rem;
+  touch-action:pan-y }
+#lb[hidden], #ilb[hidden] { display:none }
+#lb img { max-width:100%; max-height:calc(100vh - 7rem); object-fit:contain;
+  transform-origin:center center; will-change:transform; touch-action:none;
+  user-select:none; -webkit-user-drag:none; -webkit-user-select:none }
+#lb .cap { color:var(--dim); font-size:.85rem }
+.lb-meta { display:flex; flex-direction:column; align-items:center; gap:.35rem;
+  min-height:2.2rem; position:relative; z-index:20 }
+.lb-refrow { display:flex; align-items:center; justify-content:center; gap:.35rem;
+  flex-wrap:wrap }
+/* Keep both pill rows in the centered lightbox's layout while hidden. If a
+   comparison removes either row, the stack height changes and the image jumps. */
+.lb-refrow[hidden] { display:flex; visibility:hidden }
+.lb-refrow .refid { background:rgba(20,20,26,.72) }
+.lb-meta .refbtn { color:#bbb; border-color:#55515d;
+  background:rgba(20,20,26,.72) }
+.lb-meta .refbtn:hover { color:#fff; border-color:#aaa }
+.lb-control[hidden] { display:inline-block; visibility:hidden }
+.lb-control[aria-pressed="true"] { color:#fff; border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 24%,rgba(20,20,26,.72)) }
+.lb-nav { position:fixed; top:50%; transform:translateY(-50%); z-index:20;
+  border:0; background:rgba(20,20,26,.55); color:#fff; font-size:2rem;
+  line-height:1; width:3rem; height:4rem; border-radius:.5rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent }
+.lb-nav:hover { background:rgba(45,45,56,.8) }
+.lb-prev { left:max(.5rem, env(safe-area-inset-left)) }
+.lb-next { right:max(.5rem, env(safe-area-inset-right)) }
+.lb-count { position:fixed; left:0; right:0; z-index:20; text-align:center;
+  bottom:max(.7rem, env(safe-area-inset-bottom)); color:var(--dim);
+  font-size:.8rem; pointer-events:none }
+.panel { position:relative; background:var(--card); color:var(--ink);
+  border:1px solid var(--line); border-radius:8px; max-width:46rem;
+  width:calc(100vw - 2rem); max-height:88vh; overflow:auto;
+  padding:1.1rem 1.3rem 1.3rem }
+.panel h2 { margin:0 1.5rem .1rem 0; font-size:1rem;
+  font-family:ui-monospace,Menlo,Consolas,monospace }
+.panel h3 { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin:1.2rem 0 .4rem; font-weight:600 }
+.panel .gmeta { color:var(--dim); font-size:.82rem; margin:.15rem 0 0;
+  font-variant-numeric:tabular-nums }
+.panel .path { color:var(--dim); font-size:.78rem; margin:0 0 .35rem;
+  font-family:ui-monospace,Menlo,Consolas,monospace; overflow-wrap:anywhere }
+.panel pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--pre);
+  border:1px solid var(--line); border-radius:6px; padding:.75rem;
+  font-size:.78rem; line-height:1.5; margin:0 }
+.refs { display:flex; flex-wrap:wrap; gap:.75rem }
+.refs figure { margin:0; width:130px; font-size:.72rem }
+.refs img { width:100%; border:1px solid var(--line); border-radius:4px;
+  cursor:zoom-in }
+.refs figcaption { overflow-wrap:anywhere; color:var(--dim); margin-top:.2rem }
+.none { color:var(--dim); font-size:.85rem; margin:0 }
+.x { position:absolute; top:.45rem; right:.6rem; font:inherit; font-size:1.25rem;
+  border:0; background:transparent; cursor:pointer; color:var(--dim); line-height:1 }
+.x:hover { color:var(--ink) }
+
+/* Runbook chrome. The house tokens, lightbox and asset pipeline come from
+   review_page.py; everything here is the runbook page's own structure —
+   a decision-first header, the choices as cards, and the technical plan
+   behind per-subsection disclosures. */
+.md h2 { font-size:1.15rem; margin:2.2rem 0 .3rem }
+.md h3 { font-size:1rem; margin:1.6rem 0 .3rem }
+.md h4 { font-size:.9rem; margin:1.2rem 0 .3rem; color:var(--dim) }
+.md p { max-width:68ch; margin:.5rem 0 0 }
+.md ul, .md ol { max-width:68ch; padding-left:1.4rem }
+.md li { margin:.25rem 0 }
+.md a { color:var(--accent) }
+.md code, dl.facts code, .choice code { background:var(--pre);
+  border:1px solid var(--line); border-radius:4px; padding:.05rem .3rem;
+  font-size:.85em; font-family:ui-monospace,Menlo,Consolas,monospace }
+.md pre.code { background:var(--pre); border:1px solid var(--line); border-radius:6px;
+  padding:.75rem 1rem; overflow-x:auto; font-size:.8rem; line-height:1.5 }
+.md pre.code code { background:none; border:0; padding:0 }
+.md hr { border:0; border-top:1px solid var(--line); margin:2rem 0 }
+.ico { width:1em; height:1em; flex:none; stroke:currentColor; fill:none;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; vertical-align:-.12em }
+
+/* --- header ------------------------------------------------------------- */
+h1 { font-size:1.55rem; margin:.25rem 0 0; letter-spacing:-.01em }
+.statusrow { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .55rem;
+  margin:.7rem 0 0 }
+.statusrow.sub { margin:.4rem 0 0 }
+.pill { display:inline-flex; align-items:center; gap:.35rem; font-size:.74rem;
+  font-weight:700; border:1px solid; border-radius:99px; padding:.16rem .6rem;
+  white-space:nowrap }
+.pill .dot { width:.45rem; height:.45rem; border-radius:50%; background:currentColor }
+.pill.s-await { color:var(--warn); border-color:var(--warn) }
+.pill.s-appr { color:var(--accent); border-color:var(--accent) }
+.pill.s-run { color:var(--ok); border-color:var(--ok) }
+.pill.s-done, .pill.s-hold { color:var(--dim); border-color:var(--line) }
+.fact { display:inline-flex; align-items:center; gap:.3rem; font-size:.75rem;
+  color:var(--dim); border:1px solid var(--line); border-radius:99px;
+  padding:.16rem .6rem; text-decoration:none }
+.fact b { color:var(--ink); font-weight:600 }
+a.fact.link { color:var(--accent); border-color:var(--accent) }
+.fact.inert { opacity:.55 }
+
+/* --- the ask, promoted -------------------------------------------------- */
+.ask { margin:1.1rem 0 0; border:1px solid var(--line); border-left:3px solid var(--accent);
+  background:var(--card); border-radius:8px; padding:.85rem 1rem }
+.ask .lbl { display:flex; align-items:center; gap:.4rem; font-size:.7rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 .3rem }
+.ask p { margin:0; max-width:70ch }
+a.jump { font-size:.8rem; font-weight:600; text-decoration:none; white-space:nowrap;
+  color:var(--accent) }
+
+/* --- at a glance + spend meter ------------------------------------------ */
+.glance { display:grid; gap:8px; margin:1rem 0 0;
+  grid-template-columns:repeat(auto-fit,minmax(132px,1fr)) }
+.tile { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:.55rem .7rem; display:flex; flex-direction:column; gap:.12rem }
+.tile .k { display:flex; align-items:center; gap:.3rem; font-size:.66rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--dim) }
+.tile .v { font-size:1.05rem; font-weight:700; font-variant-numeric:tabular-nums }
+.tile .s { font-size:.72rem; color:var(--dim) }
+.meter { margin:.75rem 0 0; background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:.7rem .85rem }
+.meter .top { display:flex; justify-content:space-between; align-items:baseline;
+  gap:.5rem; font-size:.74rem; color:var(--dim); margin:0 0 .4rem }
+.meter .top b { color:var(--ink); font-size:.9rem; font-variant-numeric:tabular-nums }
+.bar { height:9px; border-radius:99px; background:var(--well); border:1px solid var(--line);
+  overflow:hidden; display:flex }
+.bar i { display:block; height:100%; background:var(--accent) }
+.legend { display:flex; flex-wrap:wrap; gap:.2rem .9rem; margin:.45rem 0 0;
+  font-size:.7rem; color:var(--dim) }
+.legend span { display:inline-flex; align-items:center; gap:.32rem }
+.legend i { width:.6rem; height:.6rem; border-radius:2px; background:var(--accent); flex:none }
+.legend i.r { opacity:.45 }
+.legend i.o { background:var(--well); border:1px solid var(--line) }
+
+/* --- sections: one line shows, the rest opens with a tap --------------------------------------------- */
+section.s { margin:1.5rem 0 0; scroll-margin-top:1rem }
+.fold > summary { display:flex; align-items:baseline; gap:.5rem; cursor:pointer; list-style:none;
+  padding:.45rem 0; min-height:2.4rem }
+.fold > summary::-webkit-details-marker { display:none }
+.fold > summary > span { flex:1; max-width:68ch } .line { padding:.45rem 0; max-width:68ch }
+.fold > summary > .chev { color:var(--accent); transition:transform .15s; align-self:center }
+.fold[open] > summary > .chev { transform:rotate(90deg) }
+.fold > .inner { padding:0 0 .6rem }
+.fold h2 { display:inline-flex; align-items:center; gap:.5rem; font-size:1.02rem; margin:0 }
+.fold h2 .ico { color:var(--accent) }
+.fold.whole { border-top:1px solid var(--line); margin:.6rem 0 0; scroll-margin-top:1rem }
+.fold.whole > summary { align-items:center; min-height:2.9rem }
+.choice .fold > summary { font-size:.78rem; color:var(--dim) }
+section.s > h2 { display:flex; align-items:center; gap:.5rem; font-size:1.02rem;
+  margin:0 0 .3rem }
+section.s > h2 .ico { color:var(--accent); width:1.05em; height:1.05em }
+section.s > h2::after { content:""; flex:1; height:1px; background:var(--line) }
+.md.cta { background:var(--card); border:1px solid var(--accent); border-radius:10px;
+  padding:.35rem 1.05rem .95rem; margin-top:.6rem }
+.md.cta ol li::marker, .md.cta ul li::marker { color:var(--accent); font-weight:700 }
+
+/* --- pipeline strip + round lineage ------------------------------------- */
+.strips { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:.7rem .85rem; margin:.9rem 0 0 }
+.stage, .lineage { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem }
+.lineage { margin-top:.55rem }
+.stage .lbl, .lineage .lbl { font-size:.64rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--dim); margin-right:.15rem }
+.stage .st { font-size:.71rem; font-weight:600; color:var(--dim);
+  border:1px solid var(--line); border-radius:99px; padding:.16rem .55rem; white-space:nowrap }
+.stage .st.now { color:var(--bg); background:var(--accent); border-color:var(--accent) }
+.stage .st.opt { border-style:dashed }
+.stage .arw, .lineage .arw { color:var(--line); font-size:.8rem }
+.lineage .rn { font-size:.72rem; color:var(--dim); border:1px solid var(--line);
+  border-radius:6px; padding:.16rem .5rem }
+.lineage .rn.this { color:var(--ink); border-color:var(--accent); font-weight:700 }
+.lineage .rn.next { border-style:dashed }
+
+/* --- choices as cards ---------------------------------------------------
+   The choices table is the round's comparison and the first thing a reviewer
+   reads. As a table its prose columns forced a 544px grid into a 343px phone
+   column, so the same cells render as one card per choice and simply stack. */
+.choices { display:grid; gap:12px; margin:.7rem 0 0;
+  grid-template-columns:repeat(auto-fit,minmax(255px,1fr)) }
+.choice { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:.85rem .95rem; display:flex; flex-direction:column; gap:.5rem }
+.choice header { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
+.choice .key { font-size:.78rem; font-weight:800; color:var(--accent);
+  border:1px solid var(--accent); border-radius:6px; padding:.1rem .42rem }
+.choice h3 { margin:0; font-size:.97rem; font-weight:700 }
+.choice .rolls { margin-left:auto; font-size:.7rem; font-weight:700; color:var(--dim);
+  border:1px solid var(--line); border-radius:99px; padding:.1rem .5rem;
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+.choice ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column;
+  gap:.32rem }
+.choice li { display:flex; gap:.45rem; font-size:.87rem; line-height:1.45 }
+.choice li .ico { color:var(--accent); margin-top:.28em; width:.5em; height:.5em }
+.choice .foot { display:flex; flex-direction:column; gap:.3rem; margin-top:auto;
+  padding-top:.15rem }
+.choice .cx { margin:0; font-size:.78rem; color:var(--dim) }
+.choice .ck { font-size:.62rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--dim); margin-right:.4rem }
+.choice a.jump { display:inline-flex; align-items:center; gap:.3rem; font-size:.71rem;
+  color:var(--dim); border:1px solid var(--line); border-radius:99px;
+  padding:.14rem .55rem; align-self:flex-start; margin-top:.15rem }
+.choice a.jump:hover { color:var(--accent); border-color:var(--accent) }
+
+/* --- roll matrix -------------------------------------------------------- */
+.shape { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:.8rem .9rem; margin:12px 0 0; overflow-x:auto }
+.mx { display:grid; gap:6px; min-width:min(100%,320px) }
+.mx .hd { font-size:.63rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--dim); text-align:center; overflow-wrap:anywhere }
+.mx .rh { font-size:.74rem; font-weight:700; display:flex; align-items:center;
+  padding-right:.4rem; white-space:nowrap; max-width:9rem; overflow:hidden;
+  text-overflow:ellipsis }
+.mx .cell { background:var(--card); border:1px solid var(--line); border-radius:5px;
+  height:30px; display:flex; align-items:center; justify-content:center;
+  color:var(--accent) }
+.mx .cell.empty { opacity:.25; background:none }
+.shape .cap { font-size:.74rem; color:var(--dim); margin:.55rem 0 0 }
+.shape .cap b { color:var(--ink) }
+
+/* --- cost breakdown ----------------------------------------------------- */
+.costgrid { display:grid; gap:6px; margin:.7rem 0 0; max-width:34rem }
+.costrow { display:grid; grid-template-columns:8rem 1fr 5.5rem; align-items:center;
+  gap:.6rem; font-size:.8rem }
+.costrow .n { color:var(--dim); font-family:ui-monospace,Menlo,monospace; font-size:.76rem;
+  overflow-wrap:anywhere }
+.costrow .t { height:7px; border-radius:99px; background:var(--accent); opacity:.75 }
+.costrow .a { text-align:right; font-variant-numeric:tabular-nums; font-weight:600 }
+.costrow.total { border-top:1px solid var(--line); padding-top:.35rem; margin-top:.2rem }
+.costrow.total .n { color:var(--ink); font-weight:700 }
+
+/* --- round facts -------------------------------------------------------- */
+dl.facts { display:grid; grid-template-columns:auto 1fr; gap:.35rem 1.1rem; margin:.7rem 0 0;
+  background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:.85rem 1rem; font-size:.86rem }
+dl.facts dt { color:var(--dim); font-weight:700; white-space:nowrap; font-size:.72rem;
+  letter-spacing:.06em; text-transform:uppercase; padding-top:.12rem }
+dl.facts dd { margin:0; max-width:66ch }
+@media (max-width:520px) {
+  dl.facts { grid-template-columns:1fr; gap:.1rem }
+  dl.facts dd { margin:0 0 .55rem }
+}
+
+/* --- technical plan ----------------------------------------------------- */
+details.tech { margin:.6rem 0 0; border:1px solid var(--line); border-radius:8px;
+  background:var(--card); padding:0 .95rem }
+details.tech > summary { cursor:pointer; padding:.7rem 0; font-weight:600; font-size:.88rem;
+  list-style:none; display:flex; align-items:center; gap:.45rem }
+details.tech > summary::-webkit-details-marker { display:none }
+details.tech > summary .ico { color:var(--accent) }
+details.tech > summary .chev { margin-left:auto; color:var(--dim); transition:transform .15s }
+details.tech[open] > summary .chev { transform:rotate(90deg) }
+details.tech .inner { padding:0 0 .8rem }
+details.tech .inner > :first-child { margin-top:0 }
+details.tech .md p, details.tech .md ul, details.tech .md ol { font-size:.87rem }
+
+/* --- tables (the experiment matrix and any prose table) -----------------
+   review_page.py pins cols 1-2 to nowrap+monospace for its short id columns;
+   a runbook table carries prose, so undo both and let auto layout balance. */
+.md .tablewrap { margin:.4rem 0 1.2rem }
+.md th, .md td { white-space:normal; overflow-wrap:break-word; font-family:inherit }
+.md td code { overflow-wrap:anywhere }
+.md table { min-width:30rem }
+
+/* --- inputs: one block per case, images grouped by artifact -------------- */
+.rb-inputs > h2 { display:flex; align-items:center; gap:.5rem; font-size:1.02rem;
+  margin:0 0 .3rem }
+.rb-inputs > h2 .ico { color:var(--accent); width:1.05em; height:1.05em }
+.rb-inputs > h2::after { content:""; flex:1; height:1px; background:var(--line) }
+.rb-case { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:.8rem 1rem 1rem; margin:.9rem 0; scroll-margin-top:3.4rem }
+.rb-case:target { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) }
+.rb-case-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .6rem;
+  margin:0; font-size:1rem }
+.rb-case-count { color:var(--dim); font-size:.72rem; font-weight:400;
+  font-variant-numeric:tabular-nums }
+.rb-case-note { color:var(--dim); font-size:.88rem; margin:.3rem 0 0; max-width:70ch }
+.rb-art { margin:.85rem 0 0 }
+.rb-art-h { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin:0 0 .4rem }
+.rb-art-label { font-size:.7rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent) }
+.rb-art-id { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.72rem;
+  color:var(--dim); overflow-wrap:anywhere }
+.rb-art .ibtn { padding:.08rem .5rem; font-size:.66rem }
+.rb-strip { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)) }
+.rb-fig { margin:0; min-width:0; background:var(--well); border:1px solid var(--line);
+  border-radius:6px; overflow:hidden; display:flex; flex-direction:column }
+.rb-fig .imgwrap { border-bottom:1px solid var(--line) }
+.rb-fig .imgwrap img { max-height:300px }
+.rb-fig figcaption { color:var(--dim); font-size:.7rem; padding:.3rem .5rem }
+.rb-none { color:var(--dim); font-size:.86rem; margin:.6rem 0 0 }
+details.rb-prompt { margin:.85rem 0 0; background:var(--pre); border:1px solid var(--line);
+  border-radius:6px; padding:0 .9rem }
+details.rb-prompt > summary { cursor:pointer; padding:.55rem 0; font-size:.82rem;
+  font-weight:600; color:var(--accent); list-style:none; display:flex;
+  align-items:center; gap:.4rem }
+details.rb-prompt > summary::-webkit-details-marker { display:none }
+details.rb-prompt .chev { transition:transform .15s }
+details.rb-prompt[open] .chev { transform:rotate(90deg) }
+details.rb-prompt .rb-size { margin-left:auto; color:var(--dim); font-weight:400;
+  font-size:.72rem; font-variant-numeric:tabular-nums }
+details.rb-prompt .phead { display:flex; align-items:center; gap:.5rem; margin:0 0 .4rem }
+details.rb-prompt .path { color:var(--dim); font-size:.72rem; margin:0; flex:1; min-width:0;
+  font-family:ui-monospace,Menlo,Consolas,monospace; overflow-wrap:anywhere }
+/* No inner max-height: the text is already behind a disclosure, and a nested
+   scroller inside a long page is miserable to use on a phone. */
+details.rb-prompt pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg);
+  border:1px solid var(--line); border-radius:6px; padding:.7rem .85rem; font-size:.78rem;
+  line-height:1.55; margin:0 0 .85rem }
+.copy { font:inherit; font-size:.68rem; font-weight:600; color:var(--dim);
+  background:transparent; border:1px solid var(--line); border-radius:99px;
+  padding:.12rem .55rem; cursor:pointer; white-space:nowrap }
+.copy:hover { color:var(--ink); border-color:var(--dim) }
+.copy.done { color:var(--ok); border-color:var(--ok) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important } }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M7.5 8l-2.5 5h5zM16.5 8l2.5 5h-5z"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5.6a1.6 1.6 0 0 1 3.2 0V11m0-1.2a1.6 1.6 0 0 1 3.2 0V12m0-1a1.6 1.6 0 0 1 3.2 0v4.4A5.6 5.6 0 0 1 12.8 21h-1.3a5 5 0 0 1-3.9-1.9L4.9 15a1.6 1.6 0 0 1 2.5-2L9 15"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4v9.2M14.4 9.6a2.6 2.6 0 0 0-4.8 1.2c0 2.6 4.8 1 4.8 3.6a2.6 2.6 0 0 1-4.8 1.2"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol><symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol><symbol id="i-img" viewBox="0 0 24 24"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="m3.9 17 5-4.6 4 3.4 3-2.4 4.2 3.6"/></symbol><symbol id="i-txt" viewBox="0 0 24 24"><path d="M6.5 3.6h7.2L18.5 8.4V20.4H6.5z"/><path d="M13.4 3.8v4.8h4.9M9.2 12.6h6M9.2 16h6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 7 6.5-7 6.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 1.8"/></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="8.5" r="2.2"/><path d="M6.5 7.7v8.6M17.5 10.7c0 3.4-2.6 4.6-5.4 5.1"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 3.5h4M10.8 3.5v6.2L5.6 18a2 2 0 0 0 1.7 3h9.4a2 2 0 0 0 1.7-3l-5.2-8.3V3.5"/><path d="M8 14.5h8"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6z"/><path d="M4 7.6l8 4.4 8-4.4M12 12v8.8"/></symbol></defs></svg>
+<main>
+<div class="eyebrow">Round 1 · concept sweep</div>
+<h1>Fox warlord — 1: Three ideas, in pictures</h1>
+<div class="statusrow"><span class="pill s-await"><span class="dot"></span>Awaiting sign-off</span><span class="fact">Opened <b>2026-12-30</b></span></div>
+<div class="statusrow sub"><span class="fact inert" title="Published at round close">&#128203; Review panel &mdash; at round close</span></div>
+<section class="ask" id="ask"><p class="lbl"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>What we need from you</p><div class="md"><p><strong>Anything to change before we draw it?</strong> We suggest 65 mm to the ear tips, level with the golem.</p>
+<p>The pictures will then help you choose armour or robes, which face, and one weapon or two.</p></div></section>
+<section class="s" id="goal"><h2><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Goal</h2><details class="fold"><summary><span>Find a look for the army&#x27;s leader: a huge winged fox demon with nine tails, a crown of snake skulls and a heavy polearm.</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="strips"><div class="stage"><span class="lbl">Default path</span><span class="st now">Concept</span><span class="arw">&rsaquo;</span><span class="st">Turnaround</span><span class="arw">&rsaquo;</span><span class="st">Meshy</span><span class="arw">&rsaquo;</span><span class="st">Mesh check</span><span class="arw">&rsaquo;</span><span class="st">Test print</span></div></div></div></details></section>
+<section class="s" id="choices"><h2><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg>The choices on the table</h2><div class="choices"><article class="choice"><header><h3>Armoured general</h3><span class="rolls">4 rolls</span></header><ul><li><svg class="ico" aria-hidden="true"><use href="#i-dot"/></svg><span>Fox head, layered armour, wings spread wide</span></li></ul><details class="fold"><summary><span>Input(s)</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="foot"><p class="cx"><span class="ck">Input(s)</span><code>r1-armour.txt</code></p><a class="jump" href="#case-armoured-general"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>See this case&rsquo;s inputs</a></div></div></details></article><article class="choice"><header><h3>Snow ruler</h3><span class="rolls">4 rolls</span></header><ul><li><svg class="ico" aria-hidden="true"><use href="#i-dot"/></svg><span>Cold human face, pale robes, wings hanging like a cloak, plus a big ice sword</span></li></ul><details class="fold"><summary><span>Input(s)</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="foot"><p class="cx"><span class="ck">Input(s)</span><code>r1-robes.txt</code></p><a class="jump" href="#case-snow-ruler"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>See this case&rsquo;s inputs</a></div></div></details></article><article class="choice"><header><h3>Robes under armour</h3><span class="rolls">4 rolls</span></header><ul><li><svg class="ico" aria-hidden="true"><use href="#i-dot"/></svg><span>Fox mask, both hands on the polearm, wings curving forward</span></li></ul><details class="fold"><summary><span>Input(s)</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="foot"><p class="cx"><span class="ck">Input(s)</span><code>r1-both.txt</code></p><a class="jump" href="#case-robes-under-armour"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>See this case&rsquo;s inputs</a></div></div></details></article></div><details class="fold"><summary><span>How the choices compare</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="md"><p>Four AI models each draw every idea once.</p></div><div class="shape"><div class="mx" style="grid-template-columns:auto repeat(4,minmax(46px,1fr))"><span></span><span class="hd">roll 1</span><span class="hd">roll 2</span><span class="hd">roll 3</span><span class="hd">roll 4</span><span class="rh">Armoured general</span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="rh">Snow ruler</span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="rh">Robes under armour</span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span><span class="cell"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg></span></div><p class="cap"><b>12 rolls total</b> — 3 choices, 4 + 4 + 4</p></div><div class="md"><p>You can mix parts, such as one idea&#x27;s face with another&#x27;s wings.</p></div></div></details></section>
+<details class="rb-inputs fold whole" id="inputs">
+<summary><h2><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>Inputs and full prompts</h2><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+<p class="blurb">Everything that goes in, grouped by the choice it belongs to. Click any image to zoom; open a prompt to read the exact text this round spends against. Crop sets show both the cut overview and every exact output crop.</p>
+<section class="rb-case" id="case-armoured-general">
+<h3 class="rb-case-h">Armoured general<span class="rb-case-count">1 prompt</span></h3>
+<p class="rb-none">Text-only — no image inputs; the prompt below is the whole input.</p>
+<details class="rb-prompt"><summary><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>Prompt — r1-armour.txt<span class="rb-size">3 kB · 467 words</span></summary><div class="phead"><p class="path">projects/fox-warlord/prompts/r1-armour.txt</p><button class="copy" data-copy>Copy prompt</button></div><pre>Photorealistic full-figure character design in natural materials (silk, bone, fur, old iron, frost), in a square picture. A huge winged fox demon who rules a frozen country: a very tall commander with a wide, heavy build, standing perfectly still and faintly bored, as if nothing alive is worth hurrying for. It has the head of a living white fox, with a closed muzzle and narrow, half-shut eyes. It wears worn, old armour: wide shoulder guards of overlapping lacquered plates, a plain iron breastplate, and rows of long plates below the belt, like a heavy skirt, over thick, ragged trousers and iron-shod boots, with both feet flat on the ground. The wings are raised and spread wide to both sides. One hand grips the polearm. The other hand rests in a closed fist against its belt. On its head sits a low, heavy crown made of small snake skulls packed side by side and joined into one solid band, with the two thick, upright fox ears rising behind it. Two enormous wings of thick, pale bone grow from its shoulder blades. Broad sheets of old, ragged silk fill most of the space between the wing bones, so that each wing is one solid shape with a torn lower edge, not a bare rack of thin bones. Exactly nine thick, bushy fox tails with pale tips rise from one place at the base of its back, below the wings, and spread low to both sides like a fan, overlapping near their roots. The long weapon is a rusted iron polearm as tall as the top of the crown: a shaft about twice as thick as the demon&#x27;s thumb, topped by one heavy, broad blade with a studded iron club head just below it. The foot of the shaft stands on the ground and the shaft is upright, close to the body. It has exactly two arms, two hands and two wings. Each hand has four thick fingers and a thumb, a little bigger than life. Frost has built up in short, thick, blunt lumps along the hems, the wing edges and the tail tips, with no hanging icicles. Its proportions are slightly bolder than a real person&#x27;s, about seven heads tall, not cartoonish. Every part is thick and simple enough to be carved from solid blocks: no thin spikes, no loose threads, nothing dangling free. No horns, only one head, no flames, no blood, no mist, no falling snow. One figure only, seen from the front and slightly to one side, so that the face, both hands, both wings and the tails can all be seen. The whole figure is in frame, wing tips included, with space around it. Plain pale background, soft even light. No writing or labels in the picture, no base, no scenery, no second view.
+</pre></details>
+</section>
+<section class="rb-case" id="case-snow-ruler">
+<h3 class="rb-case-h">Snow ruler<span class="rb-case-count">1 prompt</span></h3>
+<p class="rb-none">Text-only — no image inputs; the prompt below is the whole input.</p>
+<details class="rb-prompt"><summary><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>Prompt — r1-robes.txt<span class="rb-size">3 kB · 512 words</span></summary><div class="phead"><p class="path">projects/fox-warlord/prompts/r1-robes.txt</p><button class="copy" data-copy>Copy prompt</button></div><pre>Photorealistic full-figure character design in natural materials (silk, bone, fur, old iron, frost), in a square picture. A huge winged fox demon who rules a frozen country: a very tall commander with a wide, heavy build, standing perfectly still and faintly bored, as if nothing alive is worth hurrying for. It has a pale, beautiful, cold human face, with half-shut eyes and long, heavy white hair lying in thick locks against its shoulders. It wears wide, pale robes in many heavy layers, with a broad stiff sash and very wide sleeves. The robes fall in a few deep folds and spread where they meet the ground, so no legs or feet show. The wings are half folded and hang down behind it like the two halves of an open cloak, held well apart, with the tails fanning out between them and past their edges. One hand grips the polearm. The other hand rests on the end of the handle of a massive, broad sword of cloudy ice, which stands point down on the ground against the front of the robes. On its head sits a low, heavy crown made of small snake skulls packed side by side and joined into one solid band, with the two thick, upright fox ears rising behind it. Two enormous wings of thick, pale bone grow from its shoulder blades. Broad sheets of old, ragged silk fill most of the space between the wing bones, so that each wing is one solid shape with a torn lower edge, not a bare rack of thin bones. Exactly nine thick, bushy fox tails with pale tips rise from one place at the base of its back, below the wings, and spread low to both sides like a fan, overlapping near their roots. The long weapon is a rusted iron polearm as tall as the top of the crown: a shaft about twice as thick as the demon&#x27;s thumb, topped by one heavy, broad blade with a studded iron club head just below it. The foot of the shaft stands on the ground and the shaft is upright, close to the body. It has exactly two arms, two hands and two wings. Each hand has four thick fingers and a thumb, a little bigger than life. Frost has built up in short, thick, blunt lumps along the hems, the wing edges and the tail tips, with no hanging icicles. Its proportions are slightly bolder than a real person&#x27;s, about seven heads tall, not cartoonish. Every part is thick and simple enough to be carved from solid blocks: no thin spikes, no loose threads, nothing dangling free. No horns, only one head, no flames, no blood, no mist, no falling snow. One figure only, seen from the front and slightly to one side, so that the face, both hands, both wings and the tails can all be seen. The whole figure is in frame, wing tips included, with space around it. Plain pale background, soft even light. No writing or labels in the picture, no base, no scenery, no second view.
+</pre></details>
+</section>
+<section class="rb-case" id="case-robes-under-armour">
+<h3 class="rb-case-h">Robes under armour<span class="rb-case-count">1 prompt</span></h3>
+<p class="rb-none">Text-only — no image inputs; the prompt below is the whole input.</p>
+<details class="rb-prompt"><summary><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>Prompt — r1-both.txt<span class="rb-size">3 kB · 507 words</span></summary><div class="phead"><p class="path">projects/fox-warlord/prompts/r1-both.txt</p><button class="copy" data-copy>Copy prompt</button></div><pre>Photorealistic full-figure character design in natural materials (silk, bone, fur, old iron, frost), in a square picture. A huge winged fox demon who rules a frozen country: a very tall commander with a wide, heavy build, standing perfectly still and faintly bored, as if nothing alive is worth hurrying for. Its face is a smooth, solid, pale fox mask with shallow dark eye hollows and a closed muzzle, and thick white hair falls from behind it onto its shoulders. It wears wide, pale, ragged silk robes that reach the ground, so no legs or feet show, and over them a few large pieces of old armour: wide shoulder guards of overlapping plates, a plain breastplate, and rows of plates over the hips. The wings are half open and curve forward a little on both sides, without covering the arms or the tails. It holds the polearm upright just to one side of its body with both hands, one above the other, so that the blade is beside its head and does not cover its face. On its head sits a low, heavy crown made of small snake skulls packed side by side and joined into one solid band, with the two thick, upright fox ears rising behind it. Two enormous wings of thick, pale bone grow from its shoulder blades. Broad sheets of old, ragged silk fill most of the space between the wing bones, so that each wing is one solid shape with a torn lower edge, not a bare rack of thin bones. Exactly nine thick, bushy fox tails with pale tips rise from one place at the base of its back, below the wings, and spread low to both sides like a fan, overlapping near their roots. The long weapon is a rusted iron polearm as tall as the top of the crown: a shaft about twice as thick as the demon&#x27;s thumb, topped by one heavy, broad blade with a studded iron club head just below it. The foot of the shaft stands on the ground and the shaft is upright, close to the body. It has exactly two arms, two hands and two wings. Each hand has four thick fingers and a thumb, a little bigger than life. Frost has built up in short, thick, blunt lumps along the hems, the wing edges and the tail tips, with no hanging icicles. Its proportions are slightly bolder than a real person&#x27;s, about seven heads tall, not cartoonish. Every part is thick and simple enough to be carved from solid blocks: no thin spikes, no loose threads, nothing dangling free. No horns, only one head, no flames, no blood, no mist, no falling snow. One figure only, seen from the front and slightly to one side, so that the face, both hands, both wings and the tails can all be seen. The whole figure is in frame, wing tips included, with space around it. Plain pale background, soft even light. No writing or labels in the picture, no base, no scenery, no second view.
+</pre></details>
+</section>
+<section class="rb-case" id="case-settings-and-brief">
+<h3 class="rb-case-h">Settings and brief<span class="rb-case-count">2 prompts</span></h3>
+<p class="rb-none">Text-only — no image inputs; the prompt below is the whole input.</p>
+<details class="rb-prompt"><summary><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>Generation manifest — All 12 pictures and their settings<span class="rb-size">5 kB · 318 words</span></summary><div class="phead"><p class="path">projects/fox-warlord/runbooks/r1-generation.json</p><button class="copy" data-copy>Copy generation manifest</button></div><pre>{
+  &quot;version&quot;: 1,
+  &quot;output_dir&quot;: &quot;../generated&quot;,
+  &quot;lineage&quot;: &quot;../lineage.json&quot;,
+  &quot;log_dir&quot;: &quot;../notes&quot;,
+  &quot;blind_manifest&quot;: &quot;../notes/r1-blind-manifest.json&quot;,
+  &quot;artifact_prefix&quot;: &quot;fox-warlord-r1-&quot;,
+  &quot;planned_artifact_ids&quot;: [
+    &quot;fox-warlord-r1-armour-flux31-1&quot;,
+    &quot;fox-warlord-r1-robes-flux31-1&quot;,
+    &quot;fox-warlord-r1-both-flux31-1&quot;,
+    &quot;fox-warlord-r1-armour-qwen21-1&quot;,
+    &quot;fox-warlord-r1-robes-qwen21-1&quot;,
+    &quot;fox-warlord-r1-both-qwen21-1&quot;,
+    &quot;fox-warlord-r1-armour-seed55-1&quot;,
+    &quot;fox-warlord-r1-robes-seed55-1&quot;,
+    &quot;fox-warlord-r1-both-seed55-1&quot;,
+    &quot;fox-warlord-r1-armour-gpt26sun-1&quot;,
+    &quot;fox-warlord-r1-robes-gpt26sun-1&quot;,
+    &quot;fox-warlord-r1-both-gpt26sun-1&quot;
+  ],
+  &quot;cells&quot;: [
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-armour-flux31&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-armour.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Armoured general: FLUX 3.1&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;black-forest-labs/flux-3-1-image&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;,
+      &quot;quality&quot;: &quot;high&quot;
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-robes-flux31&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-robes.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Snow ruler: FLUX 3.1&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;black-forest-labs/flux-3-1-image&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;,
+      &quot;quality&quot;: &quot;high&quot;
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-both-flux31&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-both.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Robes under armour: FLUX 3.1&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;black-forest-labs/flux-3-1-image&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;,
+      &quot;quality&quot;: &quot;high&quot;
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-armour-qwen21&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-armour.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Armoured general: Qwen Image 2.1 Pro&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;qwen/qwen-image-2.1-pro&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-robes-qwen21&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-robes.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Snow ruler: Qwen Image 2.1 Pro&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;qwen/qwen-image-2.1-pro&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-both-qwen21&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-both.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Robes under armour: Qwen Image 2.1 Pro&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;qwen/qwen-image-2.1-pro&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-armour-seed55&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-armour.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Armoured general: Seedream 5.5&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;bytedance-seed/seedream-5-5&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;,
+      &quot;cost_estimate_usd&quot;: 0.08
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-robes-seed55&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-robes.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Snow ruler: Seedream 5.5&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;bytedance-seed/seedream-5-5&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;,
+      &quot;cost_estimate_usd&quot;: 0.08
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-both-seed55&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-both.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Robes under armour: Seedream 5.5&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;bytedance-seed/seedream-5-5&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;resolution&quot;: &quot;2K&quot;,
+      &quot;cost_estimate_usd&quot;: 0.08
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-armour-gpt26sun&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-armour.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Armoured general: GPT Image 2.6 Sunburst&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;openai/gpt-image-2.6-sunburst&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;quality&quot;: &quot;high&quot;,
+      &quot;cost_estimate_usd&quot;: 0.15
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-robes-gpt26sun&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-robes.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Snow ruler: GPT Image 2.6 Sunburst&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;openai/gpt-image-2.6-sunburst&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;quality&quot;: &quot;high&quot;,
+      &quot;cost_estimate_usd&quot;: 0.15
+    },
+    {
+      &quot;out_stem&quot;: &quot;fox-warlord-r1-both-gpt26sun&quot;,
+      &quot;prompt_file&quot;: &quot;../prompts/r1-both.txt&quot;,
+      &quot;images&quot;: [],
+      &quot;label&quot;: &quot;Robes under armour: GPT Image 2.6 Sunburst&quot;,
+      &quot;route&quot;: &quot;openrouter&quot;,
+      &quot;model&quot;: &quot;openai/gpt-image-2.6-sunburst&quot;,
+      &quot;aspect&quot;: &quot;1:1&quot;,
+      &quot;quality&quot;: &quot;high&quot;,
+      &quot;cost_estimate_usd&quot;: 0.15
+    }
+  ]
+}
+</pre></details>
+<details class="rb-prompt"><summary><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg>Brief — What the pictures are checked against<span class="rb-size">2 kB · 399 words</span></summary><div class="phead"><p class="path">projects/fox-warlord/spec.md</p><button class="copy" data-copy>Copy brief</button></div><pre># Fox warlord: brief
+
+The huge winged fox demon who leads the fox army, for a printed miniature. Choices marked * are
+our suggestions and may change.
+
+- Very tall and heavily built, standing. * Still and bored: it never needs to hurry.
+- Exactly nine thick, bushy fox tails, from one root at the base of the back.
+- Two huge wings of bone with ragged silk between the bones, from the shoulder blades.
+- A crown of small snake skulls. * One low, solid band, with the fox ears behind it.
+- A heavy, rusted polearm: a broad blade with a studded club head below it.
+- Winter and ice: frost in short, thick, blunt lumps on the edges. No hanging icicles.
+- **Open, for round 1 to show:** armour, robes or both; a fox head, a human face or a fox mask;
+  one weapon, or a big ice sword as well.
+- * **65 mm from the ground to the ear tips**, level with the stone golem, above the sorcerer
+  (55 mm) and the knights (45 mm). Wings and weapon may go higher.
+- A 50 mm round base. * Feet or robe stay inside it; wings and tails may reach past it. No base in
+  the pictures; needing one later is not a fault.
+- Exactly two arms and one head. No horns, no flames, no gore.
+- No sculpted mist or snow: that is for the painter.
+
+## Making it strong
+
+For the 3D model; do not judge these in a picture. There is no single minimum thickness: judge each
+part by how far it sticks out and what it carries.
+
+- Wings: thick bones joined by sheets of silk, and wide roots. * Printed separately, with deep
+  joints that only fit one way.
+- Tails: thick, one solid root, resting against each other.
+- Polearm: thick, its foot on the ground, touching the body or robe. If it is a separate part, cut at
+  the sleeve, never at the wrist.
+- Crown and frost: solid lumps, nothing loose.
+
+## Either way is correct
+
+Never mark these as faults:
+
+- Any of the three outfits, faces and wing positions in the round 1 prompts.
+- Legs and boots may show, or be hidden by robes.
+- Some tails may be partly hidden behind the body or each other. Say how many can be counted.
+</pre></details>
+</section>
+</details>
+<section class="s" id="what-we-chose-and-why"><h2><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>What we chose, and why</h2><div class="line"><strong>Standing still, a bit bored:</strong> scarier than shouting, and stronger to print.</div><div class="line"><strong>Silk between the wing bones:</strong> bare bones would snap.</div><details class="fold"><summary><span><strong>Tails low, wings from the shoulders:</strong> so both fit on one back.</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="md"><p>The snow ruler tests hanging wings.</p></div></div></details><div class="line"><strong>One low band of skulls for the crown:</strong> loose snakes would snap.</div><div class="line"><strong>Polearm stands on the ground:</strong> it holds itself up.</div><div class="line"><strong>50 mm base:</strong> wings and tails will reach past it.</div><details class="fold"><summary><span><strong>Printed in parts:</strong> body with tails, then each wing with a deep joint.</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="md"><p>The polearm may be separate too.</p></div></div></details></section>
+<section class="s" id="judged"><h2><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>How the round is judged</h2><details class="fold"><summary><span>People choose by eye.</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="md"><p>An AI reviewer only lists faults: tails, hands, wings, thin parts.</p></div></div></details></section>
+<section class="s" id="cost"><h2><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Cost</h2><details class="fold"><summary><span>About 60 cents; we stop at $1.</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><div class="md"><p>No 3D credits yet.</p></div><div class="glance"><div class="tile"><span class="k"><svg class="ico" aria-hidden="true"><use href="#i-img"/></svg>Rolls</span><span class="v">12</span><span class="s">across 3 cases</span></div><div class="tile"><span class="k"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Planned</span><span class="v">$0.60</span><span class="s">of a $1.00 cap</span></div></div><div class="meter"><p class="top"><span>Planned spend against the round cap</span><b>$0.60 / $1.00</b></p><div class="bar"><i class="spent" style="width:60%;"></i></div><div class="legend"><span><i></i>images $0.60</span><span><i class="o"></i>Headroom $0.40</span></div></div><div class="costgrid"><div class="costrow"><span class="n">images</span><span class="t" style="width:100%"></span><span class="a">$0.60</span></div><div class="costrow"><span class="n">checks</span><span></span><span class="a">$0.00</span></div><div class="costrow total"><span class="n">planned</span><span></span><span class="a">$0.60</span></div></div></div></details></section>
+<details class="fold whole" id="facts"><summary><span><h2><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Round facts</h2></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><dl class="facts"><dt>Round type</dt><dd>concept sweep</dd><dt>Owner</dt><dd>Claude (local)</dd><dt>Date opened</dt><dd>2026-12-30</dd><dt>Inputs</dt><dd>three written descriptions, no pictures</dd><dt>Produces</dt><dd>12 pictures, <code>fox-warlord-r1-&lt;idea&gt;-&lt;model&gt;</code></dd><dt>Evaluation lanes</dt><dd>FAST — a fresh reviewer looks at each picture; SLOW — none</dd><dt>Spend</dt><dd>images $0.60 · checks $0 · cap $1.00</dd></dl></div></details>
+<details class="fold whole" id="tech"><summary><span><h2><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg>Technical plan</h2></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner"><p class="intro">models, prompts, commands (pipeline detail)</p>
+<details class="tech"><summary><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span>Experiment matrix</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner md"><p><code>r1-generation.json</code> holds one cell per picture. The stem ends in the model&#x27;s short name: <code>flux31</code>, <code>qwen21</code>, <code>seed55</code>, <code>gpt26sun</code>. All pictures are square, to fit the wings.</p>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Source / base (input)</th><th>Variant axes</th><th>Prompt</th><th>Out stem (output)</th></tr></thead><tbody><tr><td>1–4</td><td>text only; no images</td><td>four models</td><td><code>r1-armour.txt</code></td><td><code>fox-warlord-r1-armour-&lt;model&gt;</code></td></tr><tr><td>5–8</td><td>text only; no images</td><td>four models</td><td><code>r1-robes.txt</code></td><td><code>fox-warlord-r1-robes-&lt;model&gt;</code></td></tr><tr><td>9–12</td><td>text only; no images</td><td>four models</td><td><code>r1-both.txt</code></td><td><code>fox-warlord-r1-both-&lt;model&gt;</code></td></tr></tbody></table></div>
+<ul>
+<li>The three descriptions share their first and last parts word for word. The middle changes the face, clothes, wings and hands together, so this shows ideas and does not test one thing at a time.</li>
+<li>FLUX 3.1 is on trial, and Qwen Image 2.1 Pro, Seedream 5.5 and GPT Image 2.6 Sunburst are on the watchlist in <code>docs/image-model-policy.md</code>. All four need a one-off yes, asked for on the spending page. Their terms were read on 2026-12-27 and allow publishing. FLUX&#x27;s maker may train on what we send, which is only these words. Qwen and Seedream files hold a code the maker could trace to our request; the same yes covers publishing them with it.</li>
+<li>Expected prices: FLUX $0.06 ($0.045 until 2026-12-31), Qwen $0.046, Seedream $0.035, GPT Image about $0.05. GPT Image has no firm price limit, so each is held at $0.15 until its real cost is known. The spending page stops the round at $1.00.</li>
+<li>Nano Banana 3 is left out: it needs $1.33 set aside per picture, more than the whole round.</li>
+<li>If a company refuses a prompt, that picture is left out and noted.</li>
+<li>One picture per model and idea gives ideas. It does not rank the models.</li>
+</ul></div></details>
+<details class="tech"><summary><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg><span>Commands</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="inner md"><p>Approving the request on the spending page opens the round. First record the approved request&#x27;s number and wording in <code>docs/image-model-policy.md</code>, and merge that.</p>
+<pre class="code"><code>export AI_STL_BUDGET=projects/fox-warlord AI_STL_ROUND=r1
+python3 tools/spend_preflight.py budget &quot;$AI_STL_BUDGET&quot;
+python3 tools/gen_round.py --manifest projects/fox-warlord/runbooks/r1-generation.json --max-workers 1</code></pre>
+<p>Record the run id in <code>rounds.md</code> at once. After an interruption use <code>--resume-run</code>, never a new run.</p></div></details></div></details>
+</main>
+<div id="lb" hidden><button class="lb-nav lb-prev" data-nav="-1" aria-label="Previous image">&#8249;</button><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div><span class="lb-count" id="lb-count"></span><button class="lb-nav lb-next" data-nav="1" aria-label="Next image">&#8250;</button></div>
+<div id="ilb" hidden><div class="panel">
+<button class="x" data-close aria-label="close">&times;</button>
+<div id="ilb-body"></div></div></div>
+
+<script>
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),
+      lbCap=document.getElementById('lb-cap'),lbCount=document.getElementById('lb-count'),
+      lbRefRow=document.getElementById('lb-refrow'),lbRef=document.getElementById('lb-ref'),
+      lbCopyId=document.getElementById('lb-copy-id'),lbCopyLink=document.getElementById('lb-copy-link'),
+      lbControl=document.getElementById('lb-control'),
+      lbPrev=lb.querySelector('.lb-prev'),lbNext=lb.querySelector('.lb-next'),
+      ilb=document.getElementById('ilb'),ibody=document.getElementById('ilb-body'),
+      developerMode=document.getElementById('developer-mode');
+let gal=[],idx=-1,showingControl=false;
+const MINS=1,MAXS=8,ZOOM_STEP=2.5;   // zoom bounds; tap toggles fit<->ZOOM_STEP
+let scale=1,tx=0,ty=0;               // current transform: translate(tx,ty) scale(scale)
+const pts=new Map();                 // active pointers, for pan + pinch
+let downX=0,downY=0,moved=false,panX=0,panY=0,pinchDist=0,pinchScale=1;
+function setDeveloperMode(enabled){
+  document.querySelectorAll('[data-developer]').forEach(function(node){node.hidden=!enabled;});
+  document.documentElement.dataset.developer=enabled?'true':'false';
+  if(developerMode)developerMode.setAttribute('aria-checked',enabled?'true':'false');
+}
+if(developerMode){
+  developerMode.addEventListener('change',function(){setDeveloperMode(developerMode.checked);});
+  setDeveloperMode(false);
+}
+// The gallery is scoped to where the opened image lives: reference thumbs
+// inside an inputs panel cycle among themselves, Core inputs form their own
+// small gallery, and review cards form the candidate gallery. Keeping Core
+// inputs out of candidate arrow navigation makes C a true temporary compare.
+function galleryFor(el){
+  const inInputs=el.closest('#ilb');
+  const inCore=el.closest('.coreinputs');
+  let list=Array.prototype.slice.call((inInputs||inCore||document).querySelectorAll('[data-full]'));
+  if(!inInputs&&!inCore) list=list.filter(function(n){
+    return !n.closest('#ilb')&&!n.closest('.coreinputs');
+  });
+  return list;
+}
+function clampPan(){
+  // Keep a magnified image from being dragged off-screen; recenter at fit.
+  const ox=Math.max(0,(lbImg.clientWidth*scale-window.innerWidth)/2);
+  const oy=Math.max(0,(lbImg.clientHeight*scale-window.innerHeight)/2);
+  tx=Math.min(ox,Math.max(-ox,tx));
+  ty=Math.min(oy,Math.max(-oy,ty));
+}
+function applyT(){
+  if(scale<=1){scale=1;tx=0;ty=0;}
+  clampPan();
+  lbImg.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+  lbImg.style.cursor=scale>1?'grab':'zoom-in';
+  updateNav();
+}
+function zoomAt(px,py,s2){
+  s2=Math.min(MAXS,Math.max(MINS,s2));
+  if(s2===scale)return;
+  const r=lbImg.getBoundingClientRect();      // includes current transform
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  tx+=(px-cx)*(1-s2/scale);
+  ty+=(py-cy)*(1-s2/scale);
+  scale=s2;
+  applyT();
+}
+function resetZoom(){scale=1;tx=0;ty=0;applyT();}
+function updateNav(){
+  const multi=gal.length>1;
+  lbPrev.style.display=multi?'':'none';
+  lbNext.style.display=multi?'':'none';
+  let t=multi?(idx+1)+' / '+gal.length:'';
+  if(showingControl)t='CONTROL'+(t?'  \u00b7  '+t:'');
+  if(scale>1.01) t=(t?t+'  \u00b7  ':'')+Math.round(scale*100)+'%';
+  lbCount.textContent=t;
+}
+function controlFor(z){
+  return z&&z.dataset.controlRef?document.getElementById(z.dataset.controlRef):null;
+}
+function setCandidateMeta(z){
+  lbCap.textContent=z.dataset.cap||'';
+  const ref=z.dataset.ref||'',anchor=z.dataset.anchor||'';
+  lbRefRow.hidden=!(ref&&anchor);
+  if(ref&&anchor){
+    lbRef.textContent='#'+ref;
+    lbCopyId.dataset.copyId='#'+ref;
+    lbCopyLink.dataset.copy=anchor;
+  }
+}
+function showAt(i){
+  if(i<0||i>=gal.length)return;
+  idx=i;const z=gal[i];
+  showingControl=false;
+  scale=1;tx=0;ty=0;                 // fit each freshly shown image
+  lbImg.src=z.dataset.full;setCandidateMeta(z);
+  lbControl.hidden=!controlFor(z);
+  lbControl.textContent='control [C]';
+  lbControl.setAttribute('aria-pressed','false');
+  applyT();
+}
+function toggleControl(){
+  if(lb.hidden||idx<0)return;
+  const z=gal[idx],control=controlFor(z);
+  if(!control)return;
+  showingControl=!showingControl;
+  if(showingControl){
+    lbImg.src=control.dataset.full;
+    lbCap.textContent='CONTROL \u00b7 '+(control.dataset.cap||'core input');
+    lbRefRow.hidden=true;
+    lbControl.textContent='back to candidate [C]';
+  }else{
+    lbImg.src=z.dataset.full;
+    setCandidateMeta(z);
+    lbControl.textContent='control [C]';
+  }
+  lbControl.setAttribute('aria-pressed',showingControl?'true':'false');
+  // Retain scale/tx/ty: same-framing flicker comparison is the point of this
+  // control. The image load hook reclamps for a different aspect ratio.
+  updateNav();
+}
+function nav(d){
+  if(lb.hidden||gal.length<2)return;
+  showAt((idx+d+gal.length)%gal.length);
+}
+function openFrom(z){
+  gal=galleryFor(z);idx=gal.indexOf(z);
+  lb.hidden=false;showAt(idx<0?0:idx);
+}
+function closeTop(){
+  if(!lb.hidden){lb.hidden=true;lbImg.removeAttribute('src');lbImg.style.transform='';
+                 gal=[];idx=-1;showingControl=false;scale=1;tx=0;ty=0;pts.clear();
+                 lbControl.hidden=true;lbControl.setAttribute('aria-pressed','false');}
+  else if(!ilb.hidden){ilb.hidden=true;ibody.innerHTML='';}
+}
+// Copy a card's short display id, or copy/share its deep link. The URL is this
+// page plus the card's #id anchor, so a recipient lands scrolled to (and
+// highlighting) that image.
+// Clipboard falls back to a hidden-textarea execCommand for sandboxed viewers
+// (e.g. the claude.ai artifact iframe) where navigator.clipboard is blocked.
+function refURL(id){return location.href.split('#')[0]+'#'+id;}
+function flashBtn(btn,msg){
+  const o=btn.textContent;btn.textContent=msg;btn.classList.add('ok');
+  setTimeout(function(){btn.textContent=o;btn.classList.remove('ok');},1200);
+}
+function legacyCopy(text){
+  try{const ta=document.createElement('textarea');ta.value=text;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+      ta.focus();ta.select();const ok=document.execCommand('copy');
+      document.body.removeChild(ta);return ok;}catch(_){return false;}
+}
+function copyText(text,btn){
+  function ok(){if(btn)flashBtn(btn,'copied \u2713');}
+  function fail(){if(btn)flashBtn(btn,'copy failed');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok,function(){legacyCopy(text)?ok():fail();});
+  }else{legacyCopy(text)?ok():fail();}
+}
+document.addEventListener('click',function(e){
+  const ci=e.target.closest('[data-copy-id]');
+  if(ci){copyText(ci.dataset.copyId,ci);e.preventDefault();return;}
+  const cp=e.target.closest('[data-copy]');
+  if(cp){copyText(refURL(cp.dataset.copy),cp);e.preventDefault();return;}
+  if(!lb.hidden){
+    if(e.target.closest('#lb-control')){toggleControl();e.preventDefault();return;}
+    const nb=e.target.closest('[data-nav]');
+    if(nb){nav(parseInt(nb.dataset.nav,10));return;}
+    if(e.target===lbImg)return;   // image taps/pans are handled by pointer events
+    closeTop();return;            // a click on the dark backdrop closes
+  }
+  const sh=e.target.closest('[data-share]');
+  if(sh){const url=refURL(sh.dataset.share);
+    // Web Share API where present, else copy. share() can also REJECT even
+    // when present (iframe permission / security policy / unsupported data —
+    // e.g. inside the claude.ai artifact frame): fall back to copy for those,
+    // but leave a user-cancelled share (AbortError) alone.
+    if(navigator.share){navigator.share({title:sh.dataset.title||document.title,url:url})
+        .catch(function(err){if(!err||err.name!=='AbortError')copyText(url,sh);});}
+    else{copyText(url,sh);}
+    e.preventDefault();return;}
+  const z=e.target.closest('[data-full]');
+  if(z){openFrom(z);return;}
+  const b=e.target.closest('[data-inputs]');
+  if(b){ibody.innerHTML='';
+        ibody.appendChild(document.getElementById(b.dataset.inputs).content.cloneNode(true));
+        ilb.hidden=false;return;}
+  if(e.target.closest('[data-close]')||e.target===ilb){closeTop();}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeTop();return;}
+  if(lb.hidden)return;
+  if(e.key==='ArrowRight'){nav(1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'){nav(-1);e.preventDefault();}
+  else if((e.key==='c'||e.key==='C')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    toggleControl();e.preventDefault();}
+  else if(e.key==='+'||e.key==='='){zoomAt(innerWidth/2,innerHeight/2,scale*1.4);e.preventDefault();}
+  else if(e.key==='-'||e.key==='_'){zoomAt(innerWidth/2,innerHeight/2,scale/1.4);e.preventDefault();}
+  else if(e.key==='0'){resetZoom();e.preventDefault();}
+});
+// Wheel / trackpad zooms toward the cursor.
+lb.addEventListener('wheel',function(e){
+  if(lb.hidden)return;
+  e.preventDefault();
+  zoomAt(e.clientX,e.clientY,scale*Math.exp(-e.deltaY*0.0015));
+},{passive:false});
+// A different control aspect can change the fitted element dimensions. Keep
+// the requested framing and clamp it once the replacement image has loaded.
+lbImg.addEventListener('load',function(){if(!lb.hidden)applyT();});
+// Pointer events unify mouse, touch and pen: one pointer pans (when zoomed)
+// or, if it barely moved, counts as a tap that toggles zoom / swipes; two
+// pointers pinch-zoom.
+function pdist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function pmid(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
+lbImg.addEventListener('pointerdown',function(e){
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  try{lbImg.setPointerCapture(e.pointerId);}catch(_){}
+  if(pts.size===1){moved=false;downX=e.clientX;downY=e.clientY;panX=e.clientX;panY=e.clientY;}
+  else if(pts.size===2){
+    const a=Array.from(pts.values());pinchDist=pdist(a[0],a[1]);pinchScale=scale;moved=true;
+  }
+});
+lbImg.addEventListener('pointermove',function(e){
+  if(!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const a=Array.from(pts.values());
+  if(a.length>=2){
+    if(pinchDist>0){const m=pmid(a[0],a[1]);zoomAt(m.x,m.y,pinchScale*pdist(a[0],a[1])/pinchDist);}
+    moved=true;return;
+  }
+  if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>6)moved=true;
+  if(scale>1){tx+=e.clientX-panX;ty+=e.clientY-panY;panX=e.clientX;panY=e.clientY;applyT();}
+});
+function pointerEnd(e){
+  if(!pts.has(e.pointerId))return;
+  pts.delete(e.pointerId);
+  if(pts.size===1){                 // second finger lifted: keep panning smoothly
+    const p=Array.from(pts.values())[0];panX=p.x;panY=p.y;pinchDist=0;return;
+  }
+  if(pts.size>0)return;             // still multi-touch
+  if(!moved){                       // a tap: toggle zoom at that point
+    if(scale>1)resetZoom();else zoomAt(downX,downY,ZOOM_STEP);
+    return;
+  }
+  if(scale===1&&gal.length>1){      // a swipe while at fit cycles the gallery
+    const dx=e.clientX-downX,dy=e.clientY-downY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)nav(dx<0?1:-1);
+  }
+}
+lbImg.addEventListener('pointerup',pointerEnd);
+lbImg.addEventListener('pointercancel',pointerEnd);
+lbImg.addEventListener('dragstart',function(e){e.preventDefault();});
+
+// A link to something folded away opens every fold around it.
+function reveal() {
+  var at = null;
+  try { at = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* not a link of ours */ }
+  for (var e = at; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true;
+  if (at) at.scrollIntoView();
+}
+addEventListener('hashchange', reveal); reveal();
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]');
+  if (!b) return;
+  var pre = b.closest('details').querySelector('pre');
+  navigator.clipboard.writeText(pre.textContent).then(function () {
+    var was = b.textContent;
+    b.textContent = 'Copied'; b.classList.add('done');
+    setTimeout(function () { b.textContent = was; b.classList.remove('done'); }, 1600);
+  });
+});
+</script>
+</body></html>
