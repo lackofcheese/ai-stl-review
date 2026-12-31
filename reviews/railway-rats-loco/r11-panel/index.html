@@ -1010,7 +1010,7 @@ function create(box, { centre, height, onView, painter }) {
       while (gl.getError() && !gl.isContextLost());
       const held = hold(read); show(held); // showing it may need more room, for the heatmap
       if (gl.getError()) { show(was); drop(held); throw new Error('no room for the full model'); }
-      drop(was);
+      drop(was); return held;
     },
     canvas,
     resting: () => !flight && !fingers.size && !spin.some(Boolean) && !nudged,
@@ -1218,12 +1218,74 @@ function download(files, { faults = false, more = [] } = {}) {
   });
   const line = (some, text) => (some.length ? [`${some.length < files.length ? `${some.map((f) => f.label).join(', ')}: ` : ''}${text}`] : []);
   const about = [
-    ...line(files.filter((f) => f.exact), 'the full model, with every triangle exact.'),
+    ...line(files.filter((f) => f.exact && !f.simplified), 'the full model, with every triangle exact.'),
+    ...line(files.filter((f) => f.exact && f.simplified), 'the lighter copy, with every triangle exact.'),
     ...line(files.filter((f) => !f.exact), 'for viewing, not a print file. Corners are rounded by less than 0.01 mm, so a mesh check may find small faults.'),
   ].map((t) => t[0].toUpperCase() + t.slice(1));
   sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
 }
 return { bar, key, download, measure, save, sheet, size };
+})();
+</script><script>'use strict';
+// A page may serve a full model behind a lighter copy. A 3D view opens on the lighter one, then the
+// full one takes its place. Each is about 11 MB, so a phone waits for a tap. On top of stage.js.
+window.FullDetail = (() => {
+const make = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let sharp = !matchMedia('(pointer:coarse)').matches && !matchMedia('(max-width:699px),(max-height:520px)').matches && !(navigator.connection || {}).saveData && !(navigator.deviceMemory < 4);
+let asked = false; // by a tap, which holds for the whole page
+const tooBig = new Set(); // addresses of full models this device could not hold
+const refining = new Set();
+// label: says "Simplified" on the view, and goes once that is no longer true. url: of the full model,
+// if there is one. ready(mesh): optional; makes what is shown from it. quiet(): nobody is turning the
+// view. done(shown, held): it is on screen. lost(): the device then took the 3D memory back.
+function refine(label, { url, bytes, stage, ready = (mesh) => mesh, quiet = () => stage().resting(), done, lost }) {
+  const own = new AbortController(); const { signal } = own;
+  let busy = false;
+  const me = { go, stop() { own.abort(); refining.delete(me); } };
+  if (!url) return me; // the label stays as the page was built
+  function offer() {
+    busy = false;
+    if (tooBig.has(url)) { label.textContent = 'Simplified'; return; }
+    const b = make('button', 'Full detail', { type: 'button', className: 'pill' });
+    b.onclick = () => { sharp = true; asked = true; refining.forEach((r) => r.go()); };
+    label.replaceChildren(make('span', 'Simplified'), b); // the page's style shows one of the two
+  }
+  async function go() {
+    if (busy || signal.aborted || tooBig.has(url)) return;
+    busy = true; label.textContent = 'Simplified'; // while it waits its turn
+    try {
+      const mesh = await StlStage.fetchFull(url, (f) => { if (!signal.aborted) label.textContent = `Full detail ${Math.round(f * 100)}%`; }, bytes, signal);
+      while (!signal.aborted && !quiet()) await new Promise((on) => { setTimeout(on, 100); });
+      if (signal.aborted) return;
+      if (!sharp) { offer(); return; } // turning was slow meanwhile
+      stage().canvas.addEventListener('webglcontextlost', () => {
+        if (document.hidden) return; // a phone does that to any page out of sight
+        tooBig.add(url); me.stop(); lost();
+      }, { signal });
+      const shown = ready(mesh); const held = stage().swap(shown);
+      refining.delete(me); label.hidden = true; done(shown, held);
+    } catch { if (!signal.aborted) offer(); }
+  }
+  refining.add(me); label.hidden = false; label.textContent = 'Simplified';
+  if (sharp) go(); else offer();
+  return me;
+}
+// Not told of frames where the view flies by itself: it does so as a page opens, while loading
+// makes any computer slow. Given how long each frame took to come after it was asked for, says when most
+// of the last ten were slow. Not the time between frames: a slow finger asks for few.
+function pacer() {
+  let waits = [];
+  return (waited) => {
+    if (waited < 5000) waits.push(waited); // longer is a page that was put away
+    if (waits.length < 10) return false;
+    const typical = waits.sort((a, b) => a - b)[5];
+    waits = [];
+    return typical > 45;
+  };
+}
+// slowed(): turning is slow here, so do not add full models unless someone asks.
+// giveUp(url): this device could not hold that one.
+return { refine, pacer, giveUp(url) { tooBig.add(url); }, slowed() { if (!asked) sharp = false; } };
 })();
 </script><script>'use strict';
 // Compare in 3D: up to four outputs side by side that turn and zoom as one.
@@ -1249,20 +1311,7 @@ function layout(count, width, height) {
   }
   return { cols: best.cols, h: Math.round(Math.max(best.h, 90)) };
 }
-// Given how long each frame took to come after it was asked for, says when most
-// of the last ten were slow. Not the time between frames: a slow finger asks for few.
-function pacer() {
-  let waits = [];
-  return (waited) => {
-    if (waited < 5000) waits.push(waited); // longer is a page that was put away
-    if (waits.length < 10) return false;
-    const typical = waits.sort((a, b) => a - b)[5];
-    waits = [];
-    return typical > 45;
-  };
-}
-
-function create({ M, outs, first, node, title, nameOf, camera, picture, loading, look, paintKnown, upFront, ordered, layer, openLayer, drawPicks, marksOf, changed, turned, straight, failed, refine, slowed }) {
+function create({ M, outs, first, node, title, nameOf, camera, picture, loading, look, paintKnown, upFront, ordered, layer, openLayer, drawPicks, marksOf, changed, turned, straight, failed, refine }) {
   const $ = (id) => document.getElementById(id);
   const grid = $('sides'); const rest = $('rest'); const swap = $('swap');
   const byId = (id) => outs.find((o) => o.id === id);
@@ -1276,7 +1325,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
   let eased = false; // whether the lighter models have been made
   let turn = 0; // counts the views as they are added
   let paused = false; // an enlarged view is open, and has the 3D memory to itself
-  const late = pacer();
+  const late = FullDetail.pacer();
   const views = () => shown.map((o) => sides.get(o)).filter((s) => s && s.stage);
 
   // Each output may hold the spot in a different place, so a copied view is moved by the difference.
@@ -1297,9 +1346,9 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     if (linked) keepUp(moving);
     // Not while it flies to a chosen angle, or a second tap would start from the angle it is leaving.
     if (side === leader && !side.stage.flying()) turned(side.stage.pose().az);
-    if (!slow && moving && late(waited)) slow = true;
+    if (!slow && moving && !side.stage.flying() && late(waited)) slow = true;
     // Making the lighter models takes a moment, so it waits for the first rest.
-    if (slow && !eased && !moving) { eased = true; slowed(); views().forEach((s, i) => setTimeout(() => { if (s.stage) s.stage.lighten(); }, 60 * i)); }
+    if (slow && !eased && !moving) { eased = true; FullDetail.slowed(); views().forEach((s, i) => setTimeout(() => { if (s.stage) s.stage.lighten(); }, 60 * i)); }
   }
   // A finger on one view stops the last one, or its flick would pull this one along.
   function lead(side) {
@@ -1534,7 +1583,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     focus(o) { const s = sides.get(o); if (s) s.name.focus({ preventScroll: true }); },
   };
 }
-return { create, layout, room, pacer, MOST };
+return { create, layout, room, MOST };
 })();
 </script><script>'use strict';
 // Which known faults a page shows up front. tools/review_faults.py has the format.
@@ -2014,47 +2063,8 @@ function loading(box, done, { bytes, simplified }) {
   box.querySelector('progress').value = done;
   box.querySelector('small').textContent = done < 1 ? `${megabytes(done * bytes)} of ${megabytes(bytes)} MB` : 'Getting it ready\u2026';
 }
-// ---- full detail ----
-// A page may serve a full model behind its lighter copy. A 3D view opens on the lighter one,
-// then the full one takes its place. Each is about 11 MB, so a phone waits for a tap.
-let sharp = !matchMedia('(pointer:coarse)').matches && !phone.matches && !(navigator.connection || {}).saveData && !(navigator.deviceMemory < 4);
-let asked = false; // by a tap, which holds for the whole page
-const tooBig = new Set(); // outputs whose full model this device could not hold
-const refining = new Set();
-// label: says "Simplified" on the view, and goes once that is no longer true. quiet(): nobody is
-// turning it. done(mesh): it is on screen. lost(): the device then took the 3D memory back.
-function refine(o, label, { stage, quiet = () => stage().resting(), done, lost }) {
-  const url = pool[`${o.id}/fine`]; const own = new AbortController(); const { signal } = own;
-  let busy = false;
-  const me = { go, stop() { own.abort(); refining.delete(me); } };
-  if (!url) return me; // the label stays as the page was built
-  function offer() {
-    busy = false;
-    if (tooBig.has(o)) { label.textContent = 'Simplified'; return; }
-    const b = node('button', 'pill', 'Full detail'); b.type = 'button';
-    b.onclick = () => { sharp = true; asked = true; refining.forEach((r) => r.go()); };
-    label.replaceChildren(node('span', '', 'Simplified'), b); // page.css shows one of the two
-  }
-  async function go() {
-    if (busy || signal.aborted || tooBig.has(o)) return;
-    busy = true; label.textContent = 'Simplified'; // while it waits its turn
-    try {
-      const mesh = await StlStage.fetchFull(url, (f) => { if (!signal.aborted) label.textContent = `Full detail ${Math.round(f * 100)}%`; }, o.fine, signal);
-      while (!signal.aborted && !quiet()) await new Promise((on) => { setTimeout(on, 100); });
-      if (signal.aborted) return;
-      if (!sharp) { offer(); return; } // turning was slow meanwhile
-      stage().canvas.addEventListener('webglcontextlost', () => {
-        if (document.hidden) return; // a phone does that to any page out of sight
-        tooBig.add(o); me.stop(); lost();
-      }, { signal });
-      stage().swap(mesh);
-      refining.delete(me); label.hidden = true; done(mesh);
-    } catch { if (!signal.aborted) offer(); }
-  }
-  refining.add(me); label.hidden = false; label.textContent = 'Simplified';
-  if (sharp) go(); else offer();
-  return me;
-}
+// The full model behind an output's lighter copy, if the page serves one.
+const refine = (o, label, how) => FullDetail.refine(label, { url: pool[`${o.id}/fine`], bytes: o.fine, ...how });
 // A chip row is rebuilt only when its labels change, so focus is not lost.
 function chips(box, labels, on, pick) {
   const same = box.children.length === labels.length
@@ -2771,7 +2781,7 @@ const beside = M.together ? Together.create({
     cmp.shot = wrap(Math.round(az / 45), M.angles.length);
     $('cmp-turn').children[1].textContent = M.angles[cmp.shot];
   },
-  refine, slowed() { if (!asked) sharp = false; },
+  refine,
   failed() { cmp.flat = true; cmp.sorry = '3D could not open here, so these are pictures. '; drawCompare(); },
 }) : null;
 if (beside) {
