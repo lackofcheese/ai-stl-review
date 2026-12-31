@@ -227,7 +227,7 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .reference .under-side{padding-right:6px}
 .under-side .pick{flex:none;width:42px;font-size:1.3rem}.under-side .pick[aria-pressed=true]{color:var(--bad)}
 .side .badge{position:absolute;left:6px;bottom:6px;font-size:.74rem}
-#side-linked,#side-stl{min-height:44px;padding:0 13px;border-radius:12px;background:var(--soft);font-weight:600}
+#side-linked,#side-stl,.pop .mirror{min-height:44px;padding:0 13px;border-radius:12px;background:var(--soft);font-weight:600}
 #side-linked[aria-pressed=true]::before{content:"\2713\00a0"}
 #side-linked[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 #rest>p{display:flex;flex-wrap:wrap;gap:0 12px;font-weight:600}#rest small{font-weight:400;font-size:.9rem}
@@ -291,6 +291,18 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
 .info-mark::after{content:"";position:absolute;inset:-12px}
 .info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* The Mirror switch of review_mirror.js. data-flips: a picture whose own script flips it, along with its zoom. */
+/* The pictures a model was made from may have words in them, so they stay as they were. */
+.mirrored img:not([data-flips],#how img),.mirrored canvas{scale:-1 1}
+.mirror-label{display:none}.mirrored .mirror-label{display:block;position:absolute;z-index:4;left:8px;top:52px;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#ffb84d;color:#15232a;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.mirrored .bar .mirror-label{position:static}.mirrored .view.big .mirror-label{position:fixed}
+/* On a comparison, the bar has the label only while its pictures stand side by side: every other view has its own. */
+.mirrored main:has(#tiles) .bar .mirror-label{display:none}.mirrored main:has(#compare:not([hidden]) #tiles:not([hidden])) .bar .mirror-label{display:block}
+.ph.mirrored .mirror-label{top:auto;bottom:calc(var(--ph-foot) + 70px);min-height:40px}.ph.mirrored .pics .mirror-label{bottom:8px}.ph-pointing .mirror-label{display:none!important}
+.more-box{border:0;padding:0;margin:0}.more-box summary{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.more-box summary::-webkit-details-marker{display:none}.more-box summary::before,.more-box summary::after{content:none!important}
+.more-box>div{position:fixed;z-index:20;display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px #0005}
+.more-box>div button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
+.more-box button[aria-pressed=true],.pop .mirror[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* Buttons for the 3D views (review_3d.js). The bar sits below a view, never on the model. */
 .v3-bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 8px;min-width:0;flex:none}.v3-bar[hidden]{display:none}
 .v3-bar button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -346,7 +358,7 @@ body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:n
 #ph-list .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#ph-list .ph-grid button{position:relative;padding:0;overflow:hidden;background:#fff}.ph-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
 .ph-grid span{position:absolute;left:5px;top:5px;padding:2px 8px;border-radius:12px;background:#15232a;color:#fff;font-size:.85rem;font-weight:700}.ph-grid .marked span{background:#c2263a}#ph-list .ph-grid [aria-current=true]{outline:4px solid #2f8fff;outline-offset:-4px}
 .ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
-#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}#ph-list #ph-tools[hidden]{display:none}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}
 /* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
 @media(orientation:landscape) and (max-height:520px){
 body.ph{--ph-row:0px;--ph-foot:0px}
@@ -400,7 +412,7 @@ body.ph{--ph-row:0px;--ph-foot:0px}
 <nav id="send" aria-label="Controls and steps"><div id="tools" role="group" aria-label="Controls"><button type="button" id="open-view" aria-expanded="false" aria-controls="pop-view"><b>View</b><small></small></button><button type="button" id="open-move" aria-expanded="false" aria-controls="pop-move"><b>Move &amp; zoom</b><small></small></button><button type="button" id="open-rest" aria-expanded="false" aria-controls="pop-rest"><b>Models</b><small></small></button><button type="button" class="more" id="choose-open"></button><button type="button" id="open-more" aria-expanded="false" aria-controls="pop-more"><b>More</b><small></small></button></div><div class="pop" id="pop-view" role="group" aria-label="View" hidden><div class="picker lane" id="cmp-spots" role="group" aria-label="Spot"></div><div class="turner" id="cmp-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div><div class="chips small lane" id="cmp-shots" role="group" aria-label="Angle"></div><p class="lead" id="view-check"></p></div><div class="pop" id="pop-move" role="group" aria-label="Move and zoom" hidden><div class="v3-bar" id="side-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><button type="button" id="side-linked" aria-pressed="true">Turn together</button></div><div class="pop" id="pop-rest" role="group" aria-label="Models" hidden><div id="rest"><p></p><div></div></div></div><div class="pop" id="pop-more" role="group" aria-label="More" hidden><div class="seg" id="side-kind" role="group" aria-label="Show as"><button type="button">3D</button><button type="button">Pictures</button></div><button type="button" id="side-stl">Download STL</button></div><div id="steps"><button type="button"><i>1</i><span></span></button><button type="button"><i>2</i><span></span></button><button type="button" class="finish"><i>3</i><span>Finish</span></button></div><p id="steps-hint" aria-live="polite"></p></nav>
 </main>
 <dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="v3-get" id="look-stl">Download STL</button><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
-<div class="view" id="look-view"><img id="look-img" alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
+<div class="view" id="look-view"><img id="look-img" data-flips alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
 <div class="under"><div class="moves"><div class="v3-bar" id="look-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div></div><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-codes" role="group" aria-label="Go to a problem" hidden></div><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button><button type="button" class="finish" id="look-finish">Finish &#8250;</button><button type="button" id="look-next" hidden></button></div></div></dialog>
 <dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Finish</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><label for="picks-why">Why? Anything to fix or add?</label><textarea id="picks-why" rows="2" placeholder="For example: right hand, bends too far back"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><ul id="picks-points" class="point-kept" aria-label="Spots you pointed at"></ul><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
 <dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
@@ -425,12 +437,15 @@ function axes(az, el) {
   const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
   return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
 }
+// -1 while the page shows everything mirrored (review_mirror.js): the canvas is flipped, so left and right on
+// screen are the other way round from the model's.
+const way = () => (window.Mirror && Mirror.on() ? -1 : 1);
 // Where a point lands in a box showing `height` mm from top to bottom, 0..1.
 function project(point, pose, height, aspect) {
   const { right, up } = axes(pose.az, pose.el);
   const rel = minus(point, pose.at);
   return {
-    x: 0.5 + (dot(rel, right) * pose.zoom) / (height * aspect),
+    x: 0.5 + (way() * dot(rel, right) * pose.zoom) / (height * aspect),
     y: 0.5 - (dot(rel, up) * pose.zoom) / height,
   };
 }
@@ -785,7 +800,7 @@ function create(box, { centre, height, onView, painter }) {
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
   canvas.style.touchAction = 'none';
-  box.append(canvas);
+  box.append(canvas); if (window.Mirror) Mirror.label(box);
 
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const download = new AbortController();
@@ -906,7 +921,7 @@ function create(box, { centre, height, onView, painter }) {
   function pan(dx, dy) { // pixels; the model cannot be lost far outside the view
     const { right, up } = axes(pose.az, pose.el);
     const mm = height / pose.zoom / box.clientHeight;
-    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
+    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * way() * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
   }
 
   // One finger or the mouse turns it; two fingers zoom and move it; the wheel
@@ -940,7 +955,7 @@ function create(box, { centre, height, onView, painter }) {
       pan(now.x - was.x, now.y - was.y);
     } else {
       const turn = 360 / box.clientHeight;
-      spin = [-(now.x - was.x) * turn, (now.y - was.y) * turn];
+      spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
       rotate(...spin);
     }
     wake();
@@ -990,7 +1005,7 @@ function create(box, { centre, height, onView, painter }) {
     const mm = height / pose.zoom / rect.height;
     const away = towards.map((v) => -v);
     for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
-      const x = (px + dx - rect.left - rect.width / 2) * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
+      const x = (px + dx - rect.left - rect.width / 2) * way() * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
       const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
       const hit = model ? firstHit(model, from, away) : Infinity;
       if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(rect.width, rect.height) * mm };
@@ -1029,7 +1044,7 @@ function create(box, { centre, height, onView, painter }) {
     // movement of its own and does not call onView.
     follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
     // For keys, which repeat while held.
-    turn(az, el) { flight = null; spin = [0, 0]; rotate(az, el); nudge(); },
+    turn(az, el) { flight = null; spin = [0, 0]; rotate(az * way(), el); nudge(); },
     shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
     grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
     // For a zoom button; quick taps add up.
@@ -1056,11 +1071,12 @@ function create(box, { centre, height, onView, painter }) {
     mapped: () => !!(model && model.read.maps),
     peak: () => (model && model.read.maps && map ? model.read.maps.peak[map] : 0),
     remap() { if (model) show(model); },
+    redraw: wake,
   };
   stages.add(stage);
   return stage;
 }
-return { create, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
+return { create, redraw() { stages.forEach((s) => s.redraw()); }, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
   // Fragility maps: whether any view has one, which is on, and who to tell when either changes.
   mapped: () => [...stages].some((s) => s.mapped()), map: () => map,
   // The strongest value, 0 to 255, of the map now on, over every view that has it.
@@ -1105,6 +1121,49 @@ addEventListener('scroll', hush, true); addEventListener('resize', hush); addEve
 // so load it after the page's own HTML.
 document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textContent; e.replaceWith(mark(e.dataset.info, () => text)); });
 return { mark };
+})();
+</script><script>'use strict';
+// Flips what the page shows left to right, as an artist flips a drawing to see its faults afresh. It is off
+// when a page opens, and only the picture on screen changes: words, marks and buttons still read normally, and
+// spots, answers, links and downloads stay those of the real model. review_mirror.css flips the pictures and
+// canvases; stage.js turns places on screen into places on the model with it.
+window.Mirror = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let flipped = false; const heard = []; const switches = [];
+function set(to) {
+  flipped = to; document.body.classList.toggle('mirrored', to);
+  switches.forEach((b) => b.setAttribute('aria-pressed', String(to)));
+  if (window.StlStage) StlStage.redraw();
+  heard.forEach((f) => f());
+}
+// The label over a view, which says that it is mirrored. A tap on it ends that. A 3D view gets its own from stage.js.
+function label(box) {
+  if (box.closest('.mirror-home') || box.querySelector('.mirror-label')) return;
+  const b = make('button', 'Mirrored \u00d7', { type: 'button', className: 'mirror-label', ariaLabel: 'Mirrored. Show it the right way round', onclick: () => set(false) });
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'touchstart', 'touchend'].forEach((kind) => b.addEventListener(kind, (e) => e.stopPropagation(), { passive: true })); // not a tap on the model under it
+  box.classList.add('mirror-home'); box.append(b);
+}
+function button() {
+  const b = make('button', 'Mirror', { type: 'button', onclick: () => set(!flipped) });
+  b.setAttribute('aria-pressed', String(flipped)); switches.push(b); return b;
+}
+// "More", for a computer: the switch and the page's other rarely used controls, out of the way until opened.
+function more(...others) {
+  const box = make('details', '', { className: 'more-box' }); const list = make('div'); const name = make('summary', 'More');
+  list.append(button(), ...others); box.append(name, list);
+  box.addEventListener('toggle', () => { // over the page, so that nothing round it cuts it off
+    if (!box.open) return;
+    const at = name.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = list;
+    list.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
+    list.style.top = `${at.top - h - 6 > 8 ? at.top - h - 6 : at.bottom + 6}px`;
+  });
+  const shut = () => { box.open = false; };
+  addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) shut(); }, true);
+  addEventListener('scroll', (e) => { if (!box.contains(e.target)) shut(); }, true); addEventListener('resize', shut);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { shut(); name.focus(); e.preventDefault(); e.stopPropagation(); } });
+  return box;
+}
+return { on: () => flipped, set, label, button, more, changed(f) { heard.push(f); } };
 })();
 </script><script>'use strict';
 // What goes with a page's 3D views: a bar of buttons, the same moves on the
@@ -1168,15 +1227,16 @@ function maps() {
   StlStage.onMap(draw); draw();
   return box;
 }
-// stage(): the view to act on, or null. home(): back to the starting view.
-function bar(box, { stage, home }) {
+// stage(): the view to act on, or null. home(): back to the starting view. menu: false where the page has a
+// "More" of its own (Mirror.more) for what this bar keeps in one.
+function bar(box, { stage, home }, menu = true) {
   const mode = make('div', '', { className: 'v3-mode' });
   mode.setAttribute('role', 'group'); mode.setAttribute('aria-label', 'What dragging does');
   mode.append(button('Turn', () => setMoves(false)), button('Move', () => setMoves(true)));
   [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
   const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
   box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
-    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls' }), maps());
+    button('Reset', () => { if (stage()) home(); }), menu ? Mirror.more(button('How to move it', help)) : button('?', help, { ariaLabel: 'Controls' }), maps());
 }
 // Acts on a key pressed while a view has the focus. False if the key is not one of ours.
 // lead(): optional; makes that view the one stage() gives, before one of our keys acts.
@@ -1236,7 +1296,9 @@ function download(files, { faults = false, more = [] } = {}) {
   ].map((t) => t[0].toUpperCase() + t.slice(1));
   sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
 }
-return { bar, key, download, measure, save, sheet, size };
+// Another rarely used button, at the end of a bar's "More".
+function rare(box, extra) { box.querySelector('.more-box>div').append(extra); }
+return { bar, rare, key, download, measure, save, sheet, size };
 })();
 </script><script>'use strict';
 // A review page on a phone. The model or picture has the whole screen. Over it: the question, one
@@ -1329,13 +1391,12 @@ function create({ about, ask, note = '', home = '', groups, go, row, tools = () 
     };
     const about = make('section', '', { className: 'ph-about' });
     about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
-    const extra = tools();
+    const extra = [...tools(), [Mirror.on() ? 'Stop mirroring' : 'Mirror left to right', () => Mirror.set(!Mirror.on())]];
     body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
       const box = make('section'); const lines = make('div', '', { className: `${g.known ? 'ph-known ' : ''}${g.pictures ? 'ph-grid' : g.chips ? 'ph-chips' : 'ph-lines'}` });
       lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
     }));
     tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
-    tray.hidden = !extra.length;
   }
   const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
   // The page's own elements stand in the list on a phone, and go back where they were on a computer.
@@ -1604,7 +1665,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     if (o.reference) box.append(node('span', 'badge only', 'For comparison'));
     if (o.simplified) { side.light = node('span', 'light', 'Simplified'); box.append(side.light); }
     box.prepend(img, side.box, side.load); box.append(side.name, side.away); el.append(box, foot);
-    if (marksOf) side.pins = Pins.create(side.box, { height: M.height, stage: () => side.mesh && side.stage, solid: () => [side.name, side.away, ...box.querySelectorAll('.badge, .light')], tap: (f) => look(o, [...shown], true, f) });
+    if (marksOf) side.pins = Pins.create(side.box, { height: M.height, stage: () => side.mesh && side.stage, solid: () => [side.name, side.away, ...box.querySelectorAll('.badge, .light, .mirror-label')], tap: (f) => look(o, [...shown], true, f) });
     if (o.reference) el.classList.add('reference');
     if (o.group) el.classList.add('grouped', `g${M.groups.indexOf(o.group)}`);
     return side;
@@ -1730,7 +1791,7 @@ function create({ M, outs, first, node, title, nameOf, camera, picture, loading,
     if (!linked) { leader.stage.fly(camera(leader.o)); return; } // only the outlined one
     straight(); aim(); changed();
   } };
-  View3d.bar($('side-bar'), move); $('side-bar').hidden = false;
+  View3d.bar($('side-bar'), move, false); $('side-bar').hidden = false;
 
   // The controls open above their buttons, one at a time. A tap elsewhere puts
   // them away, except the ones for moving a view, which stay while it is moved.
@@ -1939,7 +2000,7 @@ function create(box, { stage, height, solid, tap }) {
       heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : APART * scale) });
     }
     const at = box.getBoundingClientRect();
-    spread(heads, wide, tall, solid().map((e) => e.getBoundingClientRect()).filter((b) => b.width)
+    spread(heads, wide, tall, [...solid()].map((e) => e.getBoundingClientRect()).filter((b) => b.width)
       .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })), APART * scale, heads.find((h) => h.r));
     for (const h of [...heads].sort((a, b) => (a.item === now) - (b.item === now))) {
       const g = svg('g', { class: `pin${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
@@ -2296,9 +2357,10 @@ function expand(box, yes) {
 // brings his left side round, as it does in 3D.
 function turner(box, step) {
   const [back, on] = box.querySelectorAll('button');
-  back.onclick = () => step(-1); on.onclick = () => step(1);
+  const way = () => (Mirror.on() ? -1 : 1); // the arrows show which way it goes on screen
+  back.onclick = () => step(-way()); on.onclick = () => step(way());
 }
-const turned = (from, dx) => wrap(from - Math.round(dx / 42), M.angles.length);
+const turned = (from, dx) => wrap(from - Math.round((Mirror.on() ? -dx : dx) / 42), M.angles.length); // it follows the finger, mirrored or not
 const fetched = new Set();
 function fetchTurns(list) {
   list.forEach((o) => {
@@ -2357,7 +2419,8 @@ function zoomable(el, picture, on) {
       y = within(y, el.clientHeight, picture.offsetTop, picture.offsetHeight);
     }
     picture.style.transformOrigin = '0 0';
-    picture.style.transform = k === 1 ? '' : `translate(${x}px, ${y}px) scale(${k})`;
+    const flip = 'flips' in picture.dataset && Mirror.on() ? ' translateX(100%) scaleX(-1)' : ''; // inside the zoom, so a finger still moves it the way it goes
+    picture.style.transform = k === 1 && !flip ? '' : `translate(${x}px, ${y}px) scale(${k})${flip}`;
     el.style.touchAction = k === 1 ? '' : 'none';
     picture.classList.toggle('zoomed', k > 1);
   }
@@ -2395,6 +2458,7 @@ function zoomable(el, picture, on) {
     const p = local({ x: e.clientX, y: e.clientY });
     scale(k > 1 ? 1 : 2.5, p, p);
   });
+  Mirror.changed(apply); Mirror.label(el);
   return { reset() { k = 1; apply(); }, active: () => k > 1 || fingers.size > 1 };
 }
 
@@ -2693,7 +2757,7 @@ function setUpCard(el) {
     spots.forEach((s, i) => {
       if (s.more) return;
       const at = o.spots[s.key].on[angle];
-      mark(marks[i], at && at[0], at && at[1], at && at[2] * frame.clientHeight, !!at);
+      mark(marks[i], at && (Mirror.on() ? 1 - at[0] : at[0]), at && at[1], at && at[2] * frame.clientHeight, !!at);
     });
     spread();
   }
@@ -2805,8 +2869,8 @@ function setUpCard(el) {
   el.known = () => { paintKnown(known, o); if (pins) pins.set(worst(o)); };
   el.known();
   row.forEach((b, i) => { b.onclick = () => choose(i); });
-  const [back, on] = el.querySelectorAll('.turn button');
-  back.onclick = () => turn(-1); on.onclick = () => turn(1);
+  turner(el.querySelector('.turn'), turn);
+  Mirror.changed(() => { if (!stage && frame.clientWidth) draw(); }); // the close-up buttons on a picture
   let base = 0;
   const zoom = zoomable(stageBox, frame, () => !stage);
   el.unzoom = zoom.reset;
@@ -2821,7 +2885,7 @@ function setUpCard(el) {
   stageBox.addEventListener('keydown', (e) => {
     if (e.target !== stageBox || (stage && View3d.key(e, move))) return;
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (step) { e.preventDefault(); turn(step); }
+    if (step) { e.preventDefault(); turn(Mirror.on() ? -step : step); }
   });
   el.relabel = () => {
     el.querySelector('h2').textContent = title(o);
@@ -2870,6 +2934,7 @@ const tiles = outs.map((o, k) => {
   if (o.reference) tile.append(node('span', 'badge only', ONLY)); $('tiles').append(tile);
   return b;
 });
+Mirror.label(document.querySelector('main>.bar')); // for the pictures side by side, which scroll under it
 const shotNames = (s) => (s < 0 ? M.angles : spots[s].shots.map((x) => x.name));
 const picture = (o, s, i) => pool[s < 0 ? turnKey(o, i) : shotKey(o, spots[s], i)];
 const spotNames = ['Whole figure', ...spots.map((s) => s.name)];
@@ -2891,7 +2956,7 @@ function drawCompare() {
     press([...$('side-kind').children], cmp.flat ? 1 : 0);
     ['open-move', 'side-stl'].forEach((id) => { $(id).hidden = cmp.flat; });
     $('open-view').lastElementChild.textContent = spotNames[toChip(cmp.spot)];
-    $('open-more').lastElementChild.textContent = cmp.flat ? '3D' : 'Download';
+    $('open-more').lastElementChild.textContent = cmp.flat ? '3D, mirror' : 'Download, mirror';
     $('view-check').textContent = check(cmp.spot); $('cmp-check').hidden = !cmp.flat;
     if (cmp.flat) beside.stop();
     else {
@@ -2980,6 +3045,7 @@ const beside = M.together ? Together.create({
   failed() { cmp.flat = true; cmp.sorry = '3D could not open here, so these are pictures. '; drawCompare(); },
 }) : null;
 if (beside) {
+  const flip = Mirror.button(); flip.classList.add('mirror'); $('side-stl').after(flip);
   $('side-stl').onclick = () => download(beside.shown());
   [...$('side-kind').children].forEach((b, i) => { b.onclick = () => { cmp.flat = i === 1; cmp.sorry = ''; drawCompare(); remember(); beside.popped(null); }; });
 }
@@ -3060,7 +3126,7 @@ async function showModel(o) {
   }
 }
 const lookMove = { stage: () => (model && model.ready ? model.stage : null), home: () => model.stage.fly(camera(model.o)) };
-View3d.bar($('look-bar'), lookMove);
+View3d.bar($('look-bar'), lookMove, false);
 $('look-solid').classList.add('v3-keys'); $('look-solid').setAttribute('role', 'group'); $('look-solid').setAttribute('aria-label', '3D view. Arrow keys turn it.');
 $('look-stl').onclick = () => download([at.list[at.k]]);
 function setSolid(yes) {
@@ -3311,7 +3377,7 @@ handheld = (() => {
   let due = false; // the view has yet to go to what was chosen
   let flat = false; // no 3D here at all: pictures only
   const ready = () => (o && kept.has(o) && kept.get(o).held ? stage : null);
-  const pins = M.warn && Pins.create(solid, { height: M.height, stage: ready, solid: () => [], tap: (f) => shell.to(`problem ${f.n}`) });
+  const pins = M.warn && Pins.create(solid, { height: M.height, stage: ready, solid: () => box.querySelectorAll('.mirror-label'), tap: (f) => shell.to(`problem ${f.n}`) });
   const camera = (x, i) => (!i || i.key === 'whole' ? (kept.get(x) || {}).mesh ? shell.whole(box, kept.get(x).mesh.points, M.centre) : {}
     : i.fault ? i.fault.view : x.spots[i.spot.key].cams[i.shot]);
   function start(pose) {
@@ -3513,7 +3579,7 @@ if (M.open_with && !Phone.alone) { // the colours are the point of the page, so 
 showOne(0);
 addEventListener('hashchange', route);
 history.replaceState(null, ''); // a reload starts with every layer closed
-handheld.start(); $('look-bar').append(share);
+handheld.start(); $('look-bar').parentNode.append(Mirror.more(share)); // not in the bar, which only 3D has
 if (!Phone.on()) route();
 })();
 </script></body></html>
