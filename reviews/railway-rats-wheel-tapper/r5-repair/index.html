@@ -59,6 +59,12 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .light:has(button){padding:0;background:none}.light button{pointer-events:auto;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.85);color:#fff;font-size:.88rem}
 .light span:has(+button),figure:not([hidden]):has(.light:not([hidden]) button)~figure .light button{display:none}figure:not([hidden]):has(.light:not([hidden]) button)~figure .light:has(button){padding:3px 9px;background:rgba(0,0,0,.7)}figure:not([hidden]):has(.light:not([hidden]) button)~figure .light span{display:inline}
 @media(max-width:699px) and (orientation:portrait){#after .light{top:92px}} /* below the download */
+/* On a phone (review_phone.css) one version fills the screen. */
+.ph #edit,.ph #more,.ph figcaption,.ph .light:has(button){display:none!important}.ph #views{position:absolute;inset:0 0 var(--ph-foot);min-height:0!important;height:auto;display:block}
+.ph #pair,.ph #pair figure{position:absolute;inset:0;min-height:0}.ph #pair figure.away{visibility:hidden}
+.ph .light{left:50%;top:max(38px,env(safe-area-inset-top));transform:translateX(-50%)}
+.ph #models{position:absolute;z-index:3;left:0;right:0;top:calc(max(8px,env(safe-area-inset-top)) + 28px);flex-direction:row;padding:4px 8px}.ph #models button{color:#fff;background:rgba(9,22,28,.78)}.ph #models button[aria-pressed=true]{color:#1d1300;background:var(--hot)}.ph:has(#models) .light{top:92px}
+.ph #answer{width:100vw;max-width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}.ph #reply{height:76px}.ph #answer #words{min-height:64px}
 .faults{list-style:none;margin:0;padding:0}.faults li{border-top:1px solid var(--line)}.faults li:first-child{border-top:0}
 .faults .go{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:4px 0;background:none;border-radius:0;text-align:left;cursor:pointer}.faults .go>span{flex:1;min-width:0}.faults .go b,.faults .go small{display:block}.faults .go small{line-height:1.25}
 .faults .go::after{content:"";flex:none;width:8px;height:8px;margin:0 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.faults .on .go::after{transform:rotate(45deg)}
@@ -114,6 +120,50 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .v3-sheet .v3-file{display:flex;align-items:center;gap:12px;margin:0;padding:8px 0;border-top:1px solid var(--line)}.v3-sheet .v3-file>div{display:block;flex:1;margin:0;min-width:0;overflow-wrap:anywhere}.v3-sheet .v3-file button{flex:none;width:auto;margin:0;background:#7cc7ff;color:#06121b}.v3-sheet .v3-file button:disabled{opacity:.7}
 @media(max-width:480px){.v3-sheet{margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
 @media(max-width:345px){.v3-bar{gap:4px;padding:4px 2px}.v3-bar button{padding:0 7px}}
+/* The phone screen of review_phone.js. Dark whatever the theme: it lies on the 3D backdrop. */
+#ph-ask,#ph-strip,#ph-row,#ph-told{display:none}
+body.ph{--ph-row:60px;--ph-foot:calc(var(--ph-row) + env(safe-area-inset-bottom));display:block;position:fixed;inset:0;height:auto;overflow:hidden;overscroll-behavior:none;background:#0f2129}
+body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ph #ph-ask{display:block;position:absolute;z-index:3;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));margin:0;color:#fff;font-size:1rem;line-height:1.25;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 4px #0a1a20,0 0 10px #0a1a20;pointer-events:none}
+.ph #ph-strip{display:flex;gap:6px;position:absolute;z-index:3;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(var(--ph-foot) + 6px)}
+#ph-strip button,#ph-row button{min-height:48px;border:0;border-radius:14px;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}
+#ph-place{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 12px;background:rgba(9,22,28,.78);text-align:left}
+#ph-place .ph-menu{flex:none;width:22px;font:1.25rem/1 system-ui,sans-serif;text-align:center}#ph-place svg{flex:none}
+.ph-words{flex:1;min-width:0}.ph-words small,.ph-words b{display:block}.ph-words small{color:#bcd0d6;font-size:.8rem;line-height:1.25}
+.ph-words b{font-size:.98rem;line-height:1.22;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#ph-strip #ph-next{flex:none;width:52px;padding:0 0 4px;background:rgba(9,22,28,.78);font-size:1.9rem;line-height:1}
+.ph #ph-row{display:flex;align-items:center;gap:8px;position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--ph-foot);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));background:#0f2129}
+#ph-left{flex:1;min-width:0;display:flex;gap:8px}
+#ph-row #ph-answer{flex:none;min-width:96px;padding:0 14px;background:#7cc7ff;color:#06121b;font-weight:700}
+#ph-row .ph-flip{flex:1;display:flex;padding:3px;background:#23404b}.ph-flip span{flex:1;display:grid;place-items:center;border-radius:11px;color:#d5e3e7}.ph-flip .on{background:#fff;color:#10242c;font-weight:700}
+.ph-choice{flex:1;min-width:0;display:flex;gap:5px}#ph-row .ph-choice button{flex:1 1 0;min-width:44px;padding:2px 5px;background:#23404b;font-size:.92rem;line-height:1.1;font-weight:600}#ph-row .ph-choice button[aria-pressed=true]{background:#fff;color:#10242c}
+.ph #ph-told:not([hidden]){display:block;position:absolute;z-index:4;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;padding:12px 18px;border-radius:14px;background:#1d6b3f;color:#fff;font-weight:650;text-align:center;pointer-events:none}
+.ph-pointing #ph-strip,.ph-pointing #ph-row,.ph-pointing #ph-ask{display:none!important}
+/* The list, and the page's own dialogs, come up from the bottom edge. */
+#ph-list{color:var(--ink);background:var(--bg);border:0;padding:0 14px max(14px,env(safe-area-inset-bottom));width:100vw;max-width:100vw;max-height:82vh;max-height:82dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain;font:16px/1.4 system-ui,sans-serif}#ph-list::backdrop{background:rgba(0,0,0,.45)}
+#ph-list .ph-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0;padding:8px 0;background:var(--bg)}.ph-top strong{font-size:1.1rem}
+#ph-list button{min-height:46px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+#ph-list div{display:block;margin:0}#ph-list div button{flex:none}
+#ph-list h3{margin:14px 0 6px;font-size:.95rem;color:var(--dim);font-weight:600}
+#ph-list .ph-chips{display:flex;flex-wrap:wrap;gap:8px}#ph-list button[aria-current=true]{background:var(--ink);color:var(--bg);font-weight:650}
+#ph-list .ph-lines button{display:flex;width:100%;align-items:center;gap:10px;margin-top:4px}.ph-lines span{flex:1;min-width:0}.ph-lines svg{flex:none}.ph-lines em{flex:none;font-style:normal;font-size:.86rem;font-weight:650}
+.ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}#ph-list #ph-tools[hidden]{display:none}
+/* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
+@media(orientation:landscape) and (max-height:520px){
+body.ph{--ph-row:0px;--ph-foot:0px}
+.ph #ph-ask{right:auto;max-width:30vw;text-align:left;text-wrap:wrap}
+.ph #ph-strip{right:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(33vw,300px)}
+.ph #ph-row{left:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:min(26vw,230px);height:auto;padding:0;flex-direction:column;align-items:stretch;background:none}
+.ph #ph-row #ph-left{flex-direction:column}#ph-list{width:min(460px,60vw);max-width:none;margin:auto auto 0 0;border-radius:0 18px 0 0;max-height:96dvh}}
+/* A layout's own 3D parts on this screen. */
+.ph .v3-get,.ph .point-start{display:none}
+.ph .v3-bar{display:none}.ph.ph-map .v3-bar:not([hidden]){display:block;position:absolute;z-index:3;left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 44px);padding:6px;border-radius:14px;background:var(--bg)}
+.ph .v3-bar>:not(.v3-maps),.ph .v3-map button[aria-pressed=false]{display:none}.ph .v3-map button::after{content:"\00a0 \00d7"}.ph-pointing .v3-bar{display:none!important}
+.ph .point:not([hidden]){display:block;position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;width:auto;max-height:60%;overflow:auto;padding:12px 14px max(12px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}
+@media(orientation:landscape) and (max-height:520px){.ph .point:not([hidden]){left:auto;width:min(340px,42vw);max-height:100%;border-radius:18px 0 0 0}}
+.ph .point-notice{bottom:calc(var(--ph-foot) + 70px)}
+#ph-mark{display:none}.ph #ph-mark{display:block;width:100%;min-height:46px;margin:8px 0 0;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font-weight:600}
 </style></head><body>
 <main id="views"><div id="pair" role="group" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><figcaption>Blue · Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><figcaption>Finished · After</figcaption></figure><p id="load" role="status" hidden></p><button type="button" class="v3-get" id="stl">Download STL</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div><div class="v3-bar" id="bar" role="toolbar" aria-label="Move the 3D view" hidden></div></main>
 <section id="point" class="point" aria-label="Pointing at a spot" hidden></section>
@@ -955,6 +1005,133 @@ function download(files, { faults = false, more = [] } = {}) {
 return { bar, key, download, measure, save, sheet, size };
 })();
 </script><script>'use strict';
+// A review page on a phone. The model or picture has the whole screen. Over it: the question, one
+// line that says what is on screen and opens the list of everything there is to look at, and a
+// button to the next of those. Under it: one row, which ends with Answer. A layout says what there
+// is to look at and what the row holds; everything else it can do waits at the end of the list.
+// On a computer none of this shows and the layout is as it was.
+window.Phone = (() => {
+const narrow = matchMedia('(max-width:699px),(max-height:520px)');
+const on = () => narrow.matches;
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A question of several sentences shows its first; Answer opens with all of it.
+const brief = (text) => (text.length > 46 && /^.{12,}?[?.!](?=\s)/.exec(text) || [text])[0];
+
+// ask: the question. groups(): [{name, chips, items}], what there is to look at, in the order that the
+// next button goes through it. An item is {key, over, name, short, icon, said, more: [text]}.
+// go(item): bring it on screen. row(item): what stands left of Answer. tools(): [[words, act]], at the
+// end of the list. moved: the page's own elements, kept in the list while this is a phone.
+// answer(): open the last step. count(): how many answers there are. sheet(box): open a dialog as the
+// page opens its own, so that Back closes it. changed(on): the screen has turned into a phone's, or back.
+function create({ ask, groups, go, row, tools = () => [], moved = [], answer, count = () => 0, sheet, changed }) {
+  const top = make('p', brief(ask), { id: 'ph-ask' });
+  const place = button('', () => { fill(); sheet(list); }, { id: 'ph-place' });
+  const next = button('\u203a', () => step(1), { id: 'ph-next' });
+  const left = make('div', '', { id: 'ph-left' });
+  const last = button('Answer', answer, { id: 'ph-answer' });
+  const strip = make('div', '', { id: 'ph-strip' }); strip.append(place, next);
+  const bar = make('div', '', { id: 'ph-row' }); bar.append(left, last);
+  const told = make('p', '', { id: 'ph-told', hidden: true }); told.setAttribute('role', 'status');
+  const list = make('dialog', '', { id: 'ph-list', ariaLabel: 'What to look at' });
+  const body = make('div', '', { id: 'ph-body' }); const own = make('div', '', { id: 'ph-own' });
+  const head = make('div', '', { className: 'ph-top' }); head.append(make('strong', 'Look at'), button('Close', () => leave(), { className: 'ph-close' }));
+  list.append(head, body, own);
+  document.body.append(top, strip, bar, told, list);
+  let now = null; // the item on screen
+
+  const all = () => groups().flatMap((g) => g.items);
+  const find = (key) => all().find((i) => i.key === key);
+  // Close the list as Back does, then do what was tapped.
+  function leave(act) { if (act) addEventListener('popstate', () => act(), { once: true }); history.back(); }
+  function to(key) { const item = find(key) || all()[0]; now = item.key; go(item); draw(); }
+  function step(by) { const items = all(); const k = items.findIndex((i) => i.key === now); to(items[(k + by + items.length) % items.length].key); }
+  function draw() {
+    if (!on()) return;
+    const items = all(); const item = items.find((i) => i.key === now) || items[0]; if (!item) return;
+    now = item.key;
+    const words = make('span', '', { className: 'ph-words' }); words.append(make('small', item.over), make('b', item.name));
+    place.replaceChildren(item.icon ? item.icon() : make('i', '\u2630', { className: 'ph-menu' }), words);
+    place.setAttribute('aria-label', `${item.over}: ${item.name}. Open the list`);
+    const after = items[(items.indexOf(item) + 1) % items.length];
+    next.hidden = items.length < 2; next.setAttribute('aria-label', `Next: ${after.short || after.name}`);
+    left.replaceChildren(...row(item).filter(Boolean));
+    const n = count(); last.textContent = n ? `Answer \u00b7 ${n}` : 'Answer'; last.setAttribute('aria-label', n ? `Answer, ${n} so far` : 'Answer');
+  }
+  function fill() {
+    const item = find(now);
+    const line = (i) => {
+      const b = button('', () => leave(() => to(i.key))); b.setAttribute('aria-current', String(i.key === now));
+      if (i.icon) b.append(i.icon());
+      b.append(make('span', i.short || i.name), ...(i.said ? [make('em', i.said)] : []));
+      return b;
+    };
+    const about = make('section', '', { className: 'ph-about' });
+    about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
+    const extra = tools();
+    body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
+      const box = make('section'); const lines = make('div', '', { className: g.chips ? 'ph-chips' : 'ph-lines' });
+      lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
+    }));
+    tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
+    tray.hidden = !extra.length;
+  }
+  const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
+  // The page's own elements stand in the list on a phone, and go back where they were on a computer.
+  const homes = moved.filter(Boolean).map((e) => { const mark = document.createComment(''); e.before(mark); return [e, mark]; });
+  function arrange() {
+    document.body.classList.toggle('ph', on());
+    homes.forEach(([e, mark]) => { if (on()) own.append(e); else mark.after(e); });
+    if (!on() && list.open) history.back();
+    if (changed) changed(on()); draw();
+  }
+  narrow.addEventListener('change', arrange);
+  let quiet = 0;
+  function say(text) { told.textContent = text; told.hidden = false; clearTimeout(quiet); quiet = setTimeout(() => { told.hidden = true; }, 2600); }
+  // The part of the view that nothing stands over, in pixels: the question and the strip lie on the
+  // backdrop above and below a standing figure. Sideways they are in the corners, beside it.
+  function room(box) {
+    const wide = box.clientWidth; const tall = box.clientHeight; const at = box.getBoundingClientRect();
+    if (wide > tall) return { top: 10, tall: tall - 20, wide };
+    const above = Math.max(0, ...[top, document.getElementById('models')].filter((e) => e && e.offsetHeight).map((e) => e.getBoundingClientRect().bottom - at.top)) + 6;
+    const below = Math.max(0, at.bottom - strip.getBoundingClientRect().top) + 8;
+    return { top: above, tall: Math.max(80, tall - above - below), wide };
+  }
+  // The view, for a stage's fly(), that shows a whole figure as large as that room allows.
+  function whole(box, points, centre) {
+    let half = 0; let low = Infinity; let high = -Infinity;
+    for (let i = 0; i < points.length; i += 3) {
+      const x = Math.abs(points[i] - centre[0]); const z = points[i + 2];
+      if (x > half) half = x; if (z < low) low = z; if (z > high) high = z;
+    }
+    const free = room(box); const mm = Math.max((2 * half) / (free.wide * 0.95), (high - low) / (free.tall * 0.97));
+    const up = box.clientHeight / 2 - (free.top + free.tall / 2);
+    return { at: [centre[0], centre[1], (low + high) / 2 - up * mm], width: Math.min(box.clientWidth, box.clientHeight) * mm };
+  }
+  return { start: arrange, draw, to, step, leave, say, whole, now: () => now, list,
+    // Nothing but the model and what is asked about it, while someone marks a spot.
+    pointing(yes) { document.body.classList.toggle('ph-pointing', yes); } };
+}
+// One control for two versions on the same large view: a tap anywhere on it changes over.
+function flip(names, k, change) {
+  const b = button('', () => change(1 - k), { className: 'ph-flip', ariaLabel: `Showing ${names[k]}. Show ${names[1 - k]}` });
+  b.append(...names.map((n, i) => make('span', n, { className: i === k ? 'on' : '' }))); return b;
+}
+// One of several, a button each. on: which are pressed.
+function choice(names, pressed, pick, label) {
+  const box = make('div', '', { className: 'ph-choice' }); box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+  box.append(...names.map((n, i) => { const b = button(n, () => pick(i)); b.setAttribute('aria-pressed', String(pressed(i))); return b; }));
+  return box;
+}
+// The switches of the fragility maps, for tools(), and their key over the view while one is on.
+function maps(bar) {
+  StlStage.onMap(() => { document.body.classList.toggle('ph-map', Boolean(StlStage.map())); });
+  return () => [...bar.querySelectorAll('.v3-map button')].filter(() => StlStage.mapped())
+    .map((b) => [`${b.getAttribute('aria-pressed') === 'true' ? 'Hide' : 'Colour'}: ${b.textContent.toLowerCase()}`, () => b.click()]);
+}
+return { on, create, flip, choice, maps, make, button };
+})();
+</script><script>'use strict';
 // A page may serve a full model behind a lighter copy. A 3D view opens on the lighter one, then the
 // full one takes its place. Each is about 11 MB, so a phone waits for a tap. On top of stage.js.
 window.FullDetail = (() => {
@@ -1138,12 +1315,13 @@ function row(f, number, saved, show, answered, before) {
   paint(); li.append(go, body);
   return li;
 }
+const about = (f) => [MATTERS[f.matters], SURE[f.sure]].join(' \u00b7 ');
 // The one on screen now.
 function open(li, on) {
   li.classList.toggle('on', on);
   li.firstElementChild.setAttribute('aria-expanded', String(on));
 }
-return { level, upFront, settings, order, svg, mark, icon, row, open, current, settled, lines };
+return { ANSWERS, about, level, upFront, settings, order, svg, mark, icon, row, open, current, settled, lines };
 })();
 </script><script>'use strict';
 // Numbered marks on the 3D model, matching the numbers in the list of known faults.
@@ -1334,7 +1512,8 @@ function notice(...lines) {
 // kept: a keeper(). copyAll(): copy everything the reader has answered.
 // ready(): optional; make sure there is a 3D view to tap.
 // changed(on): the panel has opened or closed.
-function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {} }) {
+// brisk(): on a phone. The panel is then only the words and Add; pressing and holding the model starts it too. added(): what then says so.
+function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {}, brisk = () => false, added = () => {} }) {
   let mode = ''; // '', 'aim', 'write', 'added' or 'read'
   let mine = null; // this spot in `kept`, once it is there
   let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
@@ -1372,7 +1551,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
   function aim() {
     ready();
     spot = null; mine = null; follow(); // words left by the Back button are still here
-    where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
+    where.textContent = brisk() ? 'Tap the spot. Drag to turn, pinch to zoom.' : 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
     open('aim', where, row(button('Cancel', stop)));
   }
   // A spot someone shares is one of their answers too.
@@ -1387,6 +1566,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
   }
   function add() {
     hold(); words.value = '';
+    if (brisk()) { stop(); added(); return; }
     open('added', make('p', 'Added to your answers. Copy them all at the end, with Finish.'),
       row(button('Finish \u203a', copyAll, { className: 'point-main' })), row(button('Point at another', aim), button('Close', stop)));
     box.querySelector('.point-main').focus({ preventScroll: true });
@@ -1407,6 +1587,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     if (mode === 'write') return;
     const copies = button('Copy link', () => copy(copies));
     const shares = button('Share', () => share(shares));
+    if (brisk()) { words.oninput = () => {}; open('write', where, words, row(button('Cancel', () => { words.value = ''; stop(); }), button('Add', add, { className: 'point-main' }))); return; }
     words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
     open('write', where, words, row(button('Add to my answers', add, { className: 'point-main' })), row(copies, ...(navigator.share ? [shares] : []), button('Cancel', () => { words.value = ''; stop(); })));
   }
@@ -1426,7 +1607,13 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     });
     area.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) from = null; });
     area.addEventListener('pointercancel', () => { from = null; });
-    area.addEventListener('pointerup', (e) => { if (from && e.timeStamp - from.time >= 700) from = null; });
+    area.addEventListener('pointerup', (e) => {
+      if (!from || e.timeStamp - from.time < 600) return;
+      // On a phone, a finger that rested on one spot marks it. Told by the times of the touch itself, once it
+      // ends: a timer could run on a busy phone before the page hears that the finger is moving.
+      const { x, y } = from; from = null;
+      if (brisk() && !mode) setTimeout(() => { mine = null; tapped(area, x, y); }, 60); // after the click it may end in
+    });
     // Not on pointerup: the panel grows, and the same tap would then press what moved under it.
     area.addEventListener('click', (e) => {
       const tap = from; from = null;
@@ -1522,7 +1709,7 @@ function keepStep(side, moving) {
     ring(); return;
   }
   const other = side === before ? after : before;
-  if (other.stage) other.stage.follow(side.stage.pose(), moving);
+  if (other.stage && !away(other)) other.stage.follow(side.stage.pose(), moving);
   clearTimeout(later);
   if (moving && performance.now() - seen < 120) { later = setTimeout(ring, 140); return; }
   ring(); seen = performance.now();
@@ -1586,7 +1773,9 @@ function start(side) {
     document.addEventListener('visibilitychange', again); setTimeout(again, 300);
   });
 }
+const away = (s) => s.box.parentNode.classList.contains('away'); // on a phone, the version not on screen
 function fly(view, jump = false) {
+  if (leader !== after && leader.stage && after.stage) after.stage.follow(leader.stage.pose());
   leader = after; // Before may be put away
   if (after.stage) after.stage.fly({ ...view, jump });
 }
@@ -1605,6 +1794,7 @@ sides.forEach((s) => {
 // The whole model from the front, drawn back a little where a narrow view would cut off its sides.
 function whole() {
   if (!after.solid) return {};
+  if (Phone.on()) return shell.whole(after.box, after.solid.points, M.view.centre);
   const { points: p } = after.solid; const [x] = M.view.centre; let half = 0;
   for (let i = 0; i < p.length; i += 3) half = Math.max(half, Math.abs(p[i] - x));
   const wide = after.box.clientWidth / after.box.clientHeight;
@@ -1657,7 +1847,7 @@ async function load() {
     if (M.full_3d && M.body_stands) { stand = parts[M.body]; stand.normals = StlStage.normalsOf(stand); }
     sides.forEach(sharpen);
     say(); ring(); pointer.follow(); pins.follow(); present();
-    if (edit < 0 && !listOpen() && !Point.is(location.hash)) fly(whole(), true); // now that its width is known
+    if (edit < 0 && !listOpen() && !listing && !Point.is(location.hash)) fly(whole(), true); // now that its width is known
   } catch {
     broken = true;
     say(el('span', 'The 3D did not load. '), el('button', 'Try again', { type: 'button', onclick: load }));
@@ -1755,7 +1945,7 @@ let fault = known[0] || null; // the one open in the list
 const pins = Pins.create(after.box, {
   height: M.view.height, stage: () => after.solid && after.stage,
   solid: () => [...$('pair').querySelectorAll('button, #after figcaption, #after .light')],
-  tap: (f) => { if (!$('more').hidden) showFault(f); else { fault = f; $('open').onclick(); } },
+  tap: (f) => { if (Phone.on()) shell.to(`problem ${f.n}`); else if (!$('more').hidden) showFault(f); else { fault = f; $('open').onclick(); } },
 });
 function drawOpen() {
   const up = Faults.upFront(known, Faults.level(M.warn));
@@ -1767,7 +1957,7 @@ function drawOpen() {
   $('more-name').textContent = known.length ? all : 'No known faults';
   const said = known.filter((f) => Faults.settled(saved.marks[f.name])).length;
   if (known.length) box.append(...(said ? [el('small', `You answered ${said} of ${known.length}`)] : []));
-  if (!listing) pins.set(off.size ? [] : up); // they are about the finished model
+  if (!listing) pins.set(off.size || (Phone.on() && edit >= 0) ? [] : up); // they are about the finished model
 }
 function drawFaults() {
   $('fault-list').replaceChildren(...known.map((f) => Faults.row(f, f.n, saved.marks[f.name], () => showFault(f === fault ? null : f),
@@ -1786,7 +1976,7 @@ let listing = false; // the list is open, even while a problem is being added fr
 function panel() { // the address decides, so the Back button closes the list
   if (Point.is(location.hash)) {
     if (MANY && wanted() !== which) { location.reload(); return; } // a link to a spot on another model
-    const listed = listing; listing = false;
+    const listed = listing && !Phone.on(); listing = false;
     $('more').hidden = true; $('before').hidden = false; drawOpen();
     $('edit').hidden = pointer.on(); $('point-start').hidden = pointer.on(); // on: a second link, opened over the first
     present();
@@ -1794,6 +1984,7 @@ function panel() { // the address decides, so the Back button closes the list
     return;
   }
   pointer.stop();
+  if (Phone.on()) { if (location.hash === '#faults') { plain(); shell.to(known.length ? 'problem 1' : 'whole'); } return; }
   const open = location.hash === '#faults';
   if (open === listing) return;
   listing = open;
@@ -1814,10 +2005,13 @@ if (layer()) history.replaceState(null, ''); // reloaded with something open
 const pointer = Point.create({
   box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height, kept: points, copyAll: finish,
   views: () => sides.map((s, i) => ({ key: ['before', keyNow()][i], label: `${MANY ? `${M.name}, ` : ''}${s.box.parentNode.querySelector('figcaption').textContent}`, version: Point.check((i ? filesNow() : s.files).map((k) => M.bytes[k])), box: s.box, stage: s.solid && s.stage })),
-  go(said) { if (!openKey(said.key)) return ''; fly(said); return said.key; },
+  go(said) { if (!openKey(said.key)) return ''; face(said.key === 'before' ? 0 : 1); fly(said); return said.key; },
+  brisk: Phone.on, added: () => shell.say('Spot added to your answer'),
   changed(on) {
     // Pointing has its own step in the history, so Back ends it and nothing else.
     if (on && !Point.is(location.hash)) history.pushState({ layer: 'point' }, ''); else if (layer() === 'point') history.back();
+    shell.pointing(on);
+    if (Phone.on()) { spot = null; ring(); pins.set(on || !listing ? [] : known, listing ? fault : null); if (!on && Point.is(location.hash)) plain(); shell.draw(); return; }
     if (listing) { // adding one from the list, then back to it
       $('more').hidden = on;
       if (on) { pins.set([]); if (after.stage) fly({ az: after.stage.pose().az }); } else showFault(fault);
@@ -1832,6 +2026,7 @@ const pointer = Point.create({
 $('point-start').onclick = pointer.aim; $('add').onclick = pointer.aim;
 
 // ---- the answer ----
+let tally = () => 0; // how many answers there are
 function reply() {
   const marked = (MANY || [M]).map((m) => { // each model's answers, unless they are about an earlier version of it
     const old = m === M ? saved : stored(storeOf(m)); const marks = m === M || old.of === versionOf(m) ? old.marks || {} : {};
@@ -1842,7 +2037,7 @@ function reply() {
   const said = marked.reduce((n, x) => n + x.said, 0);
   const picked = MANY ? MANY.filter(pick).length : saved.overall ? 1 : 0;
   $('overall').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === ((MANY ? common.picks[b.name] : saved.overall) || ''))));
-  const words = common.words.trim(); const count = said + points.count() + (words ? 1 : 0) + picked + (off.size ? 1 : 0);
+  const words = common.words.trim(); const count = said + points.count() + (words ? 1 : 0) + picked + (off.size ? 1 : 0); tally = () => count;
   const verdict = MANY ? MANY.map((m) => `${m.name}: ${pick(m) || 'no answer'}`) : [`Overall: ${saved.overall || 'no answer'}`];
   const list = marked.filter((x) => x.said).flatMap((x) => [...(MANY ? [`${x.m.name}:`] : []), ...Faults.lines(x.all, (f) => x.marks[f.name])]);
   const mix = !fixes.length ? [] : [!off.size ? 'Fixes on: all' : `Fixes on: ${fixes.filter((f) => !off.has(f.name)).map((f) => f.name).join(', ') || 'none'}. Off: ${[...off].join(', ')}`];
@@ -1851,7 +2046,7 @@ function reply() {
   $('told').textContent = `Copy this, then paste it into Discord. This page sends nothing itself.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}`;
   $('copy').disabled = !count; $('reply').hidden = $('all').hidden = !count;
   if (!count) $('told').textContent = 'Nothing to copy yet. Answer above, or say what to do about the problems.';
-  points.draw($('points'));
+  points.draw($('points')); shell.draw();
 }
 // Suits any question, and lets someone who is happy finish without typing.
 const choice = (a, name, now, set) => el('button', a, { type: 'button', name, value: a, onclick: () => { set(now() === a ? '' : a); keep(); reply(); } });
@@ -1891,11 +2086,67 @@ async function copyReply() {
 }
 $('copy').onclick = copyReply;
 
+// ---- on a phone ----
+// One version at a time, as large as the screen. Both turn together, so a tap changes only the model.
+function face(i) {
+  if (!Phone.on()) return;
+  const [shown, other] = [sides[i], sides[1 - i]];
+  if (shown.stage && other.stage && away(shown)) shown.stage.follow(other.stage.pose());
+  sides.forEach((s) => s.box.parentNode.classList.toggle('away', s !== shown)); ring();
+}
+const facing = () => (away(after) ? 0 : 1);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function lookAt() {
+  const worst = known[0];
+  return [{ chips: true, items: [{ key: 'whole', over: M.edits.length ? plural(M.edits.length, 'change') : 'Whole figure', short: 'Whole figure', more: [M.summary],
+    name: worst ? `${plural(known.length, 'known problem')}, such as: ${worst.name[0].toLowerCase()}${worst.name.slice(1)}` : 'No known problems' }] },
+  { name: 'Changes', chips: true, items: M.edits.map((e, i) => ({ key: `change ${i + 1}`, edit: i, over: `Change ${i + 1} of ${M.edits.length}: ${e.name}`, name: e.headline, short: e.name, more: [`Before: ${e.before}`, e.why] })) },
+  { name: 'Known problems', items: known.map((f) => ({ key: `problem ${f.n}`, fault: f, name: f.name, icon: () => Faults.icon(f, f.n), said: Faults.settled(saved.marks[f.name]),
+    over: earlier[f.name] && !saved.marks[f.name] ? 'Your last answer was about an earlier version' : `Problem ${f.n} of ${known.length}${f.already ? ', there before' : ''}`,
+    more: [f.text, [f.if_left, f.fix].filter(Boolean).join(' \u00b7 '), Faults.about(f)] })) }];
+}
+function visit(item) {
+  listing = Boolean(item.fault); fault = item.fault || fault;
+  if (listing) face(1);
+  present();
+  if (listing) { edit = -1; spot = null; ring(); pins.set(known, fault); fly(fault.view); return; }
+  showEdit(item.edit === undefined ? -1 : item.edit); drawOpen();
+}
+const colours = Phone.maps($('bar'));
+const shell = Phone.create({
+  ask: M.question, groups: lookAt, go: visit, answer: finish,
+  row: (item) => [item.fault
+    ? Phone.choice(Faults.ANSWERS, (i) => Faults.current(saved.marks[item.fault.name]) === Faults.ANSWERS[i], (i) => {
+      const { name } = item.fault; if (saved.marks[name] === Faults.ANSWERS[i]) delete saved.marks[name]; else saved.marks[name] = Faults.ANSWERS[i];
+      keep(); reply();
+    }, `Your answer: ${item.fault.name}`)
+    : Phone.flip(['Before', 'After'], facing(), (i) => { face(i); shell.draw(); })],
+  count: () => tally(),
+  tools: () => [['Point at something', () => pointer.aim()], ...colours(),
+    ...($('pair').querySelector('.light button') ? [['Load full detail', () => $('pair').querySelector('.light button').click()]] : []), ['Download STL', () => $('stl').click()]],
+  moved: [$('fixes'), $('next'), ...[...$('more').querySelectorAll('details')].filter((d) => !d.querySelector('#settings'))],
+  sheet(box) { history.pushState({ layer: 'list' }, ''); box.showModal(); },
+  changed(yes) {
+    $('before').hidden = false; $('more').hidden = true; $('edit').hidden = false; $('point-start').hidden = false; listing = false;
+    if (yes) face(facing()); else sides.forEach((s) => s.box.parentNode.classList.remove('away'));
+  },
+});
+{ const { list } = shell; // Back, Esc and a tap beside it close the list, as they do the last step
+  list.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  list.addEventListener('click', (e) => { if (e.target === list) history.back(); });
+  list.addEventListener('close', () => { if (layer() === 'list') history.back(); });
+  addEventListener('popstate', () => { if (layer() !== 'list') list.close(); }); }
+$('words').after(Phone.button('Point at something on the model', () => shell.leave(() => pointer.aim()), { id: 'ph-mark' }));
+shell.start();
+
 reply();
 drawFixes();
 drawOpen();
 try { sides.forEach(start); load(); } catch { say('This browser cannot show 3D.'); }
 if (M.open_with) StlStage.setMap(M.open_with);
-showEdit(M.open_with ? M.edits.findIndex((e) => e.name === M.open_on) : 0, true); // -1: the whole model
+const first = M.open_with ? M.edits.findIndex((e) => e.name === M.open_on) : 0; // -1: the whole model
+showEdit(first, true);
+// A phone has no row of names to say that there is more to see, so with several changes it opens on the whole mini.
+if (Phone.on()) shell.to(M.edits.length > 1 && !M.open_on ? 'whole' : `change ${first + 1}`);
 panel();
 </script></body></html>
