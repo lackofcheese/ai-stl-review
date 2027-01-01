@@ -25,16 +25,8 @@ label{display:block;margin:0 0 12px;color:var(--dim)}select,textarea{display:blo
 dialog{width:min(560px,100vw);max-width:100vw;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}dialog div{display:flex;gap:8px;margin-top:12px}dialog div button{flex:1}#copy{font-weight:650}
 @media(max-width:480px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
 @media(min-width:700px){#pair{flex-direction:row}#edit,#more,#point{width:min(760px,100%);margin:0 auto}#more{flex:1 1 0}}
-@media(orientation:landscape) and (max-height:500px){body{flex-direction:row}#views{flex:1.7 1 0;min-height:0}#pair{min-height:0;flex-direction:row}#edit,#more,#point{flex:1 1 0;overflow:auto;width:auto;margin:0}}
 #take,#copy{background:#7cc7ff;color:#06121b}#copy{flex:2;min-height:52px}#copy:disabled{background:var(--card);color:var(--dim)}#all{margin:12px 0 0;font-weight:600}#open,#ask{gap:12px}#open>span,#ask>span{flex:1}#ask{display:flex;align-items:center}#ask small{display:block;color:inherit;font-weight:500}#open>i,#ask>i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .95rem/1 system-ui,sans-serif}#ask>i{background:#1d1300;color:var(--hot)}#unsent{margin:8px 0 2px;color:var(--dim);font-size:.95rem}#told{margin:10px 0 6px}
 #pair .v3-get{position:absolute;right:8px;top:max(8px,env(safe-area-inset-top));z-index:1;background:rgba(10,18,22,.85);color:#fff}
-@media(orientation:landscape) and (max-height:500px){#pair .v3-get{top:48px}}
-/* On a phone the edits stay on one line that slides sideways, and the views keep half the
-   screen; whatever does not fit below them scrolls into sight. */
-@media(max-width:699px) and (orientation:portrait){body:has(#edit:not([hidden])) #views{min-height:max(236px,50vh);min-height:max(236px,50dvh)}
-#edits{position:relative;flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}#edits button{flex:1 0 auto}}
-/* A standing figure gets more room side by side than one above the other. */
-@media(max-width:699px) and (orientation:portrait){#pair{flex-direction:row}#pair .v3-get{top:44px}figcaption{max-width:calc(100% - 20px);font-size:.85rem}}
 body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:700px) and (min-height:501px){body:has(#edit:not([hidden]) #fixes) #views{min-height:55vh}}
 #fixes{border-top:1px solid var(--line);padding:8px 0}#fixes p{margin:0;font-size:.95rem}#fixes-name{font-weight:600}#mix{color:var(--dim)}
@@ -59,6 +51,12 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .light:has(button){padding:0;background:none}.light button{pointer-events:auto;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.85);color:#fff;font-size:.88rem}
 .light span:has(+button),figure:not([hidden]):has(.light:not([hidden]) button)~figure .light button{display:none}figure:not([hidden]):has(.light:not([hidden]) button)~figure .light:has(button){padding:3px 9px;background:rgba(0,0,0,.7)}figure:not([hidden]):has(.light:not([hidden]) button)~figure .light span{display:inline}
 @media(max-width:699px) and (orientation:portrait){#after .light{top:92px}} /* below the download */
+/* On a phone (review_phone.css) one version fills the screen. */
+.ph #edit,.ph #more,.ph figcaption,.ph .light:has(button){display:none!important}.ph #views{position:absolute;inset:0 0 var(--ph-foot);min-height:0!important;height:auto;display:block}
+.ph #pair,.ph #pair figure{position:absolute;inset:0;min-height:0}.ph #pair figure.away{visibility:hidden}
+.ph .light{left:50%;top:max(38px,env(safe-area-inset-top));transform:translateX(-50%)}
+.ph #models{position:absolute;z-index:3;left:0;right:0;top:calc(max(8px,env(safe-area-inset-top)) + 28px);flex-direction:row;padding:4px 8px}.ph #models button{color:#fff;background:rgba(9,22,28,.78)}.ph #models button[aria-pressed=true]{color:#1d1300;background:var(--hot)}.ph:has(#models) .light{top:92px}
+.ph #answer{width:100vw;max-width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}.ph #reply{height:128px}.ph #answer #words{min-height:64px}
 .faults{list-style:none;margin:0;padding:0}.faults li{border-top:1px solid var(--line)}.faults li:first-child{border-top:0}
 .faults .go{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:4px 0;background:none;border-radius:0;text-align:left;cursor:pointer}.faults .go>span{flex:1;min-width:0}.faults .go b,.faults .go small{display:block}.faults .go small{line-height:1.25}
 .faults .go::after{content:"";flex:none;width:8px;height:8px;margin:0 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.faults .on .go::after{transform:rotate(45deg)}
@@ -91,6 +89,18 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
 .info-mark::after{content:"";position:absolute;inset:-12px}
 .info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* The Mirror switch of review_mirror.js. data-flips: a picture whose own script flips it, along with its zoom. */
+/* The pictures a model was made from may have words in them, so they stay as they were. */
+.mirrored img:not([data-flips],#how img),.mirrored canvas{scale:-1 1}
+.mirror-label{display:none}.mirrored .mirror-label{display:block;position:absolute;z-index:4;left:8px;top:52px;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#ffb84d;color:#15232a;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.mirrored .bar .mirror-label{position:static}.mirrored .view.big .mirror-label{position:fixed}
+/* On a comparison, the bar has the label only while its pictures stand side by side: every other view has its own. */
+.mirrored main:has(#tiles) .bar .mirror-label{display:none}.mirrored main:has(#compare:not([hidden]) #tiles:not([hidden])) .bar .mirror-label{display:block}
+.ph.mirrored .mirror-label{top:auto;bottom:calc(var(--ph-foot) + 70px);min-height:40px}.ph.mirrored .pics .mirror-label{bottom:8px}.ph-pointing .mirror-label{display:none!important}
+.more-box{border:0;padding:0;margin:0}.more-box summary{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.more-box summary::-webkit-details-marker{display:none}.more-box summary::before,.more-box summary::after{content:none!important}
+.more-box>div{position:fixed;z-index:20;display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px #0005}
+.more-box>div button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
+.more-box button[aria-pressed=true],.pop .mirror[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* Buttons for the 3D views (review_3d.js). The bar sits below a view, never on the model. */
 .v3-bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 8px;min-width:0;flex:none}.v3-bar[hidden]{display:none}
 .v3-bar button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -114,8 +124,62 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .v3-sheet .v3-file{display:flex;align-items:center;gap:12px;margin:0;padding:8px 0;border-top:1px solid var(--line)}.v3-sheet .v3-file>div{display:block;flex:1;margin:0;min-width:0;overflow-wrap:anywhere}.v3-sheet .v3-file button{flex:none;width:auto;margin:0;background:#7cc7ff;color:#06121b}.v3-sheet .v3-file button:disabled{opacity:.7}
 @media(max-width:480px){.v3-sheet{margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
 @media(max-width:345px){.v3-bar{gap:4px;padding:4px 2px}.v3-bar button{padding:0 7px}}
-</style></head><body>
-<main id="views"><div id="pair" role="group" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><span class="light" hidden></span><figcaption>Model B · Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><span class="light" hidden></span><figcaption>Finished · After</figcaption></figure><p id="load" role="status" hidden></p><button type="button" class="v3-get" id="stl">Download STL</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div><div class="v3-bar" id="bar" role="toolbar" aria-label="Move the 3D view" hidden></div></main>
+/* The phone screen of review_phone.js. Dark whatever the theme: it lies on the 3D backdrop. */
+#ph-ask,#ph-strip,#ph-row,#ph-told{display:none}
+body.ph{--ph-row:60px;--ph-foot:calc(var(--ph-row) + env(safe-area-inset-bottom));display:block;position:fixed;inset:0;height:auto;overflow:hidden;overscroll-behavior:none;background:#0f2129}
+body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ph #ph-ask{display:block;position:absolute;z-index:3;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));margin:0;color:#fff;font-size:1rem;line-height:1.25;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 4px #0a1a20,0 0 10px #0a1a20;pointer-events:none}
+.ph #ph-strip{display:flex;gap:6px;position:absolute;z-index:3;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(var(--ph-foot) + 6px)}
+#ph-strip button,#ph-row button{min-height:48px;border:0;border-radius:14px;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}
+#ph-place{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 12px;background:rgba(9,22,28,.78);text-align:left}
+#ph-place .ph-menu{flex:none;width:22px;font:1.25rem/1 system-ui,sans-serif;text-align:center}#ph-place svg{flex:none}
+.ph-words{flex:1;min-width:0}.ph-words small,.ph-words b{display:block}.ph-words small{color:#bcd0d6;font-size:.8rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ph-ask small{display:block;font-size:.8rem;font-weight:400;color:#d5e3e7}
+.ph-words b{font-size:.98rem;line-height:1.22;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#ph-strip #ph-out{flex:none;width:44px;padding:0 0 3px;background:rgba(9,22,28,.78);font-size:1.6rem;line-height:1}#ph-strip #ph-out[hidden]{display:none}.ph-full{display:none}.ph .ph-full{display:block;margin:0 0 12px;font-weight:600}
+#ph-strip #ph-next{flex:none;width:52px;padding:0 0 4px;background:rgba(9,22,28,.78);font-size:1.9rem;line-height:1}
+.ph #ph-row{display:flex;align-items:center;gap:8px;position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--ph-foot);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));background:#0f2129}
+#ph-left{flex:1;min-width:0;display:flex;gap:8px}
+#ph-row #ph-answer{flex:none;min-width:84px;padding:0 11px;background:#7cc7ff;color:#06121b;font-weight:700}
+#ph-row .ph-flip{flex:1;display:flex;padding:3px;background:#23404b}.ph-flip span{flex:1;display:grid;place-items:center;border-radius:11px;color:#d5e3e7}.ph-flip .on{background:#fff;color:#10242c;font-weight:700}
+.ph-choice{flex:1;min-width:0;display:flex;gap:5px}#ph-row .ph-choice button{flex:1 1 0;min-width:44px;padding:2px 5px;background:#23404b;font-size:.92rem;line-height:1.1;font-weight:600}#ph-row .ph-answers button{min-width:0;padding:2px 3px;font-size:.84rem;background:none;box-shadow:inset 0 0 0 2px #ffb84d}#ph-row .ph-answers button[aria-pressed=true]{background:#ffb84d;color:#1d1300}
+#ph-row .ph-choice:not(.ph-answers) button[aria-pressed=true]{background:#fff;color:#10242c}
+.ph #ph-told:not([hidden]){display:block;position:absolute;z-index:4;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;padding:12px 18px;border-radius:14px;background:#1d6b3f;color:#fff;font-weight:650;text-align:center;pointer-events:none}
+.ph-pointing #ph-strip,.ph-pointing #ph-row,.ph-pointing #ph-ask{display:none!important}
+/* The list, and the page's own dialogs, come up from the bottom edge. */
+#ph-list{color:var(--ink);background:var(--bg);border:0;padding:0 14px max(14px,env(safe-area-inset-bottom));width:100vw;max-width:100vw;max-height:82vh;max-height:82dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain;font:16px/1.4 system-ui,sans-serif}#ph-list::backdrop{background:rgba(0,0,0,.45)}
+#ph-list .ph-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0;padding:8px 0;background:var(--bg)}.ph-top strong{font-size:1.1rem}
+#ph-list button:not(.info-mark){min-height:46px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+#ph-list div{display:block;margin:0}#ph-list div button{flex:none}
+#ph-list h3{margin:14px 0 6px;font-size:.95rem;color:var(--dim);font-weight:600}
+#ph-list .ph-chips{display:flex;flex-wrap:wrap;gap:8px}#ph-list button[aria-current=true]{background:var(--ink);color:var(--bg);font-weight:650}
+#ph-list .ph-lines button{display:flex;width:100%;align-items:center;gap:10px;margin-top:4px}.ph-lines span{flex:1;min-width:0}.ph-lines svg{flex:none}.ph-lines em{flex:none;font-style:normal;font-size:.86rem;font-weight:650}
+#ph-list .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#ph-list .ph-grid button{position:relative;padding:0;overflow:hidden;background:#fff}.ph-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.ph-grid span{position:absolute;left:5px;top:5px;padding:2px 8px;border-radius:12px;background:#15232a;color:#fff;font-size:.85rem;font-weight:700}.ph-grid .marked span{background:#c2263a}#ph-list .ph-grid [aria-current=true]{outline:4px solid #2f8fff;outline-offset:-4px}
+.ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}
+/* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
+@media(orientation:landscape) and (max-height:520px){
+body.ph{--ph-row:0px;--ph-foot:0px}
+.ph #ph-ask{right:auto;max-width:30vw;text-align:left;text-wrap:wrap}
+.ph #ph-strip{right:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(33vw,300px)}.ph #ph-strip:has(#ph-out:not([hidden])){width:min(48vw,400px)}
+.ph #ph-row{left:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:max(216px,26vw);height:auto;padding:0;flex-direction:column;align-items:stretch;background:none}
+.ph #ph-row #ph-left{flex-wrap:wrap}.ph #ph-row .ph-choice:has(button:nth-child(4)){flex:1 0 100%}#ph-list{width:min(460px,60vw);max-width:none;margin:auto auto 0 0;border-radius:0 18px 0 0;max-height:96dvh}}
+/* A layout's own 3D parts on this screen. */
+.ph .v3-get,.ph .point-start{display:none}
+.ph .v3-bar{display:none}.ph.ph-map .v3-bar:not([hidden]){display:block;position:absolute;z-index:3;left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 44px);padding:6px;border-radius:14px;background:var(--bg)}
+.ph .v3-bar>:not(.v3-maps),.ph .v3-map button[aria-pressed=false]{display:none}.ph .v3-map button::after{content:"\00a0 \00d7"}.ph-pointing .v3-bar{display:none!important}
+.ph .point:not([hidden]){display:block;position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;width:auto;max-height:60%;overflow:auto;padding:12px 14px max(12px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}
+@media(orientation:landscape) and (max-height:520px){.ph .point:not([hidden]){left:auto;width:min(340px,42vw);max-height:100%;border-radius:18px 0 0 0}}
+.ph .point-notice{bottom:calc(var(--ph-foot) + 70px)}
+#ph-mark{display:none}.ph #ph-mark{display:block;width:100%;min-height:46px;margin:8px 0 0;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font-weight:600}
+/* One model alone, from ?show=, on any screen. */
+.ph-alone{--ph-foot:0px!important}.ph-alone #ph-strip,.ph-alone #ph-row,.ph-alone .pin,.ph-alone .ring,.ph-alone #models,.ph-alone .v3-bar,.ph-alone .light:has(button){display:none!important}#ph-more{display:none}
+.ph-alone #ph-more{display:block;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:4px 16px;border:0;border-radius:14px;background:rgba(9,22,28,.78);color:#fff;font:inherit;cursor:pointer}
+#ph-about{color:var(--ink);background:var(--bg);border:0;padding:0 16px max(18px,env(safe-area-inset-bottom));width:min(440px,100vw);max-width:100vw;margin:auto auto 0;border-radius:18px 18px 0 0;font:16px/1.45 system-ui,sans-serif}#ph-about::backdrop{background:rgba(0,0,0,.45)}
+#ph-about .ph-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}#ph-about button{min-height:44px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;cursor:pointer}#ph-about .ph-top strong{flex:1;min-width:0}#ph-about .ph-top button{flex:none;width:auto}#ph-about a{display:block;padding:12px 0;color:inherit}
+@media(min-width:700px) and (min-height:521px){#ph-about{margin:auto;border-radius:18px}}
+</style></head><body data-alone="after">
+<main id="views" data-ph-view><div id="pair" role="group" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><span class="light" hidden></span><figcaption>Model B · Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><span class="light" hidden></span><figcaption>Finished · After</figcaption></figure><p id="load" role="status" hidden></p><button type="button" class="v3-get" id="stl">Download STL</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div><div class="v3-bar" id="bar" role="toolbar" aria-label="Move the 3D view" hidden></div></main>
 <section id="point" class="point" aria-label="Pointing at a spot" hidden></section>
 <section id="edit"><nav id="edits" aria-label="Edits"></nav><div id="say"><h1 id="headline"></h1></div><p id="was"></p>
 <button type="button" id="open"><i>1</i><span></span></button><p id="next"><b>What’s next:</b> Fix what people ask for, then a test print.</p><button type="button" id="ask" class="finish"><i>2</i><span>Is he ready for a test print? If not, what should change first?</span></button></section>
@@ -143,12 +207,15 @@ function axes(az, el) {
   const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
   return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
 }
+// -1 while the page shows everything mirrored (review_mirror.js): the canvas is flipped, so left and right on
+// screen are the other way round from the model's.
+const way = () => (window.Mirror && Mirror.on() ? -1 : 1);
 // Where a point lands in a box showing `height` mm from top to bottom, 0..1.
 function project(point, pose, height, aspect) {
   const { right, up } = axes(pose.az, pose.el);
   const rel = minus(point, pose.at);
   return {
-    x: 0.5 + (dot(rel, right) * pose.zoom) / (height * aspect),
+    x: 0.5 + (way() * dot(rel, right) * pose.zoom) / (height * aspect),
     y: 0.5 - (dot(rel, up) * pose.zoom) / height,
   };
 }
@@ -503,7 +570,7 @@ function create(box, { centre, height, onView, painter }) {
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
   canvas.style.touchAction = 'none';
-  box.append(canvas);
+  box.append(canvas); if (window.Mirror) Mirror.label(box);
 
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const download = new AbortController();
@@ -624,7 +691,7 @@ function create(box, { centre, height, onView, painter }) {
   function pan(dx, dy) { // pixels; the model cannot be lost far outside the view
     const { right, up } = axes(pose.az, pose.el);
     const mm = height / pose.zoom / box.clientHeight;
-    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
+    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * way() * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
   }
 
   // One finger or the mouse turns it; two fingers zoom and move it; the wheel
@@ -658,7 +725,7 @@ function create(box, { centre, height, onView, painter }) {
       pan(now.x - was.x, now.y - was.y);
     } else {
       const turn = 360 / box.clientHeight;
-      spin = [-(now.x - was.x) * turn, (now.y - was.y) * turn];
+      spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
       rotate(...spin);
     }
     wake();
@@ -708,7 +775,7 @@ function create(box, { centre, height, onView, painter }) {
     const mm = height / pose.zoom / rect.height;
     const away = towards.map((v) => -v);
     for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
-      const x = (px + dx - rect.left - rect.width / 2) * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
+      const x = (px + dx - rect.left - rect.width / 2) * way() * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
       const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
       const hit = model ? firstHit(model, from, away) : Infinity;
       if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(rect.width, rect.height) * mm };
@@ -747,7 +814,7 @@ function create(box, { centre, height, onView, painter }) {
     // movement of its own and does not call onView.
     follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
     // For keys, which repeat while held.
-    turn(az, el) { flight = null; spin = [0, 0]; rotate(az, el); nudge(); },
+    turn(az, el) { flight = null; spin = [0, 0]; rotate(az * way(), el); nudge(); },
     shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
     grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
     // For a zoom button; quick taps add up.
@@ -774,11 +841,12 @@ function create(box, { centre, height, onView, painter }) {
     mapped: () => !!(model && model.read.maps),
     peak: () => (model && model.read.maps && map ? model.read.maps.peak[map] : 0),
     remap() { if (model) show(model); },
+    redraw: wake,
   };
   stages.add(stage);
   return stage;
 }
-return { create, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
+return { create, redraw() { stages.forEach((s) => s.redraw()); }, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
   // Fragility maps: whether any view has one, which is on, and who to tell when either changes.
   mapped: () => [...stages].some((s) => s.mapped()), map: () => map,
   // The strongest value, 0 to 255, of the map now on, over every view that has it.
@@ -825,6 +893,49 @@ document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textCon
 return { mark };
 })();
 </script><script>'use strict';
+// Flips what the page shows left to right, as an artist flips a drawing to see its faults afresh. It is off
+// when a page opens, and only the picture on screen changes: words, marks and buttons still read normally, and
+// spots, answers, links and downloads stay those of the real model. review_mirror.css flips the pictures and
+// canvases; stage.js turns places on screen into places on the model with it.
+window.Mirror = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let flipped = false; const heard = []; const switches = [];
+function set(to) {
+  flipped = to; document.body.classList.toggle('mirrored', to);
+  switches.forEach((b) => b.setAttribute('aria-pressed', String(to)));
+  if (window.StlStage) StlStage.redraw();
+  heard.forEach((f) => f());
+}
+// The label over a view, which says that it is mirrored. A tap on it ends that. A 3D view gets its own from stage.js.
+function label(box) {
+  if (box.closest('.mirror-home') || box.querySelector('.mirror-label')) return;
+  const b = make('button', 'Mirrored \u00d7', { type: 'button', className: 'mirror-label', ariaLabel: 'Mirrored. Show it the right way round', onclick: () => set(false) });
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'touchstart', 'touchend'].forEach((kind) => b.addEventListener(kind, (e) => e.stopPropagation(), { passive: true })); // not a tap on the model under it
+  box.classList.add('mirror-home'); box.append(b);
+}
+function button() {
+  const b = make('button', 'Mirror', { type: 'button', onclick: () => set(!flipped) });
+  b.setAttribute('aria-pressed', String(flipped)); switches.push(b); return b;
+}
+// "More", for a computer: the switch and the page's other rarely used controls, out of the way until opened.
+function more(...others) {
+  const box = make('details', '', { className: 'more-box' }); const list = make('div'); const name = make('summary', 'More');
+  list.append(button(), ...others); box.append(name, list);
+  box.addEventListener('toggle', () => { // over the page, so that nothing round it cuts it off
+    if (!box.open) return;
+    const at = name.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = list;
+    list.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
+    list.style.top = `${at.top - h - 6 > 8 ? at.top - h - 6 : at.bottom + 6}px`;
+  });
+  const shut = () => { box.open = false; };
+  addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) shut(); }, true);
+  addEventListener('scroll', (e) => { if (!box.contains(e.target)) shut(); }, true); addEventListener('resize', shut);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { shut(); name.focus(); e.preventDefault(); e.stopPropagation(); } });
+  return box;
+}
+return { on: () => flipped, set, label, button, more, changed(f) { heard.push(f); } };
+})();
+</script><script>'use strict';
 // What goes with a page's 3D views: a bar of buttons, the same moves on the
 // keyboard, a list of the controls, and the STL download. The views themselves
 // are stage.js; a page says which of its views a button or key acts on.
@@ -838,7 +949,9 @@ function sheet(name, ...parts) {
   box.append(make('h2', name), ...parts, button('Close', close));
   box.onclick = (e) => { if (e.target === box) close(); };
   addEventListener('popstate', close); // Back leaves this too, not only what is under it
-  box.onclose = () => { removeEventListener('popstate', close); box.remove(); };
+  // On a phone it has a step in the history of its own, so that Back closes it and nothing else.
+  if (window.Phone && Phone.on()) history.pushState({ ...history.state, v3: true }, '');
+  box.onclose = () => { removeEventListener('popstate', close); box.remove(); if (history.state && history.state.v3) history.back(); };
   document.body.append(box); box.showModal();
 }
 
@@ -884,15 +997,16 @@ function maps() {
   StlStage.onMap(draw); draw();
   return box;
 }
-// stage(): the view to act on, or null. home(): back to the starting view.
-function bar(box, { stage, home }) {
+// stage(): the view to act on, or null. home(): back to the starting view. menu: false where the page has a
+// "More" of its own (Mirror.more) for what this bar keeps in one.
+function bar(box, { stage, home }, menu = true) {
   const mode = make('div', '', { className: 'v3-mode' });
   mode.setAttribute('role', 'group'); mode.setAttribute('aria-label', 'What dragging does');
   mode.append(button('Turn', () => setMoves(false)), button('Move', () => setMoves(true)));
   [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
   const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
   box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
-    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls' }), maps());
+    button('Reset', () => { if (stage()) home(); }), menu ? Mirror.more(button('How to move it', help)) : button('?', help, { ariaLabel: 'Controls' }), maps());
 }
 // Acts on a key pressed while a view has the focus. False if the key is not one of ours.
 // lead(): optional; makes that view the one stage() gives, before one of our keys acts.
@@ -952,7 +1066,183 @@ function download(files, { faults = false, more = [] } = {}) {
   ].map((t) => t[0].toUpperCase() + t.slice(1));
   sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
 }
-return { bar, key, download, measure, save, sheet, size };
+// Another rarely used button, at the end of a bar's "More".
+function rare(box, extra) { box.querySelector('.more-box>div').append(extra); }
+return { bar, rare, key, download, measure, save, sheet, size };
+})();
+</script><script>'use strict';
+// A review page on a phone. The model or picture has the whole screen. Over it: the question, one
+// line that says what is on screen and opens the list of everything there is to look at, and a
+// button to the next of those. Under it: one row, which ends with Answer. A layout says what there
+// is to look at and what the row holds; everything else it can do waits at the end of the list.
+// On a computer none of this shows and the layout is as it was.
+window.Phone = (() => {
+const narrow = matchMedia('(max-width:699px),(max-height:520px)');
+// ?show=<one of the models that the page's body names>: that model and nothing else, on any screen, to
+// send to people who don't need the review. Anything else in the address opens the page as usual.
+const asked = new URLSearchParams(location.search).get('show');
+const alone = (document.body.dataset.alone || '').split(' ').includes(asked) ? asked : '';
+if (alone && location.hash) history.replaceState(history.state, '', location.pathname + location.search); // a marked spot is about the review
+const on = () => Boolean(alone) || narrow.matches;
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A question of several sentences shows its first; Answer opens with all of it.
+const brief = (text) => (text.length > 46 && /^.{12,}?[?.!](?=\s)/.exec(text) || [text])[0];
+
+// The question in full, for the top of a last step that does not have it, when the screen shows only its start.
+const inFull = (ask) => (brief(ask) === ask ? [] : [make('p', ask, { className: 'ph-full' })]);
+
+// ask: the question. note: a line that may not wait for a tap, such as whose opinion the faults are. groups(): [{name, chips, items}], what there is to look at, in the order that the
+// next button goes through it; `known` marks the known problems. An item is {key, over, name, short, icon, said, more: [text]}. A group of
+// `pictures` shows each item's {picture, number, marked} in a grid. A group
+// that is `aside` stands in the list only, and its items do something else: {act, current}.
+// home: the key of the whole figure; on anything else, a cross goes back to it. go(item): bring it on screen. row(item): what stands left of Answer. tools(): [[words, act]], at the
+// end of the list. moved: the page's own elements, kept in the list while this is a phone.
+// answer(): open the last step; without it there is no such button. count(): how many answers there are. sheet(box): open a dialog as the
+// page opens its own, so that Back closes it. changed(on): the screen has turned into a phone's, or back.
+function create({ about, ask, note = '', home = '', groups, go, row, tools = () => [], moved = [], answer, count = () => 0, sheet, changed }) {
+  const top = make('p', alone ? about.name : brief(ask), { id: 'ph-ask' }); if (alone && about.which) top.append(make('small', about.which)); if (note && !alone) top.append(make('small', /^.*?[.!?](?=\s|$)|^.*/.exec(note)[0]));
+  const open = () => { fill(); sheet(list); const on = list.querySelector('.ph-grid [aria-current=true]'); if (on) on.scrollIntoView({ block: 'nearest' }); };
+  const place = button('', open, { id: 'ph-place' });
+  const next = button('\u203a', () => step(1), { id: 'ph-next' });
+  const left = make('div', '', { id: 'ph-left' });
+  const last = button('Answer', answer, { id: 'ph-answer' });
+  const out = button('\u00d7', () => to(home), { id: 'ph-out', ariaLabel: 'Back to the whole figure', hidden: true });
+  const strip = make('div', '', { id: 'ph-strip' }); strip.append(out, place, next);
+  const bar = make('div', '', { id: 'ph-row' }); bar.append(left, ...(answer ? [last] : []));
+  const told = make('p', '', { id: 'ph-told', hidden: true }); told.setAttribute('role', 'status');
+  const list = make('dialog', '', { id: 'ph-list', ariaLabel: 'What to look at' });
+  const body = make('div', '', { id: 'ph-body' }); const own = make('div', '', { id: 'ph-own' });
+  const head = make('div', '', { className: 'ph-top' }); head.append(make('strong', 'Look at'), button('Close', () => leave(), { className: 'ph-close' }));
+  list.append(head, body, own);
+  document.body.append(top, strip, bar, told, list);
+  if (alone) { // about: the page's {name, which: the model's own name where the page has several, words: what its visitors should know, flaws: whether it has known problems}
+    document.body.classList.add('ph-alone');
+    const more = make('dialog', '', { id: 'ph-about', ariaLabel: 'About this model' }); document.body.append(more); const show = sheets(more);
+    const close = button('Close', () => more.close(), { className: 'ph-close' }); const title = make('div', '', { className: 'ph-top' }); title.append(make('strong', about.name), close);
+    const query = new URLSearchParams(location.search); query.delete('show'); const left = String(query);
+    const detail = make('div', '', { className: 'ph-chips' });
+    more.append(title, ...[about.which, ...about.words].filter(Boolean).map((t) => make('p', t)), detail, make('a', `See the whole page${about.flaws ? ', with its known problems' : ''}`, { href: `${location.pathname}${left && `?${left}`}` }));
+    document.body.append(button('About', () => {
+      detail.replaceChildren(...tools().filter(([words]) => words === FULL).map(([words, act]) => button(words, () => { more.close(); act(); }))); show(more);
+    }, { id: 'ph-more' }));
+  }
+  let now = null; // the item on screen
+
+  const all = () => groups().filter((g) => !g.aside).flatMap((g) => g.items);
+  const find = (key) => all().find((i) => i.key === key);
+  // Close the list as Back does, then do what was tapped.
+  function leave(act) { if (act) addEventListener('popstate', () => act(), { once: true }); history.back(); }
+  function to(key) { const item = find(key) || all()[0]; now = item.key; go(item); draw(); }
+  function step(by) { const items = all(); const k = items.findIndex((i) => i.key === now); to(items[(k + by + items.length) % items.length].key); }
+  function draw() {
+    if (!on()) return;
+    const items = all(); const item = items.find((i) => i.key === now) || items[0]; if (!item) return;
+    now = item.key; out.hidden = !home || now === home;
+    const words = make('span', '', { className: 'ph-words' }); words.append(make('small', item.over), make('b', item.name));
+    place.replaceChildren(item.icon ? item.icon() : make('i', '\u2630', { className: 'ph-menu' }), words);
+    place.setAttribute('aria-label', `${item.over}: ${item.name}. Open the list`);
+    const after = items[(items.indexOf(item) + 1) % items.length];
+    next.hidden = items.length < 2; next.setAttribute('aria-label', `Next: ${after.short || after.name}`);
+    left.replaceChildren(...row(item).filter(Boolean));
+    const n = count(); last.textContent = n ? `Answer \u00b7 ${n}` : 'Answer'; last.setAttribute('aria-label', n ? `Answer, ${n} so far` : 'Answer');
+  }
+  function fill() {
+    const item = find(now);
+    const line = (i) => {
+      const b = button('', () => leave(i.act || (() => to(i.key)))); b.setAttribute('aria-current', String(i.act ? i.current : i.key === now));
+      if (i.picture) {
+        b.append(make('img', '', { src: i.picture, alt: '' }), make('span', `${i.number}${i.marked ? ' \u2665\uFE0E' : ''}`)); b.classList.toggle('marked', i.marked);
+        b.setAttribute('aria-label', `${i.short}${i.marked ? ', picked' : ''}`); return b;
+      }
+      if (i.icon) b.append(i.icon());
+      b.append(make('span', i.short || i.name), ...(i.said ? [make('em', i.said)] : []));
+      return b;
+    };
+    const about = make('section', '', { className: 'ph-about' });
+    about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
+    const extra = [...tools(), [Mirror.on() ? 'Stop mirroring' : 'Mirror left to right', () => Mirror.set(!Mirror.on())]];
+    body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
+      const box = make('section'); const lines = make('div', '', { className: `${g.known ? 'ph-known ' : ''}${g.pictures ? 'ph-grid' : g.chips ? 'ph-chips' : 'ph-lines'}` });
+      lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
+    }));
+    tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
+  }
+  const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
+  // The page's own elements stand in the list on a phone, and go back where they were on a computer.
+  const homes = moved.filter(Boolean).map((e) => { const mark = document.createComment(''); e.before(mark); return [e, mark]; });
+  function arrange() {
+    document.body.classList.toggle('ph', on());
+    homes.forEach(([e, mark]) => { if (on()) own.append(e); else mark.after(e); });
+    if (!on() && list.open) history.back();
+    if (changed) changed(on()); draw();
+  }
+  narrow.addEventListener('change', arrange);
+  let quiet = 0;
+  function say(text) { told.textContent = text; told.hidden = false; clearTimeout(quiet); quiet = setTimeout(() => { told.hidden = true; }, 2600); }
+  // The part of the view that nothing stands over, in pixels: the question and the strip lie on the
+  // backdrop above and below a standing figure. Sideways they are in the corners, beside it.
+  function room(box) {
+    const wide = box.clientWidth; const tall = box.clientHeight; const at = box.getBoundingClientRect();
+    if (wide > tall && !(alone && tall > 520)) return { top: 10, tall: tall - 20, wide };
+    const above = Math.max(0, ...[top, document.getElementById('models')].filter((e) => e && e.offsetHeight).map((e) => e.getBoundingClientRect().bottom - at.top)) + 6;
+    const below = Math.max(0, at.bottom - strip.getBoundingClientRect().top) * (strip.offsetHeight ? 1 : 0) + 8;
+    return { top: above, tall: Math.max(80, tall - above - below), wide };
+  }
+  // The view, for a stage's fly(), that shows a whole figure as large as that room allows.
+  function whole(box, points, centre) {
+    let half = 0; let low = Infinity; let high = -Infinity;
+    for (let i = 0; i < points.length; i += 3) {
+      const x = Math.abs(points[i] - centre[0]); const z = points[i + 2];
+      if (x > half) half = x; if (z < low) low = z; if (z > high) high = z;
+    }
+    const free = room(box); const mm = Math.max((2 * half) / (free.wide * 0.95), (high - low) / (free.tall * 0.97));
+    const up = box.clientHeight / 2 - (free.top + free.tall / 2);
+    return { at: [centre[0], centre[1], (low + high) / 2 - up * mm], width: Math.min(box.clientWidth, box.clientHeight) * mm };
+  }
+  return { start: arrange, open, draw, to, step, leave, say, whole, now: () => now, list,
+    // Nothing but the model and what is asked about it, while someone marks a spot.
+    pointing(yes) { document.body.classList.toggle('ph-pointing', yes); } };
+}
+// One control for two versions on the same large view: a tap anywhere on it changes over.
+function flip(names, k, change) {
+  const b = button('', () => change(1 - k), { className: 'ph-flip', ariaLabel: `Showing ${names[k]}. Show ${names[1 - k]}` });
+  b.append(...names.map((n, i) => make('span', n, { className: i === k ? 'on' : '' }))); return b;
+}
+// One of several, a button each. pressed(i), pick(i). answers: they are about a problem, so they look unlike the models' buttons.
+function choice(names, pressed, pick, label, answers = false) {
+  const box = make('div', '', { className: `ph-choice${answers ? ' ph-answers' : ''}` }); box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+  box.append(...names.map((n, i) => { const b = button(n, () => pick(i)); b.setAttribute('aria-pressed', String(pressed(i))); return b; }));
+  return box;
+}
+// The switches of the fragility maps, for tools(), and their key over the view while one is on.
+function maps(bar) {
+  StlStage.onMap(() => { document.body.classList.toggle('ph-map', Boolean(StlStage.map())); });
+  return () => [...bar.querySelectorAll('.v3-map button')].filter(() => StlStage.mapped())
+    .map((b) => [`${b.getAttribute('aria-pressed') === 'true' ? 'Hide' : 'Colour'}: ${b.textContent.toLowerCase()}`, () => b.click()]);
+}
+const FULL = 'Load full detail';
+// A button that copies the address showing one model alone. which(): what goes after ?show=.
+async function link(which) {
+  const query = new URLSearchParams(location.search); query.set('show', which); const text = `${location.origin}${location.pathname}?${query}`;
+  try { await navigator.clipboard.writeText(text); return true; } catch { prompt('Copy this link', text); return false; }
+}
+function linker(which) {
+  const words = 'Copy link to this model'; let quiet = 0;
+  return button(words, async (e) => { const b = e.currentTarget; if (!await link(which())) return; b.textContent = 'Link copied'; clearTimeout(quiet); quiet = setTimeout(() => { b.textContent = words; }, 2600); }, { className: 'ph-link' });
+}
+// For a layout whose dialogs have no step in the history of their own: sheet(box) opens one so that Back closes it.
+function sheets(...boxes) {
+  const add = (d) => {
+    d.addEventListener('cancel', (e) => { if (history.state && history.state.sheet) { e.preventDefault(); history.back(); } });
+    d.addEventListener('close', () => { if (history.state && history.state.sheet) history.back(); });
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  };
+  boxes.forEach(add); if (history.state && history.state.sheet) history.replaceState(null, '');
+  addEventListener('popstate', () => { if (!(history.state && history.state.sheet)) boxes.filter((d) => d.open).forEach((d) => d.close()); });
+  return (d) => { if (!boxes.includes(d)) { boxes.push(d); add(d); } history.pushState({ sheet: true }, ''); d.showModal(); };
+}
+return { on, alone, FULL, link, linker, inFull, create, flip, choice, maps, sheets, make, button };
 })();
 </script><script>'use strict';
 // A page may serve a full model behind a lighter copy. A 3D view opens on the lighter one, then the
@@ -1138,12 +1428,13 @@ function row(f, number, saved, show, answered, before) {
   paint(); li.append(go, body);
   return li;
 }
+const about = (f) => [MATTERS[f.matters], SURE[f.sure]].join(' \u00b7 ');
 // The one on screen now.
 function open(li, on) {
   li.classList.toggle('on', on);
   li.firstElementChild.setAttribute('aria-expanded', String(on));
 }
-return { level, upFront, settings, order, svg, mark, icon, row, open, current, settled, lines };
+return { ANSWERS, about, level, upFront, settings, order, svg, mark, icon, row, open, current, settled, lines };
 })();
 </script><script>'use strict';
 // Numbered marks on the 3D model, matching the numbers in the list of known faults.
@@ -1208,7 +1499,7 @@ function create(box, { stage, height, solid, tap }) {
       heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : APART * scale) });
     }
     const at = box.getBoundingClientRect();
-    spread(heads, wide, tall, solid().map((e) => e.getBoundingClientRect()).filter((b) => b.width)
+    spread(heads, wide, tall, [...solid()].map((e) => e.getBoundingClientRect()).filter((b) => b.width)
       .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })), APART * scale, heads.find((h) => h.r));
     for (const h of [...heads].sort((a, b) => (a.item === now) - (b.item === now))) {
       const g = svg('g', { class: `pin${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
@@ -1334,7 +1625,8 @@ function notice(...lines) {
 // kept: a keeper(). copyAll(): copy everything the reader has answered.
 // ready(): optional; make sure there is a 3D view to tap.
 // changed(on): the panel has opened or closed.
-function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {} }) {
+// brisk(): on a phone. The panel is then only the words and Add; pressing and holding the model starts it too. added(): what then says so.
+function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {}, brisk = () => false, added = () => {} }) {
   let mode = ''; // '', 'aim', 'write', 'added' or 'read'
   let mine = null; // this spot in `kept`, once it is there
   let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
@@ -1372,7 +1664,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
   function aim() {
     ready();
     spot = null; mine = null; follow(); // words left by the Back button are still here
-    where.textContent = 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
+    where.textContent = brisk() ? 'Tap the spot. Drag to turn, pinch to zoom.' : 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
     open('aim', where, row(button('Cancel', stop)));
   }
   // A spot someone shares is one of their answers too.
@@ -1387,6 +1679,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
   }
   function add() {
     hold(); words.value = '';
+    if (brisk()) { stop(); added(); return; }
     open('added', make('p', 'Added to your answers. Copy them all at the end, with Finish.'),
       row(button('Finish \u203a', copyAll, { className: 'point-main' })), row(button('Point at another', aim), button('Close', stop)));
     box.querySelector('.point-main').focus({ preventScroll: true });
@@ -1407,6 +1700,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     if (mode === 'write') return;
     const copies = button('Copy link', () => copy(copies));
     const shares = button('Share', () => share(shares));
+    if (brisk()) { words.oninput = () => {}; open('write', where, words, row(button('Cancel', () => { words.value = ''; stop(); }), button('Add', add, { className: 'point-main' }))); return; }
     words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
     open('write', where, words, row(button('Add to my answers', add, { className: 'point-main' })), row(copies, ...(navigator.share ? [shares] : []), button('Cancel', () => { words.value = ''; stop(); })));
   }
@@ -1426,7 +1720,13 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     });
     area.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) from = null; });
     area.addEventListener('pointercancel', () => { from = null; });
-    area.addEventListener('pointerup', (e) => { if (from && e.timeStamp - from.time >= 700) from = null; });
+    area.addEventListener('pointerup', (e) => {
+      if (!from || e.timeStamp - from.time < 600) return;
+      // On a phone, a finger that rested on one spot marks it. Told by the times of the touch itself, once it
+      // ends: a timer could run on a busy phone before the page hears that the finger is moving.
+      const { x, y } = from; from = null;
+      if (brisk() && !mode) setTimeout(() => { mine = null; tapped(area, x, y); }, 60); // after the click it may end in
+    });
     // Not on pointerup: the panel grows, and the same tap would then press what moved under it.
     area.addEventListener('click', (e) => {
       const tap = from; from = null;
@@ -1504,7 +1804,8 @@ let later = 0;
 function ring() {
   for (const s of sides) if (!spot || s !== spot.side) s.ring.hidden = true;
   if (!spot || !spot.side.solid || !spot.side.stage) return;
-  const { side, at, reach } = spot;
+  // On a phone the ring stands on whichever version is on screen.
+  const { at, reach } = spot; const side = !Phone.on() ? spot.side : away(after) ? before : after; if (!side.stage) return;
   const p = side.stage.locate(at, reach); // looks for the model in front of the spot, which is slow
   side.ring.hidden = p.hidden;
   side.ring.style.left = `${p.x * 100}%`; side.ring.style.top = `${p.y * 100}%`;
@@ -1522,7 +1823,7 @@ function keepStep(side, moving) {
     ring(); return;
   }
   const other = side === before ? after : before;
-  if (other.stage) other.stage.follow(side.stage.pose(), moving);
+  if (other.stage && !away(other)) other.stage.follow(side.stage.pose(), moving);
   clearTimeout(later);
   if (moving && performance.now() - seen < 120) { later = setTimeout(ring, 140); return; }
   ring(); seen = performance.now();
@@ -1586,7 +1887,9 @@ function start(side) {
     document.addEventListener('visibilitychange', again); setTimeout(again, 300);
   });
 }
+const away = (s) => s.box.parentNode.classList.contains('away'); // on a phone, the version not on screen
 function fly(view, jump = false) {
+  if (leader !== after && leader.stage && after.stage) after.stage.follow(leader.stage.pose());
   leader = after; // Before may be put away
   if (after.stage) after.stage.fly({ ...view, jump });
 }
@@ -1605,6 +1908,7 @@ sides.forEach((s) => {
 // The whole model from the front, drawn back a little where a narrow view would cut off its sides.
 function whole() {
   if (!after.solid) return {};
+  if (Phone.on()) return shell.whole(after.box, after.solid.points, M.view.centre);
   const { points: p } = after.solid; const [x] = M.view.centre; let half = 0;
   for (let i = 0; i < p.length; i += 3) half = Math.max(half, Math.abs(p[i] - x));
   const wide = after.box.clientWidth / after.box.clientHeight;
@@ -1657,7 +1961,7 @@ async function load() {
     if (M.full_3d && M.body_stands) { stand = parts[M.body]; stand.normals = StlStage.normalsOf(stand); }
     sides.forEach(sharpen);
     say(); ring(); pointer.follow(); pins.follow(); present();
-    if (edit < 0 && !listOpen() && !Point.is(location.hash)) fly(whole(), true); // now that its width is known
+    if (edit < 0 && !listOpen() && !listing && !Point.is(location.hash)) fly(whole(), true); // now that its width is known
   } catch {
     broken = true;
     say(el('span', 'The 3D did not load. '), el('button', 'Try again', { type: 'button', onclick: load }));
@@ -1755,7 +2059,7 @@ let fault = known[0] || null; // the one open in the list
 const pins = Pins.create(after.box, {
   height: M.view.height, stage: () => after.solid && after.stage,
   solid: () => [...$('pair').querySelectorAll('button, #after figcaption, #after .light')],
-  tap: (f) => { if (!$('more').hidden) showFault(f); else { fault = f; $('open').onclick(); } },
+  tap: (f) => { if (Phone.on()) shell.to(`problem ${f.n}`); else if (!$('more').hidden) showFault(f); else { fault = f; $('open').onclick(); } },
 });
 function drawOpen() {
   const up = Faults.upFront(known, Faults.level(M.warn));
@@ -1767,7 +2071,7 @@ function drawOpen() {
   $('more-name').textContent = known.length ? all : 'No known faults';
   const said = known.filter((f) => Faults.settled(saved.marks[f.name])).length;
   if (known.length) box.append(...(said ? [el('small', `You answered ${said} of ${known.length}`)] : []));
-  if (!listing) pins.set(off.size ? [] : up); // they are about the finished model
+  if (!listing) pins.set(Phone.alone || off.size || (Phone.on() && edit >= 0) ? [] : up); // they are about the finished model
 }
 function drawFaults() {
   $('fault-list').replaceChildren(...known.map((f) => Faults.row(f, f.n, saved.marks[f.name], () => showFault(f === fault ? null : f),
@@ -1786,7 +2090,7 @@ let listing = false; // the list is open, even while a problem is being added fr
 function panel() { // the address decides, so the Back button closes the list
   if (Point.is(location.hash)) {
     if (MANY && wanted() !== which) { location.reload(); return; } // a link to a spot on another model
-    const listed = listing; listing = false;
+    const listed = listing && !Phone.on(); listing = false;
     $('more').hidden = true; $('before').hidden = false; drawOpen();
     $('edit').hidden = pointer.on(); $('point-start').hidden = pointer.on(); // on: a second link, opened over the first
     present();
@@ -1794,6 +2098,7 @@ function panel() { // the address decides, so the Back button closes the list
     return;
   }
   pointer.stop();
+  if (Phone.on()) { if (location.hash === '#faults') { plain(); shell.to(known.length ? 'problem 1' : 'whole'); } return; }
   const open = location.hash === '#faults';
   if (open === listing) return;
   listing = open;
@@ -1814,10 +2119,13 @@ if (layer()) history.replaceState(null, ''); // reloaded with something open
 const pointer = Point.create({
   box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height, kept: points, copyAll: finish,
   views: () => sides.map((s, i) => ({ key: ['before', keyNow()][i], label: `${MANY ? `${M.name}, ` : ''}${s.box.parentNode.querySelector('figcaption').textContent}`, version: Point.check((i ? filesNow() : s.files).map((k) => M.bytes[k])), box: s.box, stage: s.solid && s.stage })),
-  go(said) { if (!openKey(said.key)) return ''; fly(said); return said.key; },
+  go(said) { if (!openKey(said.key)) return ''; face(said.key === 'before' ? 0 : 1); fly(said); return said.key; },
+  brisk: () => Phone.on() && !Phone.alone, added: () => shell.say('Spot added to your answer'),
   changed(on) {
     // Pointing has its own step in the history, so Back ends it and nothing else.
     if (on && !Point.is(location.hash)) history.pushState({ layer: 'point' }, ''); else if (layer() === 'point') history.back();
+    shell.pointing(on);
+    if (Phone.on()) { spot = null; ring(); if (on) pins.set([]); else { if (Point.is(location.hash)) plain(); marks(); } shell.draw(); return; }
     if (listing) { // adding one from the list, then back to it
       $('more').hidden = on;
       if (on) { pins.set([]); if (after.stage) fly({ az: after.stage.pose().az }); } else showFault(fault);
@@ -1832,6 +2140,7 @@ const pointer = Point.create({
 $('point-start').onclick = pointer.aim; $('add').onclick = pointer.aim;
 
 // ---- the answer ----
+let tally = () => 0; // how many answers there are
 function reply() {
   const marked = (MANY || [M]).map((m) => { // each model's answers, unless they are about an earlier version of it
     const old = m === M ? saved : stored(storeOf(m)); const marks = m === M || old.of === versionOf(m) ? old.marks || {} : {};
@@ -1842,7 +2151,7 @@ function reply() {
   const said = marked.reduce((n, x) => n + x.said, 0);
   const picked = MANY ? MANY.filter(pick).length : saved.overall ? 1 : 0;
   $('overall').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === ((MANY ? common.picks[b.name] : saved.overall) || ''))));
-  const words = common.words.trim(); const count = said + points.count() + (words ? 1 : 0) + picked + (off.size ? 1 : 0);
+  const words = common.words.trim(); const count = said + points.count() + (words ? 1 : 0) + picked + (off.size ? 1 : 0); tally = () => count;
   const verdict = MANY ? MANY.map((m) => `${m.name}: ${pick(m) || 'no answer'}`) : [`Overall: ${saved.overall || 'no answer'}`];
   const list = marked.filter((x) => x.said).flatMap((x) => [...(MANY ? [`${x.m.name}:`] : []), ...Faults.lines(x.all, (f) => x.marks[f.name])]);
   const mix = !fixes.length ? [] : [!off.size ? 'Fixes on: all' : `Fixes on: ${fixes.filter((f) => !off.has(f.name)).map((f) => f.name).join(', ') || 'none'}. Off: ${[...off].join(', ')}`];
@@ -1851,7 +2160,7 @@ function reply() {
   $('told').textContent = `Copy this, then paste it into Discord. This page sends nothing itself.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}`;
   $('copy').disabled = !count; $('reply').hidden = $('all').hidden = !count;
   if (!count) $('told').textContent = 'Nothing to copy yet. Answer above, or say what to do about the problems.';
-  points.draw($('points'));
+  points.draw($('points')); shell.draw();
 }
 // Suits any question, and lets someone who is happy finish without typing.
 const choice = (a, name, now, set) => el('button', a, { type: 'button', name, value: a, onclick: () => { set(now() === a ? '' : a); keep(); reply(); } });
@@ -1891,11 +2200,73 @@ async function copyReply() {
 }
 $('copy').onclick = copyReply;
 
+// ---- on a phone ----
+// One version at a time, as large as the screen. Both turn together, so a tap changes only the model.
+function face(i) {
+  if (!Phone.on()) return;
+  const [shown, other] = [sides[i], sides[1 - i]];
+  if (shown.stage && other.stage && away(shown)) shown.stage.follow(other.stage.pose());
+  sides.forEach((s) => s.box.parentNode.classList.toggle('away', s !== shown)); ring();
+}
+const facing = () => (away(after) ? 0 : 1);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function lookAt() {
+  const worst = known[0];
+  return [{ chips: true, items: [{ key: 'whole', over: M.edits.length ? plural(M.edits.length, 'change') : 'Whole figure', short: 'Whole figure', more: [M.summary],
+    name: worst ? `${plural(known.length, 'known problem')}, such as: ${worst.name[0].toLowerCase()}${worst.name.slice(1)}` : 'No known problems' }] },
+  { name: 'Changes', chips: true, items: M.edits.map((e, i) => ({ key: `change ${i + 1}`, edit: i, over: `${known.length ? plural(known.length, 'known problem') : 'No known problems'} \u00b7 Change ${i + 1} of ${M.edits.length}`, name: e.headline, short: e.name, more: [`Before: ${e.before}`, e.why] })) },
+  { name: 'Known problems', known: true, items: known.map((f) => ({ key: `problem ${f.n}`, fault: f, name: f.name, icon: () => Faults.icon(f, f.n), said: Faults.settled(saved.marks[f.name]),
+    over: earlier[f.name] && !saved.marks[f.name] ? 'Your last answer was about an earlier version' : `Problem ${f.n} of ${known.length}${f.already ? ', there before' : ''}${f.sure === 'opinion' ? ', AI\u2019s opinion' : ''}`,
+    more: [f.text, [f.if_left, f.fix].filter(Boolean).join(' \u00b7 '), Faults.about(f)] })) }];
+}
+function visit(item) {
+  listing = Boolean(item.fault); fault = item.fault || fault;
+  if (listing) face(1);
+  present();
+  if (listing) { edit = -1; spot = null; ring(); pins.set(known, fault); fly(fault.view); return; }
+  showEdit(item.edit === undefined ? -1 : item.edit); drawOpen();
+}
+// What stands on the model for the item on screen, after something else has stood there.
+function marks() {
+  if (listing) { pins.set(known, fault); return; }
+  const e = M.edits[edit]; spot = e && e.ring ? { side: before, at: e.ring.at, reach: e.ring.radius } : null; ring(); drawOpen();
+}
+const colours = Phone.maps($('bar'));
+const shell = Phone.create({
+  about: { name: M.title, which: MANY && M.name, words: [M.summary], flaws: known.length }, ask: M.question, home: 'whole', groups: lookAt, go: visit, answer: finish,
+  row: (item) => [item.fault
+    ? Phone.choice(Faults.ANSWERS, (i) => Faults.current(saved.marks[item.fault.name]) === Faults.ANSWERS[i], (i) => {
+      const { name } = item.fault; if (saved.marks[name] === Faults.ANSWERS[i]) delete saved.marks[name]; else saved.marks[name] = Faults.ANSWERS[i];
+      keep(); reply();
+    }, `Your answer: ${item.fault.name}`, true)
+    : Phone.flip(['Before', 'After'], facing(), (i) => { face(i); shell.draw(); })],
+  count: () => tally(),
+  tools: () => [['Point at something', () => pointer.aim()], ...colours(),
+    ...($('pair').querySelector('.light button') ? [[Phone.FULL, () => $('pair').querySelector('.light button').click()]] : []), ['Copy link to this model', async () => { if (await Phone.link('after')) shell.say('Link copied. It shows only the finished model.'); }], ['Download STL', () => $('stl').click()]],
+  moved: [$('fixes'), $('next'), ...[...$('more').querySelectorAll('details')].filter((d) => !d.querySelector('#settings'))],
+  sheet(box) { history.pushState({ layer: 'list' }, ''); box.showModal(); },
+  changed(yes) {
+    if (listing && location.hash === '#faults') plain(); // the list was open on a computer
+    $('before').hidden = false; $('more').hidden = true; $('edit').hidden = false; $('point-start').hidden = false; listing = false;
+    if (yes) face(facing()); else sides.forEach((s) => s.box.parentNode.classList.remove('away'));
+  },
+});
+{ const { list } = shell; // Back, Esc and a tap beside it close the list, as they do the last step
+  list.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  list.addEventListener('click', (e) => { if (e.target === list) history.back(); });
+  list.addEventListener('close', () => { if (layer() === 'list') history.back(); });
+  addEventListener('popstate', () => { if (layer() !== 'list') list.close(); }); }
+$('words').after(Phone.button('Point at something on the model', () => shell.leave(() => pointer.aim()), { id: 'ph-mark' }));
+shell.start(); View3d.rare($('bar'), Phone.linker(() => 'after'));
+
 reply();
 drawFixes();
 drawOpen();
 try { sides.forEach(start); load(); } catch { say('This browser cannot show 3D.'); }
-if (M.open_with) StlStage.setMap(M.open_with);
-showEdit(M.open_with ? M.edits.findIndex((e) => e.name === M.open_on) : 0, true); // -1: the whole model
+if (M.open_with && !Phone.alone) StlStage.setMap(M.open_with);
+const first = M.open_with ? M.edits.findIndex((e) => e.name === M.open_on) : 0; // -1: the whole model
+showEdit(first, true);
+// A phone has no row of names to say that there is more to see, so with several changes it opens on the whole mini.
+if (Phone.alone) { shell.to('whole'); face(1); } else if (Phone.on()) shell.to(M.edits.length > 1 && !M.open_on ? 'whole' : `change ${first + 1}`);
 panel();
 </script></body></html>
