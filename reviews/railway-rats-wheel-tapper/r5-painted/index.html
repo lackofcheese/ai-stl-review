@@ -215,6 +215,18 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
 .info-mark::after{content:"";position:absolute;inset:-12px}
 .info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* The Mirror switch of review_mirror.js. data-flips: a picture whose own script flips it, along with its zoom. */
+/* The pictures a model was made from may have words in them, so they stay as they were. */
+.mirrored img:not([data-flips],#how img),.mirrored canvas{scale:-1 1}
+.mirror-label{display:none}.mirrored .mirror-label{display:block;position:absolute;z-index:4;left:8px;top:52px;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#ffb84d;color:#15232a;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.mirrored .bar .mirror-label{position:static}.mirrored .view.big .mirror-label{position:fixed}
+/* On a comparison, the bar has the label only while its pictures stand side by side: every other view has its own. */
+.mirrored main:has(#tiles) .bar .mirror-label{display:none}.mirrored main:has(#compare:not([hidden]) #tiles:not([hidden])) .bar .mirror-label{display:block}
+.ph.mirrored .mirror-label{top:auto;bottom:calc(var(--ph-foot) + 70px);min-height:40px}.ph.mirrored .pics .mirror-label{bottom:8px}.ph-pointing .mirror-label{display:none!important}
+.more-box{border:0;padding:0;margin:0}.more-box summary{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.more-box summary::-webkit-details-marker{display:none}.more-box summary::before,.more-box summary::after{content:none!important}
+.more-box>div{position:fixed;z-index:20;display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px #0005}
+.more-box>div button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
+.more-box button[aria-pressed=true],.pop .mirror[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* Added to review_cards/page.css, whose colours, buttons and dialogs this page shares. */
 .bar{justify-content:space-between;flex-wrap:nowrap}.bar p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
 section{margin:0 0 26px}section h2{margin:0 0 8px}
@@ -279,7 +291,7 @@ body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:n
 #ph-list .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#ph-list .ph-grid button{position:relative;padding:0;overflow:hidden;background:#fff}.ph-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
 .ph-grid span{position:absolute;left:5px;top:5px;padding:2px 8px;border-radius:12px;background:#15232a;color:#fff;font-size:.85rem;font-weight:700}.ph-grid .marked span{background:#c2263a}#ph-list .ph-grid [aria-current=true]{outline:4px solid #2f8fff;outline-offset:-4px}
 .ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
-#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}#ph-list #ph-tools[hidden]{display:none}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}
 /* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
 @media(orientation:landscape) and (max-height:520px){
 body.ph{--ph-row:0px;--ph-foot:0px}
@@ -351,6 +363,49 @@ addEventListener('scroll', hush, true); addEventListener('resize', hush); addEve
 // so load it after the page's own HTML.
 document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textContent; e.replaceWith(mark(e.dataset.info, () => text)); });
 return { mark };
+})();
+</script><script>'use strict';
+// Flips what the page shows left to right, as an artist flips a drawing to see its faults afresh. It is off
+// when a page opens, and only the picture on screen changes: words, marks and buttons still read normally, and
+// spots, answers, links and downloads stay those of the real model. review_mirror.css flips the pictures and
+// canvases; stage.js turns places on screen into places on the model with it.
+window.Mirror = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let flipped = false; const heard = []; const switches = [];
+function set(to) {
+  flipped = to; document.body.classList.toggle('mirrored', to);
+  switches.forEach((b) => b.setAttribute('aria-pressed', String(to)));
+  if (window.StlStage) StlStage.redraw();
+  heard.forEach((f) => f());
+}
+// The label over a view, which says that it is mirrored. A tap on it ends that. A 3D view gets its own from stage.js.
+function label(box) {
+  if (box.closest('.mirror-home') || box.querySelector('.mirror-label')) return;
+  const b = make('button', 'Mirrored \u00d7', { type: 'button', className: 'mirror-label', ariaLabel: 'Mirrored. Show it the right way round', onclick: () => set(false) });
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'touchstart', 'touchend'].forEach((kind) => b.addEventListener(kind, (e) => e.stopPropagation(), { passive: true })); // not a tap on the model under it
+  box.classList.add('mirror-home'); box.append(b);
+}
+function button() {
+  const b = make('button', 'Mirror', { type: 'button', onclick: () => set(!flipped) });
+  b.setAttribute('aria-pressed', String(flipped)); switches.push(b); return b;
+}
+// "More", for a computer: the switch and the page's other rarely used controls, out of the way until opened.
+function more(...others) {
+  const box = make('details', '', { className: 'more-box' }); const list = make('div'); const name = make('summary', 'More');
+  list.append(button(), ...others); box.append(name, list);
+  box.addEventListener('toggle', () => { // over the page, so that nothing round it cuts it off
+    if (!box.open) return;
+    const at = name.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = list;
+    list.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
+    list.style.top = `${at.top - h - 6 > 8 ? at.top - h - 6 : at.bottom + 6}px`;
+  });
+  const shut = () => { box.open = false; };
+  addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) shut(); }, true);
+  addEventListener('scroll', (e) => { if (!box.contains(e.target)) shut(); }, true); addEventListener('resize', shut);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { shut(); name.focus(); e.preventDefault(); e.stopPropagation(); } });
+  return box;
+}
+return { on: () => flipped, set, label, button, more, changed(f) { heard.push(f); } };
 })();
 </script>
 <script>'use strict';
@@ -444,13 +499,12 @@ function create({ about, ask, note = '', home = '', groups, go, row, tools = () 
     };
     const about = make('section', '', { className: 'ph-about' });
     about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
-    const extra = tools();
+    const extra = [...tools(), [Mirror.on() ? 'Stop mirroring' : 'Mirror left to right', () => Mirror.set(!Mirror.on())]];
     body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
       const box = make('section'); const lines = make('div', '', { className: `${g.known ? 'ph-known ' : ''}${g.pictures ? 'ph-grid' : g.chips ? 'ph-chips' : 'ph-lines'}` });
       lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
     }));
     tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
-    tray.hidden = !extra.length;
   }
   const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
   // The page's own elements stand in the list on a phone, and go back where they were on a computer.
@@ -653,7 +707,8 @@ $('prev').onclick = () => across(-1);
 $('next').onclick = () => across(1);
 $('up').onclick = () => down(-1);
 $('down').onclick = () => down(1);
-$('ideas').hidden = rows.length < 2;
+$('ideas').hidden = rows.length < 2; $('ideas').after(Mirror.more());
+[$('look-view'), document.querySelector('.bar')].forEach(Mirror.label);
 $('look').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') across(-1);
   if (e.key === 'ArrowRight') across(1);
@@ -675,7 +730,7 @@ $('look-view').addEventListener('touchend', (e) => {
   if (Math.abs(x) > Math.abs(y)) across(x < 0 ? 1 : -1); else if (rows.length > 1) down(y < 0 ? 1 : -1);
 }, { passive: true });
 $('look-img').onclick = (e) => {
-  const view = $('look-view'), x = e.offsetX / e.target.clientWidth, y = e.offsetY / e.target.clientHeight;
+  const view = $('look-view'), at = e.target.getBoundingClientRect(), x = (e.clientX - at.left) / at.width, y = (e.clientY - at.top) / at.height;
   if (!view.classList.toggle('big')) return;  // zoom to where the finger was
   view.scrollTo(x * view.scrollWidth - view.clientWidth / 2, y * view.scrollHeight - view.clientHeight / 2);
 };
@@ -715,12 +770,12 @@ handheld = (() => {
     const slide = part('div', ''), img = part('img', ''); img.alt = `Picture ${p.number}`; img.draggable = false;
     slide.style.left = `${i * 100}%`; slide.append(img); track.append(slide); return img;
   });
-  document.body.append(box);
+  document.body.append(box); Mirror.label(box); Mirror.changed(() => place());
   const small = (i) => tiles[i].querySelector('img').src, large = (i) => tiles[i].querySelector('.open').dataset.full;
   let zoom = 1, x = 0, y = 0; // of the picture on screen, from its middle
   function place(drag = 0) {
     track.style.transform = `translateX(calc(${-100 * at}% + ${drag}px))`;
-    slides[at].style.transform = zoom > 1 ? `translate(${x}px,${y}px) scale(${zoom})` : '';
+    slides[at].style.transform = zoom > 1 ? `translate(${Mirror.on() ? -x : x}px,${y}px) scale(${zoom})` : '';
   }
   // Enlarge about a point of the box, which stays under the finger. A picture never leaves the screen.
   function enlarge(to, cx, cy, dx = 0, dy = 0) {
