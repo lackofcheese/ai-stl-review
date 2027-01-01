@@ -196,7 +196,9 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 #steps i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .85rem/1 system-ui,sans-serif}
 #steps .done i{background:#1d6b3f;color:#fff;font-size:0}#steps .done i::before{content:"\2713";font-size:.95rem}
 #steps .ready{background:#7cc7ff;color:#06121b}#steps .ready i{background:#06121b;color:#7cc7ff}
-#picks label{font-weight:600}#picks #picks-why{min-height:4.6em;margin-top:6px}#picks-label{margin-top:14px;font-weight:600}#picks .acts{margin:12px 0}
+#picks label{font-weight:600}#picks #picks-why{min-height:4.6em;margin-top:6px}#picks-label,#picks-favourite{margin-top:14px;font-weight:600}#picks-favourite{margin:0 0 6px}#picks-which{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}#picks-which .pick{flex:1 1 auto;min-height:48px;min-width:0;max-width:100%;white-space:normal;border-radius:12px;background:var(--soft)}#picks-which .pick[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Copy stays in reach however long the answer is. */
+#picks .acts{position:sticky;bottom:calc(-1*max(20px,env(safe-area-inset-bottom)));margin:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:inherit}#picks .sheet-body{background:inherit}
 #picks-copy{flex:1;background:#7cc7ff;color:#06121b;font-weight:650;min-height:52px}#picks-copy:disabled{background:var(--soft);color:var(--dim)}
 @media(max-width:480px){#steps{gap:5px}#steps button{gap:5px;padding:4px 5px;font-size:.86rem}#steps i{width:20px;height:20px;font-size:.78rem}}
 .v3-get{background:#7cc7ff;color:#06121b}.under .v3-bar{padding:0}.moves{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}.card>.v3-bar{padding:8px 8px 0}
@@ -414,7 +416,7 @@ body.ph{--ph-row:0px;--ph-foot:0px}
 <dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-count"></small><span id="look-badges" class="badges"></span></div><button type="button" class="v3-get" id="look-stl">Download STL</button><button type="button" class="round" id="look-close" aria-label="Close">&#215;</button></div>
 <div class="view" id="look-view"><img id="look-img" data-flips alt=""><i id="look-ring" hidden></i><div class="solid" id="look-solid"></div><p class="proxy">Simplified 3D model. Judge fine detail in the pictures.</p><div class="load" id="look-load" role="status" hidden></div><div class="kind" id="look-kind" role="group" aria-label="View"><button type="button" class="pill" aria-pressed="true">Picture</button><button type="button" class="pill" aria-pressed="false">3D</button></div><button type="button" class="pill" id="prev" aria-label="Previous one">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next one">&#8250;</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div>
 <div class="under"><div class="moves"><div class="v3-bar" id="look-bar" role="toolbar" aria-label="Move the 3D view" hidden></div><div class="turner" id="look-turn" role="group" aria-label="Turn"><button type="button" aria-label="Turn one way">&#8634;</button><span aria-live="polite"></span><button type="button" aria-label="Turn the other way">&#8635;</button></div></div><div id="point" class="point" role="group" aria-label="Pointing at a spot" hidden></div><button type="button" class="known" id="look-known" hidden></button><div id="look-codes" role="group" aria-label="Go to a problem" hidden></div><div id="look-faults" hidden><ul class="faults"></ul><p class="lead"></p><details><summary>What we checked on every one</summary><ul></ul></details><details><summary>Which faults to show first</summary><div class="levels"></div></details></div><div id="look-note"></div><p class="lead" id="look-check"></p><div class="chips small lane" id="look-shots" role="group" aria-label="Angle"></div><div class="picker lane" id="look-spots" role="group" aria-label="Spot"></div><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick"></button><button type="button" id="look-back" hidden>All views</button><button type="button" id="look-all">See this on all</button><button type="button" id="look-how">How it was made</button><button type="button" class="finish" id="look-finish">Finish &#8250;</button><button type="button" id="look-next" hidden></button></div></div></dialog>
-<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Finish</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><label for="picks-why">Why? Anything to fix or add?</label><textarea id="picks-why" rows="2" placeholder="For example: right hand, bends too far back"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><ul id="picks-points" class="point-kept" aria-label="Spots you pointed at"></ul><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Which tails: the fan (A) or the sweep (B)?</strong></div><button type="button" class="round" id="picks-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><p id="picks-favourite">Favourites</p><div id="picks-which" role="group" aria-labelledby="picks-favourite"></div><label for="picks-why">Why? Anything to fix or add?</label><textarea id="picks-why" rows="2" placeholder="For example: right hand, bends too far back"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><ul id="picks-points" class="point-kept" aria-label="Spots you pointed at"></ul><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
 <dialog id="choose" class="sheet" aria-labelledby="choose-title"><div class="top"><div><strong id="choose-title">Choose what to compare</strong></div><button type="button" class="round" id="choose-close" aria-label="Close">&#215;</button></div><div class="sheet-body"><div id="choose-list"></div><div class="acts"><button type="button" id="choose-all">Show all</button></div></div></dialog>
 <dialog id="swap" class="sheet" aria-labelledby="swap-title"><div class="top"><div><strong id="swap-title"></strong></div><button type="button" class="round" id="swap-close" aria-label="Close">&#215;</button></div><div class="sheet-body" id="swap-list"></div></dialog><dialog id="how" class="sheet" aria-labelledby="how-title"><div class="top"><div id="how-title"><strong id="how-name"></strong><small id="how-source"></small></div><button type="button" class="round" id="how-close" aria-label="Close">&#215;</button></div><div id="how-body" class="sheet-body" tabindex="0"></div></dialog>
 <template><i data-key="fox-warlord-r5-fan/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6514a563ca6f2808.webp"></i><i data-key="fox-warlord-r5-fan/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9a3bab7ff1a98148.webp"></i><i data-key="fox-warlord-r5-fan/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/844a9770343fe317.webp"></i><i data-key="fox-warlord-r5-fan/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/08aa8f5c16a09bf3.webp"></i><i data-key="fox-warlord-r5-fan/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6e9939f1b1842fc1.webp"></i><i data-key="fox-warlord-r5-fan/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0007b864152bd398.webp"></i><i data-key="fox-warlord-r5-fan/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5aa48915733d08c0.webp"></i><i data-key="fox-warlord-r5-fan/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c5fefd0c035258ca.webp"></i><i data-key="fox-warlord-r5-fan/tails/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/55c8a2119ade2498.webp"></i><i data-key="fox-warlord-r5-fan/tails/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a9273214db5f1eac.webp"></i><i data-key="fox-warlord-r5-fan/tails/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ce950146e8ba3894.webp"></i><i data-key="fox-warlord-r5-fan/face/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/9eed382871313fce.webp"></i><i data-key="fox-warlord-r5-fan/face/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/d322175269409980.webp"></i><i data-key="fox-warlord-r5-fan/face/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/18f3d32fb126bb9f.webp"></i><i data-key="fox-warlord-r5-fan/wings/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/74c53025a8d6ff63.webp"></i><i data-key="fox-warlord-r5-fan/wings/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1063f463d9c616df.webp"></i><i data-key="fox-warlord-r5-fan/front/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/da4c7dd84da8487d.webp"></i><i data-key="fox-warlord-r5-fan/front/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/82145ac2c7d31de6.webp"></i><i data-key="fox-warlord-r5-fan/front/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/847183ed110f2391.webp"></i><i data-key="fox-warlord-r5-fan/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fba33b7264fa4cfd.webp"></i><i data-key="fox-warlord-r5-fan/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c599875a38ceeedf.webp"></i><i data-key="fox-warlord-r5-fan/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/3e7e427001edf660.webp"></i><i data-key="fox-warlord-r5-fan/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b10605ad0c2c9abf.webp"></i><i data-key="fox-warlord-r5-fan/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0391c38edefe583e.webp"></i><i data-key="fox-warlord-r5-fan/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/28e7e4ffe6ad26e3.webp"></i><i data-key="in/561570314c" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/1a99a969e811b509.webp"></i><i data-key="fox-warlord-r5-fan/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6298c025f3be2b5a.mesh"></i><i data-key="fox-warlord-r5-fan/fine" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/865357802aad1887.mesh"></i><i data-key="fox-warlord-r5-sweep/turn/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/43bceceae48a8ef1.webp"></i><i data-key="fox-warlord-r5-sweep/turn/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7ca7b48697acc85f.webp"></i><i data-key="fox-warlord-r5-sweep/turn/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5d1f1653fada7823.webp"></i><i data-key="fox-warlord-r5-sweep/turn/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/70211ba8859e45ef.webp"></i><i data-key="fox-warlord-r5-sweep/turn/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/62952bf876493a4f.webp"></i><i data-key="fox-warlord-r5-sweep/turn/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/18f5aaa7a1e2b5c5.webp"></i><i data-key="fox-warlord-r5-sweep/turn/6" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/dcb7061fcbca5634.webp"></i><i data-key="fox-warlord-r5-sweep/turn/7" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b2f01110fd5ab6f2.webp"></i><i data-key="fox-warlord-r5-sweep/tails/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/aafa7e4a0851386c.webp"></i><i data-key="fox-warlord-r5-sweep/tails/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b58d069b0dd1ad6a.webp"></i><i data-key="fox-warlord-r5-sweep/tails/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/db1dc53bf8e20730.webp"></i><i data-key="fox-warlord-r5-sweep/face/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/eff9c4997f128651.webp"></i><i data-key="fox-warlord-r5-sweep/face/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/cf190cc940ae07d1.webp"></i><i data-key="fox-warlord-r5-sweep/face/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2a4331ea63794baf.webp"></i><i data-key="fox-warlord-r5-sweep/wings/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b1614791ac24d212.webp"></i><i data-key="fox-warlord-r5-sweep/wings/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/a46abfd2a1f0a940.webp"></i><i data-key="fox-warlord-r5-sweep/front/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/662a60c9f16c6ace.webp"></i><i data-key="fox-warlord-r5-sweep/front/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5893ed6c1c0538a9.webp"></i><i data-key="fox-warlord-r5-sweep/front/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b4cbf640a5b3569d.webp"></i><i data-key="fox-warlord-r5-sweep/fault/0" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/26add92c7949b63d.webp"></i><i data-key="fox-warlord-r5-sweep/fault/1" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8a7a03b3f8eeed0f.webp"></i><i data-key="fox-warlord-r5-sweep/fault/2" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/ca3700721c52f45d.webp"></i><i data-key="fox-warlord-r5-sweep/fault/3" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/380f20f6e8b60342.webp"></i><i data-key="fox-warlord-r5-sweep/fault/4" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/01fe5c4f19b69ef4.webp"></i><i data-key="fox-warlord-r5-sweep/fault/5" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/13462ec5cb5810bd.webp"></i><i data-key="fox-warlord-r5-sweep/mesh" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/b4228033095ba1a5.mesh"></i><i data-key="fox-warlord-r5-sweep/fine" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e6c22c05e91ab1e9.mesh"></i></template><script type="application/json" id="model">{"title":"Fox warlord: one figure, nine tails","by":"AI","centre":[0,0,35],"height":92,"via":"","blind":false,"open":"all","open_with":"","aspect":0.7777777777777778,"angles":["Front","Front left","Left side","Back left","Back","Back right","Right side","Front right"],"spots":[{"key":"tails","name":"Tails","check":"nine, from one root, resting on the robe","reach":14,"more":false,"depth":8,"shots":[{"name":"Behind"},{"name":"Behind, left side"},{"name":"Behind, right side"}]},{"key":"face","name":"Face and crown","check":"worn bone mask, heavy brows, clean joins","reach":5,"more":false,"depth":4,"shots":[{"name":"Face on"},{"name":"Side"},{"name":"Other side"}]},{"key":"wings","name":"Wing roots","check":"thick arms through openings in the cloth","reach":8,"more":false,"depth":5,"shots":[{"name":"Behind"},{"name":"From above"}]},{"key":"front","name":"Front, low down","check":"tails clear of the staff and sleeves","reach":12,"more":false,"depth":8,"shots":[{"name":"Front"},{"name":"Left side"},{"name":"Right side"}]}],"outputs":[{"id":"fox-warlord-r5-fan","name":"Tails in a fan","short":"Fan","source":"Joined by script","simplified":true,"bytes":1711463,"stl":{"bytes":19608084,"tall":68.5},"spots":{"tails":{"at":[0,10.0,15.0],"cams":[{"at":[0,10.0,15.0],"az":180,"el":8,"width":68},{"at":[0,10.0,15.0],"az":130,"el":15,"width":58},{"at":[0,10.0,15.0],"az":-130,"el":15,"width":58}],"on":[null,null,null,[0.5988,0.7233,0.3043],[0.5,0.726,0.3043],null,null,null]},"face":{"at":[-1.6,-7.0,55.0],"cams":[{"at":[-1.6,-7.0,55.0],"az":-8,"el":0,"width":16},{"at":[-1.6,-7.0,55.0],"az":60,"el":5,"width":20},{"at":[-1.6,-7.0,55.0],"az":-65,"el":5,"width":20}],"on":[[0.4776,0.2901,0.1087],[0.415,0.2871,0.1087],null,null,null,null,[0.5978,0.285,0.1087],[0.5534,0.2892,0.1087]]},"wings":{"at":[0,5.3,48.0],"cams":[{"at":[0,5.3,48.0],"az":180,"el":10,"width":34},{"at":[0,5.3,48.0],"az":180,"el":50,"width":36}],"on":[null,null,[0.5741,0.3592,0.1739],[0.5524,0.3628,0.1739],[0.5,0.3643,0.1739],[0.4476,0.3628,0.1739],null,null]},"front":{"at":[0,-11.0,16.0],"cams":[{"at":[0,-11.0,16.0],"az":0,"el":10,"width":66},{"at":[0,-11.0,16.0],"az":-50,"el":12,"width":60},{"at":[0,-11.0,16.0],"az":50,"el":12,"width":60}],"on":[[0.5,0.7162,0.2609],[0.3913,0.7131,0.2609],null,null,null,null,[0.6537,0.7057,0.2609],[0.6087,0.7131,0.2609]]}},"how":{"summary":"Spread out to both sides.","pictures":[["Picture from round 4","in/561570314c"]],"text":"","facts":[["Body and hair","Model D of round 4"],["Face, ears and crown","Model C"],["Wings","Model B"],["Tails","Made by script, free"]]},"letter":"A","rank":1,"group":"Fan","fine":7727937,"faults":[{"name":"Thin staff","text":"The plain staff is about 2.5 mm thick and stands clear of the robe for its last 35 mm.","matters":"some","sure":"measured","if_left":"It could snap if knocked.","fix":"The new weapon replaces it, with a thicker shaft.","view":{"at":[-12.07,-14.58,17.11],"width":38,"az":50,"el":5}},{"name":"Cloth over the tail root looks stuck on","text":"The cloth where the tails come out has a hard edge across the folds of the robe, and fine upright streaks.","matters":"some","sure":"checked","if_left":"It looks like a patch from behind.","fix":"Resculpt it once the tails are chosen and split off.","view":{"at":[0,11,29],"width":26,"az":180,"el":30}},{"name":"Join marks at the neck","text":"A rough line runs round the neck above the collar, with a few small slivers on the collar folds under the chin.","matters":"small","sure":"checked","if_left":"Visible close up, mostly from the side.","fix":"Smooth the neck and recut the collar folds.","view":{"at":[-1.5,-8,52],"width":10,"az":-50,"el":5}},{"name":"Faint marks at the wing roots","text":"Where the wings were blended into the back, a faint rough line crosses each arm. The opening on the staff side has a pinhole about 0.3 mm wide.","matters":"small","sure":"checked","if_left":"Visible only close up","fix":"Smooth them when the wings become separate parts","view":{"at":[-7.2,5.0,47.5],"width":14,"az":180,"el":10}},{"name":"Thin front hem","text":"The front edge of the robe is only about 0.4 mm thick where it meets the ground.","matters":"small","sure":"measured","if_left":"It can chip before the figure is glued to its base.","fix":"Thicken the front edge to about 0.8 mm.","view":{"at":[6.3,-13.9,0.4],"width":8,"az":0,"el":10}},{"name":"Hair lines may not print","text":"The finest lines in the hair are about 0.3 mm wide and 0.2 mm deep. The large locks will still show.","matters":"small","sure":"measured","if_left":"Those lines may print nearly smooth.","fix":"Cut fewer, deeper and wider lines in the hair.","view":{"at":[3.1,3.4,53.4],"width":9,"az":180,"el":10}}]},{"id":"fox-warlord-r5-sweep","name":"Tails sweeping forwards","short":"Sweep","source":"Joined by script","simplified":true,"bytes":1772966,"stl":{"bytes":20307884,"tall":68.51},"spots":{"tails":{"at":[0,10.0,15.0],"cams":[{"at":[0,10.0,15.0],"az":180,"el":8,"width":68},{"at":[0,10.0,15.0],"az":130,"el":15,"width":58},{"at":[0,10.0,15.0],"az":-130,"el":15,"width":58}],"on":[null,null,null,[0.5988,0.7233,0.3043],[0.5,0.726,0.3043],[0.4012,0.7233,0.3043],null,null]},"face":{"at":[-1.6,-7.0,55.0],"cams":[{"at":[-1.6,-7.0,55.0],"az":-8,"el":0,"width":16},{"at":[-1.6,-7.0,55.0],"az":60,"el":5,"width":20},{"at":[-1.6,-7.0,55.0],"az":-65,"el":5,"width":20}],"on":[[0.4776,0.2901,0.1087],[0.415,0.2871,0.1087],null,null,null,null,[0.5978,0.285,0.1087],[0.5534,0.2892,0.1087]]},"wings":{"at":[0,5.3,48.0],"cams":[{"at":[0,5.3,48.0],"az":180,"el":10,"width":34},{"at":[0,5.3,48.0],"az":180,"el":50,"width":36}],"on":[null,null,[0.5741,0.3592,0.1739],[0.5524,0.3628,0.1739],[0.5,0.3643,0.1739],[0.4476,0.3628,0.1739],null,null]},"front":{"at":[0,-11.0,16.0],"cams":[{"at":[0,-11.0,16.0],"az":0,"el":10,"width":66},{"at":[0,-11.0,16.0],"az":-50,"el":12,"width":60},{"at":[0,-11.0,16.0],"az":50,"el":12,"width":60}],"on":[[0.5,0.7162,0.2609],[0.3913,0.7131,0.2609],null,null,null,null,[0.6537,0.7057,0.2609],[0.6087,0.7131,0.2609]]}},"how":{"summary":"Curving forwards round the robe.","pictures":[["Picture from round 4","in/561570314c"]],"text":"","facts":[["Body and hair","Model D of round 4"],["Face, ears and crown","Model C"],["Wings","Model B"],["Tails","Made by script, free"]]},"letter":"B","rank":0,"group":"Sweep","fine":7915923,"faults":[{"name":"Thin staff","text":"The plain staff is about 2.5 mm thick and stands clear of the robe for its last 35 mm.","matters":"some","sure":"measured","if_left":"It could snap if knocked.","fix":"The new weapon replaces it, with a thicker shaft.","view":{"at":[-12.07,-14.58,17.11],"width":38,"az":50,"el":5}},{"name":"Cloth over the tail root looks stuck on","text":"The cloth where the tails come out has a hard edge across the folds of the robe, and fine upright streaks.","matters":"some","sure":"checked","if_left":"It looks like a patch from behind.","fix":"Resculpt it once the tails are chosen and split off.","view":{"at":[0,11,29],"width":26,"az":180,"el":30}},{"name":"Join marks at the neck","text":"A rough line runs round the neck above the collar, with a few small slivers on the collar folds under the chin.","matters":"small","sure":"checked","if_left":"Visible close up, mostly from the side.","fix":"Smooth the neck and recut the collar folds.","view":{"at":[-1.5,-8,52],"width":10,"az":-50,"el":5}},{"name":"Faint marks at the wing roots","text":"Where the wings were blended into the back, a faint rough line crosses each arm. The opening on the staff side has a pinhole about 0.3 mm wide.","matters":"small","sure":"checked","if_left":"Visible only close up","fix":"Smooth them when the wings become separate parts","view":{"at":[-7.2,5.0,47.5],"width":14,"az":180,"el":10}},{"name":"Thin front hem","text":"The front edge of the robe is only about 0.4 mm thick where it meets the ground.","matters":"small","sure":"measured","if_left":"It can chip before the figure is glued to its base.","fix":"Thicken the front edge to about 0.8 mm.","view":{"at":[6.3,-13.9,0.4],"width":8,"az":0,"el":10}},{"name":"Hair lines may not print","text":"The finest lines in the hair are about 0.3 mm wide and 0.2 mm deep. The large locks will still show.","matters":"small","sure":"measured","if_left":"Those lines may print nearly smooth.","fix":"Cut fewer, deeper and wider lines in the hair.","view":{"at":[3.1,3.4,53.4],"width":9,"az":180,"el":10}}]}],"groups":["Fan","Sweep"],"warn":{"matters":"some","sure":"checked"},"checked":["Mask, eyes and cracks","Crown","Joins at the face, hair and neck","Wing roots","Wings","Tails and their root","Gaps between tails, wings, staff and sleeves","Hands","Hem and underside"],"together":{"cards":["fox-warlord-r5-fan","fox-warlord-r5-sweep"],"more":"More models"}}</script>
@@ -791,6 +793,7 @@ const tell = () => setTimeout(() => heard.forEach((f) => f()), 0); // once the p
 
 // painter: optional, for a page that draws its models its own way. painter(gl) gives
 // {hold(read), draw(model, camera), drop(on)}: hold returns what drop takes back.
+const strayed = []; const stray = () => strayed.forEach((f) => f());
 function create(box, { centre, height, onView, painter }) {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
@@ -949,10 +952,10 @@ function create(box, { centre, height, onView, painter }) {
     const after = [...fingers.values()];
     if (after.length === 2) {
       if (spread(before) > 0) zoom(spread(after) / spread(before));
-      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y); stray();
       spin = [0, 0];
     } else if (sliding || e.shiftKey || e.buttons === 2) {
-      pan(now.x - was.x, now.y - was.y);
+      pan(now.x - was.x, now.y - was.y); stray();
     } else {
       const turn = 360 / box.clientHeight;
       spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
@@ -968,14 +971,14 @@ function create(box, { centre, height, onView, painter }) {
     press = null;
     const twice = done && tap && done.time - tap.time < 450 && near(done, tap, 25);
     tap = twice ? null : done;
-    if (twice) { const hit = pick(done.x, done.y); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
+    if (twice) { const hit = pick(done.x, done.y); if (hit) stray(); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
   };
   canvas.addEventListener('pointerup', lift);
   canvas.addEventListener('pointercancel', lift);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); flight = null;
-    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge();
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge(); stray();
   }, { passive: false });
 
   function resize() {
@@ -1045,8 +1048,8 @@ function create(box, { centre, height, onView, painter }) {
     follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
     // For keys, which repeat while held.
     turn(az, el) { flight = null; spin = [0, 0]; rotate(az * way(), el); nudge(); },
-    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
-    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
+    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); stray(); },
+    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); stray(); },
     // For a zoom button; quick taps add up.
     glide(by) { const to = flight ? flight.to : pose; head({ ...to, zoom: clamp(to.zoom * by, 0.6, 12) }); },
     lighten() { light = true; roughen(); },
@@ -1081,6 +1084,8 @@ return { create, redraw() { stages.forEach((s) => s.redraw()); }, link, CLAY, no
   mapped: () => [...stages].some((s) => s.mapped()), map: () => map,
   // The strongest value, 0 to 255, of the map now on, over every view that has it.
   peak: () => Math.max(0, ...[...stages].map((s) => s.peak())), onMap(f) { heard.push(f); }, setMap(to) { map = to; stages.forEach((s) => s.remap()); tell(); },
+  // Whoever must know that a hand has zoomed or moved a view, so it no longer shows what was asked for.
+  onStray(f) { strayed.push(f); },
   project, fetchMesh, fetchFull, readMesh, readMaps, readings, finer, writeStl, firstHit, boxes, lighter };
 })();
 </script><script>'use strict';
@@ -1358,17 +1363,19 @@ function create({ about, ask, note = '', home = '', groups, go, row, tools = () 
     }, { id: 'ph-more' }));
   }
   let now = null; // the item on screen
+  let astray = false; // fingers have zoomed or moved the view since
+  if (window.StlStage) StlStage.onStray(() => { if (astray || !home) return; astray = true; out.hidden = false; });
 
   const all = () => groups().filter((g) => !g.aside).flatMap((g) => g.items);
   const find = (key) => all().find((i) => i.key === key);
   // Close the list as Back does, then do what was tapped.
   function leave(act) { if (act) addEventListener('popstate', () => act(), { once: true }); history.back(); }
-  function to(key) { const item = find(key) || all()[0]; now = item.key; go(item); draw(); }
+  function to(key) { const item = find(key) || all()[0]; now = item.key; astray = false; go(item); draw(); }
   function step(by) { const items = all(); const k = items.findIndex((i) => i.key === now); to(items[(k + by + items.length) % items.length].key); }
   function draw() {
     if (!on()) return;
     const items = all(); const item = items.find((i) => i.key === now) || items[0]; if (!item) return;
-    now = item.key; out.hidden = !home || now === home;
+    now = item.key; out.hidden = !home || (now === home && !astray);
     const words = make('span', '', { className: 'ph-words' }); words.append(make('small', item.over), make('b', item.name));
     place.replaceChildren(item.icon ? item.icon() : make('i', '\u2630', { className: 'ph-menu' }), words);
     place.setAttribute('aria-label', `${item.over}: ${item.name}. Open the list`);
@@ -2436,13 +2443,14 @@ function zoomable(el, picture, on) {
     return { gap: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
   };
   el.addEventListener('pointerdown', (e) => {
-    if (!on() || e.pointerType === 'mouse') return;
+    if (!on() || (e.pointerType === 'mouse' && (k === 1 || e.button))) return; // at full size a mouse drag is a swipe
     fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     from = fingers.size === 2 ? pair() : null;
   });
   el.addEventListener('pointermove', (e) => {
     const was = fingers.get(e.pointerId);
     if (!was) return;
+    if (e.pointerType === 'mouse' && !e.buttons) { fingers.delete(e.pointerId); return; } // let go outside the picture
     fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (from) {
       const now = pair();
@@ -2453,6 +2461,11 @@ function zoomable(el, picture, on) {
   const lift = (e) => { fingers.delete(e.pointerId); from = null; };
   el.addEventListener('pointerup', lift);
   el.addEventListener('pointercancel', lift);
+  el.addEventListener('wheel', (e) => {
+    if (!on() || (k === 1 && (e.deltaY > 0 || !el.closest('dialog')))) return; // on a card the wheel scrolls the page
+    e.preventDefault(); const p = local({ x: e.clientX, y: e.clientY });
+    scale(k * Math.exp(-Math.min(Math.max(e.deltaY, -100), 100) / 300), p, p);
+  }, { passive: false });
   el.addEventListener('dblclick', (e) => {
     if (!on() || e.target.closest('button')) return;
     const p = local({ x: e.clientX, y: e.clientY });
@@ -2605,7 +2618,7 @@ function drawPicks() {
     const on = picks.includes(o);
     b.setAttribute('aria-pressed', String(on));
     b.setAttribute('aria-label', `Pick ${title(o)}`);
-    b.replaceChildren(node('span', '', `${on ? '\u2665' : '\u2661'}\uFE0E`), ...(b.closest('.tile, .side') ? [] : [on ? ' Picked' : ' Pick']));
+    b.replaceChildren(node('span', '', `${on ? '\u2665' : '\u2661'}\uFE0E`), ...(b.closest('.tile, .side') ? [] : b.closest('#picks-which') ? [` ${title(o)}`] : [on ? ' Picked' : ' Pick']));
   });
   const letters = M.blind || blind;
   const name = (o) => (!letters ? lettering(o) + o.name : `Model ${o.letter}${blind ? '' : ` (${o.name})`}`);
@@ -2631,7 +2644,7 @@ function drawPicks() {
   $('picks-done').hidden = !cleared;
   if (cleared) { $('picks-done').className = 'cleared'; $('picks-done').replaceChildren('Cleared.', cleared); }
   if (handheld) handheld.draw();
-  $('picks-hint').textContent = any ? 'Copy it all, then paste it into Discord. This page sends nothing itself.' : 'Nothing to copy yet. Tap the heart on the ones you like, or write something above.';
+  $('picks-hint').textContent = any ? 'Copy it all, then paste it into Discord. This page sends nothing itself.' : 'Nothing to copy yet.';
 }
 function setPicks(list) {
   picks = list;
@@ -2648,7 +2661,13 @@ layer(sheet);
 // The last step: everything answered so far, and the page's only Copy button for it.
 function finish() { drawPicks(); if (!sheet.open) openLayer(sheet); }
 document.querySelectorAll('.finish').forEach((b) => { b.onclick = finish; });
-$('steps').children[0].onclick = () => { show('compare', true); visit(); scrollTo(0, 0); };
+// With the hearts already in view it would seem to do nothing, so then it opens the last step, which has them too.
+$('steps').children[0].onclick = () => { const there = !$('compare').hidden && !scrollY; show('compare', true); visit(); scrollTo(0, 0); if (there && !$('picks-which').hidden) finish(); };
+{ // the same hearts as the page's, with names
+  const some = outs.filter((o) => !o.reference);
+  if (some.length > 1) $('picks-which').append(...some.map((o) => { const b = node('button', 'pick'); b.type = 'button'; b.dataset.pick = o.id; return b; }));
+  $('picks-which').hidden = $('picks-favourite').hidden = some.length < 2;
+}
 // The first model with a problem nobody has answered yet, or simply the first with one.
 // Picked models first, then the others on screen, then the rest.
 const byInterest = () => [...new Set([...picks, ...(cmp.flat ? chosen() : beside.shown()), ...ordered()])];
@@ -3327,6 +3346,7 @@ function relabel() {
     const row = ticks[k].parentNode;
     row.lastChild.replaceChildren(node('strong', '', title(o)), ...(blind ? [] : [node('small', '', o.source)]));
     $('choose-list').append(row);
+    $('picks-which').append(...[...$('picks-which').children].filter((b) => b.dataset.pick === o.id)); // never in an order that names them
   });
   drawPicks();
 }
@@ -3503,7 +3523,6 @@ handheld = (() => {
     changed(on) { if (on) open(); else shut(); },
   });
   layer(shell.list);
-  $('picks-why').previousElementSibling.before(...Phone.inFull($('page-ask').textContent.trim()));
   $('picks-label').before(Phone.button('Point at something on the model', () => shell.leave(() => mark.aim()), { id: 'ph-mark' }));
   function open() {
     if (up) return;
