@@ -19,14 +19,15 @@ button span{font-weight:400}:focus-visible{outline:3px solid #2f8fff;outline-off
 .get,.turn{display:block;width:100%}.get{min-height:54px;background:#7cc7ff;color:#06121b;font-size:1.1rem}.get:disabled{opacity:.75}.turn{margin-top:8px}.told{margin:6px 0 0;font-size:.95rem}.told:empty{display:none}
 .words ul{list-style:none;padding:0}.words li{display:flex;align-items:center;gap:8px;margin:0 0 6px}.spot{flex:none;margin-left:auto;padding:6px 12px;font-size:.92rem}
 details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
-#ask{margin:0 0 8px;padding:10px 14px;border-radius:16px;background:var(--hot);color:#1d1300}#ask p{margin:4px 0 0}#ask h2{line-height:1.3}
+#ask{margin:0 0 8px;padding:10px 14px;border-radius:16px;background:var(--hot);color:#1d1300}#ask p{margin:4px 0 0}#ask h2{line-height:1.3}#ask .reply{font-size:.9rem}
+header{display:flex;align-items:flex-start;gap:4px}#up{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-7px 0 0 -12px;color:inherit;font-size:1.4rem;text-decoration:none}
 .words .info-mark{vertical-align:-5px;margin-left:4px}h1 .info-mark{vertical-align:2px;margin-left:6px}
 /* How to stand it on the plate, and what to print next: a small picture with its words beside it. */
 .lean,#next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 12px}.lean img,#next img{display:block;width:100%;border-radius:12px;background:linear-gradient(152deg,#152e38,#165060)}.lean p{margin:0}
 #next{max-width:560px;margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-decoration:none}#next b{display:block;text-decoration:underline}
-/* One model alone on a wide screen: the view on the left, all of it in the window below the lines above it (210px, with a margin); its buttons and words on the right. */
+/* One model alone on a wide screen: the view on the left, all of it in the window below the lines above it (240px, with a margin); its buttons and words on the right. */
 @media(min-width:760px){article:only-child{display:grid;grid-template-columns:minmax(0,3fr) minmax(364px,2fr);grid-template-rows:auto 1fr}
-article:only-child figure{grid-row:1/3;width:100%;max-height:max(260px,calc(100vh - 210px));max-height:max(260px,calc(100dvh - 210px))}article:only-child .v3-bar,article:only-child .words{grid-column:2}article:only-child .v3-bar{padding-top:12px}}
+article:only-child figure{grid-row:1/3;width:100%;max-height:max(260px,calc(100vh - 240px));max-height:max(260px,calc(100dvh - 240px))}article:only-child .v3-bar,article:only-child .words{grid-column:2}article:only-child .v3-bar{padding-top:12px}}
 /* The (i) that holds an explanation, and the bubble it opens. */
 .info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
 .info-mark::after{content:"";position:absolute;inset:-12px}
@@ -67,14 +68,14 @@ article:only-child figure{grid-row:1/3;width:100%;max-height:max(260px,calc(100v
 @media(max-width:480px){.v3-sheet{margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
 @media(max-width:345px){.v3-bar{gap:4px;padding:4px 2px}.v3-bar button{padding:0 7px}}
 </style></head><body><main>
-<header><h1>Print first: the fox sorcerer <span data-info="About these models" hidden>A robed fox spirit to print in resin, in one piece, 55 mm to the ear tips. AI made the body; code added the pot, chain and tails. The download is the finished model with every triangle exact, in millimetres, solid, with no supports added. Hollowing him in the slicer with 2 mm walls would save about 7 ml, but needs drain holes. He fits a 50 mm round base, only just; the base is not included.</span></h1></header>
-<section id="ask"><h2>Anything to change before a test print?</h2><p>If not, please try one.</p></section><p id="warning">Not test printed.</p>
+<header><a id="up" href="../" aria-label="All pages for this mini">&larr;</a><h1>Print first: the fox sorcerer <span data-info="About these models" hidden>A robed fox spirit to print in resin, in one piece, 55 mm to the ear tips. AI made the body; code added the pot, chain and tails. The download is the finished model with every triangle exact, in millimetres, solid, with no supports added. Hollowing him in the slicer with 2 mm walls would save about 7 ml, but needs drain holes. He fits a 50 mm round base, only just; the base is not included.</span></h1></header>
+<section id="ask"><h2>Anything to change before a test print?</h2><p>If not, please try one.</p><p class="reply">Reply where you got this link.</p></section><p id="warning">Not test printed.</p>
 <div id="cards"><article><figure><img src="../../../assets/fa045d84e5580404.webp" alt="Fox sorcerer, front view"><div class="solid" hidden></div><p class="load" role="status" hidden></p></figure>
 <div class="v3-bar" role="toolbar" aria-label="Move the 3D view" hidden></div>
 <div class="words"><h2>Fox sorcerer</h2><p class="size">55 mm to ear tips. About 20 ml, before supports. <span data-info="Whole size" hidden>The whole model is 47.7 mm wide, 33.5 mm deep and 55 mm tall.</span></p><div class="lean"><img src="../../../assets/df0b60ccdc87c19c.webp" alt="Fox sorcerer, leaning over the print plate"><p>Lean him back about 30°. Blue needs supports. <span data-info="How to stand it" hidden>Blue marks undersides within 45 degrees of flat, where supports are most likely to be needed. Measured on the file, not tried on a printer. Leaning him back needs about as much support on the figure as standing him upright, but only about a third as much shows from the front. His flat bottom then needs supports too. The pot, chain and tails need some either way. Small points that start in mid-air need supports too, and are not all marked. Take supports near the chain off last, and gently.</span></p></div>
 <button type="button" class="get">Download STL <span>118 MB</span></button><p class="told" role="status"></p>
 <button type="button" class="turn">Turn it in 3D <span>14 MB</span></button>
-<h3>May go wrong</h3><ul><li><b>The chain may not survive</b> <span data-info="About: The chain may not survive" hidden>The links are about 1.1 mm thick, and the chain hangs free from the hand to the pot. Links could fuse together or snap.</span> <button type="button" class="spot" data-i="0" aria-label="Show me: The chain may not survive">Show me</button></li><li><b>Tails need supports</b> <span data-info="About: Tails need supports" hidden>All nine tails reach out into the air. Leaning him back does not change that. Tails may fail to print.</span> <button type="button" class="spot" data-i="1" aria-label="Show me: Tails need supports">Show me</button></li><li><b>Shallow fur</b> <span data-info="About: Shallow fur" hidden>The grooves on his head and neck are only about 0.15 mm deep. Parts may print nearly smooth.</span> <button type="button" class="spot" data-i="2" aria-label="Show me: Shallow fur">Show me</button></li></ul><details><summary>3 smaller things</summary><ul><li><b>Thin cloth edges</b> <span data-info="About: Thin cloth edges" hidden>About 0.5 mm in a few places on the hem. Three small spots are under 0.4 mm: on the hem, a ragged flap at the back, and a tip of fur. Could chip or not form fully.</span> <button type="button" class="spot" data-i="3" aria-label="Show me: Thin cloth edges">Show me</button></li><li><b>Narrow gaps</b> <span data-info="About: Narrow gaps" hidden>Many creases are about 0.25 mm wide. The most visible is a dark pocket between two tails and the robe. Resin may fill them.</span> <button type="button" class="spot" data-i="4" aria-label="Show me: Narrow gaps">Show me</button></li><li><b>Rough patch beside the pot’s lid</b> <span data-info="About: Rough patch beside the pot’s lid" hidden>About 2 mm across, where the robe is cut back to make room for the pot. The version before had it too. Mostly hidden behind the pot.</span> <button type="button" class="spot" data-i="5" aria-label="Show me: Rough patch beside the pot’s lid">Show me</button></li></ul></details></div></article></div>
+<h3>Risks</h3><ul><li><b>The chain may not survive</b> <span data-info="About: The chain may not survive" hidden>The links are about 1.1 mm thick, and the chain hangs free from the hand to the pot. Links could fuse together or snap.</span> <button type="button" class="spot" data-i="0" aria-label="Show me: The chain may not survive">Show me</button></li><li><b>Tails need supports</b> <span data-info="About: Tails need supports" hidden>All nine tails reach out into the air. Leaning him back does not change that. Tails may fail to print.</span> <button type="button" class="spot" data-i="1" aria-label="Show me: Tails need supports">Show me</button></li><li><b>Shallow fur</b> <span data-info="About: Shallow fur" hidden>The grooves on his head and neck are only about 0.15 mm deep. Parts may print nearly smooth.</span> <button type="button" class="spot" data-i="2" aria-label="Show me: Shallow fur">Show me</button></li></ul><details><summary>3 smaller things</summary><ul><li><b>Thin cloth edges</b> <span data-info="About: Thin cloth edges" hidden>About 0.5 mm in a few places on the hem. Three small spots are under 0.4 mm: on the hem, a ragged flap at the back, and a tip of fur. Could chip or not form fully.</span> <button type="button" class="spot" data-i="3" aria-label="Show me: Thin cloth edges">Show me</button></li><li><b>Narrow gaps</b> <span data-info="About: Narrow gaps" hidden>Many creases are about 0.25 mm wide. The most visible is a dark pocket between two tails and the robe. Resin may fill them.</span> <button type="button" class="spot" data-i="4" aria-label="Show me: Narrow gaps">Show me</button></li><li><b>Rough patch beside the pot’s lid</b> <span data-info="About: Rough patch beside the pot’s lid" hidden>About 2 mm across, where the robe is cut back to make room for the pot. The version before had it too. Mostly hidden behind the pot.</span> <button type="button" class="spot" data-i="5" aria-label="Show me: Rough patch beside the pot’s lid">Show me</button></li></ul></details></div></article></div>
 <details id="after"><summary>After the print: photos and answers</summary><ul><li>Photos: on the plate with supports, then front and back once clean.</li><li>Did the chain print, with its links apart? Did it survive taking the supports off?</li><li>Did any tail fail, or break off?</li><li>Can you see the fur on his head and neck?</li><li>Does he sit well on a 50 mm base?</li><li>If it’s easy, add the resin, layer height, lean and supports you used.</li></ul></details><details><summary>What we checked</summary><ul><li>The file is closed, in one piece, with no loose parts and no sealed pockets.</li><li>Two tiny pairs of triangles cross in the collar fur. They are too small to see.</li><li>Not about printing: his teeth are a soft strip, the scroll hand has no thumb, one sleeve has a crease, and the robe is plain.</li><li>Thicknesses are measured on the file. Strengths are rough estimates, not tests.</li></ul></details><details><summary>The colours in 3D</summary><ul><li>“Risky to push” shows where a push could snap something. “Likely to break” shows where it would snap.</li><li>Both are estimates from the shape. Plain does not mean safe: thin edges and narrow gaps can stay plain.</li></ul></details></main>
 <template><i data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e5ab21f684ab87e9.mesh"></i></template><script type="application/json" id="model">{"title":"Print first: the fox sorcerer","models":[{"name":"Fox sorcerer","at":[0.7,-6,27.5],"span":60,"save":"fox-sorcerer-r8d-55mm.stl","fetch":14243881,"faults":[{"at":[-6.5,-11.5,17],"width":15,"az":40,"el":5},{"at":[0,-3,26],"width":62,"az":-35,"el":5},{"at":[-2.7,-5.8,42.5],"width":16,"az":-40,"el":5},{"at":[-11.4,1.7,8.4],"width":14,"az":215,"el":0},{"at":[9.7,1.7,22.6],"width":13,"az":110,"el":10},{"at":[-4.5,-10,11],"width":10,"az":40,"el":20}]}]}</script>
 <script>'use strict';
@@ -450,6 +451,7 @@ const tell = () => setTimeout(() => heard.forEach((f) => f()), 0); // once the p
 
 // painter: optional, for a page that draws its models its own way. painter(gl) gives
 // {hold(read), draw(model, camera), drop(on)}: hold returns what drop takes back.
+const strayed = []; const stray = () => strayed.forEach((f) => f());
 function create(box, { centre, height, onView, painter }) {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
@@ -608,10 +610,10 @@ function create(box, { centre, height, onView, painter }) {
     const after = [...fingers.values()];
     if (after.length === 2) {
       if (spread(before) > 0) zoom(spread(after) / spread(before));
-      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y); stray();
       spin = [0, 0];
     } else if (sliding || e.shiftKey || e.buttons === 2) {
-      pan(now.x - was.x, now.y - was.y);
+      pan(now.x - was.x, now.y - was.y); stray();
     } else {
       const turn = 360 / box.clientHeight;
       spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
@@ -627,14 +629,14 @@ function create(box, { centre, height, onView, painter }) {
     press = null;
     const twice = done && tap && done.time - tap.time < 450 && near(done, tap, 25);
     tap = twice ? null : done;
-    if (twice) { const hit = pick(done.x, done.y); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
+    if (twice) { const hit = pick(done.x, done.y); if (hit) stray(); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
   };
   canvas.addEventListener('pointerup', lift);
   canvas.addEventListener('pointercancel', lift);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); flight = null;
-    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge();
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge(); stray();
   }, { passive: false });
 
   function resize() {
@@ -704,8 +706,8 @@ function create(box, { centre, height, onView, painter }) {
     follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
     // For keys, which repeat while held.
     turn(az, el) { flight = null; spin = [0, 0]; rotate(az * way(), el); nudge(); },
-    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
-    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
+    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); stray(); },
+    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); stray(); },
     // For a zoom button; quick taps add up.
     glide(by) { const to = flight ? flight.to : pose; head({ ...to, zoom: clamp(to.zoom * by, 0.6, 12) }); },
     lighten() { light = true; roughen(); },
@@ -740,6 +742,8 @@ return { create, redraw() { stages.forEach((s) => s.redraw()); }, link, CLAY, no
   mapped: () => [...stages].some((s) => s.mapped()), map: () => map,
   // The strongest value, 0 to 255, of the map now on, over every view that has it.
   peak: () => Math.max(0, ...[...stages].map((s) => s.peak())), onMap(f) { heard.push(f); }, setMap(to) { map = to; stages.forEach((s) => s.remap()); tell(); },
+  // Whoever must know that a hand has zoomed or moved a view, so it no longer shows what was asked for.
+  onStray(f) { strayed.push(f); },
   project, fetchMesh, fetchFull, readMesh, readMaps, readings, finer, writeStl, firstHit, boxes, lighter };
 })();
 </script><script>'use strict';
@@ -1021,9 +1025,11 @@ for (const c of cards) {
     if (open !== c) c.solid = null;
     c.get.replaceChildren(...label); c.get.disabled = false;
   };
-  c.turn.onclick = () => show(c);
+  // The button is below the picture, and the picture is where the model appears.
+  const look = () => c.box.closest('figure').scrollIntoView({ block: 'nearest' });
+  c.turn.onclick = () => { look(); show(c); };
   c.spots.forEach((b, i) => { b.onclick = async () => {
-    c.box.closest('figure').scrollIntoView({ block: 'nearest' });
+    look();
     if (await show(c)) c.stage.fly(c.faults[i]);
   }; });
   View3d.bar(c.bar, home(c));
