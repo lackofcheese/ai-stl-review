@@ -168,13 +168,9 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .roomy .foot .cap{padding:8px 0 9px 9px;font-size:.92rem;line-height:1.25}.roomy .foot .cap strong{white-space:normal;overflow:visible;overflow-wrap:anywhere}
 /* Two lines for the rest, always, so cards stay put between views; the enlarged picture has it whole. */
 .roomy .foot .cap .source,.roomy .foot .cap .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.5em;white-space:normal;overflow-wrap:anywhere}
-@media(max-width:559px){.tile button{scroll-margin-top:68px}.wide .bar{position:static}.wide #compare{display:flex;flex-direction:column}.wide #compare[hidden]{display:none}
-.wide #cmp-spots{position:sticky;top:0;z-index:5;flex:none;padding-top:6px;padding-bottom:6px;background:var(--bg);border-bottom:1px solid var(--line)}
-.wide #cmp-check{white-space:normal;min-height:2.7em;line-height:1.35}}
 .load progress{display:block;width:min(220px,60vw);height:8px;margin:8px auto 4px;accent-color:#fff}.load small{font-size:.85rem;font-variant-numeric:tabular-nums}
 /* Known faults. The marks' own colours say how bad. */
 :root{--fill:var(--soft)}
-.known .few{display:none} /* the short count, for a phone: together.css */
 .known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known .codes{display:flex;align-items:center;gap:3px;width:max-content;max-width:100%;padding:5px 9px}.known .codes>span{white-space:nowrap;padding:0 0 0 5px;background:none}
 .tile .known{width:100%;padding:0 6px 4px;font-size:.88rem;line-height:1.2}.slim .known{font-size:.74rem;padding:0 3px 3px}.slim .known span{padding:5px 6px}.grid:not(.roomy) .known span{white-space:nowrap}
 #look-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;border:3px solid #ffb84d;border-radius:50%;pointer-events:none}.zoomed~#look-ring{display:none}
@@ -209,28 +205,28 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
 .copied{display:grid;gap:2px;margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
 ::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
-/* One by one on a phone: a big button for each model, and nothing between them and the picture. */
-#which-letters,#which-count{display:none}
-@media(max-width:699px),(max-height:520px){#which-count{display:block;flex:none}.few>.round,.few>select{display:none}.few #which-letters{display:flex;flex:1;flex-wrap:wrap;gap:6px;min-width:0}
-#which-letters button{flex:1 1 52px;min-width:0;min-height:52px;padding:4px;border-radius:12px;background:var(--soft);line-height:1.15}#which-letters b{display:block;font-size:1.25rem}#which-letters small{display:block;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#which-letters [aria-pressed=true]{background:var(--ink);color:var(--bg)}}
-@media(max-width:699px) and (orientation:portrait){.terse .bar{margin-bottom:8px}.stepper{margin-bottom:8px}
-.stepper:not([hidden])~.card{position:relative;display:flex;flex-wrap:wrap;align-items:center;margin-bottom:12px}.stepper:not([hidden])~.card[hidden]{display:none}
-.stepper~.card>header,.stepper~.card>.body,.stepper~.card>header>.tools{display:contents}
-.stepper~.card>*,.stepper~.card>header>*,.stepper~.card .tools>*,.stepper~.card>.body>*{order:5;flex:0 0 100%;min-width:0}
-.stepper~.card>header>*,.stepper~.card>.body>*{flex-basis:calc(100% - 28px);margin:0 14px 10px}
-.stepper~.card>.stage{order:1;aspect-ratio:auto;height:max(230px,calc(100svh - var(--used,360px) - 62px));max-height:calc((100vw - 30px)*9/7)}
-.stepper~.card .tools>.kind{position:absolute;right:8px;top:8px;z-index:1}
-.stepper~.card>.body>.known{order:2;flex:1 1 0;margin:8px 0 8px 14px}.stepper~.card .known .codes>span{display:none}.stepper~.card .tools>.pick{order:3;flex:0 0 auto;margin:8px 14px 8px auto;min-width:92px;padding:0 14px;border-radius:12px;background:var(--soft)}
-.stepper~.card>.v3-bar{order:4}.stepper~.card .tools>.how{margin:0 14px}}
-/* Held sideways: the picture on the left at the full height, the rest beside it. */
-@media(orientation:landscape) and (max-height:520px){.terse:not(.wide) .bar{position:static}.stepper{max-width:none}#steps-hint{display:none}
-.stepper:not([hidden])~.card{display:grid;grid-template:auto auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none}.stepper~.card[hidden]{display:none}.stepper~.card>.stage{grid-column:1;grid-row:1/4;align-self:start;aspect-ratio:auto;height:calc(100svh - 76px);min-height:200px;max-height:none}.stepper~.card>:not(.stage){grid-column:2}.card>header>.tools{flex-wrap:wrap}}
 @media(max-width:380px){.seg button{padding:0 5px;white-space:nowrap}}
+/* On a phone (review_phone.css) one model fills the screen, over a picture of it until it has loaded. */
+#ph-view{display:none}.ph>main{display:none!important}.ph #ph-view{display:block;position:absolute;inset:0 0 var(--ph-foot);background:var(--stage);overflow:hidden}
+#ph-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ph #ph-view.ready>img{visibility:hidden}#ph-solid,#ph-solid canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ph-view .light{position:absolute;left:50%;top:max(38px,env(safe-area-inset-top));transform:translateX(-50%);padding:3px 9px;border-radius:7px;background:rgba(0,0,0,.7);color:#fff;font-size:.82rem;white-space:nowrap}#ph-view .light:has(button){display:none}
+#ph-row .pick{flex:none;width:52px;background:#23404b;font-size:1.5rem;line-height:1}#ph-row .pick[aria-pressed=true]{background:#fff;color:#c2263a}#ph-list #notes,#ph-list .callout{display:block;max-width:none}
 /* The (i) that holds an explanation, and the bubble it opens. */
 .info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
 .info-mark::after{content:"";position:absolute;inset:-12px}
 .info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* The Mirror switch of review_mirror.js. data-flips: a picture whose own script flips it, along with its zoom. */
+/* The pictures a model was made from may have words in them, so they stay as they were. */
+.mirrored img:not([data-flips],#how img),.mirrored canvas{scale:-1 1}
+.mirror-label{display:none}.mirrored .mirror-label{display:block;position:absolute;z-index:4;left:8px;top:52px;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#ffb84d;color:#15232a;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.mirrored .bar .mirror-label{position:static}.mirrored .view.big .mirror-label{position:fixed}
+/* On a comparison, the bar has the label only while its pictures stand side by side: every other view has its own. */
+.mirrored main:has(#tiles) .bar .mirror-label{display:none}.mirrored main:has(#compare:not([hidden]) #tiles:not([hidden])) .bar .mirror-label{display:block}
+.ph.mirrored .mirror-label{top:auto;bottom:calc(var(--ph-foot) + 70px);min-height:40px}.ph.mirrored .pics .mirror-label{bottom:8px}.ph-pointing .mirror-label{display:none!important}
+.more-box{border:0;padding:0;margin:0}.more-box summary{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.more-box summary::-webkit-details-marker{display:none}.more-box summary::before,.more-box summary::after{content:none!important}
+.more-box>div{position:fixed;z-index:20;display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px #0005}
+.more-box>div button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
+.more-box button[aria-pressed=true],.pop .mirror[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* Added to review_cards/page.css, whose colours, buttons and dialogs this page shares. */
 .bar{justify-content:space-between;flex-wrap:nowrap}.bar p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
 section{margin:0 0 26px}section h2{margin:0 0 8px}
@@ -258,6 +254,65 @@ main{max-width:1500px}h1,section h2{display:flex;align-items:center;gap:9px}.cap
 #look-about:not(:empty),#look-map{display:block}#look-map{margin-top:8px}#look-map p{margin:10px 0 4px;font-size:.92rem;font-weight:600}#look-map div{display:grid;gap:5px;max-width:min(520px,54vh)}
 #look-map button{position:relative;padding:0;border-radius:8px;overflow:hidden;background:#fff}#look-map img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}#look-map span{position:absolute;left:3px;top:3px;padding:0 5px;border-radius:9px;background:#fff;color:#15232a;font-size:.75rem;font-weight:700}
 #look-map .picked span{background:#c2263a;color:#fff}#look-map [aria-current=true]{outline:3px solid #2f8fff;outline-offset:1px}}
+/* On a phone (tools/review_phone.js): one picture between the question and the line about it. */
+.ph #ph-view.pics{bottom:calc(var(--ph-foot) + 76px);touch-action:none;background:none}.pics>div{position:absolute;inset:0;transition:transform .22s}.pics>.drag,.pics>.jump{transition:none}.pics>div>div{position:absolute;top:0;width:100%;height:100%;overflow:hidden}
+.ph #ph-view.pics img{visibility:visible;user-select:none;-webkit-user-drag:none;border-radius:4px}.ph #ph-strip{height:64px}#ph-row #ph-left .pick{flex:1;width:auto;font-size:1.05rem;font-weight:650}#ph-row .pick span{font-size:1.45rem;vertical-align:-2px}
+@media(prefers-reduced-motion:reduce){.pics>div{transition:none}}
+@media(orientation:landscape) and (max-height:520px){.ph #ph-view.pics{bottom:0}}
+/* The phone screen of review_phone.js. Dark whatever the theme: it lies on the 3D backdrop. */
+#ph-ask,#ph-strip,#ph-row,#ph-told{display:none}
+body.ph{--ph-row:60px;--ph-foot:calc(var(--ph-row) + env(safe-area-inset-bottom));display:block;position:fixed;inset:0;height:auto;overflow:hidden;overscroll-behavior:none;background:#0f2129}
+body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ph #ph-ask{display:block;position:absolute;z-index:3;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));margin:0;color:#fff;font-size:1rem;line-height:1.25;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 4px #0a1a20,0 0 10px #0a1a20;pointer-events:none}
+.ph #ph-strip{display:flex;gap:6px;position:absolute;z-index:3;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(var(--ph-foot) + 6px)}
+#ph-strip button,#ph-row button{min-height:48px;border:0;border-radius:14px;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}
+#ph-place{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 12px;background:rgba(9,22,28,.78);text-align:left}
+#ph-place .ph-menu{flex:none;width:22px;font:1.25rem/1 system-ui,sans-serif;text-align:center}#ph-place svg{flex:none}
+.ph-words{flex:1;min-width:0}.ph-words small,.ph-words b{display:block}.ph-words small{color:#bcd0d6;font-size:.8rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ph-ask small{display:block;font-size:.8rem;font-weight:400;color:#d5e3e7}
+.ph-words b{font-size:.98rem;line-height:1.22;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#ph-strip #ph-out{flex:none;width:44px;padding:0 0 3px;background:rgba(9,22,28,.78);font-size:1.6rem;line-height:1}#ph-strip #ph-out[hidden]{display:none}.ph-full{display:none}.ph .ph-full{display:block;margin:0 0 12px;font-weight:600}
+#ph-strip #ph-next{flex:none;width:52px;padding:0 0 4px;background:rgba(9,22,28,.78);font-size:1.9rem;line-height:1}
+.ph #ph-row{display:flex;align-items:center;gap:8px;position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--ph-foot);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));background:#0f2129}
+#ph-left{flex:1;min-width:0;display:flex;gap:8px}
+#ph-row #ph-answer{flex:none;min-width:84px;padding:0 11px;background:#7cc7ff;color:#06121b;font-weight:700}
+#ph-row .ph-flip{flex:1;display:flex;padding:3px;background:#23404b}.ph-flip span{flex:1;display:grid;place-items:center;border-radius:11px;color:#d5e3e7}.ph-flip .on{background:#fff;color:#10242c;font-weight:700}
+.ph-choice{flex:1;min-width:0;display:flex;gap:5px}#ph-row .ph-choice button{flex:1 1 0;min-width:44px;padding:2px 5px;background:#23404b;font-size:.92rem;line-height:1.1;font-weight:600}#ph-row .ph-answers button{min-width:0;padding:2px 3px;font-size:.84rem;background:none;box-shadow:inset 0 0 0 2px #ffb84d}#ph-row .ph-answers button[aria-pressed=true]{background:#ffb84d;color:#1d1300}
+#ph-row .ph-choice:not(.ph-answers) button[aria-pressed=true]{background:#fff;color:#10242c}
+.ph #ph-told:not([hidden]){display:block;position:absolute;z-index:4;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;padding:12px 18px;border-radius:14px;background:#1d6b3f;color:#fff;font-weight:650;text-align:center;pointer-events:none}
+.ph-pointing #ph-strip,.ph-pointing #ph-row,.ph-pointing #ph-ask{display:none!important}
+/* The list, and the page's own dialogs, come up from the bottom edge. */
+#ph-list{color:var(--ink);background:var(--bg);border:0;padding:0 14px max(14px,env(safe-area-inset-bottom));width:100vw;max-width:100vw;max-height:82vh;max-height:82dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain;font:16px/1.4 system-ui,sans-serif}#ph-list::backdrop{background:rgba(0,0,0,.45)}
+#ph-list .ph-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0;padding:8px 0;background:var(--bg)}.ph-top strong{font-size:1.1rem}
+#ph-list button:not(.info-mark){min-height:46px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+#ph-list div{display:block;margin:0}#ph-list div button{flex:none}
+#ph-list h3{margin:14px 0 6px;font-size:.95rem;color:var(--dim);font-weight:600}
+#ph-list .ph-chips{display:flex;flex-wrap:wrap;gap:8px}#ph-list button[aria-current=true]{background:var(--ink);color:var(--bg);font-weight:650}
+#ph-list .ph-lines button{display:flex;width:100%;align-items:center;gap:10px;margin-top:4px}.ph-lines span{flex:1;min-width:0}.ph-lines svg{flex:none}.ph-lines em{flex:none;font-style:normal;font-size:.86rem;font-weight:650}
+#ph-list .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#ph-list .ph-grid button{position:relative;padding:0;overflow:hidden;background:#fff}.ph-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.ph-grid span{position:absolute;left:5px;top:5px;padding:2px 8px;border-radius:12px;background:#15232a;color:#fff;font-size:.85rem;font-weight:700}.ph-grid .marked span{background:#c2263a}#ph-list .ph-grid [aria-current=true]{outline:4px solid #2f8fff;outline-offset:-4px}
+.ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}
+/* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
+@media(orientation:landscape) and (max-height:520px){
+body.ph{--ph-row:0px;--ph-foot:0px}
+.ph #ph-ask{right:auto;max-width:30vw;text-align:left;text-wrap:wrap}
+.ph #ph-strip{right:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(33vw,300px)}.ph #ph-strip:has(#ph-out:not([hidden])){width:min(48vw,400px)}
+.ph #ph-row{left:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:max(216px,26vw);height:auto;padding:0;flex-direction:column;align-items:stretch;background:none}
+.ph #ph-row #ph-left{flex-wrap:wrap}.ph #ph-row .ph-choice:has(button:nth-child(4)){flex:1 0 100%}#ph-list{width:min(460px,60vw);max-width:none;margin:auto auto 0 0;border-radius:0 18px 0 0;max-height:96dvh}}
+/* A layout's own 3D parts on this screen. */
+.ph .v3-get,.ph .point-start{display:none}
+.ph .v3-bar{display:none}.ph.ph-map .v3-bar:not([hidden]){display:block;position:absolute;z-index:3;left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 44px);padding:6px;border-radius:14px;background:var(--bg)}
+.ph .v3-bar>:not(.v3-maps),.ph .v3-map button[aria-pressed=false]{display:none}.ph .v3-map button::after{content:"\00a0 \00d7"}.ph-pointing .v3-bar{display:none!important}
+.ph .point:not([hidden]){display:block;position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;width:auto;max-height:60%;overflow:auto;padding:12px 14px max(12px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}
+@media(orientation:landscape) and (max-height:520px){.ph .point:not([hidden]){left:auto;width:min(340px,42vw);max-height:100%;border-radius:18px 0 0 0}}
+.ph .point-notice{bottom:calc(var(--ph-foot) + 70px)}
+#ph-mark{display:none}.ph #ph-mark{display:block;width:100%;min-height:46px;margin:8px 0 0;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font-weight:600}
+/* One model alone, from ?show=, on any screen. */
+.ph-alone{--ph-foot:0px!important}.ph-alone #ph-strip,.ph-alone #ph-row,.ph-alone .pin,.ph-alone .ring,.ph-alone #models,.ph-alone .v3-bar,.ph-alone .light:has(button){display:none!important}#ph-more{display:none}
+.ph-alone #ph-more{display:block;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:4px 16px;border:0;border-radius:14px;background:rgba(9,22,28,.78);color:#fff;font:inherit;cursor:pointer}
+#ph-about{color:var(--ink);background:var(--bg);border:0;padding:0 16px max(18px,env(safe-area-inset-bottom));width:min(440px,100vw);max-width:100vw;margin:auto auto 0;border-radius:18px 18px 0 0;font:16px/1.45 system-ui,sans-serif}#ph-about::backdrop{background:rgba(0,0,0,.45)}
+#ph-about .ph-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}#ph-about button{min-height:44px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;cursor:pointer}#ph-about .ph-top strong{flex:1;min-width:0}#ph-about .ph-top button{flex:none;width:auto}#ph-about a{display:block;padding:12px 0;color:inherit}
+@media(min-width:700px) and (min-height:521px){#ph-about{margin:auto;border-radius:18px}}
 </style></head><body><main>
 <h1>The Stationmaster’s older brother<span data-info="About these pictures" hidden>The Stationmaster’s build and coat, on a much older rat. Each picture shows the front and the back.</span></h1>
 <div class="bar"><p>Which Driver?</p><button type="button" id="picks-open">Finish</button></div>
@@ -309,6 +364,224 @@ addEventListener('scroll', hush, true); addEventListener('resize', hush); addEve
 document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textContent; e.replaceWith(mark(e.dataset.info, () => text)); });
 return { mark };
 })();
+</script><script>'use strict';
+// Flips what the page shows left to right, as an artist flips a drawing to see its faults afresh. It is off
+// when a page opens, and only the picture on screen changes: words, marks and buttons still read normally, and
+// spots, answers, links and downloads stay those of the real model. review_mirror.css flips the pictures and
+// canvases; stage.js turns places on screen into places on the model with it.
+window.Mirror = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let flipped = false; const heard = []; const switches = [];
+function set(to) {
+  flipped = to; document.body.classList.toggle('mirrored', to);
+  switches.forEach((b) => b.setAttribute('aria-pressed', String(to)));
+  if (window.StlStage) StlStage.redraw();
+  heard.forEach((f) => f());
+}
+// The label over a view, which says that it is mirrored. A tap on it ends that. A 3D view gets its own from stage.js.
+function label(box) {
+  if (box.closest('.mirror-home') || box.querySelector('.mirror-label')) return;
+  const b = make('button', 'Mirrored \u00d7', { type: 'button', className: 'mirror-label', ariaLabel: 'Mirrored. Show it the right way round', onclick: () => set(false) });
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'touchstart', 'touchend'].forEach((kind) => b.addEventListener(kind, (e) => e.stopPropagation(), { passive: true })); // not a tap on the model under it
+  box.classList.add('mirror-home'); box.append(b);
+}
+function button() {
+  const b = make('button', 'Mirror', { type: 'button', onclick: () => set(!flipped) });
+  b.setAttribute('aria-pressed', String(flipped)); switches.push(b); return b;
+}
+// "More", for a computer: the switch and the page's other rarely used controls, out of the way until opened.
+function more(...others) {
+  const box = make('details', '', { className: 'more-box' }); const list = make('div'); const name = make('summary', 'More');
+  list.append(button(), ...others); box.append(name, list);
+  box.addEventListener('toggle', () => { // over the page, so that nothing round it cuts it off
+    if (!box.open) return;
+    const at = name.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = list;
+    list.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
+    list.style.top = `${at.top - h - 6 > 8 ? at.top - h - 6 : at.bottom + 6}px`;
+  });
+  const shut = () => { box.open = false; };
+  addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) shut(); }, true);
+  addEventListener('scroll', (e) => { if (!box.contains(e.target)) shut(); }, true); addEventListener('resize', shut);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { shut(); name.focus(); e.preventDefault(); e.stopPropagation(); } });
+  return box;
+}
+return { on: () => flipped, set, label, button, more, changed(f) { heard.push(f); } };
+})();
+</script>
+<script>'use strict';
+// A review page on a phone. The model or picture has the whole screen. Over it: the question, one
+// line that says what is on screen and opens the list of everything there is to look at, and a
+// button to the next of those. Under it: one row, which ends with Answer. A layout says what there
+// is to look at and what the row holds; everything else it can do waits at the end of the list.
+// On a computer none of this shows and the layout is as it was.
+window.Phone = (() => {
+const narrow = matchMedia('(max-width:699px),(max-height:520px)');
+// ?show=<one of the models that the page's body names>: that model and nothing else, on any screen, to
+// send to people who don't need the review. Anything else in the address opens the page as usual.
+const asked = new URLSearchParams(location.search).get('show');
+const alone = (document.body.dataset.alone || '').split(' ').includes(asked) ? asked : '';
+if (alone && location.hash) history.replaceState(history.state, '', location.pathname + location.search); // a marked spot is about the review
+const on = () => Boolean(alone) || narrow.matches;
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A question of several sentences shows its first; Answer opens with all of it.
+const brief = (text) => (text.length > 46 && /^.{12,}?[?.!](?=\s)/.exec(text) || [text])[0];
+
+// The question in full, for the top of a last step that does not have it, when the screen shows only its start.
+const inFull = (ask) => (brief(ask) === ask ? [] : [make('p', ask, { className: 'ph-full' })]);
+
+// ask: the question. note: a line that may not wait for a tap, such as whose opinion the faults are. groups(): [{name, chips, items}], what there is to look at, in the order that the
+// next button goes through it; `known` marks the known problems. An item is {key, over, name, short, icon, said, more: [text]}. A group of
+// `pictures` shows each item's {picture, number, marked} in a grid. A group
+// that is `aside` stands in the list only, and its items do something else: {act, current}.
+// home: the key of the whole figure; on anything else, a cross goes back to it. go(item): bring it on screen. row(item): what stands left of Answer. tools(): [[words, act]], at the
+// end of the list. moved: the page's own elements, kept in the list while this is a phone.
+// answer(): open the last step; without it there is no such button. count(): how many answers there are. sheet(box): open a dialog as the
+// page opens its own, so that Back closes it. changed(on): the screen has turned into a phone's, or back.
+function create({ about, ask, note = '', home = '', groups, go, row, tools = () => [], moved = [], answer, count = () => 0, sheet, changed }) {
+  const top = make('p', alone ? about.name : brief(ask), { id: 'ph-ask' }); if (alone && about.which) top.append(make('small', about.which)); if (note && !alone) top.append(make('small', /^.*?[.!?](?=\s|$)|^.*/.exec(note)[0]));
+  const open = () => { fill(); sheet(list); const on = list.querySelector('.ph-grid [aria-current=true]'); if (on) on.scrollIntoView({ block: 'nearest' }); };
+  const place = button('', open, { id: 'ph-place' });
+  const next = button('\u203a', () => step(1), { id: 'ph-next' });
+  const left = make('div', '', { id: 'ph-left' });
+  const last = button('Answer', answer, { id: 'ph-answer' });
+  const out = button('\u00d7', () => to(home), { id: 'ph-out', ariaLabel: 'Back to the whole figure', hidden: true });
+  const strip = make('div', '', { id: 'ph-strip' }); strip.append(out, place, next);
+  const bar = make('div', '', { id: 'ph-row' }); bar.append(left, ...(answer ? [last] : []));
+  const told = make('p', '', { id: 'ph-told', hidden: true }); told.setAttribute('role', 'status');
+  const list = make('dialog', '', { id: 'ph-list', ariaLabel: 'What to look at' });
+  const body = make('div', '', { id: 'ph-body' }); const own = make('div', '', { id: 'ph-own' });
+  const head = make('div', '', { className: 'ph-top' }); head.append(make('strong', 'Look at'), button('Close', () => leave(), { className: 'ph-close' }));
+  list.append(head, body, own);
+  document.body.append(top, strip, bar, told, list);
+  if (alone) { // about: the page's {name, which: the model's own name where the page has several, words: what its visitors should know, flaws: whether it has known problems}
+    document.body.classList.add('ph-alone');
+    const more = make('dialog', '', { id: 'ph-about', ariaLabel: 'About this model' }); document.body.append(more); const show = sheets(more);
+    const close = button('Close', () => more.close(), { className: 'ph-close' }); const title = make('div', '', { className: 'ph-top' }); title.append(make('strong', about.name), close);
+    const query = new URLSearchParams(location.search); query.delete('show'); const left = String(query);
+    const detail = make('div', '', { className: 'ph-chips' });
+    more.append(title, ...[about.which, ...about.words].filter(Boolean).map((t) => make('p', t)), detail, make('a', `See the whole page${about.flaws ? ', with its known problems' : ''}`, { href: `${location.pathname}${left && `?${left}`}` }));
+    document.body.append(button('About', () => {
+      detail.replaceChildren(...tools().filter(([words]) => words === FULL).map(([words, act]) => button(words, () => { more.close(); act(); }))); show(more);
+    }, { id: 'ph-more' }));
+  }
+  let now = null; // the item on screen
+
+  const all = () => groups().filter((g) => !g.aside).flatMap((g) => g.items);
+  const find = (key) => all().find((i) => i.key === key);
+  // Close the list as Back does, then do what was tapped.
+  function leave(act) { if (act) addEventListener('popstate', () => act(), { once: true }); history.back(); }
+  function to(key) { const item = find(key) || all()[0]; now = item.key; go(item); draw(); }
+  function step(by) { const items = all(); const k = items.findIndex((i) => i.key === now); to(items[(k + by + items.length) % items.length].key); }
+  function draw() {
+    if (!on()) return;
+    const items = all(); const item = items.find((i) => i.key === now) || items[0]; if (!item) return;
+    now = item.key; out.hidden = !home || now === home;
+    const words = make('span', '', { className: 'ph-words' }); words.append(make('small', item.over), make('b', item.name));
+    place.replaceChildren(item.icon ? item.icon() : make('i', '\u2630', { className: 'ph-menu' }), words);
+    place.setAttribute('aria-label', `${item.over}: ${item.name}. Open the list`);
+    const after = items[(items.indexOf(item) + 1) % items.length];
+    next.hidden = items.length < 2; next.setAttribute('aria-label', `Next: ${after.short || after.name}`);
+    left.replaceChildren(...row(item).filter(Boolean));
+    const n = count(); last.textContent = n ? `Answer \u00b7 ${n}` : 'Answer'; last.setAttribute('aria-label', n ? `Answer, ${n} so far` : 'Answer');
+  }
+  function fill() {
+    const item = find(now);
+    const line = (i) => {
+      const b = button('', () => leave(i.act || (() => to(i.key)))); b.setAttribute('aria-current', String(i.act ? i.current : i.key === now));
+      if (i.picture) {
+        b.append(make('img', '', { src: i.picture, alt: '' }), make('span', `${i.number}${i.marked ? ' \u2665\uFE0E' : ''}`)); b.classList.toggle('marked', i.marked);
+        b.setAttribute('aria-label', `${i.short}${i.marked ? ', picked' : ''}`); return b;
+      }
+      if (i.icon) b.append(i.icon());
+      b.append(make('span', i.short || i.name), ...(i.said ? [make('em', i.said)] : []));
+      return b;
+    };
+    const about = make('section', '', { className: 'ph-about' });
+    about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
+    const extra = [...tools(), [Mirror.on() ? 'Stop mirroring' : 'Mirror left to right', () => Mirror.set(!Mirror.on())]];
+    body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
+      const box = make('section'); const lines = make('div', '', { className: `${g.known ? 'ph-known ' : ''}${g.pictures ? 'ph-grid' : g.chips ? 'ph-chips' : 'ph-lines'}` });
+      lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
+    }));
+    tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
+  }
+  const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
+  // The page's own elements stand in the list on a phone, and go back where they were on a computer.
+  const homes = moved.filter(Boolean).map((e) => { const mark = document.createComment(''); e.before(mark); return [e, mark]; });
+  function arrange() {
+    document.body.classList.toggle('ph', on());
+    homes.forEach(([e, mark]) => { if (on()) own.append(e); else mark.after(e); });
+    if (!on() && list.open) history.back();
+    if (changed) changed(on()); draw();
+  }
+  narrow.addEventListener('change', arrange);
+  let quiet = 0;
+  function say(text) { told.textContent = text; told.hidden = false; clearTimeout(quiet); quiet = setTimeout(() => { told.hidden = true; }, 2600); }
+  // The part of the view that nothing stands over, in pixels: the question and the strip lie on the
+  // backdrop above and below a standing figure. Sideways they are in the corners, beside it.
+  function room(box) {
+    const wide = box.clientWidth; const tall = box.clientHeight; const at = box.getBoundingClientRect();
+    if (wide > tall && !(alone && tall > 520)) return { top: 10, tall: tall - 20, wide };
+    const above = Math.max(0, ...[top, document.getElementById('models')].filter((e) => e && e.offsetHeight).map((e) => e.getBoundingClientRect().bottom - at.top)) + 6;
+    const below = Math.max(0, at.bottom - strip.getBoundingClientRect().top) * (strip.offsetHeight ? 1 : 0) + 8;
+    return { top: above, tall: Math.max(80, tall - above - below), wide };
+  }
+  // The view, for a stage's fly(), that shows a whole figure as large as that room allows.
+  function whole(box, points, centre) {
+    let half = 0; let low = Infinity; let high = -Infinity;
+    for (let i = 0; i < points.length; i += 3) {
+      const x = Math.abs(points[i] - centre[0]); const z = points[i + 2];
+      if (x > half) half = x; if (z < low) low = z; if (z > high) high = z;
+    }
+    const free = room(box); const mm = Math.max((2 * half) / (free.wide * 0.95), (high - low) / (free.tall * 0.97));
+    const up = box.clientHeight / 2 - (free.top + free.tall / 2);
+    return { at: [centre[0], centre[1], (low + high) / 2 - up * mm], width: Math.min(box.clientWidth, box.clientHeight) * mm };
+  }
+  return { start: arrange, open, draw, to, step, leave, say, whole, now: () => now, list,
+    // Nothing but the model and what is asked about it, while someone marks a spot.
+    pointing(yes) { document.body.classList.toggle('ph-pointing', yes); } };
+}
+// One control for two versions on the same large view: a tap anywhere on it changes over.
+function flip(names, k, change) {
+  const b = button('', () => change(1 - k), { className: 'ph-flip', ariaLabel: `Showing ${names[k]}. Show ${names[1 - k]}` });
+  b.append(...names.map((n, i) => make('span', n, { className: i === k ? 'on' : '' }))); return b;
+}
+// One of several, a button each. pressed(i), pick(i). answers: they are about a problem, so they look unlike the models' buttons.
+function choice(names, pressed, pick, label, answers = false) {
+  const box = make('div', '', { className: `ph-choice${answers ? ' ph-answers' : ''}` }); box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+  box.append(...names.map((n, i) => { const b = button(n, () => pick(i)); b.setAttribute('aria-pressed', String(pressed(i))); return b; }));
+  return box;
+}
+// The switches of the fragility maps, for tools(), and their key over the view while one is on.
+function maps(bar) {
+  StlStage.onMap(() => { document.body.classList.toggle('ph-map', Boolean(StlStage.map())); });
+  return () => [...bar.querySelectorAll('.v3-map button')].filter(() => StlStage.mapped())
+    .map((b) => [`${b.getAttribute('aria-pressed') === 'true' ? 'Hide' : 'Colour'}: ${b.textContent.toLowerCase()}`, () => b.click()]);
+}
+const FULL = 'Load full detail';
+// A button that copies the address showing one model alone. which(): what goes after ?show=.
+async function link(which) {
+  const query = new URLSearchParams(location.search); query.set('show', which); const text = `${location.origin}${location.pathname}?${query}`;
+  try { await navigator.clipboard.writeText(text); return true; } catch { prompt('Copy this link', text); return false; }
+}
+function linker(which) {
+  const words = 'Copy link to this model'; let quiet = 0;
+  return button(words, async (e) => { const b = e.currentTarget; if (!await link(which())) return; b.textContent = 'Link copied'; clearTimeout(quiet); quiet = setTimeout(() => { b.textContent = words; }, 2600); }, { className: 'ph-link' });
+}
+// For a layout whose dialogs have no step in the history of their own: sheet(box) opens one so that Back closes it.
+function sheets(...boxes) {
+  const add = (d) => {
+    d.addEventListener('cancel', (e) => { if (history.state && history.state.sheet) { e.preventDefault(); history.back(); } });
+    d.addEventListener('close', () => { if (history.state && history.state.sheet) history.back(); });
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  };
+  boxes.forEach(add); if (history.state && history.state.sheet) history.replaceState(null, '');
+  addEventListener('popstate', () => { if (!(history.state && history.state.sheet)) boxes.filter((d) => d.open).forEach((d) => d.close()); });
+  return (d) => { if (!boxes.includes(d)) { boxes.push(d); add(d); } history.pushState({ sheet: true }, ''); d.showModal(); };
+}
+return { on, alone, FULL, link, linker, inFull, create, flip, choice, maps, sheets, make, button };
+})();
 </script>
 <script>'use strict';
 const $ = (id) => document.getElementById(id);
@@ -325,6 +598,7 @@ const spot = M.pictures.map((p, i) => {
   return { row: rows.indexOf(p.row), col: cols.indexOf(key) };
 });
 let picks = [], answer = '', why = '', at = 0;
+let handheld = null; // the phone's screen, once it is made
 let cleared = null; // the way back from Clear all, until there is something new to copy
 try {
   const saved = JSON.parse(localStorage.getItem(store) || '{}');
@@ -368,6 +642,7 @@ function draw() {
   if (picks.length || answer || why) cleared = null;
   $('picks-done').hidden = !cleared;
   if (cleared) tell('cleared', 'Cleared.', cleared);
+  if (handheld) handheld.draw();
   $('picks-hint').textContent = picks.length
     ? 'Copy it all, then paste it into Discord. This page sends nothing itself.'
     : 'Tap the heart on the ones you like. If you like none of them, say why above, then copy this and paste it into Discord.';
@@ -410,10 +685,11 @@ const sheets = [$('look'), $('picks')];
 if (history.state) history.replaceState(null, ''); // reloaded with one open
 function open(sheet) { history.pushState({ open: true }, ''); sheet.showModal(); }
 addEventListener('popstate', () => { if (!history.state) sheets.forEach((d) => d.close()); });
-sheets.forEach((d) => {
+const wire = (d) => {
   d.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
   d.addEventListener('close', () => { if (history.state) history.back(); }); // closed by the browser itself
-});
+};
+sheets.forEach(wire);
 document.addEventListener('click', (e) => {
   const b = e.target.closest('.pick');
   if (!b) return;
@@ -431,7 +707,8 @@ $('prev').onclick = () => across(-1);
 $('next').onclick = () => across(1);
 $('up').onclick = () => down(-1);
 $('down').onclick = () => down(1);
-$('ideas').hidden = rows.length < 2;
+$('ideas').hidden = rows.length < 2; $('ideas').after(Mirror.more());
+[$('look-view'), document.querySelector('.bar')].forEach(Mirror.label);
 $('look').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') across(-1);
   if (e.key === 'ArrowRight') across(1);
@@ -453,7 +730,7 @@ $('look-view').addEventListener('touchend', (e) => {
   if (Math.abs(x) > Math.abs(y)) across(x < 0 ? 1 : -1); else if (rows.length > 1) down(y < 0 ? 1 : -1);
 }, { passive: true });
 $('look-img').onclick = (e) => {
-  const view = $('look-view'), x = e.offsetX / e.target.clientWidth, y = e.offsetY / e.target.clientHeight;
+  const view = $('look-view'), at = e.target.getBoundingClientRect(), x = (e.clientX - at.left) / at.width, y = (e.clientY - at.top) / at.height;
   if (!view.classList.toggle('big')) return;  // zoom to where the finger was
   view.scrollTo(x * view.scrollWidth - view.clientWidth / 2, y * view.scrollHeight - view.clientHeight / 2);
 };
@@ -485,4 +762,92 @@ $('picks-copy').onclick = async () => {
   }
 };
 draw();
+
+// ---- on a phone: one large picture. A swipe brings the next, two fingers or a double tap enlarge it ----
+handheld = (() => {
+  const box = part('div', ''), track = part('div', ''); box.id = 'ph-view'; box.className = 'pics'; box.dataset.phView = ''; box.append(track);
+  const slides = M.pictures.map((p, i) => {
+    const slide = part('div', ''), img = part('img', ''); img.alt = `Picture ${p.number}`; img.draggable = false;
+    slide.style.left = `${i * 100}%`; slide.append(img); track.append(slide); return img;
+  });
+  document.body.append(box); Mirror.label(box); Mirror.changed(() => place());
+  const small = (i) => tiles[i].querySelector('img').src, large = (i) => tiles[i].querySelector('.open').dataset.full;
+  let zoom = 1, x = 0, y = 0; // of the picture on screen, from its middle
+  function place(drag = 0) {
+    track.style.transform = `translateX(calc(${-100 * at}% + ${drag}px))`;
+    slides[at].style.transform = zoom > 1 ? `translate(${Mirror.on() ? -x : x}px,${y}px) scale(${zoom})` : '';
+  }
+  // Enlarge about a point of the box, which stays under the finger. A picture never leaves the screen.
+  function enlarge(to, cx, cy, dx = 0, dy = 0) {
+    const z = Math.min(Math.max(to, 1), 6), w = box.clientWidth, h = box.clientHeight, px = cx - w / 2, py = cy - h / 2;
+    x = px - (px - x) * z / zoom + dx; y = py - (py - y) * z / zoom + dy; zoom = z;
+    const mx = w * (z - 1) / 2, my = h * (z - 1) / 2; x = Math.min(Math.max(x, -mx), mx); y = Math.min(Math.max(y, -my), my);
+    place();
+  }
+  function go(i) {
+    zoom = 1; x = y = 0; slides[at].style.transform = '';
+    track.classList.toggle('jump', Math.abs(i - at) > 1); at = i; place();
+    // The neighbours are ready to slide in; only the one on screen is held at full size.
+    slides.forEach((img, k) => { if (Math.abs(k - i) < 2) { if (k !== i || !img.src) img.src = small(k); } else img.removeAttribute('src'); });
+    const full = new Image(); full.onload = () => { if (at === i && Phone.on()) slides[i].src = full.src; }; full.src = large(i);
+  }
+  const fingers = new Map(); let start = null, tapped = null, moved = false;
+  const middle = () => { const all = [...fingers.values()], r = box.getBoundingClientRect(); return { x: all.reduce((n, f) => n + f.x, 0) / all.length - r.left, y: all.reduce((n, f) => n + f.y, 0) / all.length - r.top, wide: all.length > 1 ? Math.hypot(all[0].x - all[1].x, all[0].y - all[1].y) : 0 }; };
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { box.setPointerCapture(e.pointerId); } catch { /* the finger has already gone */ }
+    if (fingers.size === 1) { start = { ...middle(), at: e.timeStamp }; moved = false; } else { moved = true; start.pinched = true; }
+    start.last = middle(); track.classList.add('drag');
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); const now = middle(), last = start.last; start.last = now;
+    if (Math.hypot(now.x - start.x, now.y - start.y) > 9) moved = true;
+    if (fingers.size > 1) enlarge(zoom * (last.wide ? now.wide / last.wide : 1), last.x, last.y, now.x - last.x, now.y - last.y);
+    else if (zoom > 1) enlarge(zoom, now.x, now.y, now.x - last.x, now.y - last.y);
+    else if (!start.pinched && moved) { const d = now.x - start.x, end = (d > 0 && !at) || (d < 0 && at === slides.length - 1); place(end ? d / 4 : d); }
+    if (fingers.size > 1) start.pinched = true;
+  });
+  const lift = (e) => {
+    if (!fingers.delete(e.pointerId)) return;
+    if (fingers.size) { start.last = middle(); return; }
+    track.classList.remove('drag');
+    if (zoom > 1 && zoom < 1.08) { zoom = 1; x = y = 0; }
+    const d = start.last.x - start.x, quick = Math.abs(d) / Math.max(e.timeStamp - start.at, 1) > 0.4;
+    if (e.type === 'pointercancel' || zoom > 1 || start.pinched || !moved) place();
+    else if (Math.abs(d) > (quick ? 24 : box.clientWidth / 4) && slides[at + (d < 0 ? 1 : -1)]) shell.step(d < 0 ? 1 : -1);
+    else place();
+    if (moved || e.type === 'pointercancel') { tapped = null; return; }
+    const p = start.last;
+    if (tapped && e.timeStamp - tapped.at < 350 && Math.hypot(p.x - tapped.x, p.y - tapped.y) < 30) { enlarge(zoom > 1 ? 1 : 2.5, p.x, p.y); tapped = null; } else tapped = { ...p, at: e.timeStamp };
+  };
+  box.addEventListener('pointerup', lift); box.addEventListener('pointercancel', lift);
+  function row(item) {
+    const p = M.pictures[item.i], on = picks.includes(p.number), b = part('button', '');
+    b.type = 'button'; b.className = 'pick'; b.dataset.pick = p.number; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `Pick picture ${p.number}`);
+    b.append(part('span', `${on ? '\u2665' : '\u2661'}\uFE0E`), on ? ' Picked' : ' Pick'); return [b];
+  }
+  // The picture lies between the question and the strip, so neither hides any of it.
+  function fit() {
+    const side = innerWidth > innerHeight; box.style.top = side ? '0' : `${$('ph-ask').getBoundingClientRect().bottom + 6}px`;
+    zoom = 1; x = y = 0; place();
+  }
+  const shell = Phone.create({
+    ask: document.querySelector('.bar p').textContent.trim(), note: (document.querySelector('.note') || {}).textContent, row, sheet: open, answer: () => $('picks-open').click(),
+    groups: () => rows.map((name) => ({ name, pictures: true, items: M.pictures.map((p, i) => ({ p, i })).filter(({ p }) => p.row === name).map(({ p, i }) => ({
+      key: String(p.number), i, over: `${p.number === i + 1 ? '' : `Picture ${p.number}, `}${i + 1} of ${M.pictures.length} \u00b7 ${p.name}${rows.length > 1 ? ` \u00b7 ${p.row}` : ''}`, name: p.fault, short: `Picture ${p.number}, ${p.name}`,
+      more: [`Picture ${p.number}, made by ${p.name}${p.cost ? `, ${p.cost} a picture` : ''}.`, p.more, p.about], picture: small(i), number: p.number, marked: picks.includes(p.number) })) })),
+    go(item) { go(item.i); }, count: () => picks.length + (answer ? 1 : 0) + (why.trim() ? 1 : 0),
+    moved: [...document.querySelectorAll('main>h1:has(.info-mark),main>.note,main>section:last-of-type~*')],
+    changed(on) {
+      if (!on) { tiles[at].scrollIntoView({ block: 'nearest' }); return; }
+      if ($('look').open) history.back();
+      const asked = /^#p(\d+)$/.exec(location.hash); shell.to(shell.now() || (asked ? asked[1] : String(M.pictures[at].number))); fit();
+    },
+  });
+  $('picks-why').previousElementSibling.before(...Phone.inFull(document.querySelector('.bar p').textContent.trim()));
+  sheets.push(shell.list); wire(shell.list); addEventListener('resize', () => { if (Phone.on()) fit(); });
+  return shell;
+})();
+handheld.start();
 </script></body></html>
