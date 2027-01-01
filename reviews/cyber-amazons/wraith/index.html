@@ -55,6 +55,5 @@ let saved;try{saved=localStorage.getItem('review-index-order')}catch{}
 sw.hidden=false;
 show(saved==='by-project'||location.hash.startsWith('#m-')?'by-project':'newest');
 for(const b of buttons)b.onclick=()=>show(b.dataset.v,true);
-for(const a of document.querySelectorAll('a[href^="#m-"]'))a.onclick=()=>show('by-project');
 })()</script>
 </body></html>

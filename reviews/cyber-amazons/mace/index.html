@@ -38,7 +38,7 @@
 <p class="s"><a href="../">&larr; Cyber-Amazons</a></p>
 <h1>Mace</h1>
 <div class="card"><a class="row" href="../../cyber-amazons/mace/r9-panel/"><span class="b g">R9</span><span class="t">Clean-temple parallel attempts <span class="b n" data-at="2026-07-14T06:35:47.561938+00:00" hidden>New</span></span><time>14 Jul 2026</time></a>
-<a class="row" href="../../cyber-amazons/mace/r9-runbook/"><span class="b g">R9</span><span class="t">Plan <span class="b n" data-at="2026-07-13T07:27:37.172111+00:00" hidden>New</span></span><time>13 Jul 2026</time></a>
+<a class="row" href="../../cyber-amazons/mace/r9-runbook/"><span class="b g">R9</span><span class="t">Plan</span><time>13 Jul 2026</time></a>
 </div>
 
 <script>(()=>{
@@ -56,6 +56,5 @@ let saved;try{saved=localStorage.getItem('review-index-order')}catch{}
 sw.hidden=false;
 show(saved==='by-project'||location.hash.startsWith('#m-')?'by-project':'newest');
 for(const b of buttons)b.onclick=()=>show(b.dataset.v,true);
-for(const a of document.querySelectorAll('a[href^="#m-"]'))a.onclick=()=>show('by-project');
 })()</script>
 </body></html>

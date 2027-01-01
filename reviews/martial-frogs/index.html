@@ -39,19 +39,19 @@
 <h1>Martial Frogs</h1>
 <h2><a href="../martial-frogs/daimyo/">Daimyo</a></h2>
 <div class="card"><a class="row" href="../martial-frogs/daimyo/r1-panel/"><span class="b g">R1</span><span class="t">Helmet and head construction <span class="b n" data-at="2026-10-07T11:03:50.844276+00:00" hidden>New</span></span><time>7 Oct 2026</time></a>
-<a class="row" href="../martial-frogs/daimyo/r1-runbook/"><span class="b g">R1</span><span class="t">Plan <span class="b n" data-at="2026-08-31T14:27:45.413292+00:00" hidden>New</span></span><time>31 Aug 2026</time></a>
+<a class="row" href="../martial-frogs/daimyo/r1-runbook/"><span class="b g">R1</span><span class="t">Plan</span><time>31 Aug 2026</time></a>
 </div>
 <h2><a href="../martial-frogs/tiger/">Tiger</a></h2>
 <div class="card"><a class="row" href="../martial-frogs/tiger/r4-panel/"><span class="b g">R4</span><span class="t">Exact 30 mm finishing review <span class="b n" data-at="2026-08-14T10:35:39.611173+00:00" hidden>New</span></span><time>14 Aug 2026</time></a>
-<a class="row" href="../martial-frogs/tiger/r4-runbook/"><span class="b g">R4</span><span class="t">Plan <span class="b n" data-at="2026-08-14T05:16:26.797851+00:00" hidden>New</span></span><time>14 Aug 2026</time></a>
+<a class="row" href="../martial-frogs/tiger/r4-runbook/"><span class="b g">R4</span><span class="t">Plan</span><time>14 Aug 2026</time></a>
 <a class="row" href="../martial-frogs/tiger/r3x-panel/"><span class="b g">R3x</span><span class="t">Single-image Meshy survey <span class="b n" data-at="2026-08-07T15:20:26.671726+00:00" hidden>New</span></span><time>7 Aug 2026</time></a>
-<a class="row" href="../martial-frogs/tiger/r3x-runbook/"><span class="b g">R3x</span><span class="t">Plan <span class="b n" data-at="2026-08-07T09:22:06.021559+00:00" hidden>New</span></span><time>7 Aug 2026</time></a>
+<a class="row" href="../martial-frogs/tiger/r3x-runbook/"><span class="b g">R3x</span><span class="t">Plan</span><time>7 Aug 2026</time></a>
 <a class="row" href="../martial-frogs/tiger/r3-panel/"><span class="b g">R3</span><span class="t">Clay turnaround sweep <span class="b n" data-at="2026-08-07T15:17:52.843576+00:00" hidden>New</span></span><time>7 Aug 2026</time></a>
-<a class="row" href="../martial-frogs/tiger/r3-runbook/"><span class="b g">R3</span><span class="t">Plan <span class="b n" data-at="2026-08-07T09:20:36.576098+00:00" hidden>New</span></span><time>7 Aug 2026</time></a>
+<a class="row" href="../martial-frogs/tiger/r3-runbook/"><span class="b g">R3</span><span class="t">Plan</span><time>7 Aug 2026</time></a>
 <a class="row" href="../martial-frogs/tiger/r2-panel/"><span class="b g">R2</span><span class="t">Resolved-design concept sweep <span class="b n" data-at="2026-08-06T14:58:33.179998+00:00" hidden>New</span></span><time>6 Aug 2026</time></a>
-<a class="row" href="../martial-frogs/tiger/r2-runbook/"><span class="b g">R2</span><span class="t">Plan <span class="b n" data-at="2026-08-05T04:19:10.056220+00:00" hidden>New</span></span><time>5 Aug 2026</time></a>
+<a class="row" href="../martial-frogs/tiger/r2-runbook/"><span class="b g">R2</span><span class="t">Plan</span><time>5 Aug 2026</time></a>
 <a class="row" href="../martial-frogs/tiger/r1-panel/"><span class="b g">R1</span><span class="t">Frog body-plan sweep <span class="b n" data-at="2026-08-03T17:03:17.185108+00:00" hidden>New</span></span><time>3 Aug 2026</time></a>
-<a class="row" href="../martial-frogs/tiger/r1-runbook/"><span class="b g">R1</span><span class="t">Plan <span class="b n" data-at="2026-08-03T08:11:39.022020+00:00" hidden>New</span></span><time>3 Aug 2026</time></a>
+<a class="row" href="../martial-frogs/tiger/r1-runbook/"><span class="b g">R1</span><span class="t">Plan</span><time>3 Aug 2026</time></a>
 </div>
 <h2>About the project</h2>
 <div class="card"><a class="row" href="../martial-frogs/team-brief/"><span class="b g">Extra</span><span class="t">Team brief <span class="b n" data-at="2026-08-02T12:01:17.975409+00:00" hidden>New</span></span><time>2 Aug 2026</time></a>
@@ -72,6 +72,5 @@ let saved;try{saved=localStorage.getItem('review-index-order')}catch{}
 sw.hidden=false;
 show(saved==='by-project'||location.hash.startsWith('#m-')?'by-project':'newest');
 for(const b of buttons)b.onclick=()=>show(b.dataset.v,true);
-for(const a of document.querySelectorAll('a[href^="#m-"]'))a.onclick=()=>show('by-project');
 })()</script>
 </body></html>
