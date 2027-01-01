@@ -561,6 +561,7 @@ const tell = () => setTimeout(() => heard.forEach((f) => f()), 0); // once the p
 
 // painter: optional, for a page that draws its models its own way. painter(gl) gives
 // {hold(read), draw(model, camera), drop(on)}: hold returns what drop takes back.
+const strayed = []; const stray = () => strayed.forEach((f) => f());
 function create(box, { centre, height, onView, painter }) {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
@@ -719,10 +720,10 @@ function create(box, { centre, height, onView, painter }) {
     const after = [...fingers.values()];
     if (after.length === 2) {
       if (spread(before) > 0) zoom(spread(after) / spread(before));
-      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y);
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y); stray();
       spin = [0, 0];
     } else if (sliding || e.shiftKey || e.buttons === 2) {
-      pan(now.x - was.x, now.y - was.y);
+      pan(now.x - was.x, now.y - was.y); stray();
     } else {
       const turn = 360 / box.clientHeight;
       spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
@@ -738,14 +739,14 @@ function create(box, { centre, height, onView, painter }) {
     press = null;
     const twice = done && tap && done.time - tap.time < 450 && near(done, tap, 25);
     tap = twice ? null : done;
-    if (twice) { const hit = pick(done.x, done.y); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
+    if (twice) { const hit = pick(done.x, done.y); if (hit) stray(); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
   };
   canvas.addEventListener('pointerup', lift);
   canvas.addEventListener('pointercancel', lift);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault(); flight = null;
-    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge();
+    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge(); stray();
   }, { passive: false });
 
   function resize() {
@@ -815,8 +816,8 @@ function create(box, { centre, height, onView, painter }) {
     follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
     // For keys, which repeat while held.
     turn(az, el) { flight = null; spin = [0, 0]; rotate(az * way(), el); nudge(); },
-    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
-    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
+    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); stray(); },
+    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); stray(); },
     // For a zoom button; quick taps add up.
     glide(by) { const to = flight ? flight.to : pose; head({ ...to, zoom: clamp(to.zoom * by, 0.6, 12) }); },
     lighten() { light = true; roughen(); },
@@ -851,6 +852,8 @@ return { create, redraw() { stages.forEach((s) => s.redraw()); }, link, CLAY, no
   mapped: () => [...stages].some((s) => s.mapped()), map: () => map,
   // The strongest value, 0 to 255, of the map now on, over every view that has it.
   peak: () => Math.max(0, ...[...stages].map((s) => s.peak())), onMap(f) { heard.push(f); }, setMap(to) { map = to; stages.forEach((s) => s.remap()); tell(); },
+  // Whoever must know that a hand has zoomed or moved a view, so it no longer shows what was asked for.
+  onStray(f) { strayed.push(f); },
   project, fetchMesh, fetchFull, readMesh, readMaps, readings, finer, writeStl, firstHit, boxes, lighter };
 })();
 </script><script>'use strict';
@@ -1128,17 +1131,19 @@ function create({ about, ask, note = '', home = '', groups, go, row, tools = () 
     }, { id: 'ph-more' }));
   }
   let now = null; // the item on screen
+  let astray = false; // fingers have zoomed or moved the view since
+  if (window.StlStage) StlStage.onStray(() => { if (astray || !home) return; astray = true; out.hidden = false; });
 
   const all = () => groups().filter((g) => !g.aside).flatMap((g) => g.items);
   const find = (key) => all().find((i) => i.key === key);
   // Close the list as Back does, then do what was tapped.
   function leave(act) { if (act) addEventListener('popstate', () => act(), { once: true }); history.back(); }
-  function to(key) { const item = find(key) || all()[0]; now = item.key; go(item); draw(); }
+  function to(key) { const item = find(key) || all()[0]; now = item.key; astray = false; go(item); draw(); }
   function step(by) { const items = all(); const k = items.findIndex((i) => i.key === now); to(items[(k + by + items.length) % items.length].key); }
   function draw() {
     if (!on()) return;
     const items = all(); const item = items.find((i) => i.key === now) || items[0]; if (!item) return;
-    now = item.key; out.hidden = !home || now === home;
+    now = item.key; out.hidden = !home || (now === home && !astray);
     const words = make('span', '', { className: 'ph-words' }); words.append(make('small', item.over), make('b', item.name));
     place.replaceChildren(item.icon ? item.icon() : make('i', '\u2630', { className: 'ph-menu' }), words);
     place.setAttribute('aria-label', `${item.over}: ${item.name}. Open the list`);
