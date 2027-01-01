@@ -89,6 +89,18 @@ body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ell
 .info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
 .info-mark::after{content:"";position:absolute;inset:-12px}
 .info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* The Mirror switch of review_mirror.js. data-flips: a picture whose own script flips it, along with its zoom. */
+/* The pictures a model was made from may have words in them, so they stay as they were. */
+.mirrored img:not([data-flips],#how img),.mirrored canvas{scale:-1 1}
+.mirror-label{display:none}.mirrored .mirror-label{display:block;position:absolute;z-index:4;left:8px;top:52px;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#ffb84d;color:#15232a;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.mirrored .bar .mirror-label{position:static}.mirrored .view.big .mirror-label{position:fixed}
+/* On a comparison, the bar has the label only while its pictures stand side by side: every other view has its own. */
+.mirrored main:has(#tiles) .bar .mirror-label{display:none}.mirrored main:has(#compare:not([hidden]) #tiles:not([hidden])) .bar .mirror-label{display:block}
+.ph.mirrored .mirror-label{top:auto;bottom:calc(var(--ph-foot) + 70px);min-height:40px}.ph.mirrored .pics .mirror-label{bottom:8px}.ph-pointing .mirror-label{display:none!important}
+.more-box{border:0;padding:0;margin:0}.more-box summary{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.more-box summary::-webkit-details-marker{display:none}.more-box summary::before,.more-box summary::after{content:none!important}
+.more-box>div{position:fixed;z-index:20;display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px #0005}
+.more-box>div button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
+.more-box button[aria-pressed=true],.pop .mirror[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* Buttons for the 3D views (review_3d.js). The bar sits below a view, never on the model. */
 .v3-bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 8px;min-width:0;flex:none}.v3-bar[hidden]{display:none}
 .v3-bar button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -144,7 +156,7 @@ body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:n
 #ph-list .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#ph-list .ph-grid button{position:relative;padding:0;overflow:hidden;background:#fff}.ph-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
 .ph-grid span{position:absolute;left:5px;top:5px;padding:2px 8px;border-radius:12px;background:#15232a;color:#fff;font-size:.85rem;font-weight:700}.ph-grid .marked span{background:#c2263a}#ph-list .ph-grid [aria-current=true]{outline:4px solid #2f8fff;outline-offset:-4px}
 .ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
-#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}#ph-list #ph-tools[hidden]{display:none}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}
 /* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
 @media(orientation:landscape) and (max-height:520px){
 body.ph{--ph-row:0px;--ph-foot:0px}
@@ -195,12 +207,15 @@ function axes(az, el) {
   const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
   return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
 }
+// -1 while the page shows everything mirrored (review_mirror.js): the canvas is flipped, so left and right on
+// screen are the other way round from the model's.
+const way = () => (window.Mirror && Mirror.on() ? -1 : 1);
 // Where a point lands in a box showing `height` mm from top to bottom, 0..1.
 function project(point, pose, height, aspect) {
   const { right, up } = axes(pose.az, pose.el);
   const rel = minus(point, pose.at);
   return {
-    x: 0.5 + (dot(rel, right) * pose.zoom) / (height * aspect),
+    x: 0.5 + (way() * dot(rel, right) * pose.zoom) / (height * aspect),
     y: 0.5 - (dot(rel, up) * pose.zoom) / height,
   };
 }
@@ -555,7 +570,7 @@ function create(box, { centre, height, onView, painter }) {
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
   canvas.style.touchAction = 'none';
-  box.append(canvas);
+  box.append(canvas); if (window.Mirror) Mirror.label(box);
 
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const download = new AbortController();
@@ -676,7 +691,7 @@ function create(box, { centre, height, onView, painter }) {
   function pan(dx, dy) { // pixels; the model cannot be lost far outside the view
     const { right, up } = axes(pose.az, pose.el);
     const mm = height / pose.zoom / box.clientHeight;
-    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
+    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * way() * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
   }
 
   // One finger or the mouse turns it; two fingers zoom and move it; the wheel
@@ -710,7 +725,7 @@ function create(box, { centre, height, onView, painter }) {
       pan(now.x - was.x, now.y - was.y);
     } else {
       const turn = 360 / box.clientHeight;
-      spin = [-(now.x - was.x) * turn, (now.y - was.y) * turn];
+      spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
       rotate(...spin);
     }
     wake();
@@ -760,7 +775,7 @@ function create(box, { centre, height, onView, painter }) {
     const mm = height / pose.zoom / rect.height;
     const away = towards.map((v) => -v);
     for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
-      const x = (px + dx - rect.left - rect.width / 2) * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
+      const x = (px + dx - rect.left - rect.width / 2) * way() * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
       const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
       const hit = model ? firstHit(model, from, away) : Infinity;
       if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(rect.width, rect.height) * mm };
@@ -799,7 +814,7 @@ function create(box, { centre, height, onView, painter }) {
     // movement of its own and does not call onView.
     follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
     // For keys, which repeat while held.
-    turn(az, el) { flight = null; spin = [0, 0]; rotate(az, el); nudge(); },
+    turn(az, el) { flight = null; spin = [0, 0]; rotate(az * way(), el); nudge(); },
     shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); },
     grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); },
     // For a zoom button; quick taps add up.
@@ -826,11 +841,12 @@ function create(box, { centre, height, onView, painter }) {
     mapped: () => !!(model && model.read.maps),
     peak: () => (model && model.read.maps && map ? model.read.maps.peak[map] : 0),
     remap() { if (model) show(model); },
+    redraw: wake,
   };
   stages.add(stage);
   return stage;
 }
-return { create, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
+return { create, redraw() { stages.forEach((s) => s.redraw()); }, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
   // Fragility maps: whether any view has one, which is on, and who to tell when either changes.
   mapped: () => [...stages].some((s) => s.mapped()), map: () => map,
   // The strongest value, 0 to 255, of the map now on, over every view that has it.
@@ -875,6 +891,49 @@ addEventListener('scroll', hush, true); addEventListener('resize', hush); addEve
 // so load it after the page's own HTML.
 document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textContent; e.replaceWith(mark(e.dataset.info, () => text)); });
 return { mark };
+})();
+</script><script>'use strict';
+// Flips what the page shows left to right, as an artist flips a drawing to see its faults afresh. It is off
+// when a page opens, and only the picture on screen changes: words, marks and buttons still read normally, and
+// spots, answers, links and downloads stay those of the real model. review_mirror.css flips the pictures and
+// canvases; stage.js turns places on screen into places on the model with it.
+window.Mirror = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let flipped = false; const heard = []; const switches = [];
+function set(to) {
+  flipped = to; document.body.classList.toggle('mirrored', to);
+  switches.forEach((b) => b.setAttribute('aria-pressed', String(to)));
+  if (window.StlStage) StlStage.redraw();
+  heard.forEach((f) => f());
+}
+// The label over a view, which says that it is mirrored. A tap on it ends that. A 3D view gets its own from stage.js.
+function label(box) {
+  if (box.closest('.mirror-home') || box.querySelector('.mirror-label')) return;
+  const b = make('button', 'Mirrored \u00d7', { type: 'button', className: 'mirror-label', ariaLabel: 'Mirrored. Show it the right way round', onclick: () => set(false) });
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'touchstart', 'touchend'].forEach((kind) => b.addEventListener(kind, (e) => e.stopPropagation(), { passive: true })); // not a tap on the model under it
+  box.classList.add('mirror-home'); box.append(b);
+}
+function button() {
+  const b = make('button', 'Mirror', { type: 'button', onclick: () => set(!flipped) });
+  b.setAttribute('aria-pressed', String(flipped)); switches.push(b); return b;
+}
+// "More", for a computer: the switch and the page's other rarely used controls, out of the way until opened.
+function more(...others) {
+  const box = make('details', '', { className: 'more-box' }); const list = make('div'); const name = make('summary', 'More');
+  list.append(button(), ...others); box.append(name, list);
+  box.addEventListener('toggle', () => { // over the page, so that nothing round it cuts it off
+    if (!box.open) return;
+    const at = name.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = list;
+    list.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
+    list.style.top = `${at.top - h - 6 > 8 ? at.top - h - 6 : at.bottom + 6}px`;
+  });
+  const shut = () => { box.open = false; };
+  addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) shut(); }, true);
+  addEventListener('scroll', (e) => { if (!box.contains(e.target)) shut(); }, true); addEventListener('resize', shut);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { shut(); name.focus(); e.preventDefault(); e.stopPropagation(); } });
+  return box;
+}
+return { on: () => flipped, set, label, button, more, changed(f) { heard.push(f); } };
 })();
 </script><script>'use strict';
 // What goes with a page's 3D views: a bar of buttons, the same moves on the
@@ -938,15 +997,16 @@ function maps() {
   StlStage.onMap(draw); draw();
   return box;
 }
-// stage(): the view to act on, or null. home(): back to the starting view.
-function bar(box, { stage, home }) {
+// stage(): the view to act on, or null. home(): back to the starting view. menu: false where the page has a
+// "More" of its own (Mirror.more) for what this bar keeps in one.
+function bar(box, { stage, home }, menu = true) {
   const mode = make('div', '', { className: 'v3-mode' });
   mode.setAttribute('role', 'group'); mode.setAttribute('aria-label', 'What dragging does');
   mode.append(button('Turn', () => setMoves(false)), button('Move', () => setMoves(true)));
   [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
   const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
   box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
-    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls' }), maps());
+    button('Reset', () => { if (stage()) home(); }), menu ? Mirror.more(button('How to move it', help)) : button('?', help, { ariaLabel: 'Controls' }), maps());
 }
 // Acts on a key pressed while a view has the focus. False if the key is not one of ours.
 // lead(): optional; makes that view the one stage() gives, before one of our keys acts.
@@ -1006,7 +1066,9 @@ function download(files, { faults = false, more = [] } = {}) {
   ].map((t) => t[0].toUpperCase() + t.slice(1));
   sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
 }
-return { bar, key, download, measure, save, sheet, size };
+// Another rarely used button, at the end of a bar's "More".
+function rare(box, extra) { box.querySelector('.more-box>div').append(extra); }
+return { bar, rare, key, download, measure, save, sheet, size };
 })();
 </script><script>'use strict';
 // A review page on a phone. The model or picture has the whole screen. Over it: the question, one
@@ -1099,13 +1161,12 @@ function create({ about, ask, note = '', home = '', groups, go, row, tools = () 
     };
     const about = make('section', '', { className: 'ph-about' });
     about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
-    const extra = tools();
+    const extra = [...tools(), [Mirror.on() ? 'Stop mirroring' : 'Mirror left to right', () => Mirror.set(!Mirror.on())]];
     body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
       const box = make('section'); const lines = make('div', '', { className: `${g.known ? 'ph-known ' : ''}${g.pictures ? 'ph-grid' : g.chips ? 'ph-chips' : 'ph-lines'}` });
       lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
     }));
     tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
-    tray.hidden = !extra.length;
   }
   const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
   // The page's own elements stand in the list on a phone, and go back where they were on a computer.
@@ -1438,7 +1499,7 @@ function create(box, { stage, height, solid, tap }) {
       heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : APART * scale) });
     }
     const at = box.getBoundingClientRect();
-    spread(heads, wide, tall, solid().map((e) => e.getBoundingClientRect()).filter((b) => b.width)
+    spread(heads, wide, tall, [...solid()].map((e) => e.getBoundingClientRect()).filter((b) => b.width)
       .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })), APART * scale, heads.find((h) => h.r));
     for (const h of [...heads].sort((a, b) => (a.item === now) - (b.item === now))) {
       const g = svg('g', { class: `pin${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
@@ -2196,7 +2257,7 @@ const shell = Phone.create({
   list.addEventListener('close', () => { if (layer() === 'list') history.back(); });
   addEventListener('popstate', () => { if (layer() !== 'list') list.close(); }); }
 $('words').after(Phone.button('Point at something on the model', () => shell.leave(() => pointer.aim()), { id: 'ph-mark' }));
-shell.start(); $('bar').append(Phone.linker(() => 'after'));
+shell.start(); View3d.rare($('bar'), Phone.linker(() => 'after'));
 
 reply();
 drawFixes();
