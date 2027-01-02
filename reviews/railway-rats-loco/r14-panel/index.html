@@ -312,6 +312,10 @@ footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
 .v3-mode{display:flex;border-radius:12px;background:var(--fill,var(--soft))}.v3-mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .v3-get{min-height:44px;padding:0 14px;border:0;border-radius:22px;font:600 .95rem/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .v3-moves .solid canvas,.v3-moves #solid canvas{cursor:move}.aiming canvas{cursor:crosshair!important}
+.v3-hint{position:absolute;z-index:2;left:50%;bottom:64px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 16px);padding:5px 12px;border-radius:14px;background:#000a;color:#fff;font:.82rem/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;animation:v3-hint 9s both}
+@keyframes v3-hint{0%,100%{opacity:0}5%,92%{opacity:1}}
+/* A narrow screen has no room for "?" in the row, so there it is under "More". */
+.v3-how{display:none}@media(max-width:480px){.v3-ask:has(+.more-box){display:none}.v3-how{display:block}}
 /* The fragility maps' switches and key: a line of their own under the other buttons. */
 .v3-bar{flex-wrap:wrap}.v3-maps{flex:1 0 100%;display:grid;justify-items:center;gap:4px;min-width:0;color:var(--ink)}.v3-maps[hidden],.v3-key[hidden]{display:none}
 .v3-map{display:flex;gap:6px}.v3-map button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.v3-map button[aria-pressed=true]::before{content:"\2713\00a0"}
@@ -928,11 +932,16 @@ function create(box, { centre, height, onView, painter }) {
   }
 
   // One finger or the mouse turns it; two fingers zoom and move it; the wheel
-  // zooms; the right button, Shift, or the page's Move button moves it. Two quick
-  // taps on one spot centre it and zoom in, unless taps are pointing at something.
+  // zooms in on what it points at; the right or middle button, Shift, Ctrl, or the
+  // page's Move button moves it. Two quick taps on one spot centre it and zoom in, unless taps are pointing at something.
+  let rolled = 0; // when the wheel last turned, here or anywhere on the page
+  let ours = false; // whether that roll of the wheel is for this view
+  const rolling = (e) => { rolled = e.timeStamp; if (!canvas.contains(e.target)) ours = false; };
+  window.addEventListener('wheel', rolling, { passive: true });
   const fingers = new Map();
   let press = null; // a finger that has not moved: it may be a tap
   let tap = null; // the last tap
+  let dragged = 0; // when it last moved
   const near = (a, b, reach) => Math.hypot(a.x - b.x, a.y - b.y) <= reach;
   const spread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
   const middle = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
@@ -948,14 +957,14 @@ function create(box, { centre, height, onView, painter }) {
     const before = [...fingers.values()];
     const now = { x: e.clientX, y: e.clientY };
     if (press && !near(press, now, 9)) press = null;
-    fingers.set(e.pointerId, now);
+    fingers.set(e.pointerId, now); dragged = e.timeStamp;
     const after = [...fingers.values()];
     if (after.length === 2) {
       if (spread(before) > 0) zoom(spread(after) / spread(before));
       pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y); stray();
       spin = [0, 0];
-    } else if (sliding || e.shiftKey || e.buttons === 2) {
-      pan(now.x - was.x, now.y - was.y); stray();
+    } else if (sliding || e.shiftKey || e.ctrlKey || e.buttons & 6) {
+      spin = [0, 0]; pan(now.x - was.x, now.y - was.y); stray();
     } else {
       const turn = 360 / box.clientHeight;
       spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
@@ -965,7 +974,7 @@ function create(box, { centre, height, onView, painter }) {
   });
   const lift = (e) => {
     fingers.delete(e.pointerId);
-    if (fingers.size || still() || e.type === 'pointercancel') spin = [0, 0];
+    if (fingers.size || still() || e.type === 'pointercancel' || e.timeStamp - dragged > 80) spin = [0, 0];
     wake();
     const done = e.type === 'pointerup' && press && e.timeStamp - press.time < 350 && !box.classList.contains('aiming') ? press : null;
     press = null;
@@ -976,9 +985,16 @@ function create(box, { centre, height, onView, painter }) {
   canvas.addEventListener('pointerup', lift);
   canvas.addEventListener('pointercancel', lift);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); }); // no scrolling by the middle button
+  // A roll that began by scrolling the page goes on scrolling it when a view comes under the mouse, and so
+  // does a new roll outwards once the model is as small as it gets. A pinch on a trackpad comes as small steps with Ctrl.
   canvas.addEventListener('wheel', (e) => {
-    e.preventDefault(); flight = null;
-    zoom(Math.exp(-clamp(e.deltaY, -100, 100) / 400)); nudge(); stray();
+    if (e.timeStamp - rolled > 250) ours = e.ctrlKey || e.deltaY < 0 || pose.zoom > 0.6;
+    if (!ours && !e.ctrlKey) return;
+    e.preventDefault(); flight = null; spin = [0, 0];
+    const was = pose.zoom; zoom(Math.exp(-clamp(e.deltaY, -100, 100) / (e.ctrlKey ? 100 : 600)));
+    const rect = canvas.getBoundingClientRect(); const more = 1 - pose.zoom / was; // what is under the mouse stays there
+    pan((e.clientX - rect.left - rect.width / 2) * more, (e.clientY - rect.top - rect.height / 2) * more); nudge(); stray();
   }, { passive: false });
 
   function resize() {
@@ -1054,6 +1070,8 @@ function create(box, { centre, height, onView, painter }) {
     glide(by) { const to = flight ? flight.to : pose; head({ ...to, zoom: clamp(to.zoom * by, 0.6, 12) }); },
     lighten() { light = true; roughen(); },
     flying: () => !!flight,
+    // Round to one side of what it shows, or is on its way to.
+    face(az) { const to = flight ? flight.to : pose; head({ ...to, az: pose.az + ((((az - pose.az) % 360) + 540) % 360) - 180, el: 5 }); },
     fly,
     // Where a point lands in the box, and whether the model hides it.
     locate(at, reach) {
@@ -1063,7 +1081,7 @@ function create(box, { centre, height, onView, painter }) {
     },
     pick,
     dispose() {
-      disposed = true; clearTimeout(nudged); stages.delete(stage); delete box.dataset.map; tell();
+      disposed = true; clearTimeout(nudged); window.removeEventListener('wheel', rolling); stages.delete(stage); delete box.dataset.map; tell();
       download.abort();
       cancelAnimationFrame(frame);
       watcher.disconnect();
@@ -1192,8 +1210,9 @@ function sheet(name, ...parts) {
 
 const CONTROLS = {
   Touch: [['Drag', 'Turn or move, as chosen'], ['Two fingers', 'Zoom and move'], ['Double tap', 'Zoom in on that spot']],
-  Mouse: [['Drag', 'Turn or move, as chosen'], ['Right drag', 'Move'], ['Scroll', 'Zoom'], ['Double click', 'Zoom in on that spot']],
-  'Keys, after clicking a view': [['Arrows', 'Turn'], ['Shift + arrows', 'Move'], ['+ and \u2212', 'Zoom'], ['0', 'Reset']],
+  Mouse: [['Drag', 'Turn or move, as chosen'], ['Right drag', 'Move'], ['Shift + drag', 'Move'], ['Scroll', 'Zoom'], ['Double click', 'Zoom in on that spot']],
+  'Keys, with the mouse over a view': [['W A S D', 'Slide the model'], ['+ and \u2212', 'Zoom'], ['1 2 3 4', 'Front, side, back, other side'], ['0 or R', 'Reset'], ['?', 'This list']],
+  'After clicking a view': [['Arrows', 'Turn'], ['Shift + arrows', 'Move']],
 };
 const help = () => sheet('Controls', ...Object.entries(CONTROLS).flatMap(([kind, all]) => {
   const list = make('dl'); list.append(...all.flatMap(([how, what]) => [make('dt', how), make('dd', what)]));
@@ -1241,21 +1260,79 @@ function bar(box, { stage, home }, menu = true) {
   [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
   const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
   box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
-    button('Reset', () => { if (stage()) home(); }), menu ? Mirror.more(button('How to move it', help)) : button('?', help, { ariaLabel: 'Controls' }), maps());
+    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls', className: 'v3-ask' }), ...(menu ? [Mirror.more(button('How to move it', help, { className: 'v3-how' }))] : []), maps());
 }
+// ---- keys that move it for as long as they are held ----
+// By where they are on the keyboard, so that they sit together on any layout. The model goes the way the key
+// points, as if dragged there, a little at once and then steadily: a share of the view, so that it suits any zoom.
+const SLIDES = { KeyW: [0, -1], KeyA: [-1, 0], KeyS: [0, 1], KeyD: [1, 0], ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowRight: [1, 0] };
+const LETTERS = { w: 'KeyW', a: 'KeyA', s: 'KeyS', d: 'KeyD', r: 'KeyR' };
+const codeOf = (e) => e.code || LETTERS[e.key.toLowerCase()] || e.key; // some on-screen keyboards give no code
+const down = new Set(); let sliding = null; let before = 0;
+function push(share) { // share of the view's height
+  const s = sliding && sliding(); if (!s) { settle(); return; }
+  const [x, y] = [...down].reduce((sum, code) => sum.map((v, i) => v + SLIDES[code][i]), [0, 0]);
+  const far = (share * s.canvas.clientHeight) / (Math.hypot(x, y) || 1);
+  if (x || y) s.shift(x * far, y * far);
+}
+function slide(now) {
+  if (!down.size) return;
+  push(Math.min(now - before, 50) * 0.0007); before = now;
+  if (down.size) requestAnimationFrame(slide);
+}
+function settle() { down.clear(); }
+function hold(code, stage) {
+  if (down.has(code)) return; // the key repeating
+  const first = !down.size; down.add(code); sliding = stage; push(0.03); learned();
+  if (first && down.size) { before = performance.now(); requestAnimationFrame(slide); }
+}
+addEventListener('keyup', (e) => { down.delete(codeOf(e)); if (e.key === 'Meta') settle(); }, true); // a Mac tells of no key let go under Cmd
+addEventListener('blur', settle); addEventListener('pointerdown', settle, true);
+// Not while someone writes or chooses from a list.
+const writing = (el) => !!(el && el.closest && el.closest('textarea,select,input:not([type=checkbox],[type=radio],[type=button]),[contenteditable]:not([contenteditable=false])'));
+document.addEventListener('focusin', (e) => { if (writing(e.target)) settle(); });
+// With the mouse over a view its keys need no click first. The arrows do, as they also scroll the page.
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || writing(e.target) || (e.target.closest && e.target.closest('.v3-keys'))) return;
+  if (!/^Key[WASDR]$/.test(codeOf(e)) && !/^[-+=_0-4?]$/.test(e.key)) return;
+  const box = document.querySelector('.v3-keys:hover'); // never one behind an open dialog
+  if (!box || box.tabIndex < 0 || !box.querySelector('canvas')) return;
+  box.focus({ preventScroll: true });
+  if (!box.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, shiftKey: e.shiftKey, bubbles: true, cancelable: true }))) e.preventDefault();
+});
+
+// ---- the hint ----
+// A line on a view when a mouse first comes to it: the two things nobody guesses. It goes by itself, and
+// for good once someone has moved a model without the button, or has seen it three times.
+const HINT = 'review-3d-hint'; let hinted = false;
+const seen = (to) => { try { if (to !== undefined) localStorage.setItem(HINT, to); return Number(localStorage.getItem(HINT)) || 0; } catch { return 0; } };
+function learned() { hinted = true; if (seen() < 3) seen(3); document.querySelectorAll('.v3-hint').forEach((h) => h.remove()); }
+document.addEventListener('pointerover', (e) => {
+  const box = !hinted && e.pointerType === 'mouse' && e.target.matches('.v3-keys canvas') && e.target.closest('.v3-keys');
+  if (!box) return;
+  hinted = true; const times = seen(); if (times >= 3) return;
+  seen(times + 1);
+  const line = make('div', 'Right-drag or W A S D slides the model. ? for more', { className: 'v3-hint', ariaHidden: 'true' });
+  box.append(line); setTimeout(() => line.remove(), 9000);
+});
+document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && (e.button || e.shiftKey) && e.target.matches('.v3-keys canvas')) learned(); });
+
 // Acts on a key pressed while a view has the focus. False if the key is not one of ours.
 // lead(): optional; makes that view the one stage() gives, before one of our keys acts.
 function key(e, { stage, home }, lead) {
-  if (!/^(Arrow(Left|Right|Up|Down)|[-+=_0])$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey) return false;
+  const code = codeOf(e); const letter = /^Key[WASD]$/.test(code);
+  const reset = code === 'KeyR' || e.key === '0';
+  if (!(letter || reset || /^(Arrow(Left|Right|Up|Down)|[-+=_0-4?])$/.test(e.key)) || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || writing(e.target)) return false;
+  if (e.key === '?') { help(); e.preventDefault(); return true; }
   if (lead) lead();
   const s = stage();
   if (!s) return false;
   const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-  if (way && e.shiftKey) s.shift(way[0] * 40, way[1] * -40);
+  if (letter || (way && e.shiftKey)) hold(code, stage);
   else if (way) s.turn(way[0] * 10, way[1] * 10);
   else if (e.key === '+' || e.key === '=') s.grow(1.2);
   else if (e.key === '-' || e.key === '_') s.grow(1 / 1.2);
-  else home();
+  else { home(); if (!reset) stage().face((e.key - 1) * 90); }
   e.preventDefault();
   return true;
 }
@@ -2134,6 +2211,7 @@ function notice(...lines) {
 // ready(): optional; make sure there is a 3D view to tap.
 // changed(on): the panel has opened or closed.
 // brisk(): on a phone. The panel is then only the words and Add; pressing and holding the model starts it too. added(): what then says so.
+const mouse = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {}, brisk = () => false, added = () => {} }) {
   let mode = ''; // '', 'aim', 'write', 'added' or 'read'
   let mine = null; // this spot in `kept`, once it is there
@@ -2172,7 +2250,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
   function aim() {
     ready();
     spot = null; mine = null; follow(); // words left by the Back button are still here
-    where.textContent = brisk() ? 'Tap the spot. Drag to turn, pinch to zoom.' : 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
+    where.textContent = brisk() ? 'Tap the spot. Drag to turn, pinch to zoom.' : mouse() ? 'Click the spot on the model. You can still drag to turn it, or scroll to zoom in.' : 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
     open('aim', where, row(button('Cancel', stop)));
   }
   // A spot someone shares is one of their answers too.
@@ -2204,7 +2282,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     try { await navigator.share({ text: message() }); } catch (error) { if (error.name !== 'AbortError') await copy(b); }
   }
   function compose() {
-    where.textContent = `On ${viewOf(spot.key).label}. Tap again to move the ring.`;
+    where.textContent = `On ${viewOf(spot.key).label}. ${mouse() ? 'Click' : 'Tap'} again to move the ring.`;
     if (mode === 'write') return;
     const copies = button('Copy link', () => copy(copies));
     const shares = button('Share', () => share(shares));
@@ -2216,7 +2294,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     const v = views().find((one) => one.box === area);
     if (!v || !v.stage) return;
     const hit = v.stage.pick(x, y);
-    if (!hit) { where.textContent = 'That missed the model. Tap on the model itself.'; return; }
+    if (!hit) { where.textContent = `That missed the model. ${mouse() ? 'Click' : 'Tap'} on the model itself.`; return; }
     spot = { key: v.key, ...hit };
     compose(); words.oninput(); follow();
   }
@@ -2224,7 +2302,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
   let from = null; // shared, so a finger on each of two views is not a tap
   areas.forEach((area) => {
     area.addEventListener('pointerdown', (e) => {
-      from = e.isPrimary && !e.button && !e.shiftKey ? { x: e.clientX, y: e.clientY, time: e.timeStamp } : null;
+      from = e.isPrimary && !e.button && !e.shiftKey ? { x: e.clientX, y: e.clientY, time: e.timeStamp, mouse: e.pointerType === 'mouse' } : null;
     });
     area.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) from = null; });
     area.addEventListener('pointercancel', () => { from = null; });
@@ -2238,7 +2316,7 @@ function create({ box, areas, title, centre, height, views, go, changed, kept, c
     // Not on pointerup: the panel grows, and the same tap would then press what moved under it.
     area.addEventListener('click', (e) => {
       const tap = from; from = null;
-      if (tap && (mode === 'aim' || mode === 'write')) tapped(area, e.clientX, e.clientY);
+      if (tap && (mode === 'aim' || mode === 'write')) { tapped(area, e.clientX, e.clientY); if (tap.mouse && mode === 'write') words.focus({ preventScroll: true }); } // a finger would bring up the keyboard, over the model
     });
   });
   // Show a link's spot. False if there is nothing to show; the reader is told why.
