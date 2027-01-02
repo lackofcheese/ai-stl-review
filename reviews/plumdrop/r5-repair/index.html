@@ -1,0 +1,2355 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Plumdrop: ready for a test print</title><meta property="og:type" content="website"><meta property="og:title" content="Plumdrop: ready for a test print"><meta property="og:description" content="A sturdier flower, smoother joins and clearer lines. Before and after in 3D."><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/8634352c28b72d8f.png" data-full="../../../assets/8634352c28b72d8f.png"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f6f5f2;--ink:#1d1c1a;--dim:#625e56;--card:#e9e6e0;--fill:var(--card);--line:#d9d5cb;--hot:#ffb84d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--ink:#fff;--dim:#b0aba1;--card:#262522;--line:#3a3833}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;-webkit-text-size-adjust:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden auto}
+button,select,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation;min-height:44px;padding:4px 14px;border-radius:11px;background:var(--card)}
+:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
+#views{flex:1 0 0;min-height:236px;display:flex;flex-direction:column}
+#pair{position:relative;flex:1 1 0;min-height:180px;display:flex;flex-direction:column;gap:3px}
+figure{position:relative;flex:1 1 0;margin:0;overflow:hidden;background:linear-gradient(152deg,#152e38,#165060);cursor:grab}
+.solid,.solid canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+figcaption{position:absolute;left:10px;top:max(8px,env(safe-area-inset-top));padding:3px 9px;border-radius:7px;background:rgba(0,0,0,.7);color:#fff;font-weight:650;pointer-events:none}
+.ring{position:absolute;transform:translate(-50%,-50%);border:3px solid var(--hot);border-radius:50%;pointer-events:none}
+#load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:8px 14px;border-radius:14px;background:rgba(10,18,22,.88);color:#fff;text-align:center;font-size:.92rem}#load progress{display:block;width:min(240px,60vw);height:8px;margin:6px auto 2px;accent-color:var(--hot)}
+#edit{flex:none}#edit,#point{padding:9px 14px max(12px,env(safe-area-inset-bottom))}#edits{display:flex;flex-wrap:wrap;gap:8px}#edits button{flex:1 1 auto;font-weight:600}#edits button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1{font-size:1.12rem;line-height:1.25;margin:9px 0 1px}#was{margin:0 0 9px;color:var(--dim);font-size:.95rem}
+#open{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:7px 0;border-radius:0;border-top:1px solid var(--line);background:none}#open::after{content:"\203a";font-size:1.4rem;padding:0 4px}#open b,#open small{display:block}small{color:var(--dim);font-size:.9rem}
+#next{margin:4px 0;font-size:.95rem}
+#ask{width:100%;margin-top:6px;padding:9px 14px;background:var(--hot);color:#1d1300;font-weight:650;font-size:1.06rem;text-align:left}
+#more{flex:1.35 1 0;overflow:auto;overscroll-behavior:contain;padding:0 14px;scroll-padding:62px 0 74px}
+#foot{position:sticky;bottom:0;z-index:1;display:flex;gap:8px;background:var(--bg);padding:8px 0 max(10px,env(safe-area-inset-bottom))}#foot button{flex:1;margin:0;padding:4px 8px;font-weight:650}#foot button:disabled{background:var(--card);color:var(--dim);cursor:default}.top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 0}h2{font-size:1.12rem;margin:0}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}details ul{padding-left:20px}
+label{display:block;margin:0 0 12px;color:var(--dim)}select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog{width:min(560px,100vw);max-width:100vw;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}dialog div{display:flex;gap:8px;margin-top:12px}dialog div button{flex:1}#copy{font-weight:650}
+@media(max-width:480px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
+@media(min-width:700px){#pair{flex-direction:row}#edit,#more,#point{width:min(760px,100%);margin:0 auto}#more{flex:1 1 0}}
+#take,#copy{background:#7cc7ff;color:#06121b}#copy{flex:2;min-height:52px}#copy:disabled{background:var(--card);color:var(--dim)}#all{margin:12px 0 0;font-weight:600}#open,#ask{gap:12px}#open>span,#ask>span{flex:1}#ask{display:flex;align-items:center}#ask small{display:block;color:inherit;font-weight:500}#open>i,#ask>i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .95rem/1 system-ui,sans-serif}#ask>i{background:#1d1300;color:var(--hot)}#unsent{margin:8px 0 2px;color:var(--dim);font-size:.95rem}#told{margin:10px 0 6px}
+#pair .v3-get{position:absolute;right:8px;top:max(8px,env(safe-area-inset-top));z-index:1;background:rgba(10,18,22,.85);color:#fff}
+body:has(#fixes) figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:700px) and (min-height:501px){body:has(#edit:not([hidden]) #fixes) #views{min-height:55vh}}
+#fixes{border-top:1px solid var(--line);padding:8px 0}#fixes p{margin:0;font-size:.95rem}#fixes-name{font-weight:600}#mix{color:var(--dim)}
+#presets,#switches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}#fixes button{flex:1 1 auto;font-weight:600}#presets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#switches button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+#switches i{position:relative;flex:none;width:60px;height:28px;padding:0 8px;border-radius:14px;background:#6b675f;color:#fff;font:650 .85rem/28px system-ui,sans-serif;text-align:right}
+#switches i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+#switches [aria-checked=true] i{background:#1b6e3c;text-align:left}#switches [aria-checked=true] i::after{left:35px}
+.copied{display:grid;gap:2px;margin:12px 0;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
+::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
+#models{flex:none;display:flex;gap:6px;padding:max(6px,env(safe-area-inset-top)) 10px 6px}#models button{flex:1 1 0;padding:4px 6px;font-weight:650;line-height:1.15}#models button[aria-pressed=true]{background:var(--hot);color:#1d1300}
+#models~#views figcaption{top:8px}
+#answer .each{display:block}#answer .each>div{flex-wrap:wrap;align-items:center}#answer .each b{flex:1 0 100%}#answer .each button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(orientation:landscape) and (max-height:500px){#models{flex-direction:column;justify-content:center}}
+#say{display:flex;align-items:center;gap:10px;margin:9px 0 1px}#was[hidden]+*{margin-top:9px}#say h1{margin:0}
+/* On a wide screen the words go beside the views, which then stand as tall as the window. */
+@media(min-width:900px) and (min-height:501px){body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(280px,26vw,360px)}
+#views{grid-area:1/1/3/2;min-height:0!important}#models{grid-area:1/2;flex-wrap:wrap;padding:10px 14px 0}#models button{flex:1 1 30%}
+#edit,#more,#point{grid-area:2/2;width:auto;margin:0;overflow:auto;min-height:0}.v3-bar .v3-maps{flex:0 1 auto;display:flex;align-items:center;gap:12px}.v3-bar .v3-maps[hidden]{display:none}}
+/* A lighter copy says so until the full model is there. One tap loads both, so only the first that waits has the button. */
+.light{position:absolute;left:10px;top:calc(max(8px,env(safe-area-inset-top)) + 34px);z-index:1;padding:3px 9px;border-radius:7px;background:rgba(0,0,0,.7);color:#fff;font-size:.82rem;pointer-events:none}
+.light:has(button){padding:0;background:none}.light button{pointer-events:auto;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.85);color:#fff;font-size:.88rem}
+.light span:has(+button),figure:not([hidden]):has(.light:not([hidden]) button)~figure .light button{display:none}figure:not([hidden]):has(.light:not([hidden]) button)~figure .light:has(button){padding:3px 9px;background:rgba(0,0,0,.7)}figure:not([hidden]):has(.light:not([hidden]) button)~figure .light span{display:inline}
+@media(max-width:699px) and (orientation:portrait){#after .light{top:92px}} /* below the download */
+/* On a phone (review_phone.css) one version fills the screen. */
+.ph #edit,.ph #more,.ph figcaption,.ph .light:has(button){display:none!important}.ph #views{position:absolute;inset:0 0 var(--ph-foot);min-height:0!important;height:auto;display:block}
+.ph #pair,.ph #pair figure{position:absolute;inset:0;min-height:0}.ph #pair figure.away{visibility:hidden}
+.ph .light{left:50%;top:max(38px,env(safe-area-inset-top));transform:translateX(-50%)}
+.ph #models{position:absolute;z-index:3;left:0;right:0;top:calc(max(8px,env(safe-area-inset-top)) + 28px);flex-direction:row;padding:4px 8px}.ph #models button{color:#fff;background:rgba(9,22,28,.78)}.ph #models button[aria-pressed=true]{color:#1d1300;background:var(--hot)}.ph:has(#models) .light{top:92px}
+.ph #answer{width:100vw;max-width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}.ph #reply{height:128px}.ph #answer #words{min-height:64px}
+.faults{list-style:none;margin:0;padding:0}.faults li{border-top:1px solid var(--line)}.faults li:first-child{border-top:0}
+.faults .go{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:4px 0;background:none;border-radius:0;text-align:left;cursor:pointer}.faults .go>span{flex:1;min-width:0}.faults .go b,.faults .go small{display:block}.faults .go small{line-height:1.25}
+.faults .go::after{content:"";flex:none;width:8px;height:8px;margin:0 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}.faults .on .go::after{transform:rotate(45deg)}
+.faults .said{flex:none;font-style:normal;font-size:.87rem;font-weight:650;padding:3px 8px;border-radius:8px;background:var(--fill)}.faults .said:empty{display:none}
+.faults .body{padding:0 0 11px 39px}.faults .body p{margin:0 0 4px}.faults li:not(.on) .body{display:none}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.marks button{flex:1 1 auto;min-height:44px;cursor:pointer;background:none;border:1px solid var(--line);border-radius:11px;font-size:.92rem;padding:4px 9px}.marks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.faults .earlier{margin:8px 0 0}.faults .earlier[hidden]{display:none}
+.fault-icon{flex:none;display:inline-block;vertical-align:middle}
+.fault-mark polygon,.fault-mark circle{fill:var(--c);stroke:#0b1519;stroke-width:2;stroke-linejoin:round}.fault-mark text{font:800 14px/1 system-ui,sans-serif;text-anchor:middle;fill:#14100a}
+.fault-mark.serious{--c:#ff7a6b}.fault-mark.some{--c:#ffb84d}.fault-mark.small{--c:#dfe6e8}
+.fault-mark.unsure polygon,.fault-mark.unsure circle{fill:#0f1e24;stroke:var(--c);stroke-width:2.5;stroke-dasharray:4 2.5}.fault-mark.unsure text{fill:#fff}
+.pins{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.pin line{stroke:#fff;stroke-width:1.5}.pin .dot{fill:#fff;stroke:#0b1519;stroke-width:1.5}
+.pin .target{fill:none;stroke:#ffb84d;stroke-width:3}.pin .halo{fill:none;stroke:rgba(0,0,0,.8);stroke-width:7}
+.pin.behind{opacity:.5}.pin.behind .target{stroke-dasharray:6 5}.pin.now.behind{opacity:.9}
+/* Pointing at a spot. Blue and dashed, so a comment never looks like a known fault. */
+.point-ring{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);border:3px dashed #7cc7ff;border-radius:50%;box-shadow:0 0 0 2px #0a1216,inset 0 0 0 2px #0a1216;pointer-events:none}
+.point-ring::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#7cc7ff;box-shadow:0 0 0 1.5px #0a1216}
+.aiming canvas{cursor:crosshair}
+.point-start{position:absolute;right:8px;bottom:8px;z-index:1;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(10,18,22,.85);color:#fff;font-weight:600}
+.point p,.point-notice p{margin:0 0 8px;overflow-wrap:anywhere}.point-who{color:var(--dim);font-size:.92rem}
+.point .point-words,.point-notice .point-words{padding:8px 12px;border-left:4px dashed #7cc7ff;font-size:1.06rem;overflow:hidden}
+.point textarea{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.point-row{display:flex;gap:8px}.point-row button,.point-notice button{flex:1;min-height:46px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft));font-weight:600}.point-row .point-main{background:#7cc7ff;color:#06121b}
+.point-notice{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;max-width:520px;margin:auto;padding:14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.point-row+.point-row{margin-top:8px}
+/* The reader's own spots, listed where they copy their answers. */
+.point-kept{list-style:none;margin:10px 0 0;padding:0}.point-kept li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0}.point-kept span{flex:1;min-width:0;overflow-wrap:anywhere}.point-kept button{flex:none;min-height:44px;padding:4px 12px;border:0;border-radius:11px;background:var(--fill,var(--soft))}
+/* The (i) that holds an explanation, and the bubble it opens. */
+.info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
+.info-mark::after{content:"";position:absolute;inset:-12px}
+.info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* The Mirror switch of review_mirror.js. data-flips: a picture whose own script flips it, along with its zoom. */
+/* The pictures a model was made from may have words in them, so they stay as they were. */
+.mirrored img:not([data-flips],#how img),.mirrored canvas{scale:-1 1}
+.mirror-label{display:none}.mirrored .mirror-label{display:block;position:absolute;z-index:4;left:8px;top:52px;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#ffb84d;color:#15232a;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.mirrored .bar .mirror-label{position:static}.mirrored .view.big .mirror-label{position:fixed}
+/* On a comparison, the bar has the label only while its pictures stand side by side: every other view has its own. */
+.mirrored main:has(#tiles) .bar .mirror-label{display:none}.mirrored main:has(#compare:not([hidden]) #tiles:not([hidden])) .bar .mirror-label{display:block}
+.ph.mirrored .mirror-label{top:auto;bottom:calc(var(--ph-foot) + 70px);min-height:40px}.ph.mirrored .pics .mirror-label{bottom:8px}.ph-pointing .mirror-label{display:none!important}
+.more-box{border:0;padding:0;margin:0}.more-box summary{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.more-box summary::-webkit-details-marker{display:none}.more-box summary::before,.more-box summary::after{content:none!important}
+.more-box>div{position:fixed;z-index:20;display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px #0005}
+.more-box>div button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
+.more-box button[aria-pressed=true],.pop .mirror[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Buttons for the 3D views (review_3d.js). The bar sits below a view, never on the model. */
+.v3-bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 8px;min-width:0;flex:none}.v3-bar[hidden]{display:none}
+.v3-bar button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.v3-bar .v3-big{font-size:1.5rem}
+.v3-mode{display:flex;border-radius:12px;background:var(--fill,var(--soft))}.v3-mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.v3-get{min-height:44px;padding:0 14px;border:0;border-radius:22px;font:600 .95rem/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.v3-moves .solid canvas,.v3-moves #solid canvas{cursor:move}.aiming canvas{cursor:crosshair!important}
+.v3-hint{position:absolute;z-index:2;left:50%;bottom:64px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 16px);padding:5px 12px;border-radius:14px;background:#000a;color:#fff;font:.82rem/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;animation:v3-hint 9s both}
+@keyframes v3-hint{0%,100%{opacity:0}5%,92%{opacity:1}}
+/* A narrow screen has no room for "?" in the row, so there it is under "More". */
+.v3-how{display:none}@media(max-width:480px){.v3-ask:has(+.more-box){display:none}.v3-how{display:block}}
+/* The fragility maps' switches and key: a line of their own under the other buttons. */
+.v3-bar{flex-wrap:wrap}.v3-maps{flex:1 0 100%;display:grid;justify-items:center;gap:4px;min-width:0;color:var(--ink)}.v3-maps[hidden],.v3-key[hidden]{display:none}
+.v3-map{display:flex;gap:6px}.v3-map button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.v3-map button[aria-pressed=true]::before{content:"\2713\00a0"}
+.v3-key{max-width:44ch;text-align:center;font:.82rem/1.3 system-ui,sans-serif}.v3-key p{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.v3-key span{flex:none;white-space:nowrap}.v3-key .v3-scale{position:relative;flex:0 1 210px;min-width:150px;height:30px;margin:0 20px}.v3-scale b{position:absolute;top:14px;transform:translateX(-50%);font-size:.76rem;font-weight:600}.v3-scale i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#9c9891,#f4cd4c 35%,#f17c1f 70%,#ac0034)}
+[data-map=none]::after{content:"No map for this one";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:4px 10px;border-radius:12px;background:#000a;color:#fff;font:.82rem/1.3 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+/* A mouse click also hands the keys to a view, so it shows the ring too; a touch does not. */
+.v3-keys:focus-visible{outline:3px solid #7cc7ff;outline-offset:-3px}
+@media(hover:hover){.v3-keys:focus{outline:3px solid #7cc7ff;outline-offset:-3px}}
+.v3-sheet{width:min(460px,100vw);max-width:100vw;max-height:88vh;max-height:88dvh;margin:auto;padding:16px;overflow:auto;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}.v3-sheet::backdrop{background:rgba(0,0,0,.55)}
+.v3-sheet[open]{display:block}.v3-sheet h2{margin:0 0 8px;font-size:1.15rem}.v3-sheet h3{margin:12px 0 2px;font-size:1rem}.v3-sheet p{margin:6px 0}.v3-sheet small{display:block;color:var(--dim);font-size:.92rem}
+.v3-sheet dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}.v3-sheet dt{font-weight:600;color:inherit;font-size:1rem}.v3-sheet dd{margin:0}
+.v3-sheet button{width:100%;min-height:48px;margin-top:10px;padding:6px 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:inherit;font:600 1rem/1.2 system-ui,sans-serif}
+.v3-sheet .v3-file{display:flex;align-items:center;gap:12px;margin:0;padding:8px 0;border-top:1px solid var(--line)}.v3-sheet .v3-file>div{display:block;flex:1;margin:0;min-width:0;overflow-wrap:anywhere}.v3-sheet .v3-file button{flex:none;width:auto;margin:0;background:#7cc7ff;color:#06121b}.v3-sheet .v3-file button:disabled{opacity:.7}
+@media(max-width:480px){.v3-sheet{margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+@media(max-width:345px){.v3-bar{gap:4px;padding:4px 2px}.v3-bar button{padding:0 7px}}
+/* The phone screen of review_phone.js. Dark whatever the theme: it lies on the 3D backdrop. */
+#ph-ask,#ph-strip,#ph-row,#ph-told{display:none}
+body.ph{--ph-row:60px;--ph-foot:calc(var(--ph-row) + env(safe-area-inset-bottom));display:block;position:fixed;inset:0;height:auto;overflow:hidden;overscroll-behavior:none;background:#0f2129}
+body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ph #ph-ask{display:block;position:absolute;z-index:3;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));margin:0;color:#fff;font-size:1rem;line-height:1.25;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 4px #0a1a20,0 0 10px #0a1a20;pointer-events:none}
+.ph #ph-strip{display:flex;gap:6px;position:absolute;z-index:3;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(var(--ph-foot) + 6px)}
+#ph-strip button,#ph-row button{min-height:48px;border:0;border-radius:14px;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}
+#ph-place{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 12px;background:rgba(9,22,28,.78);text-align:left}
+#ph-place .ph-menu{flex:none;width:22px;font:1.25rem/1 system-ui,sans-serif;text-align:center}#ph-place svg{flex:none}
+.ph-words{flex:1;min-width:0}.ph-words small,.ph-words b{display:block}.ph-words small{color:#bcd0d6;font-size:.8rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ph-ask small{display:block;font-size:.8rem;font-weight:400;color:#d5e3e7}
+.ph-words b{font-size:.98rem;line-height:1.22;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#ph-strip #ph-out{flex:none;width:44px;padding:0 0 3px;background:rgba(9,22,28,.78);font-size:1.6rem;line-height:1}#ph-strip #ph-out[hidden]{display:none}.ph-full{display:none}.ph .ph-full{display:block;margin:0 0 12px;font-weight:600}
+#ph-strip #ph-next{flex:none;width:52px;padding:0 0 4px;background:rgba(9,22,28,.78);font-size:1.9rem;line-height:1}
+.ph #ph-row{display:flex;align-items:center;gap:8px;position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--ph-foot);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));background:#0f2129}
+#ph-left{flex:1;min-width:0;display:flex;gap:8px}
+#ph-row #ph-answer{flex:none;min-width:84px;padding:0 11px;background:#7cc7ff;color:#06121b;font-weight:700}
+#ph-row .ph-flip{flex:1;display:flex;padding:3px;background:#23404b}.ph-flip span{flex:1;display:grid;place-items:center;border-radius:11px;color:#d5e3e7}.ph-flip .on{background:#fff;color:#10242c;font-weight:700}
+.ph-choice{flex:1;min-width:0;display:flex;gap:5px}#ph-row .ph-choice button{flex:1 1 0;min-width:44px;padding:2px 5px;background:#23404b;font-size:.92rem;line-height:1.1;font-weight:600}#ph-row .ph-answers button{min-width:0;padding:2px 3px;font-size:.84rem;background:none;box-shadow:inset 0 0 0 2px #ffb84d}#ph-row .ph-answers button[aria-pressed=true]{background:#ffb84d;color:#1d1300}
+#ph-row .ph-choice:not(.ph-answers) button[aria-pressed=true]{background:#fff;color:#10242c}
+.ph #ph-told:not([hidden]){display:block;position:absolute;z-index:4;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;padding:12px 18px;border-radius:14px;background:#1d6b3f;color:#fff;font-weight:650;text-align:center;pointer-events:none}
+.ph-pointing #ph-strip,.ph-pointing #ph-row,.ph-pointing #ph-ask{display:none!important}
+/* The list, and the page's own dialogs, come up from the bottom edge. */
+#ph-list{color:var(--ink);background:var(--bg);border:0;padding:0 14px max(14px,env(safe-area-inset-bottom));width:100vw;max-width:100vw;max-height:82vh;max-height:82dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain;font:16px/1.4 system-ui,sans-serif}#ph-list::backdrop{background:rgba(0,0,0,.45)}
+#ph-list .ph-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0;padding:8px 0;background:var(--bg)}.ph-top strong{font-size:1.1rem}
+#ph-list button:not(.info-mark){min-height:46px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+#ph-list div{display:block;margin:0}#ph-list div button{flex:none}
+#ph-list h3{margin:14px 0 6px;font-size:.95rem;color:var(--dim);font-weight:600}
+#ph-list .ph-chips{display:flex;flex-wrap:wrap;gap:8px}#ph-list button[aria-current=true]{background:var(--ink);color:var(--bg);font-weight:650}
+#ph-list .ph-lines button{display:flex;width:100%;align-items:center;gap:10px;margin-top:4px}.ph-lines span{flex:1;min-width:0}.ph-lines svg{flex:none}.ph-lines em{flex:none;font-style:normal;font-size:.86rem;font-weight:650}
+#ph-list .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#ph-list .ph-grid button{position:relative;padding:0;overflow:hidden;background:#fff}.ph-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.ph-grid span{position:absolute;left:5px;top:5px;padding:2px 8px;border-radius:12px;background:#15232a;color:#fff;font-size:.85rem;font-weight:700}.ph-grid .marked span{background:#c2263a}#ph-list .ph-grid [aria-current=true]{outline:4px solid #2f8fff;outline-offset:-4px}
+.ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}
+/* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
+@media(orientation:landscape) and (max-height:520px){
+body.ph{--ph-row:0px;--ph-foot:0px}
+.ph #ph-ask{right:auto;max-width:30vw;text-align:left;text-wrap:wrap}
+.ph #ph-strip{right:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(33vw,300px)}.ph #ph-strip:has(#ph-out:not([hidden])){width:min(48vw,400px)}
+.ph #ph-row{left:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:max(216px,26vw);height:auto;padding:0;flex-direction:column;align-items:stretch;background:none}
+.ph #ph-row #ph-left{flex-wrap:wrap}.ph #ph-row .ph-choice:has(button:nth-child(4)){flex:1 0 100%}#ph-list{width:min(460px,60vw);max-width:none;margin:auto auto 0 0;border-radius:0 18px 0 0;max-height:96dvh}}
+/* A layout's own 3D parts on this screen. */
+.ph .v3-get,.ph .point-start{display:none}
+.ph .v3-bar{display:none}.ph.ph-map .v3-bar:not([hidden]){display:block;position:absolute;z-index:3;left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 44px);padding:6px;border-radius:14px;background:var(--bg)}
+.ph .v3-bar>:not(.v3-maps),.ph .v3-map button[aria-pressed=false]{display:none}.ph .v3-map button::after{content:"\00a0 \00d7"}.ph-pointing .v3-bar{display:none!important}
+.ph .point:not([hidden]){display:block;position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;width:auto;max-height:60%;overflow:auto;padding:12px 14px max(12px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}
+@media(orientation:landscape) and (max-height:520px){.ph .point:not([hidden]){left:auto;width:min(340px,42vw);max-height:100%;border-radius:18px 0 0 0}}
+.ph .point-notice{bottom:calc(var(--ph-foot) + 70px)}
+#ph-mark{display:none}.ph #ph-mark{display:block;width:100%;min-height:46px;margin:8px 0 0;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font-weight:600}
+/* One model alone, from ?show=, on any screen. */
+.ph-alone{--ph-foot:0px!important}.ph-alone #ph-strip,.ph-alone #ph-row,.ph-alone .pin,.ph-alone .ring,.ph-alone #models,.ph-alone .v3-bar,.ph-alone .light:has(button){display:none!important}#ph-more{display:none}
+.ph-alone #ph-more{display:block;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:4px 16px;border:0;border-radius:14px;background:rgba(9,22,28,.78);color:#fff;font:inherit;cursor:pointer}
+#ph-about{color:var(--ink);background:var(--bg);border:0;padding:0 16px max(18px,env(safe-area-inset-bottom));width:min(440px,100vw);max-width:100vw;margin:auto auto 0;border-radius:18px 18px 0 0;font:16px/1.45 system-ui,sans-serif}#ph-about::backdrop{background:rgba(0,0,0,.45)}
+#ph-about .ph-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}#ph-about button{min-height:44px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;cursor:pointer}#ph-about .ph-top strong{flex:1;min-width:0}#ph-about .ph-top button{flex:none;width:auto}#ph-about a{display:block;padding:12px 0;color:inherit}
+@media(min-width:700px) and (min-height:521px){#ph-about{margin:auto;border-radius:18px}}
+</style></head><body data-alone="after">
+<main id="views" data-ph-view><div id="pair" role="group" aria-label="3D views"><figure id="before"><div class="solid"></div><i class="ring" hidden></i><figcaption>Before</figcaption></figure><figure id="after"><div class="solid"></div><i class="ring" hidden></i><figcaption>After</figcaption></figure><p id="load" role="status" hidden></p><button type="button" class="v3-get" id="stl">Download STL</button><button type="button" class="pill point-start" id="point-start">Point at something</button></div><div class="v3-bar" id="bar" role="toolbar" aria-label="Move the 3D view" hidden></div></main>
+<section id="point" class="point" aria-label="Pointing at a spot" hidden></section>
+<section id="edit"><nav id="edits" aria-label="Edits"></nav><div id="say"><h1 id="headline"></h1></div><p id="was"></p><div id="fixes" role="group" aria-labelledby="fixes-name"><p id="fixes-name">See it with and without each fix</p><p id="mix" role="status"></p><div id="presets"></div><div id="switches"></div></div>
+<button type="button" id="open"><i>1</i><span></span></button><button type="button" id="ask" class="finish"><i>2</i><span>Are all three right?</span></button></section>
+<section id="more" hidden aria-labelledby="more-name"><div class="top"><h2 id="more-name">Still not perfect</h2><button type="button" id="close">Close</button></div>
+<ul id="fault-list" class="faults"></ul><p id="unsent">Your answers help decide what gets fixed. Skip any you are unsure about.</p><details><summary>Which faults to show first</summary><div id="settings"></div></details><details><summary>Checks that found nothing</summary><ul><li>Closed surface</li><li>One piece</li><li>No parts likely to snap</li></ul></details><details><summary>About this copy</summary><ul><li>“Before” is the round 4 model.</li><li>It is a lighter copy for looking at, 60 mm to the ear tip. It is not the print file.</li><li>She needs supports: mostly under the ears, chin, petals, raised paw and tail.</li></ul></details><details><summary>About this page</summary><p>Three changes to help her print in resin at 60 mm. AI made the model, and Claude, an AI, made the changes by code. Not test printed.</p></details><div id="foot"><button type="button" id="add">+ Add a problem</button><button type="button" id="take" class="finish">Finish &#8250;</button></div></section>
+<dialog id="answer" aria-labelledby="answer-name"><h2 id="answer-name">Are all three right?</h2><div id="overall" class="marks" role="group" aria-label="Overall"></div><textarea id="words" rows="3" placeholder="Anything to add? (optional) For example: right hand, bends too far back" aria-label="Your comment"></textarea>
+<p id="all">Everything you answered:</p><textarea id="reply" rows="8" readonly aria-label="What will be copied"></textarea><ul id="points" class="point-kept" aria-label="Spots you pointed at"></ul><div><button type="button" id="copy">Copy to clipboard</button><button type="button" id="done">Close</button></div><section role="status"><p id="copied" hidden></p></section><p id="told"></p></dialog>
+<template><i data-key="0" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/160ee9c50a44c58a.mesh"></i><i data-key="1" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/2815790858c97812.mesh"></i><i data-key="2" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/0d579d3dfd28742f.mesh"></i><i data-key="3" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/e15d910c17bc816d.mesh"></i><i data-key="4" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/13bf46d95257a757.mesh"></i><i data-key="5" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c8c71b841523c55b.mesh"></i><i data-key="6" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7794497d4ca65c2e.mesh"></i><i data-key="7" data-src="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/5b61c2aa5fa7854f.mesh"></i></template><script type="application/json" id="model">{"title":"Plumdrop: ready for a test print","summary":"Three changes to help her print in resin at 60 mm. AI made the model, and Claude, an AI, made the changes by code. Not test printed.","question":"Are all three right?","view":{"centre":[0,0,30],"height":66},"edits":[{"name":"Flower","headline":"Thicker petals and stalks, with a solid stem behind","before":"Ten thin stalks stood free, on petals with thin rims.","view":{"at":[11,-11.4,23.9],"width":10,"az":11,"el":7},"why":"Eight stalks fit where ten did, so they can be twice as thick."},{"name":"Collar","headline":"Smooth joins instead of very narrow slots","before":"Slots about 0.3 mm wide ran between petals, fur and body.","view":{"at":[12,-1,24],"width":15,"az":90,"el":0},"why":"Slots that narrow can fill with resin. A few by a foot and the tail are done too."},{"name":"Mouth and eyes","headline":"A wider mouth line, and a fine line under each eye","before":"The lines were thin and shallow.","view":{"at":[6,-10,31.5],"width":13,"az":28,"el":2},"why":"They should be easier to see, and to paint along."}],"full":{"after":{"file":"7","bytes":33268284,"tall":60.0,"scaled":null,"exact":true,"maps":"H4sIAAAAAAAC/wsK9jaMqJh6cY+Ma/Tp17H/dyf6nDm44OMxmR9Jbu/SpkTpiv+Ze/fl4YMui5sOzvy9YL/7h0l2yxnyGK4xQAAAKYmwh0AAAAA="}},"full_3d":null,"faults":[{"name":"Faint toe lines","text":"The lines between her toes are about 0.25 mm wide. Wider ones looked wrong, so they are unchanged.","matters":"small","sure":"measured","if_left":"May print soft, but the toes are still rounded","fix":"Can be cut deeper","already":true,"view":{"at":[-1,-12,2.5],"width":9,"az":0,"el":0}},{"name":"Faint eye lines","text":"The lines round her eyes are only 0.1 to 0.2 mm wide, and the new ones underneath have a slightly uneven edge. The raised eyelids were not measured.","matters":"small","sure":"measured","if_left":"May print soft, and need painting by eye","fix":"Can be made wider, but that changed her look","view":{"at":[1.5,-9,32.4],"width":8,"az":0,"el":0}},{"name":"Mouth line just short","text":"It is about 0.34 mm wide and 0.20 mm deep. The aim was 0.35 and 0.25.","matters":"small","sure":"measured","if_left":"May print a little soft","fix":"Can be cut deeper","view":{"at":[7,-13,31],"width":7,"az":30,"el":0}},{"name":"One thin petal patch","text":"The thinnest patch on the flower is 0.68 mm. The aim was 0.7.","matters":"small","sure":"measured","if_left":"Easy to chip if knocked","fix":"Can be thickened","view":{"at":[11,-11.4,23.9],"width":10,"az":11,"el":7}},{"name":"Two small lumps","text":"Filling narrow gaps left a small ridge beside the inner toe, and a nub between the chin and the flower’s left petal.","matters":"small","sure":"checked","if_left":"Shows up close","fix":"Can be smoothed","view":{"at":[1.5,-9.5,3],"width":6,"az":0,"el":-5}},{"name":"Two small slots left","text":"One is by the flower’s left petal and one is behind the flower.","matters":"small","sure":"measured","if_left":"May fill with resin","fix":"Can be filled","view":{"at":[7,-11.2,26.6],"width":7,"az":-20,"el":20}},{"name":"Soft elbow","text":"The raised arm now blends into her side. The elbow is faint from there, and the line under the arm ends in a small hollow.","matters":"small","sure":"checked","if_left":"The arm is harder to pick out from that side","fix":"The line under the arm can be made deeper","view":{"at":[11,-3.2,11.2],"width":14,"az":75,"el":0},"already":true},{"name":"Hollow under a back petal","text":"A shallow hollow is left where the old valley ran in under the petal.","matters":"small","sure":"checked","if_left":"Shows from the side, near the back","fix":"Can be filled","view":{"at":[10.5,5,17.5],"width":14,"az":105,"el":5},"already":true},{"name":"Crumpled tuft behind the cheek","text":"One low tuft is folded and touches a petal. Two ways of fixing it did not make it better.","matters":"small","sure":"checked","if_left":"Shows from behind, up close","fix":"Needs that tuft made again","already":true,"view":{"at":[-4.3,1.2,25.6],"width":8,"az":-130,"el":0}}],"warn":{"matters":"some","sure":"checked"},"labels":null,"switches":[{"name":"Flower","patches":["flower"],"edits":["Flower"]},{"name":"Collar","patches":["slots"],"edits":["Collar"]},{"name":"Mouth and eyes","patches":["lines"],"edits":["Mouth and eyes"]}],"body_stands":false,"open_with":null,"open_on":null,"body":"0","patches":[{"key":"flower","states":[{"when":[],"file":"1"},{"when":["after"],"file":"2"}]},{"key":"slots","states":[{"when":[],"file":"3"},{"when":["after"],"file":"4"}]},{"key":"lines","states":[{"when":[],"file":"5"},{"when":["after"],"file":"6"}]}],"bytes":{"0":1720243,"1":231654,"2":321276,"3":317075,"4":641092,"5":13041,"6":45801,"7":4080284}}</script>
+<script>'use strict';
+// The 3D view inside a review card: one clay-coloured model, turned by touch or
+// mouse. Written directly on WebGL because that is all it does; the full-screen
+// viewer of the default layout keeps its bundled library (tools/vendor/).
+//
+// The camera is the picture renderer's: orthographic, millimetres, Z up, front
+// facing -Y, azimuth 0 = front and 90 = the model's left. So a 3D view lines up
+// with the picture taken from the same angle. A pose is {at, az, el, zoom}.
+window.StlStage = (() => {
+const RAD = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const minus = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+// Camera right, up and towards-camera; the same vectors as _axes in
+// tools/review_cards.py.
+function axes(az, el) {
+  const [sa, ca, se, ce] = [Math.sin(az * RAD), Math.cos(az * RAD), Math.sin(el * RAD), Math.cos(el * RAD)];
+  return { right: [ca, sa, 0], up: [-sa * se, ca * se, ce], towards: [sa * ce, -ca * ce, se] };
+}
+// -1 while the page shows everything mirrored (review_mirror.js): the canvas is flipped, so left and right on
+// screen are the other way round from the model's.
+const way = () => (window.Mirror && Mirror.on() ? -1 : 1);
+// Where a point lands in a box showing `height` mm from top to bottom, 0..1.
+function project(point, pose, height, aspect) {
+  const { right, up } = axes(pose.az, pose.el);
+  const rel = minus(point, pose.at);
+  return {
+    x: 0.5 + (way() * dot(rel, right) * pose.zoom) / (height * aspect),
+    y: 0.5 - (dot(rel, up) * pose.zoom) / height,
+  };
+}
+
+// The end of a packed model that has fragility maps: tools/mesh_fragility.py describes it.
+function readMaps(view) {
+  const count = view.byteLength < 64 || view.getUint32(0, true) !== 0x314b5352 ? -1 : view.getUint32(60, true);
+  if (view.byteLength !== 64 + 5 * count) throw new Error('packed model is incomplete');
+  const plane = (k) => new Uint8Array(view.buffer, view.byteOffset + 64 + k * count, count).slice(); // its own copy, so the file can go
+  const [a, b, c, push, snap] = [0, 1, 2, 3, 4].map(plane);
+  const at = new Map();
+  for (let i = 0, n = 0; i < count; i += 1) { n += a[i] | (b[i] << 8) | (c[i] << 16); at.set(n, i); }
+  const most = (bytes) => bytes.reduce((a, v) => Math.max(a, v), 0);
+  return { peak: { push: most(push), break: most(snap) }, low: [36, 40, 44].map((k) => view.getFloat32(k, true)), cell: view.getFloat32(48, true), size: [52, 54].map((k) => view.getUint16(k + 2, true)), at, push, snap };
+}
+// Both maps at each point, mixed from the cells around it: push, break and two spare bytes.
+function readings({ low, cell, size, at, push, snap }, points) {
+  const out = new Uint8Array((points.length / 3) * 4);
+  for (let i = 0, o = 0; i < points.length; i += 3, o += 4) {
+    const x = (points[i] - low[0]) / cell; const y = (points[i + 1] - low[1]) / cell; const z = (points[i + 2] - low[2]) / cell;
+    const x0 = Math.floor(x); const y0 = Math.floor(y); const z0 = Math.floor(z);
+    let sum = 0; let p = 0; let s = 0;
+    for (let k = 0; k < 8; k += 1) {
+      const cx = x0 + (k & 1); const cy = y0 + ((k >> 1) & 1); const cz = z0 + (k >> 2);
+      if (cx < 0 || cy < 0 || cz < 0 || cy >= size[0] || cz >= size[1]) continue;
+      const n = at.get((cx * size[0] + cy) * size[1] + cz);
+      if (n === undefined) continue;
+      const w = (1 - Math.abs(x - cx)) * (1 - Math.abs(y - cy)) * (1 - Math.abs(z - cz));
+      sum += w; p += w * push[n]; s += w * snap[n];
+    }
+    if (sum > 0.1) { out[o] = p / sum; out[o + 1] = s / sum; }
+  }
+  return out;
+}
+// The same surface with long edges split until none is over `most`, so that a map shows on
+// big flat triangles too. Both sides of an edge split alike, so no gaps open. The points
+// begin with the model's own, in order. Triangles without a long edge are only copied.
+function finer(index, points, normals, most) {
+  const own = points.length / 3; const p = []; const n = []; // p, n: the added points
+  const at = (v, k) => (v < own ? points[v * 3 + k] : p[(v - own) * 3 + k]);
+  const lean = (v, k) => (v < own ? normals[v * 4 + k] : n[(v - own) * 4 + k]);
+  const long = (a, b) => (at(a, 0) - at(b, 0)) ** 2 + (at(a, 1) - at(b, 1)) ** 2 + (at(a, 2) - at(b, 2)) ** 2 > most * most;
+  const done = new Uint32Array(index.length); let kept = 0; const small = [];
+  let sides = index;
+  for (let pass = 0; sides.length; pass += 1) {
+    const middles = new Map(); const next = [];
+    const stop = pass > 11 || sides.length + small.length > 6e6; // far past any real model
+    const split = (a, b) => {
+      if (stop || !long(a, b)) return -1;
+      const key = Math.min(a, b) * 67108864 + Math.max(a, b); let m = middles.get(key);
+      if (m === undefined) {
+        m = own + p.length / 3; middles.set(key, m);
+        for (let k = 0; k < 3; k += 1) { p.push((at(a, k) + at(b, k)) / 2); n.push((lean(a, k) + lean(b, k)) / 2); }
+        n.push(0);
+      }
+      return m;
+    };
+    for (let i = 0; i < sides.length; i += 3) {
+      let [a, b, c] = [sides[i], sides[i + 1], sides[i + 2]];
+      let [x, y, z] = [split(a, b), split(b, c), split(c, a)];
+      const cuts = (x >= 0) + (y >= 0) + (z >= 0);
+      if (!cuts) { if (pass) small.push(a, b, c); else { done[kept] = a; done[kept + 1] = b; done[kept + 2] = c; kept += 3; } continue; }
+      if (cuts === 3) { next.push(a, x, z, x, b, y, z, y, c, x, y, z); continue; }
+      while (x < 0 || (cuts === 2 && y < 0)) { [a, b, c] = [b, c, a]; [x, y, z] = [y, z, x]; }
+      if (cuts === 1) next.push(a, x, c, x, b, c);
+      else next.push(x, b, y, a, x, y, a, y, c);
+    }
+    sides = next;
+  }
+  const join = (Kind, one, two) => { const all = new Kind(one.length + two.length); all.set(one); all.set(two, one.length); return all; };
+  return { index: join(Uint32Array, done.subarray(0, kept), small), points: join(Float32Array, points, p), normals: join(Int16Array, normals, n) };
+}
+const longest = ({ index, points }) => {
+  let most = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    for (let k = 0; k < 3; k += 1) {
+      const a = index[i + k] * 3; const b = index[i + ((k + 1) % 3)] * 3;
+      most = Math.max(most, (points[a] - points[b]) ** 2 + (points[a + 1] - points[b + 1]) ** 2 + (points[a + 2] - points[b + 2]) ** 2);
+    }
+  }
+  return Math.sqrt(most);
+};
+
+// Undo tools/mesh_pack.py, which describes the layout: every triangle of the
+// full model, with corners shared so that light rolls over the surface. MSH1 is
+// rounded, for looking at; MSH2 is a file to print, exact to the last bit.
+function readMesh(buffer) {
+  const head = new DataView(buffer);
+  let maps = 0; // where the fragility maps start, if it has them
+  const kind = buffer.byteLength < 28 ? 0 : head.getUint32(0, true);
+  if (kind !== 0x3148534d && kind !== 0x3248534d) throw new Error('not a packed model');
+  const exact = kind === 0x3248534d; const from = exact ? 12 : 28; const wide = exact ? 4 : 3;
+  const corners = head.getUint32(4, true); const sides = head.getUint32(8, true);
+  const ends = from + 9 * sides + 3 * wide * corners;
+  if (buffer.byteLength !== ends) maps = readMaps(new DataView(buffer, Math.min(ends, buffer.byteLength)));
+  const low = exact ? [] : [12, 16, 20].map((at) => head.getFloat32(at, true));
+  const step = exact ? 0 : head.getFloat32(24, true);
+  const column = (start, count, k, size = 3) => {
+    const at = start + size * count * k;
+    return [0, 1, 2, 3].slice(0, size).map((p) => new Uint8Array(buffer, at + p * count, count));
+  };
+  const index = new Uint32Array(sides * 3);
+  const turns = [0, 1, 2].map((k) => column(from, sides, k));
+  let seen = 0;
+  for (let i = 0; i < sides; i += 1) {
+    for (let k = 0; k < 3; k += 1) {
+      const [a, b, c] = turns[k];
+      const at = seen - (a[i] | (b[i] << 8) | (c[i] << 16));
+      if (at === seen) seen += 1;
+      index[i * 3 + k] = at;
+    }
+  }
+  const points = new Float32Array(corners * 3); const bits = new Int32Array(points.buffer);
+  for (let k = 0; k < 3; k += 1) {
+    const [a, b, c, d] = column(from + 9 * sides, corners, k, wide);
+    for (let i = 0, v = 0; i < corners; i += 1) {
+      if (exact) {
+        const z = a[i] | (b[i] << 8) | (c[i] << 16) | (d[i] << 24);
+        v = (v + ((z >>> 1) ^ -(z & 1))) | 0; bits[i * 3 + k] = v; continue;
+      }
+      const z = a[i] | (b[i] << 8) | (c[i] << 16);
+      v += z & 1 ? -(z + 1) / 2 : z / 2;
+      points[i * 3 + k] = low[k] + v * step;
+    }
+  }
+  return { index, points, runs: boxes(index, points), ...(maps && { maps }) };
+}
+function normalsOf({ index, points }) {
+  const sum = new Float32Array(points.length);
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const ux = points[b] - points[a]; const uy = points[b + 1] - points[a + 1]; const uz = points[b + 2] - points[a + 2];
+    const vx = points[c] - points[a]; const vy = points[c + 1] - points[a + 1]; const vz = points[c + 2] - points[a + 2];
+    const x = uy * vz - uz * vy; const y = uz * vx - ux * vz; const z = ux * vy - uy * vx; // longer for bigger faces
+    sum[a] += x; sum[a + 1] += y; sum[a + 2] += z;
+    sum[b] += x; sum[b + 1] += y; sum[b + 2] += z;
+    sum[c] += x; sum[c + 1] += y; sum[c + 2] += z;
+  }
+  const normals = new Int16Array((sum.length / 3) * 4); // four to a corner: graphics chips like whole words
+  for (let i = 0, o = 0; i < sum.length; i += 3, o += 4) {
+    const long = 32767 / (Math.hypot(sum[i], sum[i + 1], sum[i + 2]) || 1);
+    normals[o] = sum[i] * long; normals[o + 1] = sum[i + 1] * long; normals[o + 2] = sum[i + 2] * long;
+  }
+  return normals;
+}
+// The box around each run of neighbouring triangles, so a ray can skip most of
+// a model with millions of them.
+const RUN = 192 * 3;
+function boxes(index, points) {
+  const runs = new Float32Array(Math.ceil(index.length / RUN) * 6);
+  for (let r = 0; r * RUN < index.length; r += 1) {
+    const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    for (let i = r * RUN; i < Math.min((r + 1) * RUN, index.length); i += 1) {
+      for (let k = 0; k < 3; k += 1) {
+        const v = points[index[i] * 3 + k];
+        if (v < box[k]) box[k] = v;
+        if (v > box[k + 3]) box[k + 3] = v;
+      }
+    }
+    runs.set(box, r * 6);
+  }
+  return runs;
+}
+function misses(runs, r, origin, ray) {
+  let near = 0; let far = Infinity;
+  for (let k = 0; k < 3; k += 1) {
+    const low = runs[r * 6 + k] - 1e-3 - origin[k]; const high = runs[r * 6 + k + 3] + 1e-3 - origin[k];
+    if (Math.abs(ray[k]) < 1e-9) { if (low > 0 || high < 0) return true; continue; }
+    near = Math.max(near, Math.min(low / ray[k], high / ray[k]));
+    far = Math.min(far, Math.max(low / ray[k], high / ray[k]));
+  }
+  return near > far;
+}
+// The model as an ordinary STL file, for people who want to print it. Each triangle's
+// normal is worked out from its corners; some viewers draw it black without one.
+function writeStl({ index, points }) {
+  const sides = index.length / 3;
+  const file = new DataView(new ArrayBuffer(84 + sides * 50));
+  file.setUint32(80, sides, true);
+  for (let i = 0; i < index.length; i += 1) {
+    const at = 84 + Math.floor(i / 3) * 50 + 12 + (i % 3) * 12;
+    for (let k = 0; k < 3; k += 1) file.setFloat32(at + k * 4, points[index[i] * 3 + k], true);
+  }
+  for (let i = 0; i < sides; i += 1) {
+    const [a, b, c] = [index[i * 3] * 3, index[i * 3 + 1] * 3, index[i * 3 + 2] * 3];
+    const [ux, uy, uz] = [points[b] - points[a], points[b + 1] - points[a + 1], points[b + 2] - points[a + 2]];
+    const [vx, vy, vz] = [points[c] - points[a], points[c + 1] - points[a + 1], points[c + 2] - points[a + 2]];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    const long = Math.hypot(...n) || 1; // no area: leave it at 0, 0, 0
+    n.forEach((v, k) => file.setFloat32(84 + i * 50 + k * 4, v / long, true));
+  }
+  return file.buffer;
+}
+// Fetch and unpack one model. onProgress gets 0..1, and 1 while it unpacks.
+// expected: the file's size, so the bar is right however the server answers.
+async function fetchMesh(url, onProgress, expected, signal) {
+  const file = await fetchFile(url, onProgress, expected, signal);
+  await new Promise((go) => { setTimeout(go, 40); }); // let the page show that
+  return readMesh(await unzip(file));
+}
+const unzip = (file) => new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+async function fetchFile(url, onProgress, expected, signal) {
+  const reply = await fetch(url, { signal });
+  if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+  const parts = []; let got = 0;
+  for (const reader = reply.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    onProgress(Math.min(got / expected, 0.99));
+  }
+  onProgress(1);
+  return new Blob(parts);
+}
+// Unpack a model on another thread, so that a view someone is turning does not stop.
+function readApart(file, signal) {
+  const code = `const RUN = ${RUN}; const unzip = ${unzip};
+    ${[readMaps, readMesh, normalsOf, boxes].join('\n')}
+    onmessage = async ({ data }) => {
+      try {
+        const mesh = readMesh(await unzip(data)); mesh.normals = normalsOf(mesh);
+        postMessage(mesh, [mesh.index, mesh.points, mesh.runs, mesh.normals].map((a) => a.buffer));
+      } catch { postMessage(null); }
+    };`;
+  const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  const worker = new Worker(url);
+  return new Promise((done, fail) => {
+    signal.addEventListener('abort', () => fail(signal.reason));
+    worker.onmessage = ({ data }) => (data ? done(data) : fail(new Error('could not unpack the model')));
+    worker.onerror = () => fail(new Error('could not unpack the model'));
+    signal.throwIfAborted(); worker.postMessage(file);
+  }).finally(() => { worker.terminate(); URL.revokeObjectURL(url); });
+}
+// Fetch a full model to take the place of a lighter copy already on screen: one at a time,
+// and not again while some view still holds it.
+let line = Promise.resolve(); const full = new Map();
+function fetchFull(url, onProgress, expected, signal) {
+  const held = () => { const ref = full.get(url); return ref && ref.deref(); };
+  if (held()) return Promise.resolve(held());
+  const mine = line.then(async () => {
+    signal.throwIfAborted();
+    const mesh = held() || await readApart(await fetchFile(url, onProgress, expected, signal), signal);
+    full.set(url, new WeakRef(mesh)); return mesh;
+  });
+  line = mine.then(() => {}, () => {}); // holds no model itself
+  return mine;
+}
+
+// A rougher set of triangles over the same corners, for drawing while a model
+// moves on a slow device: corners within one `cell` (mm) become one.
+function lighter({ index, points }, cell) {
+  const first = new Map(); const to = new Uint32Array(points.length / 3);
+  for (let i = 0; i < to.length; i += 1) {
+    const [x, y, z] = [0, 1, 2].map((k) => Math.round(points[i * 3 + k] / cell) + 4096);
+    const key = (x * 8192 + y) * 8192 + z;
+    const seen = first.get(key);
+    if (seen === undefined) first.set(key, i);
+    to[i] = seen === undefined ? i : seen;
+  }
+  const kept = new Uint32Array(index.length); let n = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    const a = to[index[i]]; const b = to[index[i + 1]]; const c = to[index[i + 2]];
+    if (a !== b && b !== c && a !== c) { kept[n] = a; kept[n + 1] = b; kept[n + 2] = c; n += 3; }
+  }
+  return kept.slice(0, n);
+}
+
+// Distance from origin along ray to the nearest triangle, or infinity.
+function firstHit({ index, points, runs }, origin, ray) {
+  let best = Infinity;
+  for (let i = 0; i < index.length; i += 3) {
+    if (i % RUN === 0 && misses(runs, i / RUN, origin, ray)) { i += RUN - 3; continue; }
+    const a = index[i] * 3; const b = index[i + 1] * 3; const c = index[i + 2] * 3;
+    const e1x = points[b] - points[a]; const e1y = points[b + 1] - points[a + 1]; const e1z = points[b + 2] - points[a + 2];
+    const e2x = points[c] - points[a]; const e2y = points[c + 1] - points[a + 1]; const e2z = points[c + 2] - points[a + 2];
+    const px = ray[1] * e2z - ray[2] * e2y; const py = ray[2] * e2x - ray[0] * e2z; const pz = ray[0] * e2y - ray[1] * e2x;
+    const det = e1x * px + e1y * py + e1z * pz;
+    if (Math.abs(det) < 1e-12) continue;
+    const tx = origin[0] - points[a]; const ty = origin[1] - points[a + 1]; const tz = origin[2] - points[a + 2];
+    const u = (tx * px + ty * py + tz * pz) / det;
+    if (u < 0 || u > 1) continue;
+    const qx = ty * e1z - tz * e1y; const qy = tz * e1x - tx * e1z; const qz = tx * e1y - ty * e1x;
+    const v = (ray[0] * qx + ray[1] * qy + ray[2] * qz) / det;
+    if (v < 0 || u + v > 1) continue;
+    const d = (e2x * qx + e2y * qy + e2z * qz) / det;
+    if (d > 0 && d < best) best = d;
+  }
+  return best;
+}
+
+const VERTEX = `
+attribute vec3 point, normal; attribute float risk;
+uniform vec3 at, right, up, towards; uniform vec2 scale;
+varying vec3 facing; varying float hot;
+void main() {
+  hot = risk; vec3 p = point - at;
+  gl_Position = vec4(dot(p, right) * scale.x, dot(p, up) * scale.y, -dot(p, towards) / 400.0, 1.0);
+  facing = vec3(dot(normal, right), dot(normal, up), dot(normal, towards));
+}`;
+// The lamps ride with the camera, like the studio light in the pictures.
+const CLAY = `
+float lamps(vec3 n) {
+  if (n.z < 0.0) n = -n;
+  float key = max(dot(n, normalize(vec3(-3.0, 5.0, 5.0))), 0.0);
+  float fill = max(dot(n, normalize(vec3(5.0, -1.0, 3.0))), 0.0);
+  return 0.72 * pow(key, 1.4) + 0.12 * fill + 0.09 + 0.06 * n.y;
+}
+vec4 clay(vec3 n) { return vec4(pow(vec3(0.565, 0.533, 0.479) * lamps(n), vec3(1.0 / 2.2)), 1.0); }`;
+// A fragility map: clay where nothing was found, then yellow, orange and dark red as the push gets
+// lighter: one colour alone looked nearly even from 50 to 70 g. It keeps the clay's shading, lifted a
+// little so that the colour still tells in shadow. In OKLab, its steps between 1 kg, 300, 100 and 30 g are
+// all wider than purple's were, in normal sight and simulated deuteranopia, protanopia and tritanopia.
+// The key in review_3d.css and review_3d.js shows the same stops.
+const FRAGMENT = `
+precision mediump float;
+varying vec3 facing; varying float hot;
+${CLAY}
+vec3 ramp(float h) {
+  vec3 none = vec3(0.565, 0.533, 0.479), yellow = vec3(0.90, 0.62, 0.06), orange = vec3(0.88, 0.20, 0.01), red = vec3(0.42, 0.0, 0.03);
+  return h < 0.35 ? mix(none, yellow, h / 0.35) : h < 0.7 ? mix(yellow, orange, (h - 0.35) / 0.35) : mix(orange, red, (h - 0.7) / 0.3);
+}
+void main() {
+  vec3 n = normalize(facing);
+  gl_FragColor = hot > 0.0 ? vec4(pow(ramp(hot) * (lamps(n) + 0.12 * hot), vec3(1.0 / 2.2)), 1.0) : clay(n);
+}`;
+function link(gl, vertex, fragment) {
+  const program = gl.createProgram();
+  for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'shader failed');
+  return program;
+}
+
+// What dragging with one finger or the plain mouse does, in every view: turn, or move.
+let sliding = false;
+// Which fragility map every view shows: '', 'push' or 'break'.
+let map = '';
+const stages = new Set(); const heard = [];
+const tell = () => setTimeout(() => heard.forEach((f) => f()), 0); // once the page has taken the change in
+
+// painter: optional, for a page that draws its models its own way. painter(gl) gives
+// {hold(read), draw(model, camera), drop(on)}: hold returns what drop takes back.
+const strayed = []; const stray = () => strayed.forEach((f) => f());
+function create(box, { centre, height, onView, painter }) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true }); // the page's backdrop shows through
+  if (!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('no WebGL');
+  const own = painter && painter(gl);
+  const program = own ? null : link(gl, VERTEX, FRAGMENT);
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  canvas.style.touchAction = 'none';
+  box.append(canvas); if (window.Mirror) Mirror.label(box);
+
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const download = new AbortController();
+  let pose = { at: centre, az: 0, el: 5, zoom: 1 };
+  let model = null;
+  let flight = null;
+  let spin = [0, 0]; // degrees a frame, dying away after a flick
+  let frame = 0;
+  let asked = 0; // when that frame was asked for
+  let disposed = false;
+  let light = false; // whether to draw a lighter model while it moves
+  let nudged = 0; // the wheel or a key moved it a moment ago
+
+  function draw(moving = false) {
+    const { right, up, towards } = axes(pose.az, pose.el);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!model) return;
+    const tall = (2 * pose.zoom) / height;
+    const scale = [(tall * canvas.height) / canvas.width, tall];
+    if (own) { own.draw(model, { at: pose.at, right, up, towards, scale }); return; }
+    for (const [name, value] of Object.entries({ at: pose.at, right, up, towards })) {
+      gl.uniform3fv(gl.getUniformLocation(program, name), value);
+    }
+    gl.uniform2fv(gl.getUniformLocation(program, 'scale'), scale);
+    const rough = moving && model.rough;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, rough ? model.rough.slot : slots(model).index);
+    gl.drawElements(gl.TRIANGLES, rough ? model.rough.count : slots(model).count, gl.UNSIGNED_INT, 0);
+  }
+  function fill(target, data) {
+    const slot = gl.createBuffer();
+    gl.bindBuffer(target, slot);
+    gl.bufferData(target, data, gl.STATIC_DRAW);
+    return slot;
+  }
+  // The buffers to draw: with a map on, possibly those of the finer surface.
+  const slots = (held) => ({ ...held.on, count: held.index.length, ...(map && held.painted) });
+  function paint(held) { // made the first time a map is switched on
+    if (!map || own || !held.read.maps || held.painted) return;
+    const { read } = held; const { maps } = read;
+    if (!read.shown) {
+      const big = longest(read) > maps.cell * 4;
+      const surface = big ? finer(read.index, read.points, read.normals || normalsOf(read), maps.cell * 4) : null;
+      read.shown = { surface, both: readings(maps, (surface || read).points) }; // kept with the model, for the next view of it
+    }
+    const { surface, both } = read.shown;
+    held.painted = { risk: fill(gl.ARRAY_BUFFER, both), ...(surface && { count: surface.index.length,
+      point: fill(gl.ARRAY_BUFFER, surface.points), normal: fill(gl.ARRAY_BUFFER, surface.normals), index: fill(gl.ELEMENT_ARRAY_BUFFER, surface.index) }) };
+  }
+  function hold(read) {
+    if (own) return { ...read, read, on: own.hold(read) };
+    return { ...read, read, on: {
+      point: fill(gl.ARRAY_BUFFER, read.points), normal: fill(gl.ARRAY_BUFFER, read.normals || normalsOf(read)), index: fill(gl.ELEMENT_ARRAY_BUFFER, read.index) } };
+  }
+  function roughen() {
+    if (!light || !model || model.rough) return;
+    const { read } = model;
+    read.lighter = read.lighter || lighter(read, height / 325); // kept with the model, for the next view of it
+    model.rough = { count: read.lighter.length, slot: gl.createBuffer() };
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, model.rough.slot);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, read.lighter, gl.STATIC_DRAW);
+  }
+  function show(held) { // null clears the view
+    model = held; roughen(); tell();
+    if (!held || own) { wake(); return; }
+    paint(held); const from = slots(held);
+    box.dataset.map = map && !held.read.maps ? 'none' : '';
+    for (const [name, size, type, stride] of [['point', 3, gl.FLOAT, 0], ['normal', 3, gl.SHORT, 8]]) {
+      const slot = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, from[name]);
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot, size, type, type === gl.SHORT, stride, 0);
+    }
+    const risk = gl.getAttribLocation(program, 'risk');
+    if (map && from.risk) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, from.risk); gl.enableVertexAttribArray(risk);
+      gl.vertexAttribPointer(risk, 1, gl.UNSIGNED_BYTE, true, 4, map === 'push' ? 0 : 1);
+    } else { gl.disableVertexAttribArray(risk); gl.vertexAttrib1f(risk, 0); }
+    wake();
+  }
+  function drop(held) {
+    if (held === model) model = null;
+    if (own) { own.drop(held.on); return; }
+    Object.values(held.on).forEach((slot) => gl.deleteBuffer(slot));
+    if (held.rough) gl.deleteBuffer(held.rough.slot);
+    if (held.painted) ['risk', 'point', 'normal', 'index'].forEach((k) => held.painted[k] && gl.deleteBuffer(held.painted[k]));
+  }
+  // Frames are drawn only while something moves, so an idle card costs nothing.
+  function tick(now) {
+    frame = 0;
+    const waited = performance.now() - asked;
+    if (disposed) return;
+    if (flight) {
+      const t = clamp((now - flight.start) / 650, 0, 1);
+      const k = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      const mix = (a, b) => a + (b - a) * k;
+      const { from, to } = flight;
+      pose = {
+        at: from.at.map((v, i) => mix(v, to.at[i])),
+        az: mix(from.az, to.az),
+        el: mix(from.el, to.el),
+        zoom: from.zoom * (to.zoom / from.zoom) ** k,
+      };
+      if (t === 1) flight = null;
+    } else if (!fingers.size && (spin[0] || spin[1])) {
+      rotate(...spin);
+      spin = spin.map((v) => (Math.abs(v) < 0.05 ? 0 : v * 0.9));
+    }
+    const moving = !!flight || fingers.size > 0 || spin.some(Boolean) || !!nudged;
+    draw(moving);
+    onView(moving, waited);
+    if (flight || (!fingers.size && spin.some(Boolean))) wake();
+  }
+  function wake() { if (!frame) { asked = performance.now(); frame = requestAnimationFrame(tick); } }
+  function nudge() { clearTimeout(nudged); nudged = setTimeout(() => { nudged = 0; wake(); }, 180); wake(); }
+  function rotate(az, el) { pose = { ...pose, az: pose.az + az, el: clamp(pose.el + el, -89, 89) }; }
+  function zoom(by) { pose = { ...pose, zoom: clamp(pose.zoom * by, 0.6, 12) }; }
+  function pan(dx, dy) { // pixels; the model cannot be lost far outside the view
+    const { right, up } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / box.clientHeight;
+    pose = { ...pose, at: pose.at.map((v, i) => clamp(v - right[i] * dx * way() * mm + up[i] * dy * mm, centre[i] - height * 0.75, centre[i] + height * 0.75)) };
+  }
+
+  // One finger or the mouse turns it; two fingers zoom and move it; the wheel
+  // zooms in on what it points at; the right or middle button, Shift, Ctrl, or the
+  // page's Move button moves it. Two quick taps on one spot centre it and zoom in, unless taps are pointing at something.
+  let rolled = 0; // when the wheel last turned, here or anywhere on the page
+  let ours = false; // whether that roll of the wheel is for this view
+  const rolling = (e) => { rolled = e.timeStamp; if (!canvas.contains(e.target)) ours = false; };
+  window.addEventListener('wheel', rolling, { passive: true });
+  const fingers = new Map();
+  let press = null; // a finger that has not moved: it may be a tap
+  let tap = null; // the last tap
+  let dragged = 0; // when it last moved
+  const near = (a, b, reach) => Math.hypot(a.x - b.x, a.y - b.y) <= reach;
+  const spread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
+  const middle = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    flight = null; spin = [0, 0];
+    press = fingers.size === 1 && !e.button ? { x: e.clientX, y: e.clientY, time: e.timeStamp } : null;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was || fingers.size > 2) return;
+    const before = [...fingers.values()];
+    const now = { x: e.clientX, y: e.clientY };
+    if (press && !near(press, now, 9)) press = null;
+    fingers.set(e.pointerId, now); dragged = e.timeStamp;
+    const after = [...fingers.values()];
+    if (after.length === 2) {
+      if (spread(before) > 0) zoom(spread(after) / spread(before));
+      pan(middle(after).x - middle(before).x, middle(after).y - middle(before).y); stray();
+      spin = [0, 0];
+    } else if (sliding || e.shiftKey || e.ctrlKey || e.buttons & 6) {
+      spin = [0, 0]; pan(now.x - was.x, now.y - was.y); stray();
+    } else {
+      const turn = 360 / box.clientHeight;
+      spin = [-(now.x - was.x) * way() * turn, (now.y - was.y) * turn];
+      rotate(...spin);
+    }
+    wake();
+  });
+  const lift = (e) => {
+    fingers.delete(e.pointerId);
+    if (fingers.size || still() || e.type === 'pointercancel' || e.timeStamp - dragged > 80) spin = [0, 0];
+    wake();
+    const done = e.type === 'pointerup' && press && e.timeStamp - press.time < 350 && !box.classList.contains('aiming') ? press : null;
+    press = null;
+    const twice = done && tap && done.time - tap.time < 450 && near(done, tap, 25);
+    tap = twice ? null : done;
+    if (twice) { const hit = pick(done.x, done.y); if (hit) stray(); if (hit) head({ ...pose, at: hit.at, zoom: clamp(pose.zoom * 2.2, 0.6, 12) }); }
+  };
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); }); // no scrolling by the middle button
+  // A roll that began by scrolling the page goes on scrolling it when a view comes under the mouse, and so
+  // does a new roll outwards once the model is as small as it gets. A pinch on a trackpad comes as small steps with Ctrl.
+  canvas.addEventListener('wheel', (e) => {
+    if (e.timeStamp - rolled > 250) ours = e.ctrlKey || e.deltaY < 0 || pose.zoom > 0.6;
+    if (!ours && !e.ctrlKey) return;
+    e.preventDefault(); flight = null; spin = [0, 0];
+    const was = pose.zoom; zoom(Math.exp(-clamp(e.deltaY, -100, 100) / (e.ctrlKey ? 100 : 600)));
+    const rect = canvas.getBoundingClientRect(); const more = 1 - pose.zoom / was; // what is under the mouse stays there
+    pan((e.clientX - rect.left - rect.width / 2) * more, (e.clientY - rect.top - rect.height / 2) * more); nudge(); stray();
+  }, { passive: false });
+
+  function resize() {
+    const dense = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(box.clientWidth * dense));
+    canvas.height = Math.max(1, Math.round(box.clientHeight * dense));
+    wake();
+  }
+  // width: millimetres across the shorter side of the box. jump goes straight
+  // there, for the first view of a new model.
+  function fly({ at = centre, az = 0, el = 5, width = 0, jump = false }) {
+    const shown = height * Math.min(1, box.clientWidth / box.clientHeight);
+    const turn = ((((az - pose.az) % 360) + 540) % 360) - 180;
+    head({ at, az: pose.az + turn, el, zoom: width ? shown / width : 1 }, jump);
+  }
+  function head(to, jump) {
+    spin = [0, 0];
+    flight = jump || still() ? null : { from: pose, to, start: performance.now() };
+    if (!flight) pose = to;
+    wake();
+  }
+  // What is under a tap (page pixels), as the spot and view that fly() takes,
+  // or null. A fingertip is wide, so a near miss counts.
+  function pick(px, py) {
+    const rect = canvas.getBoundingClientRect();
+    const { right, up, towards } = axes(pose.az, pose.el);
+    const mm = height / pose.zoom / rect.height;
+    const away = towards.map((v) => -v);
+    for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [12, 0], [-12, 0], [0, 12], [0, -12]]) {
+      const x = (px + dx - rect.left - rect.width / 2) * way() * mm; const y = (rect.top + rect.height / 2 - py - dy) * mm;
+      const from = pose.at.map((v, i) => v + right[i] * x + up[i] * y + towards[i] * 150);
+      const hit = model ? firstHit(model, from, away) : Infinity;
+      if (hit < Infinity) return { at: from.map((v, i) => v - towards[i] * hit), az: pose.az, el: pose.el, width: Math.min(rect.width, rect.height) * mm };
+    }
+    return null;
+  }
+
+  const watcher = new ResizeObserver(resize);
+  watcher.observe(box);
+  resize();
+
+  const stage = {
+    async load(url, onProgress, expected) {
+      const read = await fetchMesh(url, onProgress, expected, download.signal);
+      if (!disposed) show(hold(read));
+    },
+    // For switching between models at the same angle: hold(mesh)
+    // once, then show it as often as needed; drop frees its memory.
+    hold,
+    show,
+    drop,
+    // Put a finer copy of the model on screen in its place. The view stays, and so does the
+    // heatmap: it is kept by place, so it fits either copy. Throws, changing nothing, if there is no room.
+    swap(read) {
+      const was = model;
+      if (!read.maps && was.read.maps) read.maps = was.read.maps;
+      while (gl.getError() && !gl.isContextLost());
+      const held = hold(read); show(held); // showing it may need more room, for the heatmap
+      if (gl.getError()) { show(was); drop(held); throw new Error('no room for the full model'); }
+      drop(was); return held;
+    },
+    canvas,
+    resting: () => !flight && !fingers.size && !spin.some(Boolean) && !nudged,
+    pose: () => pose,
+    // Take another stage's pose, for two views that turn together. It stops any
+    // movement of its own and does not call onView.
+    follow(other, moving) { pose = other; flight = null; spin = [0, 0]; if (!disposed) draw(moving); },
+    // For keys, which repeat while held.
+    turn(az, el) { flight = null; spin = [0, 0]; rotate(az * way(), el); nudge(); },
+    shift(dx, dy) { flight = null; spin = [0, 0]; pan(dx, dy); nudge(); stray(); },
+    grow(by) { flight = null; spin = [0, 0]; zoom(by); nudge(); stray(); },
+    // For a zoom button; quick taps add up.
+    glide(by) { const to = flight ? flight.to : pose; head({ ...to, zoom: clamp(to.zoom * by, 0.6, 12) }); },
+    lighten() { light = true; roughen(); },
+    flying: () => !!flight,
+    // Round to one side of what it shows, or is on its way to.
+    face(az) { const to = flight ? flight.to : pose; head({ ...to, az: pose.az + ((((az - pose.az) % 360) + 540) % 360) - 180, el: 5 }); },
+    fly,
+    // Where a point lands in the box, and whether the model hides it.
+    locate(at, reach) {
+      const { towards } = axes(pose.az, pose.el);
+      const hit = model ? firstHit(model, at.map((v, i) => v + towards[i] * 150), towards.map((v) => -v)) : Infinity;
+      return { ...project(at, pose, height, box.clientWidth / box.clientHeight), hidden: hit < 150 - reach };
+    },
+    pick,
+    dispose() {
+      disposed = true; clearTimeout(nudged); window.removeEventListener('wheel', rolling); stages.delete(stage); delete box.dataset.map; tell();
+      download.abort();
+      cancelAnimationFrame(frame);
+      watcher.disconnect();
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      canvas.remove();
+    },
+    mapped: () => !!(model && model.read.maps),
+    peak: () => (model && model.read.maps && map ? model.read.maps.peak[map] : 0),
+    remap() { if (model) show(model); },
+    redraw: wake,
+  };
+  stages.add(stage);
+  return stage;
+}
+return { create, redraw() { stages.forEach((s) => s.redraw()); }, link, CLAY, normalsOf, moves: () => sliding, setMoves(on) { sliding = on; },
+  // Fragility maps: whether any view has one, which is on, and who to tell when either changes.
+  mapped: () => [...stages].some((s) => s.mapped()), map: () => map,
+  // The strongest value, 0 to 255, of the map now on, over every view that has it.
+  peak: () => Math.max(0, ...[...stages].map((s) => s.peak())), onMap(f) { heard.push(f); }, setMap(to) { map = to; stages.forEach((s) => s.remap()); tell(); },
+  // Whoever must know that a hand has zoomed or moved a view, so it no longer shows what was asked for.
+  onStray(f) { strayed.push(f); },
+  project, fetchMesh, fetchFull, readMesh, readMaps, readings, finer, writeStl, firstHit, boxes, lighter };
+})();
+</script><script>'use strict';
+window.Info = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+// Info.mark(name, text) gives a small (i) button to put anywhere. What text() returns shows on
+// hover, on keyboard focus and on a tap, so a page can keep explanations out of sight. One
+// bubble for the whole page, kept inside the window. name: what a screen reader calls the button.
+let told = null; // {button, bubble, held}: held means tapped, so it stays until the next tap
+function hush() {
+  if (!told) return;
+  told.button.setAttribute('aria-expanded', 'false'); told.button.removeAttribute('aria-describedby'); told.bubble.remove(); told = null;
+}
+function mark(name, text) {
+  const button = make('button', 'i', { type: 'button', className: 'info-mark', ariaLabel: name }); button.setAttribute('aria-expanded', 'false');
+  const tell = (held) => {
+    hush();
+    const bubble = make('div', text(), { className: 'info-bubble', id: 'info-bubble' }); bubble.setAttribute('role', 'tooltip');
+    (button.closest('dialog') || document.body).append(bubble);
+    const at = button.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = bubble;
+    bubble.style.left = `${Math.max(8, Math.min(at.left + at.width / 2 - w / 2, innerWidth - w - 8))}px`;
+    bubble.style.top = `${Math.max(8, at.bottom + h + 8 > innerHeight ? at.top - h - 4 : at.bottom + 4)}px`;
+    button.setAttribute('aria-expanded', 'true'); button.setAttribute('aria-describedby', 'info-bubble');
+    told = { button, bubble, held };
+  };
+  const mine = () => told && told.button === button;
+  button.onclick = () => { if (mine() && told.held) hush(); else tell(true); };
+  button.onpointerenter = (e) => { if (e.pointerType === 'mouse' && !mine()) tell(false); };
+  button.onpointerleave = (e) => { if (e.pointerType === 'mouse' && mine() && !told.held) hush(); };
+  button.onfocus = () => { if (button.matches(':focus-visible') && !mine()) tell(false); };
+  button.onblur = () => { if (mine()) hush(); };
+  return button;
+}
+addEventListener('pointerdown', (e) => { if (told && !told.button.contains(e.target) && !told.bubble.contains(e.target)) hush(); }, true);
+addEventListener('keydown', (e) => { if (told && e.key === 'Escape') { hush(); e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener('scroll', hush, true); addEventListener('resize', hush); addEventListener('popstate', hush);
+// An (i) written by review_info.mark() in Python becomes a button as soon as the script runs,
+// so load it after the page's own HTML.
+document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textContent; e.replaceWith(mark(e.dataset.info, () => text)); });
+return { mark };
+})();
+</script><script>'use strict';
+// Flips what the page shows left to right, as an artist flips a drawing to see its faults afresh. It is off
+// when a page opens, and only the picture on screen changes: words, marks and buttons still read normally, and
+// spots, answers, links and downloads stay those of the real model. review_mirror.css flips the pictures and
+// canvases; stage.js turns places on screen into places on the model with it.
+window.Mirror = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let flipped = false; const heard = []; const switches = [];
+function set(to) {
+  flipped = to; document.body.classList.toggle('mirrored', to);
+  switches.forEach((b) => b.setAttribute('aria-pressed', String(to)));
+  if (window.StlStage) StlStage.redraw();
+  heard.forEach((f) => f());
+}
+// The label over a view, which says that it is mirrored. A tap on it ends that. A 3D view gets its own from stage.js.
+function label(box) {
+  if (box.closest('.mirror-home') || box.querySelector('.mirror-label')) return;
+  const b = make('button', 'Mirrored \u00d7', { type: 'button', className: 'mirror-label', ariaLabel: 'Mirrored. Show it the right way round', onclick: () => set(false) });
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'touchstart', 'touchend'].forEach((kind) => b.addEventListener(kind, (e) => e.stopPropagation(), { passive: true })); // not a tap on the model under it
+  box.classList.add('mirror-home'); box.append(b);
+}
+function button() {
+  const b = make('button', 'Mirror', { type: 'button', onclick: () => set(!flipped) });
+  b.setAttribute('aria-pressed', String(flipped)); switches.push(b); return b;
+}
+// "More", for a computer: the switch and the page's other rarely used controls, out of the way until opened.
+function more(...others) {
+  const box = make('details', '', { className: 'more-box' }); const list = make('div'); const name = make('summary', 'More');
+  list.append(button(), ...others); box.append(name, list);
+  box.addEventListener('toggle', () => { // over the page, so that nothing round it cuts it off
+    if (!box.open) return;
+    const at = name.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = list;
+    list.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
+    list.style.top = `${at.top - h - 6 > 8 ? at.top - h - 6 : at.bottom + 6}px`;
+  });
+  const shut = () => { box.open = false; };
+  addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) shut(); }, true);
+  addEventListener('scroll', (e) => { if (!box.contains(e.target)) shut(); }, true); addEventListener('resize', shut);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { shut(); name.focus(); e.preventDefault(); e.stopPropagation(); } });
+  return box;
+}
+return { on: () => flipped, set, label, button, more, changed(f) { heard.push(f); } };
+})();
+</script><script>'use strict';
+// What goes with a page's 3D views: a bar of buttons, the same moves on the
+// keyboard, a list of the controls, and the STL download. The views themselves
+// are stage.js; a page says which of its views a button or key acts on.
+window.View3d = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+
+function sheet(name, ...parts) {
+  const box = make('dialog', '', { className: 'v3-sheet', ariaLabel: name });
+  const close = () => box.close();
+  box.append(make('h2', name), ...parts, button('Close', close));
+  box.onclick = (e) => { if (e.target === box) close(); };
+  addEventListener('popstate', close); // Back leaves this too, not only what is under it
+  // On a phone it has a step in the history of its own, so that Back closes it and nothing else.
+  if (window.Phone && Phone.on()) history.pushState({ ...history.state, v3: true }, '');
+  box.onclose = () => { removeEventListener('popstate', close); box.remove(); if (history.state && history.state.v3) history.back(); };
+  document.body.append(box); box.showModal();
+}
+
+const CONTROLS = {
+  Touch: [['Drag', 'Turn or move, as chosen'], ['Two fingers', 'Zoom and move'], ['Double tap', 'Zoom in on that spot']],
+  Mouse: [['Drag', 'Turn or move, as chosen'], ['Right drag', 'Move'], ['Shift + drag', 'Move'], ['Scroll', 'Zoom'], ['Double click', 'Zoom in on that spot']],
+  'Keys, with the mouse over a view': [['W A S D', 'Slide the model'], ['+ and \u2212', 'Zoom'], ['1 2 3 4', 'Front, side, back, other side'], ['0 or R', 'Reset'], ['?', 'This list']],
+  'After clicking a view': [['Arrows', 'Turn'], ['Shift + arrows', 'Move']],
+};
+const help = () => sheet('Controls', ...Object.entries(CONTROLS).flatMap(([kind, all]) => {
+  const list = make('dl'); list.append(...all.flatMap(([how, what]) => [make('dt', how), make('dd', what)]));
+  return [make('h3', kind), list];
+}));
+
+// One switch for the whole page, so every bar on it shows the same thing.
+function setMoves(on) {
+  StlStage.setMoves(on);
+  document.body.classList.toggle('v3-moves', on);
+  document.querySelectorAll('.v3-mode button').forEach((b, i) => b.setAttribute('aria-pressed', String(on === (i % 2 === 1))));
+}
+// The two fragility maps (tools/mesh_fragility.py). They show only where some model on
+// screen has them, are off to begin with, and are on or off for the whole page at once.
+const MAPS = { push: ['Risky to push', 'Pushing the coloured parts could snap something.'], break: ['Likely to break', 'It could give way at the coloured places.'] };
+// The scale of tools/mesh_fragility.py: even steps of colour for even ratios of weight.
+const NONE_G = 1000; const FULL_G = 30;
+const PLAIN = 255 * Math.log(NONE_G / 300) / Math.log(NONE_G / FULL_G); // below this the colour is too faint to look like anything
+const along = (g) => `${100 * Math.log(NONE_G / g) / Math.log(NONE_G / FULL_G)}%`;
+function maps() {
+  const box = make('div', '', { className: 'v3-maps', hidden: true });
+  const row = make('div', '', { className: 'v3-map' }); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Fragile places');
+  const all = Object.entries(MAPS).map(([key, [name]]) => [key, button(name, () => StlStage.setMap(StlStage.map() === key ? '' : key))]);
+  row.append(...all.map(([, b]) => b));
+  const key = make('div', '', { className: 'v3-key' }); const scale = make('p');
+  const words = () => `${MAPS[StlStage.map()][1]} The weights are the lightest push, from any side, that could snap it. Plain: nothing found, but not proof it's safe. It can miss a thin part held at both ends, like a wrist when both hands grip one pole. An estimate from the shape, not a test.`;
+  const ruler = make('span', '', { className: 'v3-scale' }); ruler.append(make('i'));
+  [[1000, '1 kg+'], [300, '300 g'], [100, '100 g'], [30, '30 g']].forEach(([g, name]) => { const b = make('b', name); b.style.left = along(g); ruler.append(b); });
+  scale.append(make('span', 'Snaps at about'), ruler, Info.mark('What the colours mean', words));
+  const none = make('p', 'No clearly weak spot found.', { hidden: true }); // or a plain model looks like a broken switch
+  key.append(none, scale); box.append(row, key);
+  const draw = () => {
+    const on = StlStage.map(); box.hidden = !StlStage.mapped(); key.hidden = !on; none.hidden = !on || StlStage.peak() >= PLAIN;
+    all.forEach(([k, b]) => b.setAttribute('aria-pressed', String(k === on)));
+  };
+  StlStage.onMap(draw); draw();
+  return box;
+}
+// stage(): the view to act on, or null. home(): back to the starting view. menu: false where the page has a
+// "More" of its own (Mirror.more) for what this bar keeps in one.
+function bar(box, { stage, home }, menu = true) {
+  const mode = make('div', '', { className: 'v3-mode' });
+  mode.setAttribute('role', 'group'); mode.setAttribute('aria-label', 'What dragging does');
+  mode.append(button('Turn', () => setMoves(false)), button('Move', () => setMoves(true)));
+  [...mode.children].forEach((b, i) => b.setAttribute('aria-pressed', String(StlStage.moves() === (i === 1))));
+  const zoom = (by) => () => { const s = stage(); if (s) s.glide(by); };
+  box.replaceChildren(mode, button('\u2212', zoom(1 / 1.5), { className: 'v3-big', ariaLabel: 'Zoom out' }), button('+', zoom(1.5), { className: 'v3-big', ariaLabel: 'Zoom in' }),
+    button('Reset', () => { if (stage()) home(); }), button('?', help, { ariaLabel: 'Controls', className: 'v3-ask' }), ...(menu ? [Mirror.more(button('How to move it', help, { className: 'v3-how' }))] : []), maps());
+}
+// ---- keys that move it for as long as they are held ----
+// By where they are on the keyboard, so that they sit together on any layout. The model goes the way the key
+// points, as if dragged there, a little at once and then steadily: a share of the view, so that it suits any zoom.
+const SLIDES = { KeyW: [0, -1], KeyA: [-1, 0], KeyS: [0, 1], KeyD: [1, 0], ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowRight: [1, 0] };
+const LETTERS = { w: 'KeyW', a: 'KeyA', s: 'KeyS', d: 'KeyD', r: 'KeyR' };
+const codeOf = (e) => e.code || LETTERS[e.key.toLowerCase()] || e.key; // some on-screen keyboards give no code
+const down = new Set(); let sliding = null; let before = 0;
+function push(share) { // share of the view's height
+  const s = sliding && sliding(); if (!s) { settle(); return; }
+  const [x, y] = [...down].reduce((sum, code) => sum.map((v, i) => v + SLIDES[code][i]), [0, 0]);
+  const far = (share * s.canvas.clientHeight) / (Math.hypot(x, y) || 1);
+  if (x || y) s.shift(x * far, y * far);
+}
+function slide(now) {
+  if (!down.size) return;
+  push(Math.min(now - before, 50) * 0.0007); before = now;
+  if (down.size) requestAnimationFrame(slide);
+}
+function settle() { down.clear(); }
+function hold(code, stage) {
+  if (down.has(code)) return; // the key repeating
+  const first = !down.size; down.add(code); sliding = stage; push(0.03); learned();
+  if (first && down.size) { before = performance.now(); requestAnimationFrame(slide); }
+}
+addEventListener('keyup', (e) => { down.delete(codeOf(e)); if (e.key === 'Meta') settle(); }, true); // a Mac tells of no key let go under Cmd
+addEventListener('blur', settle); addEventListener('pointerdown', settle, true);
+// Not while someone writes or chooses from a list.
+const writing = (el) => !!(el && el.closest && el.closest('textarea,select,input:not([type=checkbox],[type=radio],[type=button]),[contenteditable]:not([contenteditable=false])'));
+document.addEventListener('focusin', (e) => { if (writing(e.target)) settle(); });
+// With the mouse over a view its keys need no click first. The arrows do, as they also scroll the page.
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || writing(e.target) || (e.target.closest && e.target.closest('.v3-keys'))) return;
+  if (!/^Key[WASDR]$/.test(codeOf(e)) && !/^[-+=_0-4?]$/.test(e.key)) return;
+  const box = document.querySelector('.v3-keys:hover'); // never one behind an open dialog
+  if (!box || box.tabIndex < 0 || !box.querySelector('canvas')) return;
+  box.focus({ preventScroll: true });
+  if (!box.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, shiftKey: e.shiftKey, bubbles: true, cancelable: true }))) e.preventDefault();
+});
+
+// ---- the hint ----
+// A line on a view when a mouse first comes to it: the two things nobody guesses. It goes by itself, and
+// for good once someone has moved a model without the button, or has seen it three times.
+const HINT = 'review-3d-hint'; let hinted = false;
+const seen = (to) => { try { if (to !== undefined) localStorage.setItem(HINT, to); return Number(localStorage.getItem(HINT)) || 0; } catch { return 0; } };
+function learned() { hinted = true; if (seen() < 3) seen(3); document.querySelectorAll('.v3-hint').forEach((h) => h.remove()); }
+document.addEventListener('pointerover', (e) => {
+  const box = !hinted && e.pointerType === 'mouse' && e.target.matches('.v3-keys canvas') && e.target.closest('.v3-keys');
+  if (!box) return;
+  hinted = true; const times = seen(); if (times >= 3) return;
+  seen(times + 1);
+  const line = make('div', 'Right-drag or W A S D slides the model. ? for more', { className: 'v3-hint', ariaHidden: 'true' });
+  box.append(line); setTimeout(() => line.remove(), 9000);
+});
+document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && (e.button || e.shiftKey) && e.target.matches('.v3-keys canvas')) learned(); });
+
+// Acts on a key pressed while a view has the focus. False if the key is not one of ours.
+// lead(): optional; makes that view the one stage() gives, before one of our keys acts.
+function key(e, { stage, home }, lead) {
+  const code = codeOf(e); const letter = /^Key[WASD]$/.test(code);
+  const reset = code === 'KeyR' || e.key === '0';
+  if (!(letter || reset || /^(Arrow(Left|Right|Up|Down)|[-+=_0-4?])$/.test(e.key)) || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || writing(e.target)) return false;
+  if (e.key === '?') { help(); e.preventDefault(); return true; }
+  if (lead) lead();
+  const s = stage();
+  if (!s) return false;
+  const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (letter || (way && e.shiftKey)) hold(code, stage);
+  else if (way) s.turn(way[0] * 10, way[1] * 10);
+  else if (e.key === '+' || e.key === '=') s.grow(1.2);
+  else if (e.key === '-' || e.key === '_') s.grow(1 / 1.2);
+  else { home(); if (!reset) stage().face((e.key - 1) * 90); }
+  e.preventDefault();
+  return true;
+}
+
+// ---- the download ----
+const size = (n) => `${n < 1e7 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6)} MB`;
+// {bytes, tall} of the STL that a loaded model makes.
+function measure({ index, points }) {
+  let low = Infinity; let high = -Infinity;
+  for (let i = 2; i < points.length; i += 3) { if (points[i] < low) low = points[i]; if (points[i] > high) high = points[i]; }
+  return { bytes: 84 + (index.length / 3) * 50, tall: high - low };
+}
+function save(solid, name) {
+  const a = make('a', '', { download: name, href: URL.createObjectURL(new Blob([StlStage.writeStl(solid)], { type: 'model/stl' })) });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+// files: [{label, name, bytes, tall, simplified, pieces, exact, scaled, read}]: read(onProgress) gives
+// the loaded model, and pieces means it was joined from parts, so is not a print file;
+// exact means every triangle is the finished file's own, not a rounded copy's.
+// scaled is the height the page shows it at, if that is not the file's. more: extra lines, such as the printed height. faults: whether any are known.
+function download(files, { faults = false, more = [] } = {}) {
+  const told = make('p'); told.setAttribute('role', 'status');
+  const rows = files.map((f) => {
+    const row = make('div', '', { className: 'v3-file' }); const words = make('div');
+    words.append(make('strong', f.label), make('small', `${size(f.bytes)}, ${f.tall.toFixed(1).replace(/\.0$/, '')} mm tall${f.simplified ? '. Simplified, not the full model' : ''}${f.pieces ? '. Joined from the pieces on this page, so not the print file' : ''}${f.scaled ? `. Shown here at ${Math.round(f.scaled)} mm` : ''}`));
+    const get = button('Download', async () => {
+      get.disabled = true;
+      try {
+        const solid = await f.read((done) => { get.textContent = done < 1 ? `${Math.round(done * 100)}%` : 'Almost\u2026'; });
+        save(solid, f.name);
+        told.textContent = 'Check your downloads. If nothing arrived, open this page in your usual browser and try again.';
+      } catch { told.textContent = 'The download failed. Try again.'; }
+      get.textContent = 'Download'; get.disabled = false;
+    }, { ariaLabel: `Download ${f.label}` });
+    row.append(words, get); return row;
+  });
+  const line = (some, text) => (some.length ? [`${some.length < files.length ? `${some.map((f) => f.label).join(', ')}: ` : ''}${text}`] : []);
+  const about = [
+    ...line(files.filter((f) => f.exact && !f.simplified), 'the full model, with every triangle exact.'),
+    ...line(files.filter((f) => f.exact && f.simplified), 'the lighter copy, with every triangle exact.'),
+    ...line(files.filter((f) => !f.exact), 'for viewing, not a print file. Corners are rounded by less than 0.01 mm, so a mesh check may find small faults.'),
+  ].map((t) => t[0].toUpperCase() + t.slice(1));
+  sheet('Download STL', ...rows, make('p', `${faults ? 'There are known faults, and this' : 'This'} has not been checked for printing.`), ...[...more, ...about].map((t) => make('p', t)), told);
+}
+// Another rarely used button, at the end of a bar's "More".
+function rare(box, extra) { box.querySelector('.more-box>div').append(extra); }
+return { bar, rare, key, download, measure, save, sheet, size };
+})();
+</script><script>'use strict';
+// A review page on a phone. The model or picture has the whole screen. Over it: the question, one
+// line that says what is on screen and opens the list of everything there is to look at, and a
+// button to the next of those. Under it: one row, which ends with Answer. A layout says what there
+// is to look at and what the row holds; everything else it can do waits at the end of the list.
+// On a computer none of this shows and the layout is as it was.
+window.Phone = (() => {
+const narrow = matchMedia('(max-width:699px),(max-height:520px)');
+// ?show=<one of the models that the page's body names>: that model and nothing else, on any screen, to
+// send to people who don't need the review. Anything else in the address opens the page as usual.
+const asked = new URLSearchParams(location.search).get('show');
+const alone = (document.body.dataset.alone || '').split(' ').includes(asked) ? asked : '';
+if (alone && location.hash) history.replaceState(history.state, '', location.pathname + location.search); // a marked spot is about the review
+const on = () => Boolean(alone) || narrow.matches;
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A question of several sentences shows its first; Answer opens with all of it.
+const brief = (text) => (text.length > 46 && /^.{12,}?[?.!](?=\s)/.exec(text) || [text])[0];
+
+// The question in full, for the top of a last step that does not have it, when the screen shows only its start.
+const inFull = (ask) => (brief(ask) === ask ? [] : [make('p', ask, { className: 'ph-full' })]);
+
+// ask: the question. note: a line that may not wait for a tap, such as whose opinion the faults are. groups(): [{name, chips, items}], what there is to look at, in the order that the
+// next button goes through it; `known` marks the known problems. An item is {key, over, name, short, icon, said, more: [text]}. A group of
+// `pictures` shows each item's {picture, number, marked} in a grid. A group
+// that is `aside` stands in the list only, and its items do something else: {act, current}.
+// home: the key of the whole figure; on anything else, a cross goes back to it. go(item): bring it on screen. row(item): what stands left of Answer. tools(): [[words, act]], at the
+// end of the list. moved: the page's own elements, kept in the list while this is a phone.
+// answer(): open the last step; without it there is no such button. count(): how many answers there are. sheet(box): open a dialog as the
+// page opens its own, so that Back closes it. changed(on): the screen has turned into a phone's, or back.
+function create({ about, ask, note = '', home = '', groups, go, row, tools = () => [], moved = [], answer, count = () => 0, sheet, changed }) {
+  const top = make('p', alone ? about.name : brief(ask), { id: 'ph-ask' }); if (alone && about.which) top.append(make('small', about.which)); if (note && !alone) top.append(make('small', /^.*?[.!?](?=\s|$)|^.*/.exec(note)[0]));
+  const open = () => { fill(); sheet(list); const on = list.querySelector('.ph-grid [aria-current=true]'); if (on) on.scrollIntoView({ block: 'nearest' }); };
+  const place = button('', open, { id: 'ph-place' });
+  const next = button('\u203a', () => step(1), { id: 'ph-next' });
+  const left = make('div', '', { id: 'ph-left' });
+  const last = button('Answer', answer, { id: 'ph-answer' });
+  const out = button('\u00d7', () => to(home), { id: 'ph-out', ariaLabel: 'Back to the whole figure', hidden: true });
+  const strip = make('div', '', { id: 'ph-strip' }); strip.append(out, place, next);
+  const bar = make('div', '', { id: 'ph-row' }); bar.append(left, ...(answer ? [last] : []));
+  const told = make('p', '', { id: 'ph-told', hidden: true }); told.setAttribute('role', 'status');
+  const list = make('dialog', '', { id: 'ph-list', ariaLabel: 'What to look at' });
+  const body = make('div', '', { id: 'ph-body' }); const own = make('div', '', { id: 'ph-own' });
+  const head = make('div', '', { className: 'ph-top' }); head.append(make('strong', 'Look at'), button('Close', () => leave(), { className: 'ph-close' }));
+  list.append(head, body, own);
+  document.body.append(top, strip, bar, told, list);
+  if (alone) { // about: the page's {name, which: the model's own name where the page has several, words: what its visitors should know, flaws: whether it has known problems}
+    document.body.classList.add('ph-alone');
+    const more = make('dialog', '', { id: 'ph-about', ariaLabel: 'About this model' }); document.body.append(more); const show = sheets(more);
+    const close = button('Close', () => more.close(), { className: 'ph-close' }); const title = make('div', '', { className: 'ph-top' }); title.append(make('strong', about.name), close);
+    const query = new URLSearchParams(location.search); query.delete('show'); const left = String(query);
+    const detail = make('div', '', { className: 'ph-chips' });
+    more.append(title, ...[about.which, ...about.words].filter(Boolean).map((t) => make('p', t)), detail, make('a', `See the whole page${about.flaws ? ', with its known problems' : ''}`, { href: `${location.pathname}${left && `?${left}`}` }));
+    document.body.append(button('About', () => {
+      detail.replaceChildren(...tools().filter(([words]) => words === FULL).map(([words, act]) => button(words, () => { more.close(); act(); }))); show(more);
+    }, { id: 'ph-more' }));
+  }
+  let now = null; // the item on screen
+  let astray = false; // fingers have zoomed or moved the view since
+  if (window.StlStage) StlStage.onStray(() => { if (astray || !home) return; astray = true; out.hidden = false; });
+
+  const all = () => groups().filter((g) => !g.aside).flatMap((g) => g.items);
+  const find = (key) => all().find((i) => i.key === key);
+  // Close the list as Back does, then do what was tapped.
+  function leave(act) { if (act) addEventListener('popstate', () => act(), { once: true }); history.back(); }
+  function to(key) { const item = find(key) || all()[0]; now = item.key; astray = false; go(item); draw(); }
+  function step(by) { const items = all(); const k = items.findIndex((i) => i.key === now); to(items[(k + by + items.length) % items.length].key); }
+  function draw() {
+    if (!on()) return;
+    const items = all(); const item = items.find((i) => i.key === now) || items[0]; if (!item) return;
+    now = item.key; out.hidden = !home || (now === home && !astray);
+    const words = make('span', '', { className: 'ph-words' }); words.append(make('small', item.over), make('b', item.name));
+    place.replaceChildren(item.icon ? item.icon() : make('i', '\u2630', { className: 'ph-menu' }), words);
+    place.setAttribute('aria-label', `${item.over}: ${item.name}. Open the list`);
+    const after = items[(items.indexOf(item) + 1) % items.length];
+    next.hidden = items.length < 2; next.setAttribute('aria-label', `Next: ${after.short || after.name}`);
+    left.replaceChildren(...row(item).filter(Boolean));
+    const n = count(); last.textContent = n ? `Answer \u00b7 ${n}` : 'Answer'; last.setAttribute('aria-label', n ? `Answer, ${n} so far` : 'Answer');
+  }
+  function fill() {
+    const item = find(now);
+    const line = (i) => {
+      const b = button('', () => leave(i.act || (() => to(i.key)))); b.setAttribute('aria-current', String(i.act ? i.current : i.key === now));
+      if (i.picture) {
+        b.append(make('img', '', { src: i.picture, alt: '' }), make('span', `${i.number}${i.marked ? ' \u2665\uFE0E' : ''}`)); b.classList.toggle('marked', i.marked);
+        b.setAttribute('aria-label', `${i.short}${i.marked ? ', picked' : ''}`); return b;
+      }
+      if (i.icon) b.append(i.icon());
+      b.append(make('span', i.short || i.name), ...(i.said ? [make('em', i.said)] : []));
+      return b;
+    };
+    const about = make('section', '', { className: 'ph-about' });
+    about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
+    const extra = [...tools(), [Mirror.on() ? 'Stop mirroring' : 'Mirror left to right', () => Mirror.set(!Mirror.on())]];
+    body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
+      const box = make('section'); const lines = make('div', '', { className: `${g.known ? 'ph-known ' : ''}${g.pictures ? 'ph-grid' : g.chips ? 'ph-chips' : 'ph-lines'}` });
+      lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
+    }));
+    tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
+  }
+  const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
+  // The page's own elements stand in the list on a phone, and go back where they were on a computer.
+  const homes = moved.filter(Boolean).map((e) => { const mark = document.createComment(''); e.before(mark); return [e, mark]; });
+  function arrange() {
+    document.body.classList.toggle('ph', on());
+    homes.forEach(([e, mark]) => { if (on()) own.append(e); else mark.after(e); });
+    if (!on() && list.open) history.back();
+    if (changed) changed(on()); draw();
+  }
+  narrow.addEventListener('change', arrange);
+  let quiet = 0;
+  function say(text) { told.textContent = text; told.hidden = false; clearTimeout(quiet); quiet = setTimeout(() => { told.hidden = true; }, 2600); }
+  // The part of the view that nothing stands over, in pixels: the question and the strip lie on the
+  // backdrop above and below a standing figure. Sideways they are in the corners, beside it.
+  function room(box) {
+    const wide = box.clientWidth; const tall = box.clientHeight; const at = box.getBoundingClientRect();
+    if (wide > tall && !(alone && tall > 520)) return { top: 10, tall: tall - 20, wide };
+    const above = Math.max(0, ...[top, document.getElementById('models')].filter((e) => e && e.offsetHeight).map((e) => e.getBoundingClientRect().bottom - at.top)) + 6;
+    const below = Math.max(0, at.bottom - strip.getBoundingClientRect().top) * (strip.offsetHeight ? 1 : 0) + 8;
+    return { top: above, tall: Math.max(80, tall - above - below), wide };
+  }
+  // The view, for a stage's fly(), that shows a whole figure as large as that room allows.
+  function whole(box, points, centre) {
+    let half = 0; let low = Infinity; let high = -Infinity;
+    for (let i = 0; i < points.length; i += 3) {
+      const x = Math.abs(points[i] - centre[0]); const z = points[i + 2];
+      if (x > half) half = x; if (z < low) low = z; if (z > high) high = z;
+    }
+    const free = room(box); const mm = Math.max((2 * half) / (free.wide * 0.95), (high - low) / (free.tall * 0.97));
+    const up = box.clientHeight / 2 - (free.top + free.tall / 2);
+    return { at: [centre[0], centre[1], (low + high) / 2 - up * mm], width: Math.min(box.clientWidth, box.clientHeight) * mm };
+  }
+  return { start: arrange, open, draw, to, step, leave, say, whole, now: () => now, list,
+    // Nothing but the model and what is asked about it, while someone marks a spot.
+    pointing(yes) { document.body.classList.toggle('ph-pointing', yes); } };
+}
+// One control for two versions on the same large view: a tap anywhere on it changes over.
+function flip(names, k, change) {
+  const b = button('', () => change(1 - k), { className: 'ph-flip', ariaLabel: `Showing ${names[k]}. Show ${names[1 - k]}` });
+  b.append(...names.map((n, i) => make('span', n, { className: i === k ? 'on' : '' }))); return b;
+}
+// One of several, a button each. pressed(i), pick(i). answers: they are about a problem, so they look unlike the models' buttons.
+function choice(names, pressed, pick, label, answers = false) {
+  const box = make('div', '', { className: `ph-choice${answers ? ' ph-answers' : ''}` }); box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+  box.append(...names.map((n, i) => { const b = button(n, () => pick(i)); b.setAttribute('aria-pressed', String(pressed(i))); return b; }));
+  return box;
+}
+// The switches of the fragility maps, for tools(), and their key over the view while one is on.
+function maps(bar) {
+  StlStage.onMap(() => { document.body.classList.toggle('ph-map', Boolean(StlStage.map())); });
+  return () => [...bar.querySelectorAll('.v3-map button')].filter(() => StlStage.mapped())
+    .map((b) => [`${b.getAttribute('aria-pressed') === 'true' ? 'Hide' : 'Colour'}: ${b.textContent.toLowerCase()}`, () => b.click()]);
+}
+const FULL = 'Load full detail';
+// A button that copies the address showing one model alone. which(): what goes after ?show=.
+async function link(which) {
+  const query = new URLSearchParams(location.search); query.set('show', which); const text = `${location.origin}${location.pathname}?${query}`;
+  try { await navigator.clipboard.writeText(text); return true; } catch { prompt('Copy this link', text); return false; }
+}
+function linker(which) {
+  const words = 'Copy link to this model'; let quiet = 0;
+  return button(words, async (e) => { const b = e.currentTarget; if (!await link(which())) return; b.textContent = 'Link copied'; clearTimeout(quiet); quiet = setTimeout(() => { b.textContent = words; }, 2600); }, { className: 'ph-link' });
+}
+// For a layout whose dialogs have no step in the history of their own: sheet(box) opens one so that Back closes it.
+function sheets(...boxes) {
+  const add = (d) => {
+    d.addEventListener('cancel', (e) => { if (history.state && history.state.sheet) { e.preventDefault(); history.back(); } });
+    d.addEventListener('close', () => { if (history.state && history.state.sheet) history.back(); });
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  };
+  boxes.forEach(add); if (history.state && history.state.sheet) history.replaceState(null, '');
+  addEventListener('popstate', () => { if (!(history.state && history.state.sheet)) boxes.filter((d) => d.open).forEach((d) => d.close()); });
+  return (d) => { if (!boxes.includes(d)) { boxes.push(d); add(d); } history.pushState({ sheet: true }, ''); d.showModal(); };
+}
+return { on, alone, FULL, link, linker, inFull, create, flip, choice, maps, sheets, make, button };
+})();
+</script><script>'use strict';
+// A page may serve a full model behind a lighter copy. A 3D view opens on the lighter one, then the
+// full one takes its place. Each is about 11 MB, so a phone waits for a tap. On top of stage.js.
+window.FullDetail = (() => {
+const make = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let sharp = !matchMedia('(pointer:coarse)').matches && !matchMedia('(max-width:699px),(max-height:520px)').matches && !(navigator.connection || {}).saveData && !(navigator.deviceMemory < 4);
+let asked = false; // by a tap, which holds for the whole page
+const tooBig = new Set(); // addresses of full models this device could not hold
+const refining = new Set();
+// label: says "Simplified" on the view, and goes once that is no longer true. url: of the full model,
+// if there is one. ready(mesh): optional; makes what is shown from it. quiet(): nobody is turning the
+// view. done(shown, held): it is on screen. lost(): the device then took the 3D memory back.
+function refine(label, { url, bytes, stage, ready = (mesh) => mesh, quiet = () => stage().resting(), done, lost }) {
+  const own = new AbortController(); const { signal } = own;
+  let busy = false;
+  const me = { go, stop() { own.abort(); refining.delete(me); } };
+  if (!url) return me; // the label stays as the page was built
+  function offer() {
+    busy = false;
+    if (tooBig.has(url)) { label.textContent = 'Simplified'; return; }
+    const b = make('button', 'Full detail', { type: 'button', className: 'pill' });
+    b.onclick = () => { sharp = true; asked = true; refining.forEach((r) => r.go()); };
+    label.replaceChildren(make('span', 'Simplified'), b); // the page's style shows one of the two
+  }
+  async function go() {
+    if (busy || signal.aborted || tooBig.has(url)) return;
+    busy = true; label.textContent = 'Simplified'; // while it waits its turn
+    try {
+      const mesh = await StlStage.fetchFull(url, (f) => { if (!signal.aborted) label.textContent = `Full detail ${Math.round(f * 100)}%`; }, bytes, signal);
+      while (!signal.aborted && !quiet()) await new Promise((on) => { setTimeout(on, 100); });
+      if (signal.aborted) return;
+      if (!sharp) { offer(); return; } // turning was slow meanwhile
+      stage().canvas.addEventListener('webglcontextlost', () => {
+        if (document.hidden) return; // a phone does that to any page out of sight
+        tooBig.add(url); me.stop(); lost();
+      }, { signal });
+      const shown = ready(mesh); const held = stage().swap(shown);
+      refining.delete(me); label.hidden = true; done(shown, held);
+    } catch { if (!signal.aborted) offer(); }
+  }
+  refining.add(me); label.hidden = false; label.textContent = 'Simplified';
+  if (sharp) go(); else offer();
+  return me;
+}
+// Not told of frames where the view flies by itself: it does so as a page opens, while loading
+// makes any computer slow. Given how long each frame took to come after it was asked for, says when most
+// of the last ten were slow. Not the time between frames: a slow finger asks for few.
+function pacer() {
+  let waits = [];
+  return (waited) => {
+    if (waited < 5000) waits.push(waited); // longer is a page that was put away
+    if (waits.length < 10) return false;
+    const typical = waits.sort((a, b) => a - b)[5];
+    waits = [];
+    return typical > 45;
+  };
+}
+// slowed(): turning is slow here, so do not add full models unless someone asks.
+// giveUp(url): this device could not hold that one.
+return { refine, pacer, giveUp(url) { tooBig.add(url); }, slowed() { if (!asked) sharp = false; } };
+})();
+</script><script>'use strict';
+// Every file sits on one grid, so corners on a cut are equal to the last bit.
+function join(meshes) {
+  const corners = meshes.reduce((n, m) => n + m.points.length / 3, 0);
+  const points = new Float32Array(corners * 3);
+  const bits = new Int32Array(points.buffer);
+  const index = new Uint32Array(meshes.reduce((n, m) => n + m.index.length, 0));
+  const slots = new Int32Array(2 ** Math.ceil(Math.log2(corners * 2))).fill(-1);
+  let used = 0; let at = 0;
+  for (const m of meshes) {
+    const from = new Int32Array(m.points.buffer, m.points.byteOffset, m.points.length);
+    const number = new Uint32Array(from.length / 3);
+    for (let i = 0; i < number.length; i += 1) {
+      const x = from[i * 3]; const y = from[i * 3 + 1]; const z = from[i * 3 + 2];
+      let h = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791);
+      h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 13;
+      for (h &= slots.length - 1; ; h = (h + 1) & (slots.length - 1)) {
+        const n = slots[h];
+        if (n < 0) { slots[h] = used; bits[used * 3] = x; bits[used * 3 + 1] = y; bits[used * 3 + 2] = z; number[i] = used; used += 1; break; }
+        if (bits[n * 3] === x && bits[n * 3 + 1] === y && bits[n * 3 + 2] === z) { number[i] = n; break; }
+      }
+    }
+    for (let i = 0; i < m.index.length; i += 1) index[at + i] = number[m.index[i]];
+    at += m.index.length;
+  }
+  return { index, points: points.slice(0, used * 3) };
+}
+</script><script>'use strict';
+// Which known faults a page shows up front. tools/review_faults.py has the format.
+window.Faults = (() => {
+const LEVELS = {
+  matters: [['serious', 'Serious only'], ['some', 'Medium too: could snap, or most people would notice'], ['small', 'Small too: everything']],
+  sure: [['measured', 'Only what we measured'], ['checked', 'Also what a second look confirmed'], ['opinion', 'Also the AI’s unconfirmed opinions']],
+};
+const MATTERS = { serious: 'Serious', some: 'Medium', small: 'Small' };
+const SURE = { measured: 'Measured', checked: 'Confirmed by a second look', opinion: 'AI’s opinion, not measured' };
+const STORE = 'warnings'; // one choice for every page of the site
+const rank = (key, value) => LEVELS[key].findIndex(([v]) => v === value);
+let mine = {}; // the reader's own choice
+try { mine = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch { /* storage may be blocked */ }
+function level(start) {
+  return Object.fromEntries(Object.keys(LEVELS).map((k) => [k, rank(k, mine[k]) < 0 ? start[k] : mine[k]]));
+}
+const upFront = (faults, at) => faults.filter((f) => Object.keys(LEVELS).every((k) => rank(k, f[k]) <= rank(k, at[k])));
+// Two choices, in words. changed() runs after either moves.
+function settings(box, start, changed) {
+  const now = level(start);
+  box.replaceChildren(...Object.entries(LEVELS).map(([key, options]) => {
+    const label = document.createElement('label');
+    label.textContent = key === 'matters' ? 'How much it matters' : 'How sure we are';
+    const pick = document.createElement('select');
+    pick.append(...options.map(([value, words]) => new Option(words, value, false, value === now[key])));
+    pick.onchange = () => {
+      now[key] = pick.value; mine = { ...now };
+      try { localStorage.setItem(STORE, JSON.stringify(now)); } catch { /* it then lasts until the page closes */ }
+      changed();
+    };
+    label.append(pick);
+    return label;
+  }));
+}
+// Worst first, then surest, then the panel file's order. A reader's levels do not change
+// it, so a fault keeps its number.
+const order = (faults) => [...faults].sort((a, b) => rank('matters', a.matters) - rank('matters', b.matters) || rank('sure', a.sure) - rank('sure', b.sure));
+
+// A fault's mark, the same on the model and in the list. How much it matters is its
+// shape and colour; a hollow, dashed one is only an opinion. The list says both in words.
+const SHAPE = { serious: '-5.4,-13 5.4,-13 13,-5.4 13,5.4 5.4,13 -5.4,13 -13,5.4 -13,-5.4', some: '0,-16 16,12 -16,12' };
+function svg(tag, more) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.entries(more).forEach(([k, v]) => n.setAttribute(k, v));
+  return n;
+}
+function mark(f, number) {
+  const g = svg('g', { class: `fault-mark ${f.matters}${f.sure === 'opinion' ? ' unsure' : ''}` });
+  const text = svg('text', { y: f.matters === 'some' ? 9 : 5 }); text.textContent = number;
+  g.append(SHAPE[f.matters] ? svg('polygon', { points: SHAPE[f.matters] }) : svg('circle', { r: 13 }), text);
+  return g;
+}
+function icon(f, number, size = 30) {
+  const box = svg('svg', { viewBox: '-18 -18 36 36', width: size, height: size, class: 'fault-icon', 'aria-hidden': 'true' });
+  box.append(mark(f, number));
+  return box;
+}
+
+// One fault in a list: a line that says what, how bad and how sure. Tap it to go to the
+// spot, for the rest of the words, and to say what you think of it.
+const ANSWERS = ['Fix this', 'Leave it', 'Not a problem'];
+// Until 27 Dec 2026 the choices were "I see it", "I don't see it" and "Don't mind", then
+// "Fix this", "Leave it" and "I don't see it". "Don't mind" means the same as "Leave it".
+// The other two never said what to do, so they stay as they were written, and the row asks.
+const EARLIER = ['I see it', 'I don’t see it'];
+// An answer that says what to do, or nothing. Only these are counted and copied.
+const settled = (answer) => (ANSWERS.includes(current(answer)) ? current(answer) : undefined);
+const current = (answer) => (answer === 'Don’t mind' ? 'Leave it' : answer);
+// The answers as lines to paste, one per kind: "Fix this: Thin wrist; Flat feet".
+// Names what was left out, so silence is not taken for "fine". get(fault) is its answer.
+function lines(faults, get) {
+  const left = faults.filter((f) => !settled(get(f))).length;
+  return [...ANSWERS.map((a) => [a, faults.filter((f) => settled(get(f)) === a).map((f) => f.name)]).filter(([, names]) => names.length)
+    .map(([a, names]) => `${a}: ${names.join('; ')}`), ...(left ? [`Not answered: ${left} problem${left > 1 ? 's' : ''}`] : [])];
+}
+// before: what was answered about an earlier version of the model, if anything.
+function row(f, number, saved, show, answered, before) {
+  let answer = current(saved);
+  const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+  const li = make('li');
+  const go = make('button', '', { type: 'button', className: 'go', onclick: () => show(li) });
+  const words = make('span'); const said = make('i', '', { className: 'said' });
+  words.append(make('b', f.name), make('small', [MATTERS[f.matters], SURE[f.sure], f.already ? 'There before' : ''].filter(Boolean).join(' · ')));
+  go.append(icon(f, number), words, said);
+  const body = make('div', '', { className: 'body' });
+  const marks = make('div', '', { className: 'marks' }); marks.setAttribute('role', 'group'); marks.setAttribute('aria-label', `Your answer: ${f.name}`);
+  const asks = make('p', before ? `Your “${current(before)}” was about an earlier version of this model.` : `Your earlier answer, “${answer}”, is no longer a choice.`, { className: 'earlier' });
+  const paint = () => {
+    asks.hidden = !(EARLIER.includes(answer) || (before && !answer)); said.textContent = settled(answer) || '';
+    [...marks.children].forEach((b) => b.setAttribute('aria-pressed', String(answer === b.textContent)));
+  };
+  marks.append(...ANSWERS.map((a) => make('button', a, { type: 'button', onclick: () => { answer = answer === a ? undefined : a; paint(); answered(answer); } })));
+  body.append(make('p', f.text), make('small', [f.if_left, f.fix].filter(Boolean).join(' · ')), marks, asks);
+  paint(); li.append(go, body);
+  return li;
+}
+const about = (f) => [MATTERS[f.matters], SURE[f.sure]].join(' \u00b7 ');
+// The one on screen now.
+function open(li, on) {
+  li.classList.toggle('on', on);
+  li.firstElementChild.setAttribute('aria-expanded', String(on));
+}
+return { ANSWERS, about, level, upFront, settings, order, svg, mark, icon, row, open, current, settled, lines };
+})();
+</script><script>'use strict';
+// Numbered marks on the 3D model, matching the numbers in the list of known faults.
+// Each stands beside its spot with a line to it, so it does not cover what it marks.
+// Faded: the spot is behind the model. The chosen fault has a ring as well.
+window.Pins = (() => {
+const svg = Faults.svg;
+const APART = 34; // pixels between marks
+const NARROW = 260; // a view narrower than this gets smaller marks
+// Moves marks off each other and off `solid`, the page's own buttons and labels over
+// the view: [{left, top, right, bottom}]. ring: {x, y, r} round the chosen spot, also kept
+// clear. heads: [{hx, hy}], changed in place.
+function spread(heads, wide, tall, solid = [], apart = APART, ring = null) {
+  const inside = (h) => { h.hx = Math.min(Math.max(h.hx, 18), wide - 18); h.hy = Math.min(Math.max(h.hy, 20), tall - 18); };
+  const outside = (h) => {
+    if (!ring) return;
+    const dx = h.hx - ring.x; const dy = h.hy - ring.y; const long = Math.hypot(dx, dy); const need = ring.r + 16;
+    if (long >= need) return;
+    h.hx = ring.x + (long ? dx / long : 0) * need; h.hy = ring.y + (long ? dy / long : -1) * need;
+  };
+  const clear = (h) => solid.forEach((s) => {
+    if (h.hx < s.left - 18 || h.hx > s.right + 18 || h.hy < s.top - 18 || h.hy > s.bottom + 18) return;
+    h.hy = (s.top + s.bottom) / 2 < tall / 2 ? s.bottom + 20 : s.top - 20;
+  });
+  for (let k = 0; k < 30; k += 1) {
+    heads.forEach((a, i) => heads.slice(i + 1).forEach((b) => {
+      let dx = b.hx - a.hx; let dy = b.hy - a.hy;
+      if (Math.hypot(dx, dy) >= apart) return;
+      if (Math.hypot(dx, dy) < 0.5) { dx = 1; dy = 0.2; }
+      const long = Math.hypot(dx, dy); const push = (apart - Math.min(long, apart)) / 2 / long;
+      a.hx -= dx * push; a.hy -= dy * push; b.hx += dx * push; b.hy += dy * push;
+    }));
+    heads.forEach((h) => { outside(h); inside(h); clear(h); });
+  }
+  return heads;
+}
+// The angle a fault was given is the one that shows it, so there it is never "behind".
+function facing(pose, view) {
+  const turned = Math.abs((((pose.az - view.az) % 360) + 540) % 360 - 180);
+  return turned < 25 && Math.abs(pose.el - view.el) < 20;
+}
+// box: the element that holds the 3D view. stage(): its stage, or null. height: mm it shows.
+// solid(): the elements over it that a mark must not hide under. tap(item): a mark was tapped.
+function create(box, { stage, height, solid, tap }) {
+  const top = svg('svg', { class: 'pins', 'aria-hidden': 'true' }); // the list says the same in words
+  box.append(top);
+  let items = []; let now = null; let heads = []; let behind = new Map(); let later = 0;
+  // Call whenever the model moves. Looking behind the model is slow, so only once it stops.
+  function follow(moving) {
+    clearTimeout(later);
+    const s = stage(); top.replaceChildren(); heads = [];
+    if (!s || !items.length) return;
+    const wide = box.clientWidth; const tall = box.clientHeight; const pose = s.pose();
+    if (moving) later = setTimeout(follow, 160);
+    else behind = new Map(items.map((i) => [i, !facing(pose, i.view) && s.locate(i.view.at, i.view.width / 6).hidden]));
+    const scale = wide < NARROW ? 0.78 : 1;
+    const near = now && pose.zoom > 2; // close in, the others would only cover it
+    for (const item of near ? [now] : items) {
+      const p = StlStage.project(item.view.at, pose, height, wide / tall); const x = p.x * wide; const y = p.y * tall;
+      if (x < 0 || y < 0 || x > wide || y > tall) continue;
+      const r = item === now ? Math.min(Math.max(17, (item.view.width / 6 / height) * tall * pose.zoom), tall * 0.42) : 0;
+      heads.push({ item, x, y, r, hx: x + (r ? r * 0.75 + 12 : 0), hy: y - (r ? r * 0.75 + 12 : APART * scale) });
+    }
+    const at = box.getBoundingClientRect();
+    spread(heads, wide, tall, [...solid()].map((e) => e.getBoundingClientRect()).filter((b) => b.width)
+      .map((b) => ({ left: b.left - at.left, right: b.right - at.left, top: b.top - at.top, bottom: b.bottom - at.top })), APART * scale, heads.find((h) => h.r));
+    for (const h of [...heads].sort((a, b) => (a.item === now) - (b.item === now))) {
+      const g = svg('g', { class: `pin${behind.get(h.item) ? ' behind' : ''}${h.item === now ? ' now' : ''}` });
+      if (h.r) g.append(svg('circle', { class: 'halo', cx: h.x, cy: h.y, r: h.r }), svg('circle', { class: 'target', cx: h.x, cy: h.y, r: h.r }));
+      else g.append(svg('circle', { class: 'dot', cx: h.x, cy: h.y, r: 3.5 }));
+      const long = Math.hypot(h.hx - h.x, h.hy - h.y);
+      if (long > h.r) { const k = h.r / long; g.append(svg('line', { x1: h.x + (h.hx - h.x) * k, y1: h.y + (h.hy - h.y) * k, x2: h.hx, y2: h.hy })); }
+      const mark = Faults.mark(h.item, h.item.n); mark.setAttribute('transform', `translate(${h.hx} ${h.hy})${scale < 1 ? ` scale(${scale})` : ''}`);
+      g.append(mark); top.append(g);
+    }
+  }
+  // The marks let every touch through to the model, so a drag that starts on one still
+  // turns it. A tap is read from the click, which comes after the finger has gone: a page
+  // that moves things on a tap would otherwise put a button under that same tap.
+  let from = null;
+  box.addEventListener('pointerdown', (e) => { from = e.isPrimary && !e.button ? { x: e.clientX, y: e.clientY } : null; });
+  box.addEventListener('click', (e) => {
+    if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9 || box.classList.contains('aiming')) return;
+    const b = box.getBoundingClientRect();
+    const [near] = heads.map((h) => ({ h, d: Math.hypot(h.hx - e.clientX + b.left, h.hy - e.clientY + b.top) })).filter((o) => o.d < 24).sort((a, c) => a.d - c.d);
+    if (near) tap(near.h.item);
+  });
+  return { follow, set(list, chosen = null) { items = list; now = chosen; follow(); } };
+}
+return { create, spread, facing };
+})();
+</script><script>'use strict';
+// "Point at something": tap a spot on the 3D model, add a few words, and get a
+// link that opens the same page at that spot. Everything is in the link, after
+// the #, so nothing is stored and no server sees it:
+//   #point/<which model>/<x,y,z>/<az,el,width>/<model check>/<the words>
+// Millimetres and degrees, as in a fault's view. ANYONE CAN WRITE SUCH A LINK, so
+// read() refuses anything odd, and the words only ever reach the page as plain
+// text, labelled as a comment.
+window.Point = (() => {
+const START = '#point/';
+const MOST = 120; // characters; a link then fits in one Discord message in any alphabet
+const NUMBER = /^-?\d{1,4}(\.\d{1,2})?$/;
+// One line of ordinary text: no control or invisible characters, none that reverse
+// the line, and no towers of accents. Two invisible ones stay, since emoji need them.
+function clean(text) {
+  const plain = String(text).replace(/\s+/gu, ' ').replace(/(?![\u200d\ufe0f])[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Default_Ignorable_Code_Point}]/gu, '').replace(/(\p{M}{3})\p{M}+/gu, '$1');
+  return [...plain].slice(0, MOST).join('').trim();
+}
+const is = (hash) => hash.startsWith(START);
+// A short check of which files a model came from, to notice a page that has changed.
+function check(of) {
+  let h = 2166136261;
+  for (const c of String(of)) h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  return (h >>> 0).toString(36);
+}
+const round = (v, by) => Math.round(v * by) / by + 0; // + 0 turns -0 into 0
+function write({ key, version, at, az, el, width, note }) {
+  const turn = ((Math.round(az) % 360) + 360) % 360;
+  // Chat apps drop punctuation from the end of a link, so all of it is encoded.
+  const words = encodeURIComponent(clean(note)).replace(/[.!~*'()]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`).replace(/%20/g, '+');
+  return `${START}${key}/${at.map((v) => round(v, 10))}/${[turn, Math.round(el), round(width, 10)]}/${version}/${words}`;
+}
+// The link's contents, or null if any part is not what write() could have made.
+function read(hash, { centre, height }) {
+  if (!is(hash) || hash.length > 3000) return null;
+  const [key, spot, view, version, ...rest] = hash.slice(START.length).split('/');
+  const numbers = (text) => { const all = (text || '').replace(/%2C/gi, ',').split(','); return all.length === 3 && all.every((t) => NUMBER.test(t)) ? all.map(Number) : null; };
+  const at = numbers(spot); const angle = numbers(view);
+  if (!/^[\w-]{1,40}$/.test(key) || !/^[0-9a-z]{1,8}$/.test(version || '') || !at || !angle || !rest.length) return null;
+  const [az, el, width] = angle;
+  if (at.some((v, i) => Math.abs(v - centre[i]) > 2 * height) || Math.abs(az) > 360 || Math.abs(el) > 89 || width < height / 100 || width > height * 3) return null;
+  try { return { key, version, at, az, el, width, note: clean(decodeURIComponent(rest.join('/').replace(/\+/g, ' '))) }; } catch { return null; }
+}
+
+// Which of a page's models ([{key, version}]) a link means. A letter can move to
+// another model when a page gains one, so the model itself counts for more.
+function find(models, { key, version }) {
+  return models.find((m) => m.key === key && m.version === version) || models.find((m) => m.version === version) || models.find((m) => m.key === key);
+}
+
+// The spots a reader has pointed at, on this device until they copy them.
+// changed() runs after any change. name(spot): what to call its model now.
+function keeper(store, changed, name = (p) => p.label) {
+  let all = []; // [{hash, label, note}], hash being the part of the link that write() made
+  try { all = JSON.parse(localStorage.getItem(store) || '[]').filter((p) => p && is(String(p.hash)) && [p.label, p.note].every((t) => typeof t === 'string')); } catch { /* storage may be blocked */ }
+  const save = () => {
+    try { localStorage.setItem(store, JSON.stringify(all)); } catch { /* it then lasts until the page closes */ }
+    changed();
+  };
+  return {
+    count: () => all.length,
+    // Adds a spot, or replaces `old`, the same spot with other words. Returns it.
+    put(spot, old) {
+      if (all.includes(old)) all[all.indexOf(old)] = spot; else all.push(spot);
+      all = all.filter((p) => p === spot || p.hash !== spot.hash);
+      save();
+      return spot;
+    },
+    // Returns a function that puts them back.
+    clear() { const old = all; all = []; save(); return () => { all = old; save(); }; },
+    lines: () => all.map((p) => `${said(name(p), p.note)}\n${address()}${p.hash}`),
+    // A list with a Remove button on each.
+    draw(list) {
+      list.replaceChildren(...all.map((p) => {
+        const li = make('li'); const what = said(name(p), p.note);
+        li.append(make('span', what), button('Remove', () => { all = all.filter((one) => one !== p); save(); }, { ariaLabel: `Remove ${what}` }));
+        return li;
+      }));
+    },
+  };
+}
+const address = () => location.href.split(/[?#]/)[0];
+const said = (label, note) => `${label}: ${note ? `\u201c${note}\u201d` : 'look at this spot'}`;
+
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A line over the page for a link that cannot be followed.
+function notice(...lines) {
+  const box = make('div', '', { className: 'point-notice' }); box.setAttribute('role', 'alert');
+  box.append(...lines, button('Close', () => box.remove()));
+  document.body.append(box);
+}
+
+// box: where the panel goes. areas: the elements that hold a 3D view.
+// views(): the models on screen, [{key, label, version, box, stage}]; stage may be null.
+// go(comment): bring that model and angle on screen and return its key, or '' if it is gone.
+// kept: a keeper(). copyAll(): copy everything the reader has answered.
+// ready(): optional; make sure there is a 3D view to tap.
+// changed(on): the panel has opened or closed.
+// brisk(): on a phone. The panel is then only the words and Add; pressing and holding the model starts it too. added(): what then says so.
+const mouse = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
+function create({ box, areas, title, centre, height, views, go, changed, kept, copyAll, ready = () => {}, brisk = () => false, added = () => {} }) {
+  let mode = ''; // '', 'aim', 'write', 'added' or 'read'
+  let mine = null; // this spot in `kept`, once it is there
+  let spot = null; // {key, at, az, el, width}, and the rest of a link's contents
+  const ring = make('i', '', { className: 'point-ring', hidden: true });
+  const words = make('textarea', '', { rows: 2, maxLength: MOST, placeholder: 'For example: right cuff joins the collar', ariaLabel: 'What about this spot?' });
+  const where = make('p'); where.setAttribute('role', 'status');
+  const viewOf = (key) => views().find((v) => v.key === key);
+
+  let seen = 0; let later = 0;
+  // Call whenever the model moves. Looking behind the model is slow, so not every time.
+  function follow(moving) {
+    const v = spot && viewOf(spot.key);
+    if (!v || !v.stage) { ring.hidden = true; return; }
+    if (ring.parentNode !== v.box) v.box.append(ring);
+    const p = StlStage.project(spot.at, v.stage.pose(), height, v.box.clientWidth / v.box.clientHeight);
+    ring.style.left = `${p.x * 100}%`; ring.style.top = `${p.y * 100}%`;
+    clearTimeout(later);
+    if (moving && performance.now() - seen < 120) { later = setTimeout(follow, 140); return; }
+    ring.hidden = v.stage.locate(spot.at, 1).hidden; seen = performance.now();
+  }
+  function open(next, ...parts) {
+    const was = mode; mode = next;
+    box.replaceChildren(...parts); box.hidden = false;
+    areas.forEach((a) => a.classList.toggle('aiming', next === 'aim' || next === 'write'));
+    if (!was) changed(true);
+  }
+  function stop() {
+    if (!mode) return;
+    mode = ''; spot = null; follow();
+    box.hidden = true; box.replaceChildren();
+    areas.forEach((a) => a.classList.remove('aiming'));
+    changed(false);
+  }
+  const row = (...parts) => { const r = make('div', '', { className: 'point-row' }); r.append(...parts); return r; };
+  function aim() {
+    ready();
+    spot = null; mine = null; follow(); // words left by the Back button are still here
+    where.textContent = brisk() ? 'Tap the spot. Drag to turn, pinch to zoom.' : mouse() ? 'Click the spot on the model. You can still drag to turn it, or scroll to zoom in.' : 'Tap the spot on the model. You can still drag to turn it, or pinch to zoom in.';
+    open('aim', where, row(button('Cancel', stop)));
+  }
+  // A spot someone shares is one of their answers too.
+  function hold() {
+    const v = viewOf(spot.key); const note = clean(words.value);
+    mine = kept.put({ hash: write({ ...spot, version: v.version, note }), label: v.label, note }, mine);
+    return mine;
+  }
+  function message() {
+    const p = hold();
+    return `${title}, ${said(p.label, p.note)}\n${address()}${p.hash}`;
+  }
+  function add() {
+    hold(); words.value = '';
+    if (brisk()) { stop(); added(); return; }
+    open('added', make('p', 'Added to your answers. Copy them all at the end, with Finish.'),
+      row(button('Finish \u203a', copyAll, { className: 'point-main' })), row(button('Point at another', aim), button('Close', stop)));
+    box.querySelector('.point-main').focus({ preventScroll: true });
+  }
+  async function copy(b) {
+    const text = message();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch {
+      const all = make('textarea', '', { value: text, readOnly: true, rows: 4, ariaLabel: 'What to copy' });
+      box.querySelectorAll('.point-copy').forEach((n) => n.remove());
+      all.className = 'point-copy'; box.append(all); all.focus(); all.select(); b.textContent = 'Now copy the selected text';
+    }
+  }
+  async function share(b) {
+    try { await navigator.share({ text: message() }); } catch (error) { if (error.name !== 'AbortError') await copy(b); }
+  }
+  function compose() {
+    where.textContent = `On ${viewOf(spot.key).label}. ${mouse() ? 'Click' : 'Tap'} again to move the ring.`;
+    if (mode === 'write') return;
+    const copies = button('Copy link', () => copy(copies));
+    const shares = button('Share', () => share(shares));
+    if (brisk()) { words.oninput = () => {}; open('write', where, words, row(button('Cancel', () => { words.value = ''; stop(); }), button('Add', add, { className: 'point-main' }))); return; }
+    words.oninput = () => { copies.textContent = 'Copy link'; box.querySelectorAll('.point-copy').forEach((n) => n.remove()); };
+    open('write', where, words, row(button('Add to my answers', add, { className: 'point-main' })), row(copies, ...(navigator.share ? [shares] : []), button('Cancel', () => { words.value = ''; stop(); })));
+  }
+  function tapped(area, x, y) {
+    const v = views().find((one) => one.box === area);
+    if (!v || !v.stage) return;
+    const hit = v.stage.pick(x, y);
+    if (!hit) { where.textContent = `That missed the model. ${mouse() ? 'Click' : 'Tap'} on the model itself.`; return; }
+    spot = { key: v.key, ...hit };
+    compose(); words.oninput(); follow();
+  }
+  // A tap is one finger that comes up where it went down; anything else turns the model.
+  let from = null; // shared, so a finger on each of two views is not a tap
+  areas.forEach((area) => {
+    area.addEventListener('pointerdown', (e) => {
+      from = e.isPrimary && !e.button && !e.shiftKey ? { x: e.clientX, y: e.clientY, time: e.timeStamp, mouse: e.pointerType === 'mouse' } : null;
+    });
+    area.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) from = null; });
+    area.addEventListener('pointercancel', () => { from = null; });
+    area.addEventListener('pointerup', (e) => {
+      if (!from || e.timeStamp - from.time < 600) return;
+      // On a phone, a finger that rested on one spot marks it. Told by the times of the touch itself, once it
+      // ends: a timer could run on a busy phone before the page hears that the finger is moving.
+      const { x, y } = from; from = null;
+      if (brisk() && !mode) setTimeout(() => { mine = null; tapped(area, x, y); }, 60); // after the click it may end in
+    });
+    // Not on pointerup: the panel grows, and the same tap would then press what moved under it.
+    area.addEventListener('click', (e) => {
+      const tap = from; from = null;
+      if (tap && (mode === 'aim' || mode === 'write')) { tapped(area, e.clientX, e.clientY); if (tap.mouse && mode === 'write') words.focus({ preventScroll: true }); } // a finger would bring up the keyboard, over the model
+    });
+  });
+  // Show a link's spot. False if there is nothing to show; the reader is told why.
+  function show(hash) {
+    document.querySelectorAll('.point-notice').forEach((n) => n.remove());
+    const said = read(hash, { centre, height });
+    if (!said) { notice(make('p', 'This link is damaged, so its spot cannot be shown.')); return false; }
+    const key = go(said);
+    if (!key) {
+      notice(make('p', 'This link points at a model that is no longer on this page. The comment was:'), make('p', said.note || '(no words)', { className: 'point-words' }));
+      return false;
+    }
+    spot = { ...said, key };
+    const v = viewOf(key);
+    open('read', make('p', `Someone\u2019s comment on ${v.label}, from this link`, { className: 'point-who' }),
+      make('p', said.note || '(no words, just the spot)', { className: 'point-words' }),
+      ...(said.version === v.version ? [] : [make('p', 'The model has changed since this was written, so the spot may have moved.', { className: 'point-who' })]),
+      row(button('Add yours', aim), button('Close', stop)));
+    follow();
+    return true;
+  }
+  return { aim, show, stop, follow, on: () => Boolean(mode) };
+}
+return { is, check, write, read, find, keeper, create };
+})();
+</script><script>'use strict';
+const $ = (id) => document.getElementById(id);
+const PAGE = JSON.parse($('model').textContent);
+const MANY = PAGE.models; // several models, one on screen at a time; or undefined
+const versionOf = (m, i = 1) => Point.check([m.body, ...m.patches.map((p) => p.states[i].file)].map((k) => m.bytes[k]));
+// A link to a pointed-at spot knows its model; otherwise the address says which one, from 1.
+function wanted() {
+  const linked = MANY.findIndex((m) => { const said = Point.read(location.hash, m.view); return said && [0, 1].some((i) => versionOf(m, i) === said.version); });
+  const asked = Number(new URLSearchParams(location.search).get('model')) - 1;
+  return linked >= 0 ? linked : MANY[asked] ? asked : 0;
+}
+const which = MANY ? wanted() : 0;
+// The address names the model on screen, so a reload after closing a linked spot stays on it.
+if (which && new URLSearchParams(location.search).get('model') !== String(which + 1)) history.replaceState(history.state, '', `${location.pathname}?model=${which + 1}${location.hash}`);
+// Going back can bring this page back as it was left, without what was answered on another model since.
+if (MANY) addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+const M = MANY ? MANY[which] : PAGE;
+const address = Object.fromEntries([...document.querySelector('template').content.querySelectorAll('i')].map((i) => [i.dataset.key, i.dataset.src]));
+const el = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+// What the visitor answered, on their own device until they copy it: {words, marks: {fault name: answer}}
+const store = `repair:${location.pathname}:${M.title}`;
+// A choice is about these two versions of the model, so a changed file asks again.
+const pickOf = (m) => `${m.name} ${versionOf(m, 0)} ${versionOf(m)}`;
+const storeOf = (m) => (MANY ? `${store}:${m.name}` : store);
+let saved = { words: '', marks: {} };
+// With several models, the comment and the choices belong to the page and the rest to each model.
+let common = { words: '', picks: {} };
+const points = Point.keeper(`points:${location.pathname}`, () => reply());
+const stored = (key) => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; } }; // storage may be blocked
+saved = { ...saved, ...stored(storeOf(M)) };
+common = MANY ? { ...common, ...stored(store) } : saved;
+const keep = () => { try { localStorage.setItem(storeOf(M), JSON.stringify(saved)); if (MANY) localStorage.setItem(store, JSON.stringify(common)); } catch { /* as above */ } };
+
+// ---- the two views ----
+const sides = ['before', 'after'].map((id, i) => ({ box: $(id).querySelector('.solid'), ring: $(id).querySelector('.ring'), files: [M.body, ...M.patches.map((p) => p.states[i].file)], label: $(id).querySelector('figcaption').textContent, light: $(id).querySelector('.light'), full: null, refining: null, stage: null, solid: null, shown: null, held: null }));
+const [before, after] = sides;
+// Answers about an earlier version of the finished model are asked again, not kept as if about this one.
+const version = versionOf(M);
+let earlier = {};
+if (saved.of && saved.of !== version) { earlier = saved.marks; saved.marks = {}; saved.overall = ''; }
+saved.of = version;
+let leader = after; // the view being turned; the other copies it
+let spot = null; // {side, at, reach}: what the ring marks
+let seen = 0;
+let later = 0;
+function ring() {
+  for (const s of sides) if (!spot || s !== spot.side) s.ring.hidden = true;
+  if (!spot || !spot.side.solid || !spot.side.stage) return;
+  // On a phone the ring stands on whichever version is on screen.
+  const { at, reach } = spot; const side = !Phone.on() ? spot.side : away(after) ? before : after; if (!side.stage) return;
+  const p = side.stage.locate(at, reach); // looks for the model in front of the spot, which is slow
+  side.ring.hidden = p.hidden;
+  side.ring.style.left = `${p.x * 100}%`; side.ring.style.top = `${p.y * 100}%`;
+  side.ring.style.width = side.ring.style.height = `${Math.max(30, (2 * reach / M.view.height) * side.box.clientHeight * side.stage.pose().zoom)}px`;
+}
+const late = FullDetail.pacer(); let slow = false; let eased = false;
+function moved(side, moving, waited) {
+  if (!slow && moving && !side.stage.flying() && late(waited)) slow = true;
+  // Making the lighter models takes a moment, so it waits for the first rest.
+  if (slow && !eased && !moving) { eased = true; FullDetail.slowed(); sides.forEach((s, i) => setTimeout(() => { if (s.stage) s.stage.lighten(); }, 60 * i)); }
+  keepStep(side, moving); pointer.follow(moving); pins.follow(moving); }
+function keepStep(side, moving) {
+  if (side !== leader) { // redrawn after a resize, or by a second finger: stay in step
+    if (leader.stage) side.stage.follow(leader.stage.pose());
+    ring(); return;
+  }
+  const other = side === before ? after : before;
+  if (other.stage && !away(other)) other.stage.follow(side.stage.pose(), moving);
+  clearTimeout(later);
+  if (moving && performance.now() - seen < 120) { later = setTimeout(ring, 140); return; }
+  ring(); seen = performance.now();
+}
+// solid is a side's own model, the one to download; shown is what is on screen.
+function put(side, solid) {
+  side.shown = solid;
+  if (!side.stage) return;
+  const old = side.held;
+  side.held = side.stage.hold(solid); side.stage.show(side.held);
+  if (old) side.stage.drop(old);
+}
+// ---- full detail ----
+// The full model takes the place of a side's own pieces, never of a mix of fixes. side.solid stays
+// the joined pieces, for the download and for a view that has to start again.
+let stand = null; // under the model, on a page that has one
+function sharpen(side) {
+  if (side.refining) side.refining.stop();
+  const fine = (M.full_3d || {})[side === before ? 'before' : 'after'];
+  if (!fine) return; // this model has none, so it says nothing
+  if (side.shown !== side.solid) { side.light.hidden = sides.some((s) => s.full && s.full === side.shown); side.light.textContent = 'Simplified'; return; }
+  side.refining = FullDetail.refine(side.light, {
+    url: address[fine.file], bytes: M.bytes[fine.file], stage: () => side.stage,
+    ready: (mesh) => ({ ...(stand ? beside(mesh, stand) : mesh), ...(side.solid.maps && { maps: side.solid.maps }) }),
+    quiet: () => side.stage && side.shown === side.solid && sides.every((s) => !s.stage || s.stage.resting()),
+    done(shown, held) { side.full = side.shown = shown; side.held = held; ring(); pointer.follow(); pins.follow(); },
+    lost() { side.full = null; side.shown = side.solid; },
+  });
+}
+// If a full model was on screen when the device ran out of memory, no view shows it again.
+function tooBig(shown) {
+  const owner = sides.find((s) => s.full && s.full === shown);
+  if (!owner) return;
+  FullDetail.giveUp(address[M.full_3d[owner === before ? 'before' : 'after'].file]); owner.full = null;
+  sides.filter((s) => s.shown === shown).forEach((s) => { put(s, owner.solid); sharpen(s); });
+}
+// Two models as one, their corners left apart.
+function beside(a, b) {
+  const both = (key, Kind) => { const out = new Kind(a[key].length + b[key].length); out.set(a[key]); out.set(b[key], a[key].length); return out; };
+  const index = both('index', Uint32Array); const from = a.points.length / 3;
+  for (let i = a.index.length; i < index.length; i += 1) index[i] += from;
+  const points = both('points', Float32Array);
+  return { index, points, normals: both('normals', a.normals.constructor), runs: StlStage.boxes(index, points) };
+}
+function start(side) {
+  side.stage = StlStage.create(side.box, { centre: M.view.centre, height: M.view.height, onView: (moving, waited) => moved(side, moving, waited) });
+  side.held = null; if (eased) side.stage.lighten();
+  if (side.shown) { put(side, side.shown); sharpen(side); }
+  const mine = side.stage;
+  // A finger on one view stops the other, or its last flick would pull this one along.
+  const canvas = side.box.querySelector('canvas');
+  const lead = () => { if (leader === side) return; if (leader.stage) leader.stage.follow(leader.stage.pose()); leader = side; };
+  side.lead = lead;
+  canvas.addEventListener('pointerdown', lead); canvas.addEventListener('wheel', lead, { passive: true });
+  // A phone may take the 3D memory back while another app is open.
+  canvas.addEventListener('webglcontextlost', () => {
+    if (side.stage !== mine) return;
+    const pose = mine.pose(); side.stage = null; mine.dispose();
+    if (!document.hidden) tooBig(side.shown); // a phone does it to any page out of sight
+    const again = () => { if (side.stage || document.hidden) return; document.removeEventListener('visibilitychange', again); start(side); side.stage.follow(pose); };
+    document.addEventListener('visibilitychange', again); setTimeout(again, 300);
+  });
+}
+const away = (s) => s.box.parentNode.classList.contains('away'); // on a phone, the version not on screen
+function fly(view, jump = false) {
+  if (leader !== after && leader.stage && after.stage) after.stage.follow(leader.stage.pose());
+  leader = after; // Before may be put away
+  if (after.stage) after.stage.fly({ ...view, jump });
+}
+// ---- moving the views, and taking the models home ----
+const move = { stage: () => leader.stage, home: () => { leader = leader.box.parentNode.hidden ? after : leader; leader.stage.fly(whole()); } };
+View3d.bar($('bar'), move); $('bar').hidden = false;
+function describe(s, label) {
+  s.box.parentNode.querySelector('figcaption').textContent = label;
+  s.box.setAttribute('aria-label', `${label}, in 3D. Arrow keys turn it.`);
+}
+sides.forEach((s) => {
+  s.box.tabIndex = 0; s.box.classList.add('v3-keys'); s.box.setAttribute('role', 'group');
+  describe(s, s.label);
+  s.box.addEventListener('keydown', (e) => View3d.key(e, move, s.lead));
+});
+// The whole model from the front, drawn back a little where a narrow view would cut off its sides.
+function whole() {
+  if (!after.solid) return {};
+  if (Phone.on()) return shell.whole(after.box, after.solid.points, M.view.centre);
+  const { points: p } = after.solid; const [x] = M.view.centre; let half = 0;
+  for (let i = 0; i < p.length; i += 3) half = Math.max(half, Math.abs(p[i] - x));
+  const wide = after.box.clientWidth / after.box.clientHeight;
+  return wide < 1 ? { width: Math.max(M.view.height * wide, half * 2.1) } : {};
+}
+let broken = false; // the 3D did not load
+// The finished file where the page has one; otherwise its pieces, once they are here.
+function fileOf(s, i) {
+  const { label } = s;
+  const about = { label, name: `${`${MANY ? M.name : M.title} ${label}`.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase()}.stl` };
+  const whole = (M.full || {})[['before', 'after'][i]];
+  if (whole) return { ...about, ...whole, read: (tell) => StlStage.fetchMesh(address[whole.file], tell, M.bytes[whole.file]) };
+  return s.solid && { ...about, ...View3d.measure(s.solid), pieces: true, read: async () => s.solid };
+}
+$('stl').onclick = () => {
+  const files = sides.map(fileOf);
+  View3d.download(files.filter(Boolean), { faults: M.faults.length > 0, more: [
+    ...(off.size ? [`You have some fixes off. There is no file of that mix. ${after.label} is the agreed one, with every fix.`] : []),
+    ...(files.every(Boolean) ? [] : [broken ? 'The 3D did not load, so close this and tap Try again first.' : 'The models are still loading. Close this and try again in a moment.'])] });
+};
+
+function say(...what) { $('load').replaceChildren(...what); $('load').hidden = !what.length; }
+async function unpackMaps(text) {
+  const zipped = new Blob([Uint8Array.from(atob(text), (c) => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return StlStage.readMaps(new DataView(await new Response(zipped).arrayBuffer()));
+}
+async function load() {
+  const names = [...new Set(sides.flatMap((s) => s.files))];
+  const all = names.reduce((n, k) => n + M.bytes[k], 0);
+  const got = {};
+  const words = el('span', 'Loading 3D…'); const progress = el('progress', '', { max: 1, value: 0, ariaLabel: 'Loading 3D' });
+  say(words, progress);
+  broken = false;
+  try {
+    const parts = Object.fromEntries(await Promise.all(names.map(async (k) => [k, await StlStage.fetchMesh(address[k], (f) => {
+      got[k] = f * M.bytes[k];
+      const sum = Object.values(got).reduce((a, b) => a + b, 0);
+      progress.value = sum / all; words.textContent = `Loading 3D: ${(sum / 1e6).toFixed(1)} of ${(all / 1e6).toFixed(1)} MB`;
+    }, M.bytes[k])])));
+    for (const s of sides) {
+      const whole = join(s.files.map((k) => parts[k]));
+      s.solid = { ...whole, runs: StlStage.boxes(whole.index, whole.points) }; // locate() needs the boxes
+      const [state, own] = [s === before ? 'before' : 'after', (kind) => M[kind] || {}];
+      const maps = (own('full')[state] || {}).maps || (own('full_3d')[state] || {}).maps;
+      if (maps) s.solid.maps = await unpackMaps(maps);
+      put(s, s.solid);
+      await new Promise((go) => { setTimeout(go, 20); }); // let the first one appear
+    }
+    if (M.switches) pieces = parts;
+    if (M.full_3d && M.body_stands) { stand = parts[M.body]; stand.normals = StlStage.normalsOf(stand); }
+    sides.forEach(sharpen);
+    say(); ring(); pointer.follow(); pins.follow(); present();
+    if (edit < 0 && !listOpen() && !listing && !Point.is(location.hash)) fly(whole(), true); // now that its width is known
+  } catch {
+    broken = true;
+    say(el('span', 'The 3D did not load. '), el('button', 'Try again', { type: 'button', onclick: load }));
+  }
+}
+
+// ---- edits ----
+let edit = -1; // -1: the whole model
+const listOpen = () => !$('more').hidden;
+$('say').append(Info.mark('More about this', () => (M.edits[edit] ? M.edits[edit].why : M.summary)));
+function showEdit(i, jump = false) {
+  edit = i;
+  const e = M.edits[i];
+  [...$('edits').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  const lane = $('edits'); const on = lane.children[i]; // on a phone the buttons slide sideways
+  if (on && lane.scrollWidth > lane.clientWidth) lane.scrollLeft = on.offsetLeft - (lane.clientWidth - on.offsetWidth) / 2;
+  $('headline').textContent = e ? e.headline : M.title; $('was').textContent = e ? `Before: ${e.before}` : ''; $('was').hidden = !e;
+  $('say').lastElementChild.hidden = Boolean(e && !e.why);
+  if (!e) { spot = null; ring(); fly(whole(), jump); return; }
+  spot = e.ring ? { side: before, at: e.ring.at, reach: e.ring.radius } : null;
+  ring(); fly(e.view, jump);
+}
+$('edits').replaceChildren(...M.edits.map((e, i) => el('button', e.name, { type: 'button', onclick: () => showEdit(M.open_with && i === edit ? -1 : i) })));
+
+// ---- fixes switched on and off, on After only ----
+// Every mix is the body plus each patch before or after, so nothing more is loaded.
+const off = new Set(); // names of switches turned off; none are when the page opens
+const fixes = M.switches || [];
+let pieces = null; // the loaded files, once they are all here
+let mixed = { key: '', solid: null }; // the last mix made
+let turn = 0;
+const hiding = () => (listing ? new Set() : off); // known faults are about the finished model
+function filesNow() {
+  const without = new Set(fixes.filter((f) => hiding().has(f.name)).flatMap((f) => f.patches));
+  return [M.body, ...M.patches.map((p) => p.states[without.has(p.key) ? 0 : 1].file)];
+}
+function solidNow() {
+  const key = filesNow().join();
+  for (const s of sides) if (key === s.files.join()) return s.full || s.solid;
+  if (mixed.key !== key) {
+    const whole = join(filesNow().map((k) => pieces[k]));
+    mixed = { key, solid: { ...whole, runs: StlStage.boxes(whole.index, whole.points) } };
+  }
+  return mixed.solid;
+}
+function present() { // bring After in step with the switches
+  if (!fixes.length) return;
+  const gone = hiding().size;
+  const named = M.labels ? M.labels[1] : 'After'; // the count comes first, so a narrow view cannot cut it off
+  describe(after, !gone ? after.label : `${gone === fixes.length ? 'No fixes' : `${fixes.length - gone} of ${fixes.length} fixes`} · ${named}`);
+  const mine = ++turn;
+  if (pieces) setTimeout(() => { // the switch moves first; joining takes a moment on a phone
+    if (mine !== turn) return;
+    const solid = solidNow();
+    if (solid !== after.shown) { put(after, solid); sharpen(after); ring(); pointer.follow(); pins.follow(); }
+  }, 20);
+}
+function drawFixes() {
+  if (!fixes.length) return;
+  [...$('switches').children].forEach((b, i) => { b.setAttribute('aria-checked', !off.has(fixes[i].name)); b.lastChild.textContent = off.has(fixes[i].name) ? 'Off' : 'On'; });
+  [...$('presets').children].forEach((b, i) => b.setAttribute('aria-pressed', off.size === [0, fixes.length][i]));
+  $('mix').textContent = !off.size ? 'All fixes on: this is the one you can download.' : `${off.size === fixes.length ? 'The original' : 'Only to look at'}. The download has all fixes.`;
+  present(); reply(); if (!listing && !pointer.on()) drawOpen();
+}
+function setOff(names) { off.clear(); names.forEach((n) => off.add(n)); drawFixes(); }
+function flick(f) {
+  if (!off.delete(f.name)) off.add(f.name);
+  drawFixes();
+  // A change nobody can see looks like a broken switch, so go to it if it is out of sight.
+  const mine = M.edits.filter((e) => f.edits.includes(e.name));
+  const inSight = (e) => { const p = after.stage.locate(e.view.at, 1); return !p.hidden && [p.x, p.y].every((v) => v > 0.05 && v < 0.95); };
+  if (after.stage && mine.length && !mine.some(inSight)) showEdit(M.edits.indexOf(mine[0]));
+}
+if (fixes.length) {
+  $('presets').append(el('button', 'All fixes', { type: 'button', onclick: () => setOff([]) }), el('button', 'Original', { type: 'button', onclick: () => setOff(fixes.map((f) => f.name)) }));
+  $('switches').append(...fixes.map((f) => {
+    const b = el('button', '', { type: 'button', onclick: () => flick(f) });
+    b.setAttribute('role', 'switch'); b.setAttribute('aria-label', f.name);
+    b.append(el('span', f.name), el('i')); return b;
+  }));
+}
+// Which fixes a pointed-at After had off is part of its key: after, or after-without-0-2.
+const WITHOUT = 'after-without-';
+const keyNow = () => (hiding().size ? WITHOUT + fixes.flatMap((f, i) => (off.has(f.name) ? [i] : [])).join('-') : 'after');
+function openKey(key) { // false if this page has no such model
+  const without = key.startsWith(WITHOUT) ? key.slice(WITHOUT.length).split('-').map((i) => fixes[i]) : [];
+  if (!['before', 'after'].includes(key) && !(without.length && without.every(Boolean))) return false;
+  if (key !== 'before') setOff(without.map((f) => f.name));
+  return true;
+}
+
+// ---- known faults ----
+const known = Faults.order(M.faults).map((f, i) => ({ ...f, n: i + 1 }));
+let fault = known[0] || null; // the one open in the list
+const pins = Pins.create(after.box, {
+  height: M.view.height, stage: () => after.solid && after.stage,
+  solid: () => [...$('pair').querySelectorAll('button, #after figcaption, #after .light')],
+  tap: (f) => { if (Phone.on()) shell.to(`problem ${f.n}`); else if (!$('more').hidden) showFault(f); else { fault = f; $('open').onclick(); } },
+});
+function drawOpen() {
+  const up = Faults.upFront(known, Faults.level(M.warn));
+  const all = `${known.length} known problem${known.length > 1 ? 's' : ''}`;
+  const box = $('open').lastElementChild; box.replaceChildren();
+  box.append(...up.slice(0, 2).map((f) => { const b = el('b'); b.append(Faults.icon(f, f.n, 24), ` ${f.name}`); return b; }));
+  if (up.length) box.append(el('small', known.length > 1 ? `See all ${known.length}` : 'Tap to see it'));
+  else box.append(el('b', known.length ? 'Still not perfect' : 'No known faults'), el('small', known.length ? `See ${all}` : 'What we checked'));
+  $('more-name').textContent = known.length ? all : 'No known faults';
+  const said = known.filter((f) => Faults.settled(saved.marks[f.name])).length;
+  if (known.length) box.append(...(said ? [el('small', `You answered ${said} of ${known.length}`)] : []));
+  if (!listing) pins.set(Phone.alone || off.size || (Phone.on() && edit >= 0) ? [] : up); // they are about the finished model
+}
+function drawFaults() {
+  $('fault-list').replaceChildren(...known.map((f) => Faults.row(f, f.n, saved.marks[f.name], () => showFault(f === fault ? null : f),
+    (answer) => { if (answer) saved.marks[f.name] = answer; else delete saved.marks[f.name]; keep(); reply(); }, earlier[f.name])));
+  showFault(fault);
+}
+// null: the whole model, with every fault on it.
+function showFault(f) {
+  fault = f; spot = null; ring(); pins.set(known, f);
+  [...$('fault-list').children].forEach((r, i) => Faults.open(r, known[i] === f));
+  fly(f ? f.view : whole());
+  const row = f && $('fault-list').children[known.indexOf(f)];
+  if (row) row.scrollIntoView({ block: 'nearest' });
+}
+let listing = false; // the list is open, even while a problem is being added from it
+function panel() { // the address decides, so the Back button closes the list
+  if (Point.is(location.hash)) {
+    if (MANY && wanted() !== which) { location.reload(); return; } // a link to a spot on another model
+    const listed = listing && !Phone.on(); listing = false;
+    $('more').hidden = true; $('before').hidden = false; drawOpen();
+    $('edit').hidden = pointer.on(); $('point-start').hidden = pointer.on(); // on: a second link, opened over the first
+    present();
+    if (!pointer.show(location.hash)) { pointer.stop(); plain(); if (listed) showEdit(edit); }
+    return;
+  }
+  pointer.stop();
+  if (Phone.on()) { if (location.hash === '#faults') { plain(); shell.to(known.length ? 'problem 1' : 'whole'); } return; }
+  const open = location.hash === '#faults';
+  if (open === listing) return;
+  listing = open;
+  $('more').hidden = !open; $('edit').hidden = open; $('before').hidden = open; $('point-start').hidden = open;
+  present();
+  if (open) { fault = fault || known[0] || null; $('more').scrollTop = 0; drawFaults(); $('close').focus({ preventScroll: true }); } else { drawOpen(); showEdit(edit); }
+}
+let opened = false; // by a tap here, so there is a step to go back to
+$('open').onclick = () => { opened = true; location.hash = 'faults'; };
+$('close').onclick = () => { if (opened) history.back(); else { plain(); panel(); } opened = false; };
+addEventListener('hashchange', panel);
+Faults.settings($('settings'), M.warn, drawOpen);
+
+// ---- pointing at a spot ----
+const plain = () => history.replaceState(null, '', location.pathname + location.search);
+const layer = () => (history.state || {}).layer;
+if (layer()) history.replaceState(null, ''); // reloaded with something open
+const pointer = Point.create({
+  box: $('point'), areas: sides.map((s) => s.box), title: M.title, centre: M.view.centre, height: M.view.height, kept: points, copyAll: finish,
+  views: () => sides.map((s, i) => ({ key: ['before', keyNow()][i], label: `${MANY ? `${M.name}, ` : ''}${s.box.parentNode.querySelector('figcaption').textContent}`, version: Point.check((i ? filesNow() : s.files).map((k) => M.bytes[k])), box: s.box, stage: s.solid && s.stage })),
+  go(said) { if (!openKey(said.key)) return ''; face(said.key === 'before' ? 0 : 1); fly(said); return said.key; },
+  brisk: () => Phone.on() && !Phone.alone, added: () => shell.say('Spot added to your answer'),
+  changed(on) {
+    // Pointing has its own step in the history, so Back ends it and nothing else.
+    if (on && !Point.is(location.hash)) history.pushState({ layer: 'point' }, ''); else if (layer() === 'point') history.back();
+    shell.pointing(on);
+    if (Phone.on()) { spot = null; ring(); if (on) pins.set([]); else { if (Point.is(location.hash)) plain(); marks(); } shell.draw(); return; }
+    if (listing) { // adding one from the list, then back to it
+      $('more').hidden = on;
+      if (on) { pins.set([]); if (after.stage) fly({ az: after.stage.pose().az }); } else showFault(fault);
+      return;
+    }
+    $('edit').hidden = on; $('point-start').hidden = on; if (on) pins.set([]); else drawOpen();
+    const e = M.edits[edit];
+    spot = !on && e && e.ring ? { side: before, at: e.ring.at, reach: e.ring.radius } : null; ring();
+    if (!on && Point.is(location.hash)) plain();
+  },
+});
+$('point-start').onclick = pointer.aim; $('add').onclick = pointer.aim;
+
+// ---- the answer ----
+let tally = () => 0; // how many answers there are
+function reply() {
+  const marked = (MANY || [M]).map((m) => { // each model's answers, unless they are about an earlier version of it
+    const old = m === M ? saved : stored(storeOf(m)); const marks = m === M || old.of === versionOf(m) ? old.marks || {} : {};
+    const all = m === M ? known : Faults.order(m.faults).map((f, i) => ({ ...f, n: i + 1 }));
+    return { m, all, marks, said: all.filter((f) => Faults.settled(marks[f.name])).length };
+  });
+  const pick = (m) => (PAGE.choices.includes(common.picks[pickOf(m)]) ? common.picks[pickOf(m)] : ''); // not one an earlier question offered
+  const said = marked.reduce((n, x) => n + x.said, 0);
+  const picked = MANY ? MANY.filter(pick).length : saved.overall ? 1 : 0;
+  $('overall').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === ((MANY ? common.picks[b.name] : saved.overall) || ''))));
+  const words = common.words.trim(); const count = said + points.count() + (words ? 1 : 0) + picked + (off.size ? 1 : 0); tally = () => count;
+  const verdict = MANY ? MANY.map((m) => `${m.name}: ${pick(m) || 'no answer'}`) : [`Overall: ${saved.overall || 'no answer'}`];
+  const list = marked.filter((x) => x.said).flatMap((x) => [...(MANY ? [`${x.m.name}:`] : []), ...Faults.lines(x.all, (f) => x.marks[f.name])]);
+  const mix = !fixes.length ? [] : [!off.size ? 'Fixes on: all' : `Fixes on: ${fixes.filter((f) => !off.has(f.name)).map((f) => f.name).join(', ') || 'none'}. Off: ${[...off].join(', ')}`];
+  $('reply').value = [M.title, M.question, ...verdict, ...(words ? [`Comment: ${words}`] : []), ...list, ...mix, ...points.lines(), ...(points.count() ? [] : [MANY ? location.href.split(/[?#]/)[0] : location.href.split('#')[0]])].join('\n');
+  $('copy').textContent = 'Copy to clipboard'; $('copied').hidden = true; $('told').hidden = false;
+  $('told').textContent = `Copy this, then paste it into Discord. This page sends nothing itself.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}`;
+  $('copy').disabled = !count; $('reply').hidden = $('all').hidden = !count;
+  if (!count) $('told').textContent = 'Nothing to copy yet. Answer above, or say what to do about the problems.';
+  points.draw($('points')); shell.draw();
+}
+// Suits any question, and lets someone who is happy finish without typing.
+const choice = (a, name, now, set) => el('button', a, { type: 'button', name, value: a, onclick: () => { set(now() === a ? '' : a); keep(); reply(); } });
+if (MANY) {
+  $('overall').classList.add('each');
+  $('overall').append(...MANY.map((m) => {
+    const row = el('div', '', { role: 'group', ariaLabel: m.name });
+    row.append(el('b', m.name), ...PAGE.choices.map((a) => choice(a, pickOf(m), () => common.picks[pickOf(m)], (v) => { common.picks[pickOf(m)] = v; })));
+    return row;
+  }));
+  $('models').append(...MANY.map((m, i) => { const b = el('button', m.name, { type: 'button', onclick: () => { if (i !== which) location.assign(`${location.pathname}?model=${i + 1}`); } }); b.setAttribute('aria-pressed', i === which); return b; }));
+  $('nothing').querySelector('ul').append(...M.found_nothing.map((t) => el('li', t)));
+} else $('overall').append(...['Looks good', 'Nearly', 'Not yet'].map((a) => choice(a, 'overall', () => saved.overall, (v) => { saved.overall = v; })));
+$('words').value = common.words;
+$('words').oninput = () => { common.words = $('words').value; keep(); reply(); };
+// The last step: everything answered so far, and the page's only Copy button for it.
+function finish() { reply(); if (!$('answer').open) { history.pushState({ layer: 'finish' }, ''); $('answer').showModal(); } }
+document.querySelectorAll('.finish').forEach((b) => { b.onclick = finish; });
+const leave = () => history.back(); // the Back button does the same
+$('done').onclick = leave;
+$('answer').addEventListener('click', (ev) => { if (ev.target === $('answer')) leave(); });
+$('answer').addEventListener('cancel', (ev) => { ev.preventDefault(); leave(); });
+$('answer').addEventListener('close', () => { if (layer() === 'finish') leave(); }); // closed by the browser itself
+addEventListener('popstate', () => {
+  if (layer() !== 'finish') $('answer').close();
+  if (!layer() && !Point.is(location.hash)) pointer.stop();
+});
+// What just happened, large and first.
+function copyDone(worked) {
+  $('copied').className = worked ? 'copied' : 'copied not';
+  $('copied').replaceChildren(el('strong', worked ? '\u2713 Copied' : 'Not copied yet'),
+    el('span', worked ? `Now open Discord and paste it.${$('reply').value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : ''}` : 'Your browser blocked it. The text above is selected: choose Copy.'));
+  $('copied').hidden = false; $('told').hidden = true; $('copied').scrollIntoView({ block: 'nearest' });
+}
+async function copyReply() {
+  try { await navigator.clipboard.writeText($('reply').value); copyDone(true); $('copy').textContent = 'Copy again'; } catch { $('reply').focus(); $('reply').select(); copyDone(false); }
+}
+$('copy').onclick = copyReply;
+
+// ---- on a phone ----
+// One version at a time, as large as the screen. Both turn together, so a tap changes only the model.
+function face(i) {
+  if (!Phone.on()) return;
+  const [shown, other] = [sides[i], sides[1 - i]];
+  if (shown.stage && other.stage && away(shown)) shown.stage.follow(other.stage.pose());
+  sides.forEach((s) => s.box.parentNode.classList.toggle('away', s !== shown)); ring();
+}
+const facing = () => (away(after) ? 0 : 1);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function lookAt() {
+  const worst = known[0];
+  return [{ chips: true, items: [{ key: 'whole', over: M.edits.length ? plural(M.edits.length, 'change') : 'Whole figure', short: 'Whole figure', more: [M.summary],
+    name: worst ? `${plural(known.length, 'known problem')}, such as: ${worst.name[0].toLowerCase()}${worst.name.slice(1)}` : 'No known problems' }] },
+  { name: 'Changes', chips: true, items: M.edits.map((e, i) => ({ key: `change ${i + 1}`, edit: i, over: `${known.length ? plural(known.length, 'known problem') : 'No known problems'} \u00b7 Change ${i + 1} of ${M.edits.length}`, name: e.headline, short: e.name, more: [`Before: ${e.before}`, e.why] })) },
+  { name: 'Known problems', known: true, items: known.map((f) => ({ key: `problem ${f.n}`, fault: f, name: f.name, icon: () => Faults.icon(f, f.n), said: Faults.settled(saved.marks[f.name]),
+    over: earlier[f.name] && !saved.marks[f.name] ? 'Your last answer was about an earlier version' : `Problem ${f.n} of ${known.length}${f.already ? ', there before' : ''}${f.sure === 'opinion' ? ', AI\u2019s opinion' : ''}`,
+    more: [f.text, [f.if_left, f.fix].filter(Boolean).join(' \u00b7 '), Faults.about(f)] })) }];
+}
+function visit(item) {
+  listing = Boolean(item.fault); fault = item.fault || fault;
+  if (listing) face(1);
+  present();
+  if (listing) { edit = -1; spot = null; ring(); pins.set(known, fault); fly(fault.view); return; }
+  showEdit(item.edit === undefined ? -1 : item.edit); drawOpen();
+}
+// What stands on the model for the item on screen, after something else has stood there.
+function marks() {
+  if (listing) { pins.set(known, fault); return; }
+  const e = M.edits[edit]; spot = e && e.ring ? { side: before, at: e.ring.at, reach: e.ring.radius } : null; ring(); drawOpen();
+}
+const colours = Phone.maps($('bar'));
+const shell = Phone.create({
+  about: { name: M.title, which: MANY && M.name, words: [M.summary], flaws: known.length }, ask: M.question, home: 'whole', groups: lookAt, go: visit, answer: finish,
+  row: (item) => [item.fault
+    ? Phone.choice(Faults.ANSWERS, (i) => Faults.current(saved.marks[item.fault.name]) === Faults.ANSWERS[i], (i) => {
+      const { name } = item.fault; if (saved.marks[name] === Faults.ANSWERS[i]) delete saved.marks[name]; else saved.marks[name] = Faults.ANSWERS[i];
+      keep(); reply();
+    }, `Your answer: ${item.fault.name}`, true)
+    : Phone.flip(['Before', 'After'], facing(), (i) => { face(i); shell.draw(); })],
+  count: () => tally(),
+  tools: () => [['Point at something', () => pointer.aim()], ...colours(),
+    ...($('pair').querySelector('.light button') ? [[Phone.FULL, () => $('pair').querySelector('.light button').click()]] : []), ['Copy link to this model', async () => { if (await Phone.link('after')) shell.say('Link copied. It shows only the finished model.'); }], ['Download STL', () => $('stl').click()]],
+  moved: [$('fixes'), $('next'), ...[...$('more').querySelectorAll('details')].filter((d) => !d.querySelector('#settings'))],
+  sheet(box) { history.pushState({ layer: 'list' }, ''); box.showModal(); },
+  changed(yes) {
+    if (listing && location.hash === '#faults') plain(); // the list was open on a computer
+    $('before').hidden = false; $('more').hidden = true; $('edit').hidden = false; $('point-start').hidden = false; listing = false;
+    if (yes) face(facing()); else sides.forEach((s) => s.box.parentNode.classList.remove('away'));
+  },
+});
+{ const { list } = shell; // Back, Esc and a tap beside it close the list, as they do the last step
+  list.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  list.addEventListener('click', (e) => { if (e.target === list) history.back(); });
+  list.addEventListener('close', () => { if (layer() === 'list') history.back(); });
+  addEventListener('popstate', () => { if (layer() !== 'list') list.close(); }); }
+$('words').after(Phone.button('Point at something on the model', () => shell.leave(() => pointer.aim()), { id: 'ph-mark' }));
+shell.start(); View3d.rare($('bar'), Phone.linker(() => 'after'));
+
+reply();
+drawFixes();
+drawOpen();
+try { sides.forEach(start); load(); } catch { say('This browser cannot show 3D.'); }
+if (M.open_with && !Phone.alone) StlStage.setMap(M.open_with);
+const first = M.open_with ? M.edits.findIndex((e) => e.name === M.open_on) : 0; // -1: the whole model
+showEdit(first, true);
+// A phone has no row of names to say that there is more to see, so with several changes it opens on the whole mini.
+if (Phone.alone) { shell.to('whole'); face(1); } else if (Phone.on()) shell.to(M.edits.length > 1 && !M.open_on ? 'whole' : `change ${first + 1}`);
+panel();
+</script></body></html>
