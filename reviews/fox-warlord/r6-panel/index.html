@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Fox warlord: a bigger weapon</title><meta property="og:type" content="website"><meta property="og:title" content="Fox warlord: a bigger weapon"><meta property="og:description" content="Which weapon do you like?"><meta property="og:image" content="https://lackofcheese.github.io/ai-stl-review/assets/540b744c76dd35f3.jpg" data-full="../../../assets/540b744c76dd35f3.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;--bg:#f4f3f1;--card:#fff;--line:#d9d6d1;--ink:#201e1b;--dim:#5f5a53;--soft:#eceae6;--good:#1d6b3f;--bad:#a52a2f;--warn:#80550a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#34373a;--ink:#eceae6;--dim:#a9a69f;--soft:#282b2e;--good:#6fcf97;--bad:#ff8f8f;--warn:#e9b65b}
+/* One backdrop for pictures and 3D. The page theme never changes it. */
+:root{--stage:linear-gradient(152deg,#152e38,#165060)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:auto;padding:16px 14px 72px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .3rem}h2{font-size:1.2rem;margin:0}p{margin:0}
+.lead{color:var(--dim)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;margin:12px -14px 14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{min-height:42px;padding:0 16px;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.spotrow button{min-height:44px;padding:4px 14px;border-radius:12px;background:var(--soft);text-align:left}
+.chips button[aria-pressed=true],.spotrow button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips.small button{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.chips.small button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* A lane is one row that scrolls sideways when it does not fit. */
+.lane{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;margin:0 -14px;padding:3px 14px;scrollbar-width:none;min-width:0}
+.lane .chips{flex-wrap:nowrap;flex:none}.lane button{flex:none}
+.more{min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.more[aria-expanded=true]::after{content:" \2212"}.more[aria-expanded=false]::after{content:" +"}
+.others .spotrow{padding-bottom:12px}
+/* Opens a close-up. Not a number: numbers on a model are its known problems. */
+.zoom{position:relative;display:block;flex:none;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #15232a}
+.zoom::before,.zoom::after{content:"";position:absolute;box-sizing:border-box}
+.zoom::before{left:6px;top:6px;width:13px;height:13px;border:2.5px solid #15232a;border-radius:50%}
+.zoom::after{left:16px;top:18px;width:8px;height:3px;border-radius:2px;background:#15232a;transform:rotate(45deg)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:620px;margin:0 auto 20px;scroll-margin-top:76px}
+.card header{padding:12px 14px}.card header p{color:var(--dim);font-size:.94rem}
+.stage{position:relative;width:100%;aspect-ratio:7/9;max-height:62vh;max-height:62svh;background:var(--stage);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.stage:focus-visible{outline-offset:-4px}
+.frame{pointer-events:none;position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:7/9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.frame img.on{opacity:1}
+.solid{position:absolute;inset:0;pointer-events:none}.solid.ready{pointer-events:auto}.solid canvas{display:block;width:100%;height:100%}
+.spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px}
+.spot .zoom{position:absolute;right:4%;top:4%}
+@media(hover:hover){.spot:hover{box-shadow:0 0 0 2px #fff}}
+.pill{min-height:44px;padding:0 13px;border-radius:22px;background:rgba(10,18,22,.78);color:#fff}
+.pill[aria-pressed=true]{background:#fff;color:#15232a;font-weight:600}
+.kind{position:absolute;right:8px;top:8px;display:flex;gap:4px;padding:3px;border-radius:25px;background:rgba(10,18,22,.78)}
+.kind .pill{min-height:40px;background:none}.kind .pill[aria-pressed=true]{background:#fff}
+.turn{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.turn>*{pointer-events:auto}.turn button{width:46px;height:46px;padding:0;font-size:1.5rem;line-height:1}
+.turn span{pointer-events:none;padding:4px 12px;border-radius:14px;background:rgba(10,18,22,.78);color:#fff;font-size:.92rem}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:20px;background:rgba(10,18,22,.85);color:#fff;text-align:center;max-width:86%}
+.body{padding:12px 14px 14px;display:grid;gap:12px}
+.spotrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spotrow button{display:flex;align-items:center;gap:10px;line-height:1.2;min-height:50px;padding:6px 10px}
+.fly{display:grid;gap:8px;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.verdict{display:grid;gap:6px}
+details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:auto;font-size:1.3rem;font-weight:400}details[open]>summary::after{content:"\2212"}
+details dl{margin:0;display:grid;gap:8px}dt{color:var(--dim);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts>*{min-height:44px;padding:9px 14px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+
+#compare{display:grid;gap:6px;min-width:0}
+.terse main{padding-top:0}.terse .bar{margin-top:0;padding:6px 14px}
+.wide main{max-width:none;padding-bottom:8px}.terse h1,.terse main>.lead,.stepper:not([hidden])~.card h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wide .bar{margin-bottom:4px}
+#cmp-check{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.grid{display:grid;justify-content:center;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.tile .pic{display:block;height:var(--pic);background:var(--stage)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tile .open{display:block;width:100%;text-align:left;flex:1}
+.how{min-height:44px;font-weight:600;font-size:.94rem;text-decoration:underline;text-underline-offset:3px;text-align:left}.card header{padding-bottom:4px}
+.foot{display:flex;align-items:center;height:44px;overflow:hidden}
+.foot .cap{flex:1;min-width:0;padding-left:8px;font-size:.88rem;line-height:1.2}
+.foot .cap strong,.foot .cap .source,.foot .cap .note{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deep,.tile .pick{position:absolute;top:calc(var(--pic) - 46px);width:46px;height:44px;display:grid;place-items:center}.deep{left:0}.tile .pick{right:0}.deep span{padding:4px 7px;border-radius:9px;background:rgba(10,18,22,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif}
+.info{flex:none;width:44px;height:44px;display:grid;place-items:center;font:italic 700 1rem/1 Georgia,serif;position:relative}
+.info::before{content:"";position:absolute;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%}
+/* Small tiles keep the mark; the words are on the enlarged picture. */
+.foot .source{color:var(--dim)}.slim .foot .cap{font-size:.76rem;line-height:1.1;padding-left:5px}.slim .foot .cap .source{display:none}.slim .info{display:none}.slim .foot .cap strong{white-space:normal}.slim .foot .cap .note{display:inline}
+.slim .foot .note span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{display:block}.note b{font-weight:700}.note.good b{color:var(--good)}.note.bad b{color:var(--bad)}.note.warn b{color:var(--warn)}
+
+#look{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0}
+dialog{padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}.top div{flex:1;min-width:0}.top small{display:block;color:var(--dim);font-size:.9rem}
+.round{flex:none;width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:1.5rem;line-height:1}
+.view{position:relative;flex:1;min-height:0;background:var(--stage);touch-action:pan-y;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view>.pill{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1}
+#prev{left:8px}#next{right:8px}
+.under{display:grid;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:520px){#look[open]{display:grid;grid-template:auto 1fr/minmax(0,1.2fr) minmax(0,1fr)}.view{grid-row:1/3;grid-column:1}#look .top,.under{grid-column:2}.under{overflow:auto;align-content:start;grid-template-columns:minmax(0,1fr)}#look #look-faults{max-height:none}#look-count{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look .top>div{min-width:0}.under .v3-bar{gap:4px}.under .v3-bar button{padding:0 6px;min-width:38px}.under>.acts{position:sticky;bottom:0;background:var(--bg);padding:6px 0;z-index:1}}
+
+/* The popup: a sheet from the bottom on a phone, a centred box elsewhere. */
+.sheet{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:hidden}
+@media(min-width:620px){.sheet{margin:auto;border-radius:18px}}
+.sheet::backdrop{background:rgba(0,0,0,.6)}
+.sheet-body{overflow:auto;min-height:0;padding:4px 16px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#how-body h3{font-size:1rem;margin:16px 0 8px}#how-body dl{margin:0;display:grid;gap:8px}
+#how-body blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.given{display:grid;grid-template-columns:1fr 1fr;gap:10px}.given figure{margin:0}.given img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}.given figcaption{padding:4px 2px;color:var(--dim);font-size:.92rem}
+@media(max-width:480px){.seg button{padding:0 10px;font-size:.95rem}.lane .chips button{padding:4px 11px}}
+.cmp-line{display:flex;align-items:center;gap:12px;min-width:0}.cmp-line .lane{margin-right:0;padding-right:0}.cmp-line .more{flex:none;margin-left:auto}
+.tick{display:flex;align-items:center;gap:14px;min-height:50px;border-bottom:1px solid var(--line);font-size:1.05rem}.tick input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+.turner{display:inline-flex;align-items:center;justify-self:center;background:var(--soft);border-radius:24px}.turner button{width:46px;height:44px;font-size:1.35rem;line-height:1}.turner span{min-width:6.2em;text-align:center;font-weight:600}
+.tile .open{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.tile .pic{position:relative}
+/* Problem areas: a square close-up with a magnifier and what is wrong. */
+.grid.areas .tile{border-color:var(--dim)}
+.spotrow.areas button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.spotrow.areas .pic{position:relative;display:block;background:var(--stage)}.spotrow.areas img{display:block;width:100%;height:auto}
+.spotrow.areas .zoom{position:absolute;left:8px;top:8px}.spotrow.areas .words{display:grid;gap:3px;padding:9px 10px 11px;font-weight:400;font-size:.92rem;line-height:1.3}
+.spotrow.areas button[aria-pressed=true] .note b{color:inherit}
+@media(min-width:560px){.spotrow.areas{grid-template-columns:repeat(4,1fr)}}
+.cmp-line{min-height:50px}
+/* On a wide screen all the controls share one line, leaving the height to pictures. */
+@media(min-width:1760px){.wide main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.wide #compare{display:contents}.wide #cmp-check,.wide #cmp-key,.wide #tiles,.wide #send{grid-column:1/-1}
+.wide .bar{position:static;margin:0;padding:6px 0;border:0;flex-wrap:nowrap}.wide .lane{margin:0;padding:3px}}
+.tick{padding:6px 0}.tick strong,.tick small{display:block}.tick small{color:var(--dim)}
+.brief .via{display:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 6px}.tools .kind{position:static}
+.grid.areas.fill img,.view.fill img{object-fit:cover}
+/* In a tiny cell the mark sits on the picture, leaving the caption to the name. */
+.slim .foot .cap .note{position:absolute;right:6px;top:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--card);font-size:.85rem;white-space:pre}
+.slim .foot .cap{font-size:.74rem;letter-spacing:-.01em}
+.callout{max-width:620px;margin:0 auto 16px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.callout .boxhead{font-weight:700;margin-bottom:8px}.callout ol,.callout ul{margin:0;padding-left:1.3em}.callout li{margin:0 0 8px}.callout .q,.callout .t{font-weight:600}.callout .who,.callout .when{margin-left:8px;color:var(--dim);font-size:.9rem}.callout .d{color:var(--dim)}
+footer{max-width:620px;margin:0 auto;color:var(--dim);font-size:.92rem}
+@media(min-width:900px){.callout,footer{max-width:none;width:100%;margin:0}
+.card{display:grid;grid-template:auto 1fr/minmax(0,1.1fr) minmax(0,1fr);max-width:none;margin:0}.card .stage{grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:auto;height:calc(100vh - 150px);min-height:360px;max-height:none}.card header,.card .body{grid-column:2}.card .body{align-content:start}
+.card .spotrow.areas{grid-template-columns:1fr 1fr}.card .spotrow.areas img{aspect-ratio:3/2;object-fit:cover}#notes{display:grid;gap:16px;max-width:720px}}
+.proxy{display:none;position:absolute;left:8px;top:8px;max-width:58%;padding:5px 10px;border-radius:10px;background:rgba(10,18,22,.78);color:#fff;font-size:.82rem;line-height:1.3;pointer-events:none}.solid.ready~.proxy{display:block}
+.proxy button,.side .light button{pointer-events:auto;min-height:44px;padding:0 13px;font-size:.88rem}.proxy:has(button){padding:0;background:none}
+/* One tap loads them all, so of views side by side only the first that still waits has the button. */
+:is(.proxy,.light) span:has(+button),.side:has(.light button)~.side .light button{display:none}.side:has(.light button)~.side .light span{display:inline}
+.card .proxy{position:static;max-width:none;padding:0;background:none;color:var(--dim);font-size:.92rem}.card:has(.solid.ready) .proxy{display:block}
+.stepper{display:flex;align-items:center;gap:8px;max-width:620px;margin:0 auto 12px}.stepper select{flex:1;min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 1rem system-ui,sans-serif}
+@media(min-width:900px){.stepper{margin-left:0}}
+#blind{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 4px;font-size:.95rem}
+#blind::before{content:"";width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 50%,#fff 7.5px,transparent 8.5px) var(--dim)}
+#blind[aria-pressed=true]::before{background:radial-gradient(circle at 27px 50%,#fff 7.5px,transparent 8.5px) var(--good)}
+.blind .card header p,.blind .how,.blind .verdict,.blind .card .body>details:not(.others),.blind .info,.blind .note,.blind #look-how{display:none}
+@media(max-width:480px){.bar{gap:6px;flex-wrap:nowrap}.seg button{padding:0 7px;font-size:.86rem}#blind{flex-direction:column;gap:2px;padding:0;font-size:.7rem;line-height:1;white-space:nowrap}#blind::before{width:34px;height:20px}#blind[aria-pressed=true]::before{background:radial-gradient(circle at 23px 50%,#fff 7.5px,transparent 8.5px) var(--good)}}
+@media(min-width:1760px){.wide #blind{margin-left:12px}}
+/* The question comes first, and stays with names hidden. */
+.ask{display:none;align-items:center;gap:12px;padding:8px 0 2px}.terse .ask{display:flex}.ask p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+@media(min-width:1760px){.wide .ask{grid-column:1/-1}}
+.pick{min-height:44px;font-weight:600;white-space:nowrap}.tools .pick{font-size:.94rem}.tile .pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,22,.78);color:#fff;font-size:1.15rem;line-height:1}
+.tile .pick[aria-pressed=true] span{background:#fff;color:#c2263a}.tools .pick[aria-pressed=true],.acts .pick[aria-pressed=true]{color:var(--bad)}
+#picks textarea{display:block;width:100%;min-height:9.5em;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;font-size:.95rem;resize:vertical}#picks textarea[hidden]{display:none}
+.short{display:none}.brief .short{display:inline}.brief .full{display:none}
+.slim .foot .cap strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media(max-width:480px){.under .acts{flex-wrap:nowrap;gap:6px}.under .acts>*{padding:9px;font-size:.86rem;white-space:nowrap}}
+.by{color:var(--dim);font-size:.9rem}.blind .by{display:none}
+@media(max-width:480px){.chips.lane button{padding:4px 10px}.chips.lane{gap:6px}.cmp-line{gap:8px}}
+#look-note .note{display:inline}
+/* The menu is too narrow for a long name on a phone, so the card says it whole.
+   relabel() in page.js puts the letter here instead while names are hidden. */
+@media(max-width:480px){.stepper:not([hidden])~.card h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:1.05rem}}
+.zoomed .spot{visibility:hidden}
+.pointing .under>:not(#point,.moves),.pointing #look-turn,.pointing .view>.pill,.pointing .view>.kind{display:none!important}.view>.point-start{top:auto;left:auto;margin:0;width:auto;height:auto;border-radius:22px;padding:0 14px;font-size:1rem}
+/* If a picture fails, its description shows instead of an empty panel. */
+.pic img,.view img,.frame img{color:#fff;font-size:.85rem;-webkit-user-drag:none}
+/* On a phone the pictures are big and the page scrolls; the spot picker stays in reach. */
+.roomy .tile .open{flex:none}.roomy .foot{flex:1;height:auto;min-height:44px;align-items:flex-start;overflow:visible}
+.roomy .foot .cap{padding:8px 0 9px 9px;font-size:.92rem;line-height:1.25}.roomy .foot .cap strong{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* Two lines for the rest, always, so cards stay put between views; the enlarged picture has it whole. */
+.roomy .foot .cap .source,.roomy .foot .cap .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.5em;white-space:normal;overflow-wrap:anywhere}
+.load progress{display:block;width:min(220px,60vw);height:8px;margin:8px auto 4px;accent-color:#fff}.load small{font-size:.85rem;font-variant-numeric:tabular-nums}
+/* Known faults. The marks' own colours say how bad. */
+:root{--fill:var(--soft)}
+.known{min-height:44px;text-align:left;font-weight:600}.known span{display:block;padding:6px 11px;border-radius:10px;background:var(--soft);overflow:hidden;text-overflow:ellipsis}.known .codes{display:flex;align-items:center;gap:3px;width:max-content;max-width:100%;padding:5px 9px}.known .codes>span{white-space:nowrap;padding:0 0 0 5px;background:none}
+.tile .known{width:100%;padding:0 6px 4px;font-size:.88rem;line-height:1.2}.slim .known{font-size:.74rem;padding:0 3px 3px}.slim .known span{padding:5px 6px}.grid:not(.roomy) .known span{white-space:nowrap}
+#look-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;border:3px solid #ffb84d;border-radius:50%;pointer-events:none}.zoomed~#look-ring{display:none}
+#look-codes{display:flex;flex-wrap:wrap;gap:4px;max-height:96px;overflow:auto;flex:none}#look-codes button{min-width:44px;height:44px;border-radius:12px;background:var(--soft)}#look-codes [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#look-faults{max-height:36vh;max-height:36dvh;overflow:auto;overscroll-behavior:contain;min-width:0}#look-faults>ul li:first-child{border-top:0}#look-faults details ul{margin:0 0 10px;padding-left:20px}
+.levels label{display:block;margin:0 0 12px;color:var(--dim)}.levels select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.warned .tile .open{flex:none}
+@media(min-width:900px){#look.faulty[open]{display:grid;grid-template:auto 1fr/1.7fr minmax(340px,1fr)}.faulty .view{grid-row:1/3;grid-column:1}#look.faulty .top,.faulty .under{grid-column:2}.faulty .under{overflow:auto;align-content:start}.faulty #look-faults{max-height:none}}
+.faulty #look-note,.faulty #look-check,.faulty #look-shots,.faulty #look-spots,.faulty #look-all{display:none}
+/* Groups. Middling colours: 3:1 against both themes' cards, and dark words on them pass 4.5:1. */
+.g0{--group:#4b8df0}.g1{--group:#e0559b}.g2{--group:#1f9e7c}.g3{--group:#9a7cf2}
+.badge{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--group);color:#0a0d10;font:650 .8rem/1.35 system-ui,sans-serif;white-space:nowrap}.badge.only{background:#0a1216;color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}
+.badges{display:flex;flex-wrap:wrap;gap:5px}.badges:empty{display:none}.card header .badges{margin:4px 0}
+.tile .badges{position:absolute;left:6px;top:6px;align-items:center}.slim .badge{font-size:.7rem;padding:1px 5px}
+.grid .tile.grouped,.card.grouped{border-color:var(--group);box-shadow:0 0 0 1px var(--group)}.grid .tile.reference,.card.reference{border-style:dashed;box-shadow:none}
+.tile>.only{position:absolute;right:6px;top:calc(var(--pic) - 34px);max-width:calc(100% - 56px);overflow:hidden;text-overflow:ellipsis}
+#cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
+/* Answers leave the page only when someone copies them, so that button stays in reach once there are any. */
+#send{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);margin:0 -14px;padding:8px 14px max(6px,env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:.9rem}
+.finish{min-height:48px;padding:8px 16px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650}
+#look:not(.faulty) #look-finish,.faulty #look-how{display:none}.faulty .acts>.finish{flex:1;max-width:300px;font-size:1rem;min-height:48px}
+#steps{display:flex;gap:6px;max-width:560px;margin:0 auto 4px}#steps button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:4px 8px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:.95rem;font-weight:600;white-space:nowrap}
+#steps i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .85rem/1 system-ui,sans-serif}
+#steps .done i{background:#1d6b3f;color:#fff;font-size:0}#steps .done i::before{content:"\2713";font-size:.95rem}
+#steps .ready{background:#7cc7ff;color:#06121b}#steps .ready i{background:#06121b;color:#7cc7ff}
+#picks label{font-weight:600}#picks #picks-why{min-height:4.6em;margin-top:6px}#picks-label,#picks-favourite{margin-top:14px;font-weight:600}#picks-favourite{margin:0 0 6px}#picks-which{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}#picks-which .pick{flex:1 1 auto;min-height:48px;min-width:0;max-width:100%;white-space:normal;border-radius:12px;background:var(--soft)}#picks-which .pick[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Copy stays in reach however long the answer is. */
+#picks .acts{position:sticky;bottom:calc(-1*max(20px,env(safe-area-inset-bottom)));margin:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:inherit}#picks .sheet-body{background:inherit}
+#picks-copy{flex:1;background:#7cc7ff;color:#06121b;font-weight:650;min-height:52px}#picks-copy:disabled{background:var(--soft);color:var(--dim)}
+@media(max-width:480px){#steps{gap:5px}#steps button{gap:5px;padding:4px 5px;font-size:.86rem}#steps i{width:20px;height:20px;font-size:.78rem}}
+.v3-get{background:#7cc7ff;color:#06121b}.under .v3-bar{padding:0}.moves{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}.card>.v3-bar{padding:8px 8px 0}
+@media(min-width:900px){.card{grid-template-rows:auto auto 1fr}.card .stage{grid-row:1/4}.card>.v3-bar{grid-column:2}}
+#look-next{flex:1;min-height:48px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650}#look .finish:has(+#look-next:not([hidden])){flex:0 1 auto;background:var(--soft);color:var(--ink)}
+.cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
+.copied{display:grid;gap:2px;margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#1d6b3f;color:#fff}.copied strong{font-size:1.35rem}.copied.not{background:#8a4b00}
+::placeholder{color:var(--dim);opacity:1}#picks textarea,#answer textarea,.point textarea{border-color:var(--dim)}
+@media(max-width:380px){.seg button{padding:0 5px;white-space:nowrap}}
+/* On a phone (review_phone.css) one model fills the screen, over a picture of it until it has loaded. */
+#ph-view{display:none}.ph>main{display:none!important}.ph #ph-view{display:block;position:absolute;inset:0 0 var(--ph-foot);background:var(--stage);overflow:hidden}
+#ph-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ph #ph-view.ready>img{visibility:hidden}#ph-solid,#ph-solid canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ph-view .light{position:absolute;left:50%;top:max(38px,env(safe-area-inset-top));transform:translateX(-50%);padding:3px 9px;border-radius:7px;background:rgba(0,0,0,.7);color:#fff;font-size:.82rem;white-space:nowrap}#ph-view .light:has(button){display:none}
+#ph-row .pick{flex:none;width:52px;background:#23404b;font-size:1.5rem;line-height:1}#ph-row .pick[aria-pressed=true]{background:#fff;color:#c2263a}#ph-list #notes,#ph-list .callout{display:block;max-width:none}
+/* The (i) that holds an explanation, and the bubble it opens. */
+.info-mark,.v3-bar .info-mark{position:relative;flex:none;display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:italic 700 .9rem/1 Georgia,serif;cursor:help}
+.info-mark::after{content:"";position:absolute;inset:-12px}
+.info-bubble{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#111;color:#fff;box-shadow:0 0 0 1px #fff4,0 4px 18px #0006;font:.92rem/1.4 system-ui,sans-serif;text-align:left}
+/* The Mirror switch of review_mirror.js. data-flips: a picture whose own script flips it, along with its zoom. */
+/* The pictures a model was made from may have words in them, so they stay as they were. */
+.mirrored img:not([data-flips],#how img),.mirrored canvas{scale:-1 1}
+.mirror-label{display:none}.mirrored .mirror-label{display:block;position:absolute;z-index:4;left:8px;top:52px;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#ffb84d;color:#15232a;font:650 .9rem/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.mirrored .bar .mirror-label{position:static}.mirrored .view.big .mirror-label{position:fixed}
+/* On a comparison, the bar has the label only while its pictures stand side by side: every other view has its own. */
+.mirrored main:has(#tiles) .bar .mirror-label{display:none}.mirrored main:has(#compare:not([hidden]) #tiles:not([hidden])) .bar .mirror-label{display:block}
+.ph.mirrored .mirror-label{top:auto;bottom:calc(var(--ph-foot) + 70px);min-height:40px}.ph.mirrored .pics .mirror-label{bottom:8px}.ph-pointing .mirror-label{display:none!important}
+.more-box{border:0;padding:0;margin:0}.more-box summary{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1 system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.more-box summary::-webkit-details-marker{display:none}.more-box summary::before,.more-box summary::after{content:none!important}
+.more-box>div{position:fixed;z-index:20;display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px #0005}
+.more-box>div button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill,var(--soft));color:var(--ink);font:600 .95rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer}
+.more-box button[aria-pressed=true],.pop .mirror[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Added to review_cards/page.css, whose colours, buttons and dialogs this page shares. */
+.bar{justify-content:space-between;flex-wrap:nowrap}.bar p{flex:1;min-width:0;font-size:.98rem;line-height:1.3}
+section{margin:0 0 26px}section h2{margin:0 0 8px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));justify-content:stretch;gap:10px}
+@media(max-width:559px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+.tile{scroll-margin-top:80px}
+.tile .open{position:relative;flex:none}.tile .open img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff}
+.n{position:absolute;left:8px;top:8px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#15232a;font-weight:700;box-shadow:0 0 0 2px #15232a}
+.tile .foot{height:auto;min-height:52px;overflow:visible}.tile .foot .cap{padding:6px 0 6px 10px;font-size:.94rem;overflow-wrap:anywhere}
+.tile .foot .pick{position:static;flex:none;width:50px;height:52px}
+.view{display:block;background:#fff;touch-action:auto}.view.big{overflow:auto}.view.big .pill{display:none}.view.big img{position:static;width:240%;max-width:none;height:auto}
+#picks fieldset{border:0;margin:12px 0 0;padding:0}#picks legend{padding:0;font-weight:600}
+#picks label{display:flex;align-items:center;gap:12px;min-height:44px}#picks input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
+#picks-open{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:#7cc7ff;color:#06121b;font-weight:650;font-size:.95rem}
+#picks fieldset{margin:0 0 12px}#picks fieldset label{font-weight:400}
+#picks-done.cleared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--soft)}#picks-done.cleared button{min-height:44px;padding:4px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650}
+main{max-width:1500px}h1,section h2{display:flex;align-items:center;gap:9px}.cap small{color:var(--dim);white-space:nowrap}.note{margin:0 0 12px;color:var(--dim)}
+.tile>.info-mark{position:absolute;right:10px;top:10px;width:28px;height:28px;background:#fff;color:#15232a;border:0;box-shadow:0 0 0 2px #15232a}
+#look-fault{margin:0;font-weight:600}#look-more{margin:0}#look-more:empty{display:none}
+.after{margin:0 0 20px}.after summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.view:not(.big){touch-action:pinch-zoom}
+#ideas{display:flex;align-items:center;gap:4px;padding:0;margin-left:auto;font-weight:600}#ideas[hidden]{display:none}#ideas button{width:46px;height:44px;border-radius:12px;font-size:1.25rem}
+.under p{margin:0}#look-about,#look-map{display:none}
+@media(min-width:900px) and (min-height:521px){#look[open]{display:grid;grid-template:auto 1fr/1.5fr minmax(380px,1fr)}#look .view{grid-row:1/3;grid-column:1}#look .top,#look .under{grid-column:2}#look .under{overflow:auto;align-content:start}
+#look-about:not(:empty),#look-map{display:block}#look-map{margin-top:8px}#look-map p{margin:10px 0 4px;font-size:.92rem;font-weight:600}#look-map div{display:grid;gap:5px;max-width:min(520px,54vh)}
+#look-map button{position:relative;padding:0;border-radius:8px;overflow:hidden;background:#fff}#look-map img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}#look-map span{position:absolute;left:3px;top:3px;padding:0 5px;border-radius:9px;background:#fff;color:#15232a;font-size:.75rem;font-weight:700}
+#look-map .picked span{background:#c2263a;color:#fff}#look-map [aria-current=true]{outline:3px solid #2f8fff;outline-offset:1px}}
+/* On a phone (tools/review_phone.js): one picture between the question and the line about it. */
+.ph #ph-view.pics{bottom:calc(var(--ph-foot) + 76px);touch-action:none;background:none}.pics>div{position:absolute;inset:0;transition:transform .22s}.pics>.drag,.pics>.jump{transition:none}.pics>div>div{position:absolute;top:0;width:100%;height:100%;overflow:hidden}
+.ph #ph-view.pics img{visibility:visible;user-select:none;-webkit-user-drag:none;border-radius:4px}.ph #ph-strip{height:64px}#ph-row #ph-left .pick{flex:1;width:auto;font-size:1.05rem;font-weight:650}#ph-row .pick span{font-size:1.45rem;vertical-align:-2px}
+@media(prefers-reduced-motion:reduce){.pics>div{transition:none}}
+@media(orientation:landscape) and (max-height:520px){.ph #ph-view.pics{bottom:0}}
+/* The phone screen of review_phone.js. Dark whatever the theme: it lies on the 3D backdrop. */
+#ph-ask,#ph-strip,#ph-row,#ph-told{display:none}
+body.ph{--ph-row:60px;--ph-foot:calc(var(--ph-row) + env(safe-area-inset-bottom));display:block;position:fixed;inset:0;height:auto;overflow:hidden;overscroll-behavior:none;background:#0f2129}
+body.ph canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ph #ph-ask{display:block;position:absolute;z-index:3;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));margin:0;color:#fff;font-size:1rem;line-height:1.25;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 4px #0a1a20,0 0 10px #0a1a20;pointer-events:none}
+.ph #ph-strip{display:flex;gap:6px;position:absolute;z-index:3;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(var(--ph-foot) + 6px)}
+#ph-strip button,#ph-row button{min-height:48px;border:0;border-radius:14px;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}
+#ph-place{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 12px;background:rgba(9,22,28,.78);text-align:left}
+#ph-place .ph-menu{flex:none;width:22px;font:1.25rem/1 system-ui,sans-serif;text-align:center}#ph-place svg{flex:none}
+.ph-words{flex:1;min-width:0}.ph-words small,.ph-words b{display:block}.ph-words small{color:#bcd0d6;font-size:.8rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ph-ask small{display:block;font-size:.8rem;font-weight:400;color:#d5e3e7}
+.ph-words b{font-size:.98rem;line-height:1.22;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#ph-strip #ph-out{flex:none;width:44px;padding:0 0 3px;background:rgba(9,22,28,.78);font-size:1.6rem;line-height:1}#ph-strip #ph-out[hidden]{display:none}.ph-full{display:none}.ph .ph-full{display:block;margin:0 0 12px;font-weight:600}
+#ph-strip #ph-next{flex:none;width:52px;padding:0 0 4px;background:rgba(9,22,28,.78);font-size:1.9rem;line-height:1}
+.ph #ph-row{display:flex;align-items:center;gap:8px;position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--ph-foot);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));background:#0f2129}
+#ph-left{flex:1;min-width:0;display:flex;gap:8px}
+#ph-row #ph-answer{flex:none;min-width:84px;padding:0 11px;background:#7cc7ff;color:#06121b;font-weight:700}
+#ph-row .ph-flip{flex:1;display:flex;padding:3px;background:#23404b}.ph-flip span{flex:1;display:grid;place-items:center;border-radius:11px;color:#d5e3e7}.ph-flip .on{background:#fff;color:#10242c;font-weight:700}
+.ph-choice{flex:1;min-width:0;display:flex;gap:5px}#ph-row .ph-choice button{flex:1 1 0;min-width:44px;padding:2px 5px;background:#23404b;font-size:.92rem;line-height:1.1;font-weight:600}#ph-row .ph-answers button{min-width:0;padding:2px 3px;font-size:.84rem;background:none;box-shadow:inset 0 0 0 2px #ffb84d}#ph-row .ph-answers button[aria-pressed=true]{background:#ffb84d;color:#1d1300}
+#ph-row .ph-choice:not(.ph-answers) button[aria-pressed=true]{background:#fff;color:#10242c}
+.ph #ph-told:not([hidden]){display:block;position:absolute;z-index:4;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;padding:12px 18px;border-radius:14px;background:#1d6b3f;color:#fff;font-weight:650;text-align:center;pointer-events:none}
+.ph-pointing #ph-strip,.ph-pointing #ph-row,.ph-pointing #ph-ask{display:none!important}
+/* The list, and the page's own dialogs, come up from the bottom edge. */
+#ph-list{color:var(--ink);background:var(--bg);border:0;padding:0 14px max(14px,env(safe-area-inset-bottom));width:100vw;max-width:100vw;max-height:82vh;max-height:82dvh;margin:auto 0 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain;font:16px/1.4 system-ui,sans-serif}#ph-list::backdrop{background:rgba(0,0,0,.45)}
+#ph-list .ph-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0;padding:8px 0;background:var(--bg)}.ph-top strong{font-size:1.1rem}
+#ph-list button:not(.info-mark){min-height:46px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+#ph-list div{display:block;margin:0}#ph-list div button{flex:none}
+#ph-list h3{margin:14px 0 6px;font-size:.95rem;color:var(--dim);font-weight:600}
+#ph-list .ph-chips{display:flex;flex-wrap:wrap;gap:8px}#ph-list button[aria-current=true]{background:var(--ink);color:var(--bg);font-weight:650}
+#ph-list .ph-lines button{display:flex;width:100%;align-items:center;gap:10px;margin-top:4px}.ph-lines span{flex:1;min-width:0}.ph-lines svg{flex:none}.ph-lines em{flex:none;font-style:normal;font-size:.86rem;font-weight:650}
+#ph-list .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#ph-list .ph-grid button{position:relative;padding:0;overflow:hidden;background:#fff}.ph-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.ph-grid span{position:absolute;left:5px;top:5px;padding:2px 8px;border-radius:12px;background:#15232a;color:#fff;font-size:.85rem;font-weight:700}.ph-grid .marked span{background:#c2263a}#ph-list .ph-grid [aria-current=true]{outline:4px solid #2f8fff;outline-offset:-4px}
+.ph-about{padding:0 0 4px}.ph-about p{margin:3px 0;color:var(--dim)}
+#ph-own{border-top:1px solid var(--line)}#ph-list #ph-own{margin-top:16px}#ph-list #ph-tools{padding:12px 0}
+/* Sideways, a thumb at the right edge has the row and the model keeps the full height. */
+@media(orientation:landscape) and (max-height:520px){
+body.ph{--ph-row:0px;--ph-foot:0px}
+.ph #ph-ask{right:auto;max-width:30vw;text-align:left;text-wrap:wrap}
+.ph #ph-strip{right:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(33vw,300px)}.ph #ph-strip:has(#ph-out:not([hidden])){width:min(48vw,400px)}
+.ph #ph-row{left:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:max(216px,26vw);height:auto;padding:0;flex-direction:column;align-items:stretch;background:none}
+.ph #ph-row #ph-left{flex-wrap:wrap}.ph #ph-row .ph-choice:has(button:nth-child(4)){flex:1 0 100%}#ph-list{width:min(460px,60vw);max-width:none;margin:auto auto 0 0;border-radius:0 18px 0 0;max-height:96dvh}}
+/* A layout's own 3D parts on this screen. */
+.ph .v3-get,.ph .point-start{display:none}
+.ph .v3-bar{display:none}.ph.ph-map .v3-bar:not([hidden]){display:block;position:absolute;z-index:3;left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 44px);padding:6px;border-radius:14px;background:var(--bg)}
+.ph .v3-bar>:not(.v3-maps),.ph .v3-map button[aria-pressed=false]{display:none}.ph .v3-map button::after{content:"\00a0 \00d7"}.ph-pointing .v3-bar{display:none!important}
+.ph .point:not([hidden]){display:block;position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;width:auto;max-height:60%;overflow:auto;padding:12px 14px max(12px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}
+@media(orientation:landscape) and (max-height:520px){.ph .point:not([hidden]){left:auto;width:min(340px,42vw);max-height:100%;border-radius:18px 0 0 0}}
+.ph .point-notice{bottom:calc(var(--ph-foot) + 70px)}
+#ph-mark{display:none}.ph #ph-mark{display:block;width:100%;min-height:46px;margin:8px 0 0;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font-weight:600}
+/* One model alone, from ?show=, on any screen. */
+.ph-alone{--ph-foot:0px!important}.ph-alone #ph-strip,.ph-alone #ph-row,.ph-alone .pin,.ph-alone .ring,.ph-alone #models,.ph-alone .v3-bar,.ph-alone .light:has(button){display:none!important}#ph-more{display:none}
+.ph-alone #ph-more{display:block;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:4px 16px;border:0;border-radius:14px;background:rgba(9,22,28,.78);color:#fff;font:inherit;cursor:pointer}
+#ph-about{color:var(--ink);background:var(--bg);border:0;padding:0 16px max(18px,env(safe-area-inset-bottom));width:min(440px,100vw);max-width:100vw;margin:auto auto 0;border-radius:18px 18px 0 0;font:16px/1.45 system-ui,sans-serif}#ph-about::backdrop{background:rgba(0,0,0,.45)}
+#ph-about .ph-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}#ph-about button{min-height:44px;border:0;border-radius:12px;padding:4px 14px;background:var(--fill,var(--soft));color:var(--ink);font:inherit;cursor:pointer}#ph-about .ph-top strong{flex:1;min-width:0}#ph-about .ph-top button{flex:none;width:auto}#ph-about a{display:block;padding:12px 0;color:inherit}
+@media(min-width:700px) and (min-height:521px){#ph-about{margin:auto;border-radius:18px}}
+</style></head><body><main>
+<h1>Fox warlord: a bigger weapon<span data-info="About these pictures" hidden>Nine weapons for the warlord, drawn over the picture we made into 3D. The 3D figure holds a plain staff for now.</span></h1>
+<div class="bar"><p>Which weapon do you like?</p><button type="button" id="picks-open">Finish</button></div>
+<p class="note">Judge only the weapon; the faults are AI’s opinion, not measured. Each blade is two to three times as long as the old one. We would thicken the thin shafts in 3D.</p>
+<section><h2>Giant cleaver<span data-info="About this idea" hidden>One huge slab of rusted iron, chipped and frosted.</span></h2><div class="grid"><div class="tile" id="p34"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/c4c289f68019f6a0.png" aria-label="Picture 34, Seedream 5.5: see it large"><img src="../../../assets/2808283c9f62b36f.jpg" alt="" loading="lazy"><span class="n">34</span></button><span data-info="About picture 34" hidden>The cleanest outline. The blade is about 60% of the figure’s height. Two narrow nicks in the edge may fill in when printed. The frost is small crumbs. Made by Seedream 5.5, 4.3¢ a picture.</span><div class="foot"><div class="cap">Closer to an ordinary polearm blade <small>+ more</small></div><button type="button" class="pick" data-pick="34" aria-label="Pick picture 34"><span></span></button></div></div><div class="tile" id="p35"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/6696ae84c39f53d9.png" aria-label="Picture 35, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/15008d3370110082.jpg" alt="" loading="lazy"><span class="n">35</span></button><span data-info="About picture 35" hidden>About 30 studs on the blade, and small spikes down its back that could snap. The frost is on the cutting edge. A ball was added at the foot of the shaft. Made by Qwen Image 2.1 Pro, 4.6¢ a picture.</span><div class="foot"><div class="cap">No club head; studs cover the blade <small>+ more</small></div><button type="button" class="pick" data-pick="35" aria-label="Pick picture 35"><span></span></button></div></div><div class="tile" id="p36"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/55876b155291283c.png" aria-label="Picture 36, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/a782e6dd35d75d3b.jpg" alt="" loading="lazy"><span class="n">36</span></button><span data-info="About picture 36" hidden>The broadest blade: about 70% of the figure’s height, and wider than the head. Small drips hang from the frost and would not print. We would use only the weapon. Made by GPT Image 2.6 Sunburst, 6.7¢ a picture.</span><div class="foot"><div class="cap">Figure shrunk to fit the weapon <small>+ more</small></div><button type="button" class="pick" data-pick="36" aria-label="Pick picture 36"><span></span></button></div></div></div></section><section><h2>Blade in old ice<span data-info="About this idea" hidden>Ice has grown over the blade and made it huge.</span></h2><div class="grid"><div class="tile" id="p37"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/92e0482233627c2c.png" aria-label="Picture 37, Seedream 5.5: see it large"><img src="../../../assets/cfa10258d9eb0832.jpg" alt="" loading="lazy"><span class="n">37</span></button><span data-info="About picture 37" hidden>The ice is separate blocks with gaps and thin lower edges. Made by Seedream 5.5, 4.3¢ a picture.</span><div class="foot"><div class="cap">See-through ice, which is hard to model <small>+ more</small></div><button type="button" class="pick" data-pick="37" aria-label="Pick picture 37"><span></span></button></div></div><div class="tile" id="p38"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/fa20160f3c9ce909.png" aria-label="Picture 38, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/c225c771ec37deb9.jpg" alt="" loading="lazy"><span class="n">38</span></button><span data-info="About picture 38" hidden>The blade is curved and single-edged. The club head sits well above the hands. The figure is about 12% smaller. Made by Qwen Image 2.1 Pro, 4.6¢ a picture.</span><div class="foot"><div class="cap">Ice looks like blocks stuck on <small>+ more</small></div><button type="button" class="pick" data-pick="38" aria-label="Pick picture 38"><span></span></button></div></div><div class="tile" id="p39"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/7e0c9b53bdbf5317.png" aria-label="Picture 39, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/ab89f1b517924c24.jpg" alt="" loading="lazy"><span class="n">39</span></button><span data-info="About picture 39" hidden>One solid mass, so the easiest ice to print. It hides most of the blade and the tip of one wing. The shaft is thicker below the hands. Made by GPT Image 2.6 Sunburst, 6.7¢ a picture.</span><div class="foot"><div class="cap">Ice looks like grey rock <small>+ more</small></div><button type="button" class="pick" data-pick="39" aria-label="Pick picture 39"><span></span></button></div></div></div></section><section><h2>Blade from a snake skull<span data-info="About this idea" hidden>It grows from a skull’s jaws, to match the crown.</span></h2><div class="grid"><div class="tile" id="p40"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/90aec001c139324a.png" aria-label="Picture 40, Seedream 5.5: see it large"><img src="../../../assets/432265a5bd90831a.jpg" alt="" loading="lazy"><span class="n">40</span></button><span data-info="About picture 40" hidden>The fangs stick out, and their tips are very thin. The open mouth would be hard to print. Made by Seedream 5.5, 4.3¢ a picture.</span><div class="foot"><div class="cap">Tiny teeth and a loose fang <small>+ more</small></div><button type="button" class="pick" data-pick="40" aria-label="Pick picture 40"><span></span></button></div></div><div class="tile" id="p41"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/612662221dc0ef19.png" aria-label="Picture 41, Qwen Image 2.1 Pro: see it large"><img src="../../../assets/932b7057cb7d46d3.jpg" alt="" loading="lazy"><span class="n">41</span></button><span data-info="About picture 41" hidden>It hides the ears and most of the crown. The shaft is too thick for the hands. The figure is about 10% smaller, and the club head is three times as tall. Made by Qwen Image 2.1 Pro, 4.6¢ a picture.</span><div class="foot"><div class="cap">Skull landed on the head, not the weapon <small>+ more</small></div><button type="button" class="pick" data-pick="41" aria-label="Pick picture 41"><span></span></button></div></div><div class="tile" id="p42"><button type="button" class="open" data-full="https://pub-d707d73d42f64295a2b9e08b72c33e54.r2.dev/8e9581d8373d8785.png" aria-label="Picture 42, GPT Image 2.6 Sunburst: see it large"><img src="../../../assets/bc3338e53a659ea3.jpg" alt="" loading="lazy"><span class="n">42</span></button><span data-info="About picture 42" hidden>The fangs point up like horns. The blade comes from behind the skull, not its jaws. The holes in the skull would need filling. Made by GPT Image 2.6 Sunburst, 6.7¢ a picture.</span><div class="foot"><div class="cap">Skull looks horned, not like a snake <small>+ more</small></div><button type="button" class="pick" data-pick="42" aria-label="Pick picture 42"><span></span></button></div></div></div></section>
+<details class="after"><summary>How to answer, and what happens next</summary><div class="callout asks"><p class="boxhead">What we would like to know</p><ol><li><span class="q">Which weapon, or which parts of them, do you like?</span><p class="d">Tap the hearts, then “Finish” (“Answer” on a phone) to add a comment and copy your list. We suggest 36: it looks the heaviest, and its simple shape should print well. 34 is the safe choice.</p></li></ol></div><div class="callout steps"><p class="boxhead">What happens next</p><ol><li><span class="t">Make the weapon in 3D, as its own part</span><span class="when">after the picks</span><p class="d">It replaces the plain staff. That round gets its own plan first.</p></li><li><span class="t">Split the figure into parts for printing</span><span class="when">after that</span><p class="d">Wings, tails and weapon get joints.</p></li></ol></div></details><footer>AI made these pictures. <a href="../r6-runbook/">The plan for this round</a> · <a href="../r5-repair/">The figure in 3D</a></footer>
+</main>
+<dialog id="look" aria-labelledby="look-name"><div class="top"><div aria-live="polite"><strong id="look-name"></strong><small id="look-row"></small></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div>
+<div class="view" id="look-view"><img id="look-img" alt=""><button type="button" class="pill" id="prev" aria-label="Previous picture">&#8249;</button><button type="button" class="pill" id="next" aria-label="Next picture">&#8250;</button></div>
+<div class="under"><div class="acts" style="margin:0"><button type="button" class="pick" id="look-pick" data-pick="0"><span></span><b id="look-word"></b></button><span id="ideas"><button type="button" id="up" aria-label="Previous idea, same maker">&#8593;</button>Idea<button type="button" id="down" aria-label="Next idea, same maker">&#8595;</button></span></div><p id="look-fault"></p><p class="lead" id="look-more"></p><p class="lead" id="look-made"></p><p class="lead" id="look-about"></p><div id="look-map"></div></div></dialog>
+<dialog id="picks" class="sheet" aria-labelledby="picks-title"><div class="top"><div><strong id="picks-title">Finish</strong></div><button type="button" class="round" data-close aria-label="Close">&#215;</button></div><div class="sheet-body"><label for="picks-why">Why? Anything to change or add?</label><textarea id="picks-why" rows="2" placeholder="For example: 3 has the best face, but the club is too big"></textarea><p id="picks-label">Everything you answered:</p><textarea id="picks-text" readonly aria-label="Message to copy"></textarea><div class="acts"><button type="button" id="picks-copy">Copy to clipboard</button><button type="button" id="picks-clear">Clear all</button></div><div role="status"><p id="picks-done" hidden></p></div><p id="picks-hint"></p></div></dialog>
+<script type="application/json" id="model">{"title": "Fox warlord: a bigger weapon", "choice": null, "pictures": [{"number": 34, "name": "Seedream 5.5", "row": "Giant cleaver", "fault": "Closer to an ordinary polearm blade", "more": "The cleanest outline. The blade is about 60% of the figure’s height. Two narrow nicks in the edge may fill in when printed. The frost is small crumbs.", "cost": "4.3¢", "about": "One huge slab of rusted iron, chipped and frosted."}, {"number": 35, "name": "Qwen Image 2.1 Pro", "row": "Giant cleaver", "fault": "No club head; studs cover the blade", "more": "About 30 studs on the blade, and small spikes down its back that could snap. The frost is on the cutting edge. A ball was added at the foot of the shaft.", "cost": "4.6¢", "about": "One huge slab of rusted iron, chipped and frosted."}, {"number": 36, "name": "GPT Image 2.6 Sunburst", "row": "Giant cleaver", "fault": "Figure shrunk to fit the weapon", "more": "The broadest blade: about 70% of the figure’s height, and wider than the head. Small drips hang from the frost and would not print. We would use only the weapon.", "cost": "6.7¢", "about": "One huge slab of rusted iron, chipped and frosted."}, {"number": 37, "name": "Seedream 5.5", "row": "Blade in old ice", "fault": "See-through ice, which is hard to model", "more": "The ice is separate blocks with gaps and thin lower edges.", "cost": "4.3¢", "about": "Ice has grown over the blade and made it huge."}, {"number": 38, "name": "Qwen Image 2.1 Pro", "row": "Blade in old ice", "fault": "Ice looks like blocks stuck on", "more": "The blade is curved and single-edged. The club head sits well above the hands. The figure is about 12% smaller.", "cost": "4.6¢", "about": "Ice has grown over the blade and made it huge."}, {"number": 39, "name": "GPT Image 2.6 Sunburst", "row": "Blade in old ice", "fault": "Ice looks like grey rock", "more": "One solid mass, so the easiest ice to print. It hides most of the blade and the tip of one wing. The shaft is thicker below the hands.", "cost": "6.7¢", "about": "Ice has grown over the blade and made it huge."}, {"number": 40, "name": "Seedream 5.5", "row": "Blade from a snake skull", "fault": "Tiny teeth and a loose fang", "more": "The fangs stick out, and their tips are very thin. The open mouth would be hard to print.", "cost": "4.3¢", "about": "It grows from a skull’s jaws, to match the crown."}, {"number": 41, "name": "Qwen Image 2.1 Pro", "row": "Blade from a snake skull", "fault": "Skull landed on the head, not the weapon", "more": "It hides the ears and most of the crown. The shaft is too thick for the hands. The figure is about 10% smaller, and the club head is three times as tall.", "cost": "4.6¢", "about": "It grows from a skull’s jaws, to match the crown."}, {"number": 42, "name": "GPT Image 2.6 Sunburst", "row": "Blade from a snake skull", "fault": "Skull looks horned, not like a snake", "more": "The fangs point up like horns. The blade comes from behind the skull, not its jaws. The holes in the skull would need filling.", "cost": "6.7¢", "about": "It grows from a skull’s jaws, to match the crown."}]}</script>
+<script>'use strict';
+window.Info = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+// Info.mark(name, text) gives a small (i) button to put anywhere. What text() returns shows on
+// hover, on keyboard focus and on a tap, so a page can keep explanations out of sight. One
+// bubble for the whole page, kept inside the window. name: what a screen reader calls the button.
+let told = null; // {button, bubble, held}: held means tapped, so it stays until the next tap
+function hush() {
+  if (!told) return;
+  told.button.setAttribute('aria-expanded', 'false'); told.button.removeAttribute('aria-describedby'); told.bubble.remove(); told = null;
+}
+function mark(name, text) {
+  const button = make('button', 'i', { type: 'button', className: 'info-mark', ariaLabel: name }); button.setAttribute('aria-expanded', 'false');
+  const tell = (held) => {
+    hush();
+    const bubble = make('div', text(), { className: 'info-bubble', id: 'info-bubble' }); bubble.setAttribute('role', 'tooltip');
+    (button.closest('dialog') || document.body).append(bubble);
+    const at = button.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = bubble;
+    bubble.style.left = `${Math.max(8, Math.min(at.left + at.width / 2 - w / 2, innerWidth - w - 8))}px`;
+    bubble.style.top = `${Math.max(8, at.bottom + h + 8 > innerHeight ? at.top - h - 4 : at.bottom + 4)}px`;
+    button.setAttribute('aria-expanded', 'true'); button.setAttribute('aria-describedby', 'info-bubble');
+    told = { button, bubble, held };
+  };
+  const mine = () => told && told.button === button;
+  button.onclick = () => { if (mine() && told.held) hush(); else tell(true); };
+  button.onpointerenter = (e) => { if (e.pointerType === 'mouse' && !mine()) tell(false); };
+  button.onpointerleave = (e) => { if (e.pointerType === 'mouse' && mine() && !told.held) hush(); };
+  button.onfocus = () => { if (button.matches(':focus-visible') && !mine()) tell(false); };
+  button.onblur = () => { if (mine()) hush(); };
+  return button;
+}
+addEventListener('pointerdown', (e) => { if (told && !told.button.contains(e.target) && !told.bubble.contains(e.target)) hush(); }, true);
+addEventListener('keydown', (e) => { if (told && e.key === 'Escape') { hush(); e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener('scroll', hush, true); addEventListener('resize', hush); addEventListener('popstate', hush);
+// An (i) written by review_info.mark() in Python becomes a button as soon as the script runs,
+// so load it after the page's own HTML.
+document.querySelectorAll('[data-info]').forEach((e) => { const text = e.textContent; e.replaceWith(mark(e.dataset.info, () => text)); });
+return { mark };
+})();
+</script><script>'use strict';
+// Flips what the page shows left to right, as an artist flips a drawing to see its faults afresh. It is off
+// when a page opens, and only the picture on screen changes: words, marks and buttons still read normally, and
+// spots, answers, links and downloads stay those of the real model. review_mirror.css flips the pictures and
+// canvases; stage.js turns places on screen into places on the model with it.
+window.Mirror = (() => {
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+let flipped = false; const heard = []; const switches = [];
+function set(to) {
+  flipped = to; document.body.classList.toggle('mirrored', to);
+  switches.forEach((b) => b.setAttribute('aria-pressed', String(to)));
+  if (window.StlStage) StlStage.redraw();
+  heard.forEach((f) => f());
+}
+// The label over a view, which says that it is mirrored. A tap on it ends that. A 3D view gets its own from stage.js.
+function label(box) {
+  if (box.closest('.mirror-home') || box.querySelector('.mirror-label')) return;
+  const b = make('button', 'Mirrored \u00d7', { type: 'button', className: 'mirror-label', ariaLabel: 'Mirrored. Show it the right way round', onclick: () => set(false) });
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'touchstart', 'touchend'].forEach((kind) => b.addEventListener(kind, (e) => e.stopPropagation(), { passive: true })); // not a tap on the model under it
+  box.classList.add('mirror-home'); box.append(b);
+}
+function button() {
+  const b = make('button', 'Mirror', { type: 'button', onclick: () => set(!flipped) });
+  b.setAttribute('aria-pressed', String(flipped)); switches.push(b); return b;
+}
+// "More", for a computer: the switch and the page's other rarely used controls, out of the way until opened.
+function more(...others) {
+  const box = make('details', '', { className: 'more-box' }); const list = make('div'); const name = make('summary', 'More');
+  list.append(button(), ...others); box.append(name, list);
+  box.addEventListener('toggle', () => { // over the page, so that nothing round it cuts it off
+    if (!box.open) return;
+    const at = name.getBoundingClientRect(); const { offsetWidth: w, offsetHeight: h } = list;
+    list.style.left = `${Math.max(8, Math.min(at.left, innerWidth - w - 8))}px`;
+    list.style.top = `${at.top - h - 6 > 8 ? at.top - h - 6 : at.bottom + 6}px`;
+  });
+  const shut = () => { box.open = false; };
+  addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) shut(); }, true);
+  addEventListener('scroll', (e) => { if (!box.contains(e.target)) shut(); }, true); addEventListener('resize', shut);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { shut(); name.focus(); e.preventDefault(); e.stopPropagation(); } });
+  return box;
+}
+return { on: () => flipped, set, label, button, more, changed(f) { heard.push(f); } };
+})();
+</script>
+<script>'use strict';
+// A review page on a phone. The model or picture has the whole screen. Over it: the question, one
+// line that says what is on screen and opens the list of everything there is to look at, and a
+// button to the next of those. Under it: one row, which ends with Answer. A layout says what there
+// is to look at and what the row holds; everything else it can do waits at the end of the list.
+// On a computer none of this shows and the layout is as it was.
+window.Phone = (() => {
+const narrow = matchMedia('(max-width:699px),(max-height:520px)');
+// ?show=<one of the models that the page's body names>: that model and nothing else, on any screen, to
+// send to people who don't need the review. Anything else in the address opens the page as usual.
+const asked = new URLSearchParams(location.search).get('show');
+const alone = (document.body.dataset.alone || '').split(' ').includes(asked) ? asked : '';
+if (alone && location.hash) history.replaceState(history.state, '', location.pathname + location.search); // a marked spot is about the review
+const on = () => Boolean(alone) || narrow.matches;
+const make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+const button = (text, onclick, more) => make('button', text, { type: 'button', onclick, ...more });
+// A question of several sentences shows its first; Answer opens with all of it.
+const brief = (text) => (text.length > 46 && /^.{12,}?[?.!](?=\s)/.exec(text) || [text])[0];
+
+// The question in full, for the top of a last step that does not have it, when the screen shows only its start.
+const inFull = (ask) => (brief(ask) === ask ? [] : [make('p', ask, { className: 'ph-full' })]);
+
+// ask: the question. note: a line that may not wait for a tap, such as whose opinion the faults are. groups(): [{name, chips, items}], what there is to look at, in the order that the
+// next button goes through it; `known` marks the known problems. An item is {key, over, name, short, icon, said, more: [text]}. A group of
+// `pictures` shows each item's {picture, number, marked} in a grid. A group
+// that is `aside` stands in the list only, and its items do something else: {act, current}.
+// home: the key of the whole figure; on anything else, a cross goes back to it. go(item): bring it on screen. row(item): what stands left of Answer. tools(): [[words, act]], at the
+// end of the list. moved: the page's own elements, kept in the list while this is a phone.
+// answer(): open the last step; without it there is no such button. count(): how many answers there are. sheet(box): open a dialog as the
+// page opens its own, so that Back closes it. changed(on): the screen has turned into a phone's, or back.
+function create({ about, ask, note = '', home = '', groups, go, row, tools = () => [], moved = [], answer, count = () => 0, sheet, changed }) {
+  const top = make('p', alone ? about.name : brief(ask), { id: 'ph-ask' }); if (alone && about.which) top.append(make('small', about.which)); if (note && !alone) top.append(make('small', /^.*?[.!?](?=\s|$)|^.*/.exec(note)[0]));
+  const open = () => { fill(); sheet(list); const on = list.querySelector('.ph-grid [aria-current=true]'); if (on) on.scrollIntoView({ block: 'nearest' }); };
+  const place = button('', open, { id: 'ph-place' });
+  const next = button('\u203a', () => step(1), { id: 'ph-next' });
+  const left = make('div', '', { id: 'ph-left' });
+  const last = button('Answer', answer, { id: 'ph-answer' });
+  const out = button('\u00d7', () => to(home), { id: 'ph-out', ariaLabel: 'Back to the whole figure', hidden: true });
+  const strip = make('div', '', { id: 'ph-strip' }); strip.append(out, place, next);
+  const bar = make('div', '', { id: 'ph-row' }); bar.append(left, ...(answer ? [last] : []));
+  const told = make('p', '', { id: 'ph-told', hidden: true }); told.setAttribute('role', 'status');
+  const list = make('dialog', '', { id: 'ph-list', ariaLabel: 'What to look at' });
+  const body = make('div', '', { id: 'ph-body' }); const own = make('div', '', { id: 'ph-own' });
+  const head = make('div', '', { className: 'ph-top' }); head.append(make('strong', 'Look at'), button('Close', () => leave(), { className: 'ph-close' }));
+  list.append(head, body, own);
+  document.body.append(top, strip, bar, told, list);
+  if (alone) { // about: the page's {name, which: the model's own name where the page has several, words: what its visitors should know, flaws: whether it has known problems}
+    document.body.classList.add('ph-alone');
+    const more = make('dialog', '', { id: 'ph-about', ariaLabel: 'About this model' }); document.body.append(more); const show = sheets(more);
+    const close = button('Close', () => more.close(), { className: 'ph-close' }); const title = make('div', '', { className: 'ph-top' }); title.append(make('strong', about.name), close);
+    const query = new URLSearchParams(location.search); query.delete('show'); const left = String(query);
+    const detail = make('div', '', { className: 'ph-chips' });
+    more.append(title, ...[about.which, ...about.words].filter(Boolean).map((t) => make('p', t)), detail, make('a', `See the whole page${about.flaws ? ', with its known problems' : ''}`, { href: `${location.pathname}${left && `?${left}`}` }));
+    document.body.append(button('About', () => {
+      detail.replaceChildren(...tools().filter(([words]) => words === FULL).map(([words, act]) => button(words, () => { more.close(); act(); }))); show(more);
+    }, { id: 'ph-more' }));
+  }
+  let now = null; // the item on screen
+  let astray = false; // fingers have zoomed or moved the view since
+  if (window.StlStage) StlStage.onStray(() => { if (astray || !home) return; astray = true; out.hidden = false; });
+
+  const all = () => groups().filter((g) => !g.aside).flatMap((g) => g.items);
+  const find = (key) => all().find((i) => i.key === key);
+  // Close the list as Back does, then do what was tapped.
+  function leave(act) { if (act) addEventListener('popstate', () => act(), { once: true }); history.back(); }
+  function to(key) { const item = find(key) || all()[0]; now = item.key; astray = false; go(item); draw(); }
+  function step(by) { const items = all(); const k = items.findIndex((i) => i.key === now); to(items[(k + by + items.length) % items.length].key); }
+  function draw() {
+    if (!on()) return;
+    const items = all(); const item = items.find((i) => i.key === now) || items[0]; if (!item) return;
+    now = item.key; out.hidden = !home || (now === home && !astray);
+    const words = make('span', '', { className: 'ph-words' }); words.append(make('small', item.over), make('b', item.name));
+    place.replaceChildren(item.icon ? item.icon() : make('i', '\u2630', { className: 'ph-menu' }), words);
+    place.setAttribute('aria-label', `${item.over}: ${item.name}. Open the list`);
+    const after = items[(items.indexOf(item) + 1) % items.length];
+    next.hidden = items.length < 2; next.setAttribute('aria-label', `Next: ${after.short || after.name}`);
+    left.replaceChildren(...row(item).filter(Boolean));
+    const n = count(); last.textContent = n ? `Answer \u00b7 ${n}` : 'Answer'; last.setAttribute('aria-label', n ? `Answer, ${n} so far` : 'Answer');
+  }
+  function fill() {
+    const item = find(now);
+    const line = (i) => {
+      const b = button('', () => leave(i.act || (() => to(i.key)))); b.setAttribute('aria-current', String(i.act ? i.current : i.key === now));
+      if (i.picture) {
+        b.append(make('img', '', { src: i.picture, alt: '' }), make('span', `${i.number}${i.marked ? ' \u2665\uFE0E' : ''}`)); b.classList.toggle('marked', i.marked);
+        b.setAttribute('aria-label', `${i.short}${i.marked ? ', picked' : ''}`); return b;
+      }
+      if (i.icon) b.append(i.icon());
+      b.append(make('span', i.short || i.name), ...(i.said ? [make('em', i.said)] : []));
+      return b;
+    };
+    const about = make('section', '', { className: 'ph-about' });
+    about.append(make('b', item.name), ...(item.more || []).filter(Boolean).map((t) => make('p', t)));
+    const extra = [...tools(), [Mirror.on() ? 'Stop mirroring' : 'Mirror left to right', () => Mirror.set(!Mirror.on())]];
+    body.replaceChildren(...((item.more || []).some(Boolean) ? [about] : []), ...groups().filter((g) => g.items.length).map((g) => {
+      const box = make('section'); const lines = make('div', '', { className: `${g.known ? 'ph-known ' : ''}${g.pictures ? 'ph-grid' : g.chips ? 'ph-chips' : 'ph-lines'}` });
+      lines.append(...g.items.map(line)); box.append(...(g.name ? [make('h3', g.name)] : []), lines); return box;
+    }));
+    tray.replaceChildren(...extra.map(([words, act]) => button(words, () => leave(act))));
+  }
+  const tray = make('div', '', { id: 'ph-tools', className: 'ph-chips' }); own.append(tray);
+  // The page's own elements stand in the list on a phone, and go back where they were on a computer.
+  const homes = moved.filter(Boolean).map((e) => { const mark = document.createComment(''); e.before(mark); return [e, mark]; });
+  function arrange() {
+    document.body.classList.toggle('ph', on());
+    homes.forEach(([e, mark]) => { if (on()) own.append(e); else mark.after(e); });
+    if (!on() && list.open) history.back();
+    if (changed) changed(on()); draw();
+  }
+  narrow.addEventListener('change', arrange);
+  let quiet = 0;
+  function say(text) { told.textContent = text; told.hidden = false; clearTimeout(quiet); quiet = setTimeout(() => { told.hidden = true; }, 2600); }
+  // The part of the view that nothing stands over, in pixels: the question and the strip lie on the
+  // backdrop above and below a standing figure. Sideways they are in the corners, beside it.
+  function room(box) {
+    const wide = box.clientWidth; const tall = box.clientHeight; const at = box.getBoundingClientRect();
+    if (wide > tall && !(alone && tall > 520)) return { top: 10, tall: tall - 20, wide };
+    const above = Math.max(0, ...[top, document.getElementById('models')].filter((e) => e && e.offsetHeight).map((e) => e.getBoundingClientRect().bottom - at.top)) + 6;
+    const below = Math.max(0, at.bottom - strip.getBoundingClientRect().top) * (strip.offsetHeight ? 1 : 0) + 8;
+    return { top: above, tall: Math.max(80, tall - above - below), wide };
+  }
+  // The view, for a stage's fly(), that shows a whole figure as large as that room allows.
+  function whole(box, points, centre) {
+    let half = 0; let low = Infinity; let high = -Infinity;
+    for (let i = 0; i < points.length; i += 3) {
+      const x = Math.abs(points[i] - centre[0]); const z = points[i + 2];
+      if (x > half) half = x; if (z < low) low = z; if (z > high) high = z;
+    }
+    const free = room(box); const mm = Math.max((2 * half) / (free.wide * 0.95), (high - low) / (free.tall * 0.97));
+    const up = box.clientHeight / 2 - (free.top + free.tall / 2);
+    return { at: [centre[0], centre[1], (low + high) / 2 - up * mm], width: Math.min(box.clientWidth, box.clientHeight) * mm };
+  }
+  return { start: arrange, open, draw, to, step, leave, say, whole, now: () => now, list,
+    // Nothing but the model and what is asked about it, while someone marks a spot.
+    pointing(yes) { document.body.classList.toggle('ph-pointing', yes); } };
+}
+// One control for two versions on the same large view: a tap anywhere on it changes over.
+function flip(names, k, change) {
+  const b = button('', () => change(1 - k), { className: 'ph-flip', ariaLabel: `Showing ${names[k]}. Show ${names[1 - k]}` });
+  b.append(...names.map((n, i) => make('span', n, { className: i === k ? 'on' : '' }))); return b;
+}
+// One of several, a button each. pressed(i), pick(i). answers: they are about a problem, so they look unlike the models' buttons.
+function choice(names, pressed, pick, label, answers = false) {
+  const box = make('div', '', { className: `ph-choice${answers ? ' ph-answers' : ''}` }); box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+  box.append(...names.map((n, i) => { const b = button(n, () => pick(i)); b.setAttribute('aria-pressed', String(pressed(i))); return b; }));
+  return box;
+}
+// The switches of the fragility maps, for tools(), and their key over the view while one is on.
+function maps(bar) {
+  StlStage.onMap(() => { document.body.classList.toggle('ph-map', Boolean(StlStage.map())); });
+  return () => [...bar.querySelectorAll('.v3-map button')].filter(() => StlStage.mapped())
+    .map((b) => [`${b.getAttribute('aria-pressed') === 'true' ? 'Hide' : 'Colour'}: ${b.textContent.toLowerCase()}`, () => b.click()]);
+}
+const FULL = 'Load full detail';
+// A button that copies the address showing one model alone. which(): what goes after ?show=.
+async function link(which) {
+  const query = new URLSearchParams(location.search); query.set('show', which); const text = `${location.origin}${location.pathname}?${query}`;
+  try { await navigator.clipboard.writeText(text); return true; } catch { prompt('Copy this link', text); return false; }
+}
+function linker(which) {
+  const words = 'Copy link to this model'; let quiet = 0;
+  return button(words, async (e) => { const b = e.currentTarget; if (!await link(which())) return; b.textContent = 'Link copied'; clearTimeout(quiet); quiet = setTimeout(() => { b.textContent = words; }, 2600); }, { className: 'ph-link' });
+}
+// For a layout whose dialogs have no step in the history of their own: sheet(box) opens one so that Back closes it.
+function sheets(...boxes) {
+  const add = (d) => {
+    d.addEventListener('cancel', (e) => { if (history.state && history.state.sheet) { e.preventDefault(); history.back(); } });
+    d.addEventListener('close', () => { if (history.state && history.state.sheet) history.back(); });
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  };
+  boxes.forEach(add); if (history.state && history.state.sheet) history.replaceState(null, '');
+  addEventListener('popstate', () => { if (!(history.state && history.state.sheet)) boxes.filter((d) => d.open).forEach((d) => d.close()); });
+  return (d) => { if (!boxes.includes(d)) { boxes.push(d); add(d); } history.pushState({ sheet: true }, ''); d.showModal(); };
+}
+return { on, alone, FULL, link, linker, inFull, create, flip, choice, maps, sheets, make, button };
+})();
+</script>
+<script>'use strict';
+const $ = (id) => document.getElementById(id);
+const M = JSON.parse($('model').textContent);
+const tiles = [...document.querySelectorAll('.tile')];
+const store = `picks:${location.pathname}`;
+// Every picture's place: a row for each idea, a column for each maker. A maker's second
+// picture for one idea has a column of its own. Rows may have gaps.
+const rows = [...new Set(M.pictures.map((p) => p.row))], cols = [];
+const spot = M.pictures.map((p, i) => {
+  const same = M.pictures.slice(0, i).filter((q) => q.row === p.row && q.name === p.name).length;
+  const key = JSON.stringify([p.name, same]);
+  if (!cols.includes(key)) cols.push(key);
+  return { row: rows.indexOf(p.row), col: cols.indexOf(key) };
+});
+let picks = [], answer = '', why = '', at = 0;
+let handheld = null; // the phone's screen, once it is made
+let cleared = null; // the way back from Clear all, until there is something new to copy
+try {
+  const saved = JSON.parse(localStorage.getItem(store) || '{}');
+  picks = (saved.picks || []).filter((n) => M.pictures.some((p) => p.number === n));
+  if (M.choice && M.choice.options.includes(saved.answer)) answer = saved.answer;
+  if (typeof saved.why === 'string') why = saved.why;
+} catch { /* storage may be blocked; picks then last until the page closes */ }
+
+$('picks-why').value = why;
+
+const part = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+// All the pictures, small, beside the large one on a computer. In place, so a gap is a gap.
+const map = M.pictures.map((p, i) => {
+  const b = part('button', ''), img = part('img', '');
+  img.src = tiles[i].querySelector('img').getAttribute('src'); img.alt = ''; img.loading = 'lazy';
+  b.type = 'button'; b.append(img, part('span', p.number)); b.onclick = () => look(i);
+  return b;
+});
+
+function draw() {
+  try { localStorage.setItem(store, JSON.stringify({ picks, answer, why })); } catch { /* as above */ }
+  document.querySelectorAll('.pick').forEach((b) => {
+    const on = picks.includes(Number(b.dataset.pick));
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('span').textContent = on ? '\u2665\uFE0E' : '\u2661\uFE0E';
+  });
+  map.forEach((b, i) => {
+    const on = picks.includes(M.pictures[i].number);
+    b.setAttribute('aria-current', i === at); b.classList.toggle('picked', on);
+    b.setAttribute('aria-label', `Picture ${M.pictures[i].number}, ${M.pictures[i].name}${on ? ', picked' : ''}`);
+  });
+  $('look-word').textContent = picks.includes(M.pictures[at].number) ? ' Picked' : ' Pick';
+  $('picks-open').textContent = picks.length ? `Finish (${picks.length} picked)` : 'Finish';
+  document.querySelectorAll('#picks input').forEach((i) => { i.checked = i.value === answer; });
+  const lines = !picks.length ? ['None of them'] : picks.map((n) => `Picture ${n}: ${M.pictures.find((p) => p.number === n).name}`);
+  if (answer) lines.push(`${M.choice.label}: ${answer}`);
+  if (why.trim()) lines.push(`Comment: ${why.trim()}`);
+  $('picks-text').value = [`My picks for ${M.title}`, ...lines, location.href.split('#')[0]].join('\n');
+  $('picks-clear').hidden = !picks.length && !answer && !why;
+  $('picks-copy').textContent = 'Copy to clipboard';
+  if (picks.length || answer || why) cleared = null;
+  $('picks-done').hidden = !cleared;
+  if (cleared) tell('cleared', 'Cleared.', cleared);
+  if (handheld) handheld.draw();
+  $('picks-hint').textContent = picks.length
+    ? 'Copy it all, then paste it into Discord. This page sends nothing itself.'
+    : 'Tap the heart on the ones you like. If you like none of them, say why above, then copy this and paste it into Discord.';
+}
+// The same idea's next picture, round and round.
+function across(step) {
+  const row = spot.map((s, i) => i).filter((i) => spot[i].row === spot[at].row).sort((a, b) => spot[a].col - spot[b].col);
+  look(row[(row.indexOf(at) + step + row.length) % row.length]);
+}
+// The next idea by the same maker. If this maker drew no other, the nearest picture of the next idea.
+function down(step) {
+  const { row, col } = spot[at], turn = (n) => (((row + step * n) % rows.length) + rows.length) % rows.length;
+  for (let n = 1; n < rows.length; n += 1) {
+    const i = spot.findIndex((s) => s.row === turn(n) && s.col === col);
+    if (i >= 0) { look(i); return; }
+  }
+  const next = spot.map((s, i) => i).filter((i) => spot[i].row === turn(1));
+  look(next.reduce((a, b) => (Math.abs(spot[b].col - col) < Math.abs(spot[a].col - col) ? b : a)));
+}
+function look(i) {
+  at = i;
+  const p = M.pictures[at];
+  $('look-name').textContent = `${p.number}. ${p.name}`;
+  $('look-row').textContent = p.row;
+  $('look-fault').textContent = p.fault;
+  $('look-more').textContent = p.more;
+  $('look-made').textContent = `Made by ${p.name}${p.cost ? `, ${p.cost} a picture` : ''}.`;
+  $('look-about').textContent = p.about;
+  $('look-view').classList.remove('big');
+  $('look-img').alt = `Picture ${p.number}`;
+  $('look-img').src = tiles[at].querySelector('img').src;  // shows at once, then sharpens
+  const full = new Image();
+  full.onload = () => { if (M.pictures[at] === p) $('look-img').src = full.src; };
+  full.src = tiles[at].querySelector('.open').dataset.full;
+  $('look-pick').dataset.pick = p.number;
+  draw();
+}
+// An open sheet has its own step in the history, so the phone's Back closes it and nothing else.
+const sheets = [$('look'), $('picks')];
+if (history.state) history.replaceState(null, ''); // reloaded with one open
+function open(sheet) { history.pushState({ open: true }, ''); sheet.showModal(); }
+addEventListener('popstate', () => { if (!history.state) sheets.forEach((d) => d.close()); });
+const wire = (d) => {
+  d.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
+  d.addEventListener('close', () => { if (history.state) history.back(); }); // closed by the browser itself
+};
+sheets.forEach(wire);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.pick');
+  if (!b) return;
+  const n = Number(b.dataset.pick);
+  picks = picks.includes(n) ? picks.filter((x) => x !== n) : [...picks, n];
+  draw();
+});
+rows.forEach((name, r) => {
+  const line = part('div', ''); line.style.gridTemplateColumns = `repeat(${cols.length},minmax(0,1fr))`;
+  spot.forEach((s, i) => { if (s.row === r) { map[i].style.gridColumn = s.col + 1; line.append(map[i]); } });
+  $('look-map').append(part('p', name), line);
+});
+tiles.forEach((t, i) => { t.querySelector('.open').onclick = () => { look(i); open($('look')); }; });
+$('prev').onclick = () => across(-1);
+$('next').onclick = () => across(1);
+$('up').onclick = () => down(-1);
+$('down').onclick = () => down(1);
+$('ideas').hidden = rows.length < 2; $('ideas').after(Mirror.more());
+[$('look-view'), document.querySelector('.bar')].forEach(Mirror.label);
+$('look').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') across(-1);
+  if (e.key === 'ArrowRight') across(1);
+  if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && rows.length > 1 && !$('look-view').classList.contains('big')) {
+    e.preventDefault(); down(e.key === 'ArrowUp' ? -1 : 1);
+  }
+});
+// A swipe does the same. Not while the picture is enlarged, when a finger moves it about.
+let from = null;
+$('look-view').addEventListener('touchstart', (e) => {
+  const still = !$('look-view').classList.contains('big') && (!window.visualViewport || visualViewport.scale < 1.05);
+  from = e.touches.length === 1 && still ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+$('look-view').addEventListener('touchend', (e) => {
+  if (!from) return;
+  const x = e.changedTouches[0].clientX - from.x, y = e.changedTouches[0].clientY - from.y;
+  from = null;
+  if (Math.max(Math.abs(x), Math.abs(y)) < 45) return;
+  if (Math.abs(x) > Math.abs(y)) across(x < 0 ? 1 : -1); else if (rows.length > 1) down(y < 0 ? 1 : -1);
+}, { passive: true });
+$('look-img').onclick = (e) => {
+  const view = $('look-view'), at = e.target.getBoundingClientRect(), x = (e.clientX - at.left) / at.width, y = (e.clientY - at.top) / at.height;
+  if (!view.classList.toggle('big')) return;  // zoom to where the finger was
+  view.scrollTo(x * view.scrollWidth - view.clientWidth / 2, y * view.scrollHeight - view.clientHeight / 2);
+};
+$('look').addEventListener('close', () => tiles[at].scrollIntoView({ block: 'nearest' }));
+$('picks-open').onclick = () => { draw(); open($('picks')); };
+document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => history.back(); });
+$('picks').addEventListener('change', (e) => { if (e.target.name === 'choice') { answer = e.target.value; draw(); } });
+function set(to) { ({ picks, answer, why } = to); $('picks-why').value = why; draw(); }
+$('picks-why').oninput = () => { why = $('picks-why').value; draw(); };
+function tell(kind, ...what) {
+  const box = $('picks-done');
+  box.className = kind; box.replaceChildren(...what); box.hidden = false; box.scrollIntoView({ block: 'nearest' });
+}
+$('picks-clear').onclick = () => {
+  const old = { picks, answer, why };
+  set({ picks: [], answer: '', why: '' });
+  const undo = Object.assign(part('button', 'Undo'), { type: 'button', onclick: () => { set(old); $('picks-copy').focus(); } });
+  cleared = undo; draw(); undo.focus();
+};
+$('picks-copy').onclick = async () => {
+  const text = $('picks-text');
+  try {
+    await navigator.clipboard.writeText(text.value);
+    const long = text.value.length > 2000 ? ' It is too long for one message, so paste it in parts.' : '';
+    tell('copied', part('strong', '\u2713 Copied'), part('span', `Now open Discord and paste it.${long}`)); $('picks-copy').textContent = 'Copy again';
+  } catch {
+    text.focus(); text.select();
+    tell('copied not', part('strong', 'Not copied yet'), part('span', 'Your browser blocked it. The text above is selected: choose Copy.'));
+  }
+};
+draw();
+
+// ---- on a phone: one large picture. A swipe brings the next, two fingers or a double tap enlarge it ----
+handheld = (() => {
+  const box = part('div', ''), track = part('div', ''); box.id = 'ph-view'; box.className = 'pics'; box.dataset.phView = ''; box.append(track);
+  const slides = M.pictures.map((p, i) => {
+    const slide = part('div', ''), img = part('img', ''); img.alt = `Picture ${p.number}`; img.draggable = false;
+    slide.style.left = `${i * 100}%`; slide.append(img); track.append(slide); return img;
+  });
+  document.body.append(box); Mirror.label(box); Mirror.changed(() => place());
+  const small = (i) => tiles[i].querySelector('img').src, large = (i) => tiles[i].querySelector('.open').dataset.full;
+  let zoom = 1, x = 0, y = 0; // of the picture on screen, from its middle
+  function place(drag = 0) {
+    track.style.transform = `translateX(calc(${-100 * at}% + ${drag}px))`;
+    slides[at].style.transform = zoom > 1 ? `translate(${Mirror.on() ? -x : x}px,${y}px) scale(${zoom})` : '';
+  }
+  // Enlarge about a point of the box, which stays under the finger. A picture never leaves the screen.
+  function enlarge(to, cx, cy, dx = 0, dy = 0) {
+    const z = Math.min(Math.max(to, 1), 6), w = box.clientWidth, h = box.clientHeight, px = cx - w / 2, py = cy - h / 2;
+    x = px - (px - x) * z / zoom + dx; y = py - (py - y) * z / zoom + dy; zoom = z;
+    const mx = w * (z - 1) / 2, my = h * (z - 1) / 2; x = Math.min(Math.max(x, -mx), mx); y = Math.min(Math.max(y, -my), my);
+    place();
+  }
+  function go(i) {
+    zoom = 1; x = y = 0; slides[at].style.transform = '';
+    track.classList.toggle('jump', Math.abs(i - at) > 1); at = i; place();
+    // The neighbours are ready to slide in; only the one on screen is held at full size.
+    slides.forEach((img, k) => { if (Math.abs(k - i) < 2) { if (k !== i || !img.src) img.src = small(k); } else img.removeAttribute('src'); });
+    const full = new Image(); full.onload = () => { if (at === i && Phone.on()) slides[i].src = full.src; }; full.src = large(i);
+  }
+  const fingers = new Map(); let start = null, tapped = null, moved = false;
+  const middle = () => { const all = [...fingers.values()], r = box.getBoundingClientRect(); return { x: all.reduce((n, f) => n + f.x, 0) / all.length - r.left, y: all.reduce((n, f) => n + f.y, 0) / all.length - r.top, wide: all.length > 1 ? Math.hypot(all[0].x - all[1].x, all[0].y - all[1].y) : 0 }; };
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { box.setPointerCapture(e.pointerId); } catch { /* the finger has already gone */ }
+    if (fingers.size === 1) { start = { ...middle(), at: e.timeStamp }; moved = false; } else { moved = true; start.pinched = true; }
+    start.last = middle(); track.classList.add('drag');
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); const now = middle(), last = start.last; start.last = now;
+    if (Math.hypot(now.x - start.x, now.y - start.y) > 9) moved = true;
+    if (fingers.size > 1) enlarge(zoom * (last.wide ? now.wide / last.wide : 1), last.x, last.y, now.x - last.x, now.y - last.y);
+    else if (zoom > 1) enlarge(zoom, now.x, now.y, now.x - last.x, now.y - last.y);
+    else if (!start.pinched && moved) { const d = now.x - start.x, end = (d > 0 && !at) || (d < 0 && at === slides.length - 1); place(end ? d / 4 : d); }
+    if (fingers.size > 1) start.pinched = true;
+  });
+  const lift = (e) => {
+    if (!fingers.delete(e.pointerId)) return;
+    if (fingers.size) { start.last = middle(); return; }
+    track.classList.remove('drag');
+    if (zoom > 1 && zoom < 1.08) { zoom = 1; x = y = 0; }
+    const d = start.last.x - start.x, quick = Math.abs(d) / Math.max(e.timeStamp - start.at, 1) > 0.4;
+    if (e.type === 'pointercancel' || zoom > 1 || start.pinched || !moved) place();
+    else if (Math.abs(d) > (quick ? 24 : box.clientWidth / 4) && slides[at + (d < 0 ? 1 : -1)]) shell.step(d < 0 ? 1 : -1);
+    else place();
+    if (moved || e.type === 'pointercancel') { tapped = null; return; }
+    const p = start.last;
+    if (tapped && e.timeStamp - tapped.at < 350 && Math.hypot(p.x - tapped.x, p.y - tapped.y) < 30) { enlarge(zoom > 1 ? 1 : 2.5, p.x, p.y); tapped = null; } else tapped = { ...p, at: e.timeStamp };
+  };
+  box.addEventListener('pointerup', lift); box.addEventListener('pointercancel', lift);
+  function row(item) {
+    const p = M.pictures[item.i], on = picks.includes(p.number), b = part('button', '');
+    b.type = 'button'; b.className = 'pick'; b.dataset.pick = p.number; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `Pick picture ${p.number}`);
+    b.append(part('span', `${on ? '\u2665' : '\u2661'}\uFE0E`), on ? ' Picked' : ' Pick'); return [b];
+  }
+  // The picture lies between the question and the strip, so neither hides any of it.
+  function fit() {
+    const side = innerWidth > innerHeight; box.style.top = side ? '0' : `${$('ph-ask').getBoundingClientRect().bottom + 6}px`;
+    zoom = 1; x = y = 0; place();
+  }
+  const shell = Phone.create({
+    ask: document.querySelector('.bar p').textContent.trim(), note: (document.querySelector('.note') || {}).textContent, row, sheet: open, answer: () => $('picks-open').click(),
+    groups: () => rows.map((name) => ({ name, pictures: true, items: M.pictures.map((p, i) => ({ p, i })).filter(({ p }) => p.row === name).map(({ p, i }) => ({
+      key: String(p.number), i, over: `${p.number === i + 1 ? '' : `Picture ${p.number}, `}${i + 1} of ${M.pictures.length} \u00b7 ${p.name}${rows.length > 1 ? ` \u00b7 ${p.row}` : ''}`, name: p.fault, short: `Picture ${p.number}, ${p.name}`,
+      more: [`Picture ${p.number}, made by ${p.name}${p.cost ? `, ${p.cost} a picture` : ''}.`, p.more, p.about], picture: small(i), number: p.number, marked: picks.includes(p.number) })) })),
+    go(item) { go(item.i); }, count: () => picks.length + (answer ? 1 : 0) + (why.trim() ? 1 : 0),
+    moved: [...document.querySelectorAll('main>h1:has(.info-mark),main>.note,main>section:last-of-type~*')],
+    changed(on) {
+      if (!on) { tiles[at].scrollIntoView({ block: 'nearest' }); return; }
+      if ($('look').open) history.back();
+      const asked = /^#p(\d+)$/.exec(location.hash); shell.to(shell.now() || (asked ? asked[1] : String(M.pictures[at].number))); fit();
+    },
+  });
+  $('picks-why').previousElementSibling.before(...Phone.inFull(document.querySelector('.bar p').textContent.trim()));
+  sheets.push(shell.list); wire(shell.list); addEventListener('resize', () => { if (Phone.on()) fit(); });
+  return shell;
+})();
+handheld.start();
+</script></body></html>
